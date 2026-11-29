@@ -2224,6 +2224,61 @@ test('CV runner delegates navigation, attention, media, and chat events through 
   assert.equal(order.some(([name, type]) => name === 'emit' && type === 'status'), false);
 });
 
+test('a frame with playOnSettle starts its media even when the frame completes degraded', async () => {
+  // Seen live on PhotoPizza: the provider rejected the decorative frame over the 360 spinner, the degraded
+  // completion returned early, and the rotation never started.
+  const calls = [];
+  const element = {
+    matches: () => false,
+    closest: () => null,
+    isConnected: true,
+    getBoundingClientRect: () => ({ width: 10, height: 10 }),
+  };
+  const noop = () => undefined;
+  const presentation = new Proxy({ requiresProviderAdmission: true, decorative: true, budgetMs: 1200 }, {
+    get(target, key) {
+      return key in target ? target[key] : () => { calls.push(`presentation.${String(key)}`); };
+    },
+  });
+  const runner = createCvShowDirectiveRunner({
+    document: {},
+    runtime: { entries: new Map() },
+    attention: {
+      present(options) {
+        options.onAdmission?.({ status: 'rejected', reason: { code: 'budget-exceeded' } });
+        return { presented: true };
+      },
+      whenSettled: async () => ({ status: 'completed' }),
+      cancel: noop,
+      clearMarkers: noop,
+      clearTransient: noop,
+      seek: noop,
+    },
+    media: {
+      play(target, options) {
+        calls.push(`play ${options.mode}`);
+        return Promise.resolve();
+      },
+    },
+    resolveTarget: () => element,
+    resolveMedia: () => ({ element }),
+    resolveText: (key) => key,
+    waitForReadiness: async ({ target }) => (typeof target === 'function' ? target() : target),
+  });
+
+  const result = await runner.run([{
+    id: 'photopizza.16',
+    type: 'frame',
+    target: 'media/photopizza/ims/spinner',
+    policy: 'required',
+    playOnSettle: true,
+    timing: { phase: 'speech' },
+  }], { presentation });
+
+  assert.equal(result.status, 'success');
+  assert.deepEqual(calls, ['presentation.reportDegraded', 'play spinner-rotation']);
+});
+
 test('CV finale contact cue remains optional when the profile target is not mounted', async () => {
   const runner = createCvShowDirectiveRunner({
     document: {},

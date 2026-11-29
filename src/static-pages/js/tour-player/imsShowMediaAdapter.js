@@ -402,6 +402,10 @@ export function createImsShowMediaTarget(root, {
   const playSpinnerMedia = (player, options = {}, signal) => {
     const completion = (async () => {
       try {
+        // A spinner shown with a cover loads its rotation frames only from the cover state (`preview`), and the
+        // mounted player can hold `preview` false before any frame is loaded: play() then runs its frame timer
+        // over an empty list and nothing turns. Return it to the cover state so play() loads the frames first.
+        if (player._imgLoadingInitialized !== true && 'preview' in player) player.preview = true;
         player.play?.();
         lastSpinnerPlaying = true;
         await new Promise((resolve, reject) => {

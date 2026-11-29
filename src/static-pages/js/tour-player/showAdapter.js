@@ -1335,9 +1335,38 @@ export function createCvShowDirectiveRunner(options = {}) {
                   if (providerPlanned && !degradedOutcome) {
                     presentation.acceptTerminal(settlement);
                   }
+                  // A frame with playOnSettle starts its media (the 360 rotation) once the frame is done, whether
+                  // the frame was drawn or completed degraded: the media does not depend on the decorative ink.
+                  const startPlayOnSettle = () => {
+                    if (
+                      adapted.directive.mode !== 'frame'
+                      || (source?.playOnSettle !== true && source?.refinements?.playOnSettle !== true)
+                    ) return;
+                    // Starting the rotation must not fail the settled frame, but a failure is
+                    // recorded: a silent catch hid that the 360 player never started.
+                    const reportPlayFailure = (error) => getShowLog().warn('media', 'play-on-settle-failed', {
+                      target: source.target,
+                      message: String(error?.message || error),
+                      code: error?.code,
+                    });
+                    try {
+                      const spinTarget = resolveMedia?.(source.target);
+                      if (!spinTarget) {
+                        reportPlayFailure(new Error('media target is not resolved'));
+                      } else {
+                        void Promise.resolve(media?.play?.(
+                          spinTarget,
+                          { mode: 'spinner-rotation', target: source.target },
+                        ))?.catch?.(reportPlayFailure);
+                      }
+                    } catch (error) {
+                      reportPlayFailure(error);
+                    }
+                  };
                   if (degradedOutcome) {
                     // Degraded decorative completion: lifecycle receipts were
                     // already reported; do not report duplicate milestones.
+                    startPlayOnSettle();
                     return Object.freeze({
                       status: 'success',
                       degraded: degradedOutcome,
@@ -1352,20 +1381,7 @@ export function createCvShowDirectiveRunner(options = {}) {
                     return { unavailable: true, reason: result?.reason || result?.status };
                   }
                   reportInteractionSettled();
-                  if (
-                    adapted.directive.mode === 'frame'
-                    && (source?.playOnSettle === true || source?.refinements?.playOnSettle === true)
-                  ) {
-                    try {
-                      const spinTarget = resolveMedia?.(source.target);
-                      if (spinTarget) {
-                        void Promise.resolve(media?.play?.(
-                          spinTarget,
-                          { mode: 'spinner-rotation', target: source.target },
-                        ))?.catch?.(() => undefined);
-                      }
-                    } catch {}
-                  }
+                  startPlayOnSettle();
                   return source.type === 'navigate'
                     ? { ...result, settlement, selectedId: runtime.selectedId }
                     : { ...result, settlement };

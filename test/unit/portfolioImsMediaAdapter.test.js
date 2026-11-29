@@ -798,6 +798,28 @@ test('IMS Show spinner play keeps rotating until the show aborts it', async () =
   assert.deepEqual(events, ['play', 'pause']);
 });
 
+test('IMS Show spinner play loads the rotation frames of a covered spinner before playing', async () => {
+  // Seen live on PhotoPizza: the covered spinner held preview false with no frames loaded, so play() ran its
+  // frame timer over an empty list and the 360 object never turned.
+  const events = [];
+  const spinner = {
+    localName: 'ims-spinner',
+    preview: false,
+    _imgLoadingInitialized: false,
+    play() { events.push(`play preview=${this.preview}`); },
+    pause() { events.push('pause'); },
+  };
+  const loaded = { ...spinner, preview: false, _imgLoadingInitialized: true };
+  const controller = new AbortController();
+  for (const player of [spinner, loaded]) {
+    const target = createImsShowMediaTarget({ localName: 'ims-viewer' }, { resolvePlayer: async () => player });
+    const started = await target.playShowMedia({ mode: 'spinner-rotation' }, { signal: controller.signal });
+    started.completion.catch(() => {});
+  }
+  assert.deepEqual(events, ['play preview=true', 'play preview=false']);
+  controller.abort(Object.assign(new Error('done'), { name: 'AbortError' }));
+});
+
 test('IMS Show target forwards capture abort and retries a rejected public-player mount', async () => {
   const controller = new AbortController();
   const reason = Object.assign(new Error('replaced during mount'), { name: 'AbortError' });
