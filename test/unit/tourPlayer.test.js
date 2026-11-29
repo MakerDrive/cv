@@ -266,7 +266,7 @@ test('mobile panel actions preserve the surface that owns their target', async (
   closed.workspace.remove();
 
   const finale = createFixture({ open: true });
-  const finaleAction = { id: 'finale.06', target: 'profile.contacts', type: 'scroll' };
+  const finaleAction = { id: 'finale.07', target: 'profile.contacts', type: 'scroll' };
   const finaleInspected = finale.adapter.inspect({ action: finaleAction });
   const finaleReady = await finale.adapter.awaitTarget({
     action: finaleAction,
@@ -2236,13 +2236,13 @@ test('CV finale contact cue remains optional when the profile target is not moun
 
   const result = await runner.run([
     {
-      id: 'finale.06',
+      id: 'finale.07',
       type: 'marker',
       target: 'chat.actions.finale',
       policy: 'required',
     },
     {
-      id: 'finale.04',
+      id: 'finale.05',
       type: 'frame',
       target: 'project-preview.symbiote-workspace',
       policy: 'required',
@@ -3254,7 +3254,7 @@ test('map deferral recognizes canonical attention targetId', () => {
     targetId: 'portfolio.map.historical-branch',
   }), true);
   assert.equal(isDeferredMapAction({
-    id: 'finale.04',
+    id: 'finale.05',
     targetId: 'project-card.symbiote-workspace',
   }), false);
 });
@@ -4516,7 +4516,7 @@ test('CV runner preserves DOM targets whose public target property is link metad
   });
 
   const result = await runner.run([{
-    id: 'symbiote-ui.06',
+    id: 'symbiote-ui.07',
     type: 'frame',
     target: 'project-link.symbiote-ui.github',
     policy: 'required',
@@ -4640,7 +4640,7 @@ test('finale contact is presented without native activation and navigates only f
   const contact = fakeAnchor('https://www.linkedin.com/in/example');
   const finaleContact = TOUR_SCENES
     .find(({ id }) => id === 'finale')
-    .directives.find(({ id }) => id === 'finale.06');
+    .directives.find(({ id }) => id === 'finale.07');
   assert.equal(finaleContact.safePath, undefined);
 
   const result = activateCvShowTarget(contact, finaleContact, {
@@ -5628,7 +5628,7 @@ test('Project playback keeps speech running through a framed media focus and ret
         mediaPaused: media.paused,
         mediaTimeMs: Math.round(media.currentTime * 1_000),
       }));
-      if (operation.projectCell.id === 'cv-show:cue:photopizza.07') {
+      if (operation.projectCell.id === 'cv-show:cue:photopizza.08') {
         reportAttentionStarted();
         await attentionReadiness;
       }
@@ -5693,10 +5693,10 @@ test('Project playback keeps speech running through a framed media focus and ret
   assert.equal(aligned.playbackPlan.clips.length, 1);
   const [speechClip] = aligned.playbackPlan.clips;
   const videoScroll = aligned.playbackPlan.events.find(({ id }) => (
-    id === 'cv-show:cue:photopizza.07:scroll'
+    id === 'cv-show:cue:photopizza.08:scroll'
   ));
   const videoFocus = aligned.playbackPlan.events.find(({ id }) => (
-    id === 'cv-show:cue:photopizza.07'
+    id === 'cv-show:cue:photopizza.08'
   ));
   aligned.runtime.resume();
   await waitForCvShowPlayback(() => media.playCount === 1, 'narration did not start');
@@ -5721,7 +5721,7 @@ test('Project playback keeps speech running through a framed media focus and ret
 
   releaseAttentionReadiness();
   await waitForCvShowPlayback(
-    () => events.includes('receipt:cv-show:cue:photopizza.07:settled'),
+    () => events.includes('receipt:cv-show:cue:photopizza.08:settled'),
     'the required media-block focus must settle on its own visual layer',
   );
   assert.equal(media.playCount, 1, 'focus settlement does not create an audio boundary');

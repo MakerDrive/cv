@@ -49,6 +49,8 @@ export const CV_SHOW_RHYTHM_RULES = Object.freeze({
   stemLength: 5,
   // Events of one intent in a row that count as monotony.
   monotonyRun: 4,
+  // A jump back over this many blocks is important; a step back to the neighbouring block is a hint.
+  backtrackBlocks: 2,
   // Unused blocks and media listed in one hint.
   unusedListed: 6,
 });
@@ -285,8 +287,10 @@ export function analyzeCvShowRhythm({
       const position = pagePosition(event.target, projectsRoot, locale, pageCache);
       if (!position) continue;
       if (previous && previous.slug === position.slug && position.index < previous.index) {
-        hint('warn', 'backtrack', event.line,
-          `назад по странице ${position.slug}: блок «${position.block}» после «${previous.block}»`,
+        // A step back to the neighbouring block is a small scroll; a jump over blocks moves the reader across the page.
+        const distance = previous.index - position.index;
+        hint(distance >= CV_SHOW_RHYTHM_RULES.backtrackBlocks ? 'warn' : 'info', 'backtrack', event.line,
+          `назад по странице ${position.slug} на ${distance} бл.: «${position.block}» после «${previous.block}»`,
           'переставить события в порядке блоков страницы или выбрать цель ниже по странице');
       }
       previous = position;

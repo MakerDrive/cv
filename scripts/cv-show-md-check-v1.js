@@ -51,10 +51,40 @@ export function checkShowMdV1(text, { file, registry }) {
     const verdict = checkTarget(anchor.target, registry, locale);
     if (verdict) fail(anchor.line, verdict);
   }
+  checkScenePages(scene, fail);
   checkSceneClip(scene, file, fail);
   if (scene.anchors.length) checkSceneBudget(scene, file, fail);
   const sorted = errors.sort((a, b) => a.line - b.line);
   return Object.freeze({ errors: sorted, scenes: 1, cues: scene.anchors.length });
+}
+
+/** Project page of a target: `projects/<slug>`, `article.<slug>.<block>` or `media/<slug>/…`; null otherwise. */
+function targetPage(target) {
+  return /^projects\/([a-z0-9-]+)$/u.exec(target)?.[1]
+    ?? /^article\.([a-z0-9-]+)\./u.exec(target)?.[1]
+    ?? /^media\/([a-z0-9-]+)\//u.exec(target)?.[1]
+    ?? null;
+}
+
+/**
+ * A target on another project page needs an `@go` to that page first. The player resolves the next cue's page
+ * ahead of time; without the navigation it switches the page under the running cue (seen live: the branch setup
+ * of photopizza-details failed and the tour stopped). The page starts at the setup cue's page and changes on @go.
+ */
+function checkScenePages(scene, fail) {
+  const anchors = [...scene.anchors].sort((a, b) => a.wordIndex - b.wordIndex || a.line - b.line);
+  let page = anchors[0] ? targetPage(anchors[0].target) : null;
+  for (const anchor of anchors.slice(1)) {
+    const target = targetPage(anchor.target);
+    if (anchor.intent === 'go') {
+      page = /^projects\/[a-z0-9-]+$/u.test(anchor.target) ? target : null;
+      continue;
+    }
+    if (page && target && target !== page) {
+      fail(anchor.line, `${anchor.target} is on page projects/${target}, the scene is on projects/${page}: `
+        + `put <!-- @go projects/${target} --> before it`);
+    }
+  }
 }
 
 /**

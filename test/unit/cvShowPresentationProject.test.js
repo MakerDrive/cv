@@ -52,7 +52,7 @@ test('Megavisor narration stays on Megavisor until the PhotoPizza transition', a
   let scene = CV_SHOW_STORY.scenes.find(({ id }) => id === 'photopizza');
   let opening = scene.directives.find(({ id }) => id === 'photopizza.01');
   let origin = scene.directives.find(({ id }) => id === 'photopizza.02');
-  let transition = scene.directives.find(({ id }) => id === 'photopizza.06');
+  let transition = scene.directives.find(({ id }) => id === 'photopizza.07');
   assert.equal(opening.target, 'projects/megavisor');
   assert.equal(origin.target, 'article.megavisor.capture-rnd');
   let content = await loadProjectContent('megavisor', 'ru');
@@ -446,8 +446,8 @@ test('the structural fixture joins all 30 Project entries without media authorit
   // Two gestures overlap speech by design: the BoothBot montage plays its five frames across the narration,
   // and the finale contact pointer waits for the chat action click in the shared presenter gesture domain.
   const speechOverlappingRuntimeActions = new Map([
-    ['cv-show:cue:complexscan.09', 8_450],
-    ['cv-show:cue:finale.06', 1_715],
+    ['cv-show:cue:complexscan.10', 8_450],
+    ['cv-show:cue:finale.07', 1_715],
   ]);
   const audioManifest = structuralAudioManifest();
   const alignmentManifest = structuralAlignmentManifest();
@@ -943,9 +943,9 @@ test('Short media choreography frames video and 360 blocks while preserving the 
     assert.equal(directive.segmentDurationMs, undefined, directive.id);
   }
 
-  const gallery = directives.find(({ id }) => id === 'complexscan.09');
+  const gallery = directives.find(({ id }) => id === 'complexscan.10');
   const galleryCell = CV_SHOW_PRESENTATION_PROJECT.cells.find(
-    ({ id }) => id === 'cv-show:cue:complexscan.09',
+    ({ id }) => id === 'cv-show:cue:complexscan.10',
   );
   assert.equal(
     galleryCell.cue.interaction.type,
@@ -985,7 +985,7 @@ test('Short media choreography frames video and 360 blocks while preserving the 
     )),
     false,
   );
-  const boothBotMarker = directives.find(({ id }) => id === 'complexscan.10');
+  const boothBotMarker = directives.find(({ id }) => id === 'complexscan.12');
   assert.deepEqual({
     type: boothBotMarker.type,
     target: boothBotMarker.target,
@@ -1087,14 +1087,14 @@ test('Short Symbiote UI and Agent Portal expose the required semantic link/actio
     assert.ok(phrase.startsWith(quote) || quote.startsWith(phrase), `${id}: speech quote "${quote}"`);
   };
 
-  accent('symbiote-ui.05', {
+  accent('symbiote-ui.06', {
     type: 'frame', target: 'portfolio.show-stage', shape: undefined, phrase: 'То, что происходит прямо сейчас',
   });
-  accent('symbiote-ui.06', {
+  accent('symbiote-ui.07', {
     type: 'frame', target: 'project-link.symbiote-ui.github', shape: undefined, phrase: 'Интерфейс переводит внимание',
   });
-  accent('symbiote-ui.07', {
-    type: 'marker', target: 'chat.action.symbiote-ui.details', shape: 'arrow', phrase: 'объясняет сам себя',
+  accent('symbiote-ui.08', {
+    type: 'marker', target: 'chat.action.symbiote-ui.details', shape: 'arrow', phrase: 'выделяет их и буквально объясняет сам себя',
   });
   accent('agent-portal.06', {
     type: 'frame',

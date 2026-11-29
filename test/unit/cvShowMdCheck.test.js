@@ -82,7 +82,7 @@ test('catalog: every CV scene passes the static check', () => {
   const sink = collect();
   const code = runCvShowMdCheck({ out: sink.out });
   assert.equal(code, 0, sink.text());
-  assert.match(sink.text(), /cv-show:check OK: 30 files, 30 scenes, 165 cues, 0 errors/u);
+  assert.match(sink.text(), /cv-show:check OK: 30 files, 30 scenes, 185 cues, 0 errors/u);
 });
 
 test('registry: every fixed id mirrored from the resolver is still a literal in its source', async () => {
@@ -290,5 +290,30 @@ test('v1 alignment: a transcript unrelated to the narration fails the share chec
     );
   } finally {
     await scene.cleanup();
+  }
+});
+
+test('v1 page: a target on another project page needs an @go to that page first', async () => {
+  const narration = 'Первое слово коммерческая линия и ещё фраза конца тут.';
+  const lines = (between) => [
+    '## [sample | mode=read] sample',
+    '@audio ./sample.opus',
+    '@align ./sample.json',
+    `<!-- @go projects/complexscan -->Первое слово коммерческая ${between}линия и ещё `
+      + '<!-- @show article.megavisor.capture-rnd -->фраза конца тут.',
+  ];
+  const missing = await withScene(lines(''), { narration });
+  const navigated = await withScene(lines('<!-- @go projects/megavisor -->'), { narration });
+  try {
+    const failed = checkShowMdSource(missing.text, { file: missing.file, registry });
+    assert.ok(
+      failed.errors.some(({ message }) => /put <!-- @go projects\/megavisor --> before it/u.test(message)),
+      JSON.stringify(failed.errors),
+    );
+    const passed = checkShowMdSource(navigated.text, { file: navigated.file, registry });
+    assert.equal(passed.errors.some(({ message }) => /is on page/u.test(message)), false);
+  } finally {
+    await missing.cleanup();
+    await navigated.cleanup();
   }
 });
