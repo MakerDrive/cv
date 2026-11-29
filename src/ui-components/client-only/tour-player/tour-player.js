@@ -25,6 +25,8 @@ import {
 } from '../../../static-pages/js/tour-player/presentationProjectAdapter.js';
 import { createTtsSpeechController } from '../../../static-pages/js/tour-player/ttsNarration.js';
 import { localizeShowStory } from '../../../static-pages/js/tour-player/showLocale.js';
+import { showMediaSourceUrls, warmShowUrl } from '../../../static-pages/js/tour-player/showPrefetch.js';
+import { PORTFOLIO_MEDIA_CATALOG } from '../../../static-pages/data/portfolioMediaCatalog.js';
 import { buildTimedCues, restoredScrollCue } from '../../../static-pages/js/tour-player/ttsCues.js';
 import { CV_SHOW_LOCALES } from '../../../static-pages/data/cvShowLocales.js';
 import {
@@ -259,6 +261,10 @@ export function resolveCvShowPlayerEntry({
   if (!inBranch) return currentEntry || null;
   return activeSpeechEntry || activeBranchEntry || currentEntry || null;
 }
+
+const portfolioMediaById = new Map(/** @type {Array<[string, any]>} */ (PORTFOLIO_MEDIA_CATALOG.map((item) => [item.id, item])));
+/** @param {string} targetId */
+const describePortfolioMedia = (targetId) => portfolioMediaById.get(targetId) || null;
 
 export class PortfolioShowChat extends HTMLElement {
   init$ = {
@@ -2641,6 +2647,11 @@ export class PortfolioShowChat extends HTMLElement {
       if (nextEntry) {
         this.#speech.prefetch?.(nextEntry.id);
         this.#alignment.prefetch?.(nextEntry.id);
+        // The next scene's media sources are warmed while this scene plays, so its gallery or 360 object
+        // does not wait for its own cue.
+        for (const url of showMediaSourceUrls(nextEntry.directives, describePortfolioMedia)) {
+          void warmShowUrl(url).catch(() => {});
+        }
       }
     }
   }

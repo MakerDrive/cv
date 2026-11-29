@@ -1,3 +1,4 @@
+import { warmShowUrl } from './showPrefetch.js';
 import {
   loadCvShowWebAudioRelease,
   resolveCvShowWebAudioConfig,
@@ -87,6 +88,7 @@ export function createLocalAudioSpeechController({
       let clip = manifest?.byId?.get?.(String(id || ''));
       if (!clip || active?.id === clip.id || prefetchedId === clip.id) return false;
       prefetchedId = clip.id;
+      if (clip.audioUrl) void warmShowUrl(clip.audioUrl).catch(() => {});
       return true;
     },
     speak(text, options = {}) {

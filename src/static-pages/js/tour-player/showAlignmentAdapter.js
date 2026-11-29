@@ -2,6 +2,7 @@ import {
   ShowAlignedMediaRuntime,
   validateShowAlignedSequence,
 } from 'symbiote-ui/chat/show-runtime';
+import { warmShowUrl } from './showPrefetch.js';
 import { getCvShowRuntimeAuthority } from './cvShowRuntimeAuthority.js';
 import {
   createCvShowEntryTuple,
@@ -415,7 +416,11 @@ export function createCvShowAlignmentController({
     },
     prefetch(id) {
       const clipId = String(id || '');
-      if (!manifest?.byId.has(clipId) || sequenceCache.has(clipId)) return false;
+      const clip = manifest?.byId.get(clipId);
+      if (!clip) return false;
+      // The clip audio is warmed with the sequence, so the next scene starts without a network wait.
+      if (clip.audioUrl) void warmShowUrl(clip.audioUrl, { fetchImpl }).catch(() => {});
+      if (sequenceCache.has(clipId)) return true;
       void loadSequence(clipId).catch(() => {});
       return true;
     },
