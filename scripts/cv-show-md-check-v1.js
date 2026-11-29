@@ -15,6 +15,13 @@ export const CV_SHOW_MD_V1_POLICIES = Object.freeze(['required', 'optional']);
  * This is a proposed static bound; the owner has not approved it (see docs/showmd-format.md, open point 2).
  */
 export const CV_SHOW_MD_V1_MIN_GESTURE_WINDOW_MS = 800;
+/**
+ * Share of narration words that must pair with an aligned word. Recognition writes numbers and acronyms
+ * differently ("две тысячи двадцать второго" vs "2022", "эс эм эс" vs "SMS") and merges or splits words
+ * ("ар эн ди" vs "Рэнди"), so word counts are not required to be equal. The lowest real scene pairs 0.78.
+ * This is a proposed bound; the owner has not approved it (see docs/showmd-format.md).
+ */
+export const CV_SHOW_MD_V1_MIN_ALIGNED_SHARE = 0.75;
 
 const STEP_HEADING_RE = /^##\s+\[([^\]]+)\]\s+(.+)$/u;
 const COMMENT_RE = /<!--([\s\S]*?)-->/gu;
@@ -234,19 +241,21 @@ function checkSceneBudget(scene, file, fail) {
     fail(scene.align.line, '@align file is not a workspace-aligned-sequence JSON with turns[].words');
     return;
   }
-  if (aligned.words.length !== scene.words.length) {
+  const timing = alignNarrationWords(scene.words, aligned.words);
+  if (timing.paired < scene.words.length * CV_SHOW_MD_V1_MIN_ALIGNED_SHARE) {
     fail(
       scene.align.line,
-      `aligned word count ${aligned.words.length} differs from narration word count ${scene.words.length}`,
+      `narration matches ${timing.paired} of ${scene.words.length} aligned words, `
+        + `minimum ${Math.ceil(scene.words.length * CV_SHOW_MD_V1_MIN_ALIGNED_SHARE)}`,
     );
     return;
   }
   const sorted = [...scene.anchors].filter((anchor) => anchor.wordIndex < scene.words.length)
     .sort((a, b) => a.wordIndex - b.wordIndex);
   sorted.forEach((anchor, index) => {
-    const startMs = aligned.words[anchor.wordIndex].startMs;
+    const startMs = timing.startMs[anchor.wordIndex];
     const next = sorted[index + 1];
-    const nextMs = next ? aligned.words[next.wordIndex].startMs : aligned.endMs;
+    const nextMs = next ? timing.startMs[next.wordIndex] : aligned.endMs;
     const windowMs = nextMs - startMs;
     if (windowMs < CV_SHOW_MD_V1_MIN_GESTURE_WINDOW_MS) {
       fail(
@@ -256,6 +265,91 @@ function checkSceneBudget(scene, file, fail) {
       );
     }
   });
+}
+
+const PAIR_COST_PER_EDIT = 2;
+const SKIP_NARRATION_COST = 3;
+const SKIP_ALIGNED_COST = 1;
+
+function normalizeWord(text) {
+  return String(text).toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+function editDistance(a, b) {
+  let previous = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i += 1) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      const substitution = previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1);
+      row.push(Math.min(previous[j] + 1, row[j - 1] + 1, substitution));
+    }
+    previous = row;
+  }
+  return previous[b.length];
+}
+
+/**
+ * Pairs narration words with aligned words by a minimum-cost alignment over normalized text. A pair is allowed
+ * when the words are within a small edit distance (a third of the longer word); an unpaired narration word takes
+ * the start of the next paired word, or the aligned end when none follows, so anchors on it still have a time.
+ * @returns {{ startMs: number[], paired: number }}
+ */
+export function alignNarrationWords(narration, aligned) {
+  const a = narration.map((word) => normalizeWord(word.text));
+  const b = aligned.map((word) => normalizeWord(word.text));
+  const n = a.length;
+  const m = b.length;
+  const width = m + 1;
+  const cost = new Float64Array((n + 1) * width);
+  const step = new Uint8Array((n + 1) * width);
+  for (let i = 1; i <= n; i += 1) {
+    cost[i * width] = i * SKIP_NARRATION_COST;
+    step[i * width] = 1;
+  }
+  for (let j = 1; j <= m; j += 1) {
+    cost[j] = j * SKIP_ALIGNED_COST;
+    step[j] = 2;
+  }
+  for (let i = 1; i <= n; i += 1) {
+    for (let j = 1; j <= m; j += 1) {
+      const options = [
+        [cost[(i - 1) * width + j] + SKIP_NARRATION_COST, 1],
+        [cost[i * width + j - 1] + SKIP_ALIGNED_COST, 2],
+      ];
+      const pairable = a[i - 1] && b[j - 1];
+      const distance = pairable ? editDistance(a[i - 1], b[j - 1]) : Infinity;
+      const tolerance = Math.max(1, Math.floor(Math.max(a[i - 1].length, (b[j - 1] || '').length) / 3));
+      if (distance <= tolerance) {
+        options.push([cost[(i - 1) * width + j - 1] + distance * PAIR_COST_PER_EDIT, 0]);
+      }
+      const [best, kind] = options.reduce((min, option) => (option[0] < min[0] ? option : min));
+      cost[i * width + j] = best;
+      step[i * width + j] = kind;
+    }
+  }
+  const pairOf = new Array(n).fill(-1);
+  let i = n;
+  let j = m;
+  while (i > 0 || j > 0) {
+    const kind = step[i * width + j];
+    if (i > 0 && j > 0 && kind === 0) {
+      pairOf[i - 1] = j - 1;
+      i -= 1;
+      j -= 1;
+    } else if (i > 0 && (j === 0 || kind === 1)) {
+      i -= 1;
+    } else {
+      j -= 1;
+    }
+  }
+  const paired = pairOf.filter((value) => value >= 0).length;
+  const startMs = new Array(n).fill(0);
+  let nextStart = aligned.length ? aligned[aligned.length - 1].endMs : 0;
+  for (let k = n - 1; k >= 0; k -= 1) {
+    if (pairOf[k] >= 0) nextStart = aligned[pairOf[k]].startMs;
+    startMs[k] = nextStart;
+  }
+  return { startMs, paired };
 }
 
 function readAlignedWords(file) {

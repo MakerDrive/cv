@@ -15,6 +15,7 @@ import {
   checkShowMdSource,
   runCvShowMdCheck,
 } from '../../scripts/cv-show-md-check.js';
+import { alignNarrationWords } from '../../scripts/cv-show-md-check-v1.js';
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const PROJECTS_ROOT = join(REPO_ROOT, 'src/static-pages/copy-content/projects');
@@ -190,4 +191,35 @@ test('v1 registry rejects an article block that the project does not define', as
 
 test('cv-show:check default directory is the 30-scene CV source', () => {
   assert.match(CV_SHOW_MD_DEFAULT_DIR, /copy-cv-show-md$/u);
+});
+
+test('v1 alignment: a recognized split word does not block the other anchors', () => {
+  const narration = ['Я', 'ар', 'эн', 'ди', 'инженер.'].map((text) => ({ text }));
+  const aligned = [
+    { text: 'Я', startMs: 0, endMs: 300 },
+    { text: 'Рэнди', startMs: 400, endMs: 900 },
+    { text: 'инженер', startMs: 1000, endMs: 1500 },
+  ];
+  const timing = alignNarrationWords(narration, aligned);
+  assert.equal(timing.paired, 2);
+  assert.equal(timing.startMs[0], 0);
+  assert.equal(timing.startMs[4], 1000);
+  // The split words have no pair, so they take the start of the next paired word.
+  assert.equal(timing.startMs[1], 1000);
+});
+
+test('v1 alignment: a transcript unrelated to the narration fails the share check', async () => {
+  const scene = await withScene(VALID_LINES, { narration: VALID_NARRATION });
+  try {
+    const aligned = JSON.parse(await readFile(join(scene.dir, 'sample.json'), 'utf8'));
+    aligned.turns[0].words = aligned.turns[0].words.map((word, index) => ({ ...word, text: `чужое${index}` }));
+    await writeFile(join(scene.dir, 'sample.json'), JSON.stringify(aligned), 'utf8');
+    const result = checkShowMdSource(scene.text, { file: scene.file, registry });
+    assert.ok(
+      result.errors.some((error) => /narration matches 0 of 9 aligned words/u.test(error.message)),
+      JSON.stringify(result.errors),
+    );
+  } finally {
+    await scene.cleanup();
+  }
 });
