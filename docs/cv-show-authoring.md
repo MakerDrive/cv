@@ -12,8 +12,9 @@ validation.
 - **Owner decision, 2026-11-29:** the `.show.md` scenes in
   `src/static-pages/copy-cv-show-md/` are the authoring source of the CV Show
   cues. This replaces the 2026-09-16 rule "Authoring Project stays canonical".
-  Migration is in progress: until the md → Project path below is implemented,
-  the Project file is still what the runtime reads, and the round-trip test
+  Migration is in progress (plan and layout: `docs/showmd-format.md`,
+  section 0): until the compiler from the scene folder replaces it, the
+  Project file is still what the runtime reads, and the round-trip test
   (`test/unit/cvShowMdProject.test.js`) keeps md and Project equal.
 - Accepted authored Project:
   `src/static-pages/data/cvShowPresentationProject.js`. It binds the approved
