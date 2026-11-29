@@ -7,6 +7,7 @@ import {
   parsePortfolioArticleBlocks,
   PORTFOLIO_ARTICLE_MEDIA_PLACEMENTS,
 } from '../src/static-pages/data/portfolioArticleMedia.js';
+import { PORTFOLIO_MEDIA_CATALOG } from '../src/static-pages/data/portfolioMediaCatalog.js';
 import { readShowCatalog } from './cv-show-md-catalog.js';
 import { alignNarrationWords } from './cv-show-md-check-v1.js';
 import { CV_SHOW_COMPILE_TIMING, readSceneMedia } from './cv-show-md-compile.js';
@@ -15,7 +16,9 @@ import { CV_SHOW_COMPILE_TIMING, readSceneMedia } from './cv-show-md-compile.js'
  * Rhythm report of the CV Show (docs/showmd-format.md, section 6). It does not play the show: it places every
  * event on its spoken word with the Whisper word times and reports where the tour can be improved — events too
  * short to be seen, long stretches without events against the tour's own pace, scene density, speech pauses and
- * pauses inside a phrase, events on service words, and jumps back up the page. Hints, not errors: each has
+ * pauses inside a phrase, events on service words, and jumps back up the page; and by meaning — an event whose
+ * spoken words share nothing with its target block, runs of the same event, article blocks and media the tour
+ * never shows, and a branch that repeats its scene. Hints, not errors: each has
  * `file:line`, a measure and a suggestion, so an agent can move or add events.
  */
 
@@ -39,6 +42,15 @@ export const CV_SHOW_RHYTHM_RULES = Object.freeze({
   pauseShare: 0.2,
   // Words around an anchor searched for a better word.
   searchWords: 4,
+  // Speech around an anchor compared with the target block: words before and after the anchor word.
+  topicBeforeWords: 8,
+  topicAfterWords: 16,
+  // Stem length for comparing speech with block text (a crude stem that survives Russian endings).
+  stemLength: 5,
+  // Events of one intent in a row that count as monotony.
+  monotonyRun: 4,
+  // Unused blocks and media listed in one hint.
+  unusedListed: 6,
 });
 
 const PHRASE_END_RE = /[.!?…:;,—–]$/u;
@@ -60,15 +72,30 @@ const median = (values) => {
 const seconds = (ms) => `${(ms / 1000).toFixed(1)} с`;
 const normalize = (text) => String(text).toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]/gu, '');
 
-/** Ordered block ids of a project article in one locale, for jump detection. */
-function blockOrder(projectsRoot, slug, locale, cache) {
+/** Blocks of a project article in one locale, in page order: `[{ id, markdown }]`. */
+function articleBlocks(projectsRoot, slug, locale, cache) {
   const key = `${slug}/${locale}`;
   if (!cache.has(key)) {
     const file = join(projectsRoot, slug, `${locale}.md`);
     const blocks = existsSync(file) ? parsePortfolioArticleBlocks(readFileSync(file, 'utf8')) : [];
-    cache.set(key, blocks.map(({ id }) => id).filter(Boolean));
+    cache.set(key, blocks.filter(({ id }) => id));
   }
   return cache.get(key);
+}
+
+function blockOrder(projectsRoot, slug, locale, cache) {
+  return articleBlocks(projectsRoot, slug, locale, cache).map(({ id }) => id);
+}
+
+/** Content stems of a text: lower-case words without service words, cut to `stemLength`. */
+function stems(text) {
+  const result = new Set();
+  for (const raw of String(text).split(/\s+/u)) {
+    const word = normalize(raw);
+    if (word.length < 4 || STOP_WORDS.has(word)) continue;
+    result.add(word.slice(0, CV_SHOW_RHYTHM_RULES.stemLength));
+  }
+  return result;
 }
 
 /** Position of a target on its project page: `{ slug, index }`, or null when the target is not an article block. */
@@ -137,8 +164,11 @@ export function analyzeCvShowRhythm({
   const catalog = readShowCatalog(root);
   const items = [];
   for (const main of catalog.scenes.filter((scene) => scene.locale === locale)) {
-    items.push({ file: main.mainFile, scene: main.scene, kind: 'main' });
-    if (main.details) items.push({ file: main.detailsFile, scene: main.details, kind: 'details' });
+    const projectSlug = /^projects\/([a-z0-9-]+)$/u.exec(main.frontmatter.projectId || '')?.[1] ?? null;
+    items.push({ file: main.mainFile, scene: main.scene, kind: 'main', parent: null, projectSlug });
+    if (main.details) {
+      items.push({ file: main.detailsFile, scene: main.details, kind: 'details', parent: main.scene.id, projectSlug });
+    }
   }
 
   const scenes = [];
@@ -261,7 +291,109 @@ export function analyzeCvShowRhythm({
       }
       previous = position;
     }
+
+    // 6. Target and speech: the words around the anchor share nothing with the target block's text.
+    for (const event of events) {
+      const position = pagePosition(event.target, projectsRoot, locale, pageCache);
+      if (!position) continue;
+      const block = articleBlocks(projectsRoot, position.slug, locale, pageCache)[position.index];
+      const blockStems = stems(block.markdown);
+      const around = words.slice(
+        Math.max(0, event.wordIndex - CV_SHOW_RHYTHM_RULES.topicBeforeWords),
+        event.wordIndex + CV_SHOW_RHYTHM_RULES.topicAfterWords,
+      ).map(({ text }) => text).join(' ');
+      const shared = [...stems(around)].filter((stem) => blockStems.has(stem));
+      if (shared.length) continue;
+      // A better place is a phrase start on a content word whose phrase shares at least two stems with the block.
+      let best = -1;
+      let bestShared = 1;
+      for (let index = 1; index < words.length; index += 1) {
+        if (!phraseStart(index) || !contentWord(index)) continue;
+        const phrase = words.slice(index, index + CV_SHOW_RHYTHM_RULES.topicAfterWords).map(({ text }) => text).join(' ');
+        const count = [...stems(phrase)].filter((stem) => blockStems.has(stem)).length;
+        if (count > bestShared) {
+          best = index;
+          bestShared = count;
+        }
+      }
+      hint('info', 'off-topic', event.line,
+        `рядом с якорем ${wordAt(event.wordIndex)} нет слов из блока «${position.block}»`,
+        best >= 0 && best !== event.wordIndex
+          ? `перенести туда, где речь о блоке: ${wordAt(best)}`
+          : 'выбрать цель, о которой говорит речь');
+    }
+
+    // 7. Monotony: a run of the same intent, or the same target twice in a row.
+    let run = 1;
+    events.forEach((event, index) => {
+      const previous = events[index - 1];
+      if (previous && previous.target === event.target) {
+        hint('info', 'repeat-target', event.line, `та же цель «${event.target}», что у предыдущего события`,
+          'объединить с предыдущим или показать другую цель');
+      }
+      run = previous && previous.intent === event.intent ? run + 1 : 1;
+      if (run === CV_SHOW_RHYTHM_RULES.monotonyRun) {
+        hint('info', 'monotony', event.line, `${run} события @${event.intent} подряд`,
+          'сменить намерение у части событий: маркер, выделение, нажатие');
+      }
+    });
   });
+
+  // 9. Material the tour never shows: blocks and media of a scene's project not targeted in the scene or its branch.
+  const targetsByProject = new Map();
+  for (const scene of scenes) {
+    if (!scene.projectSlug) continue;
+    const set = targetsByProject.get(scene.projectSlug) ?? new Set();
+    for (const anchor of scene.scene.anchors) set.add(anchor.target);
+    targetsByProject.set(scene.projectSlug, set);
+  }
+  for (const scene of scenes.filter(({ kind, projectSlug }) => kind === 'main' && projectSlug)) {
+    const slug = scene.projectSlug;
+    const used = targetsByProject.get(slug);
+    const shownBlocks = new Set();
+    for (const target of used) {
+      const position = pagePosition(target, projectsRoot, locale, pageCache);
+      if (position?.slug === slug && target.startsWith('article.')) shownBlocks.add(position.block);
+    }
+    const blocks = articleBlocks(projectsRoot, slug, locale, pageCache)
+      .map(({ id }) => id)
+      .filter((id) => !shownBlocks.has(id));
+    const media = PORTFOLIO_MEDIA_CATALOG
+      .map(({ id }) => id)
+      .filter((id) => id.startsWith(`media/${slug}/`) && !used.has(id));
+    const unused = [...blocks.map((id) => `article.${slug}.${id}`), ...media];
+    if (!unused.length) continue;
+    const listed = unused.slice(0, CV_SHOW_RHYTHM_RULES.unusedListed).join(', ');
+    const more = unused.length > CV_SHOW_RHYTHM_RULES.unusedListed
+      ? ` и ещё ${unused.length - CV_SHOW_RHYTHM_RULES.unusedListed}` : '';
+    hints.push({
+      scene: scene.id,
+      file: scene.file,
+      line: scene.scene.heading,
+      severity: 'info',
+      kind: 'unused',
+      measure: `не показано ни в сцене, ни в ветке: ${listed}${more}`,
+      suggestion: 'кандидаты на новые события: поставить там, где речь о них',
+    });
+  }
+
+  // 10. A branch that repeats its scene: details events on targets the main scene already showed.
+  for (const branch of scenes.filter(({ kind }) => kind === 'details')) {
+    const main = scenes.find(({ id }) => id === branch.parent);
+    const shown = new Set(main.events.map(({ target }) => target));
+    for (const event of branch.events) {
+      if (!shown.has(event.target)) continue;
+      hints.push({
+        scene: branch.id,
+        file: branch.file,
+        line: event.line,
+        severity: 'info',
+        kind: 'branch-repeat',
+        measure: `цель «${event.target}» уже показана в основной сцене`,
+        suggestion: 'показать в ветке то, чего нет в основной сцене',
+      });
+    }
+  }
 
   return {
     tour: { medianStepMs, medianDensity, voidMs },
