@@ -223,7 +223,7 @@ function gestureLayer(id, kind, name) {
  * The clip identity the runtime checks: hashes of the master WAV, the aligned sequence and its timeline.
  * They come from the release `manifest.json` next to `clips/`; the subtitle is the recognized transcript.
  */
-function readSceneMedia(file, scene) {
+export function readSceneMedia(file, scene) {
   if (!scene.audio || !scene.align) throw new CompileError('scene needs @audio and @align');
   const audioFile = resolve(dirname(file), scene.audio.path);
   const releaseDir = dirname(dirname(audioFile));
