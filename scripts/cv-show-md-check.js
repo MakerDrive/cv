@@ -5,7 +5,12 @@ import { fileURLToPath } from 'node:url';
 import { SHOW_MEDIA_MODES } from 'symbiote-ui/chat/show-runtime';
 
 import { CvShowMdError, parseCvShowMd } from '../src/static-pages/js/show-md/cvShowMdFormat.js';
-import { classifyCvShowTarget, loadCvShowTargetRegistry } from './cv-show-md-check-registry.js';
+import {
+  classifyCvShowTarget,
+  loadCvShowTargetRegistry,
+  localeFromLang,
+  readSceneLang,
+} from './cv-show-md-check-registry.js';
 import { checkShowMdV1 } from './cv-show-md-check-v1.js';
 
 const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -65,6 +70,12 @@ function checkLegacySource(text, { file, registry }) {
   }
   const errors = [];
   const fail = (line, message) => errors.push({ file, line, message });
+  const lang = readSceneLang(text);
+  const locale = localeFromLang(lang);
+  if (!locale) {
+    fail(1, `scene lang "${lang}" has no portfolio text (expected ru, en or es)`);
+    return { errors, scenes: parsed.scenes.length, cues: 0 };
+  }
   const lines = String(text).replace(/\r\n/gu, '\n').split('\n');
   const cueLines = [];
   const assetLines = { audio: 0, align: 0 };
@@ -84,7 +95,7 @@ function checkLegacySource(text, { file, registry }) {
     const line = cueLines[index];
     const directive = cue.directive;
     const targetId = directive.type === 'media' ? directive.mediaId : directive.targetId;
-    const verdict = classifyCvShowTarget(targetId, registry);
+    const verdict = classifyCvShowTarget(targetId, registry, locale);
     if (!verdict.ok) fail(line, verdict.message);
     if (directive.type === 'media' && !SHOW_MEDIA_MODES.includes(directive.mode)) {
       fail(line, `unknown media mode "${directive.mode}"`);

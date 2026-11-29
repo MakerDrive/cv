@@ -8,6 +8,7 @@ import test from 'node:test';
 
 import {
   CV_SHOW_FIXED_TARGET_IDS,
+  classifyCvShowTarget,
   loadCvShowTargetRegistry,
 } from '../../scripts/cv-show-md-check-registry.js';
 import {
@@ -191,6 +192,38 @@ test('v1 registry rejects an article block that the project does not define', as
 
 test('cv-show:check default directory is the 30-scene CV source', () => {
   assert.match(CV_SHOW_MD_DEFAULT_DIR, /copy-cv-show-md$/u);
+});
+
+test('registry: an article block is resolved only in the scene locale', () => {
+  const localized = {
+    ...registry,
+    articleBlocks: new Map([
+      ['demo.en-only', new Map([['en', 1]])],
+      ['demo.ru-twice', new Map([['ru', 2], ['en', 1]])],
+    ]),
+  };
+  assert.equal(classifyCvShowTarget('article.demo.en-only', localized, 'en').ok, true);
+  assert.equal(classifyCvShowTarget('article.demo.en-only', localized, 'ru').ok, false);
+  assert.equal(classifyCvShowTarget('article.demo.ru-twice', localized, 'en').ok, true);
+  assert.match(
+    classifyCvShowTarget('article.demo.ru-twice', localized, 'ru').message,
+    /ambiguous article block "article\.demo\.ru-twice" in ru/u,
+  );
+});
+
+test('scene lang outside ru, en, es is reported at line 1 and not resolved', async () => {
+  const scene = await withScene(VALID_LINES, { narration: VALID_NARRATION });
+  try {
+    const result = checkShowMdSource(scene.text.replace('lang: ru-RU', 'lang: de-DE'), {
+      file: scene.file,
+      registry,
+    });
+    assert.equal(result.errors.length, 1, JSON.stringify(result.errors));
+    assert.equal(result.errors[0].line, 1);
+    assert.match(result.errors[0].message, /scene lang "de-DE" has no portfolio text/u);
+  } finally {
+    await scene.cleanup();
+  }
 });
 
 test('v1 alignment: a recognized split word does not block the other anchors', () => {

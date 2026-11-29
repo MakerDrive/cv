@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 
 import { SHOW_MEDIA_MODES } from 'symbiote-ui/chat/show-runtime';
 
-import { classifyCvShowTarget } from './cv-show-md-check-registry.js';
+import { classifyCvShowTarget, localeFromLang, readSceneLang } from './cv-show-md-check-registry.js';
 
 export const CV_SHOW_MD_V1_INTENTS = Object.freeze(['go', 'show', 'mark', 'do', 'media', 'select']);
 export const CV_SHOW_MD_V1_DO_ACTIONS = Object.freeze(['click']);
@@ -40,6 +40,12 @@ const COMMENT_RE = /<!--([\s\S]*?)-->/gu;
 export function checkShowMdV1(text, { file, registry }) {
   const errors = [];
   const fail = (line, message) => errors.push({ file, line, message });
+  const lang = readSceneLang(text);
+  const locale = localeFromLang(lang);
+  if (!locale) {
+    fail(1, `scene lang "${lang}" has no portfolio text (expected ru, en or es)`);
+    return Object.freeze({ errors, scenes: 0, cues: 0 });
+  }
   const lines = String(text || '').replace(/\r\n/gu, '\n').split('\n');
   const scenes = parseScenes(lines, fail);
   const seenIds = new Set();
@@ -49,7 +55,7 @@ export function checkShowMdV1(text, { file, registry }) {
     seenIds.add(scene.id);
     cueCount += scene.anchors.length;
     for (const anchor of scene.anchors) {
-      const verdict = checkTarget(anchor.target, registry);
+      const verdict = checkTarget(anchor.target, registry, locale);
       if (verdict) fail(anchor.line, verdict);
     }
     if (scene.openSelect) fail(scene.openSelect.line, '@select is not closed by /select');
@@ -212,11 +218,11 @@ function checkArgument(intent, argument) {
  * A quoted selector is grammar-checked only: its match in the live scene is a runtime fact.
  * @returns {string} an error message, or '' when the target is acceptable
  */
-function checkTarget(target, registry) {
+function checkTarget(target, registry, locale) {
   if (target.startsWith('"')) {
     return /^"[^"\s]+"$/u.test(target) ? '' : `malformed quoted selector ${target}`;
   }
-  const verdict = classifyCvShowTarget(target, registry);
+  const verdict = classifyCvShowTarget(target, registry, locale);
   return verdict.ok ? '' : verdict.message;
 }
 

@@ -164,6 +164,7 @@ phrase          = text, { text } ;                (* без вложенных c
 **Реестр целей** переиспользует CV-источники, а не собственный список:
 
 - `article.<slug>.<block>` — `parsePortfolioArticleBlocks` из `src/static-pages/data/portfolioArticleMedia.js` по `src/static-pages/copy-content/projects/<slug>/{ru,en,es}.md`. Дубликаты блока в одном файле — ошибка однозначности.
+  Цель разрешается **в локали сцены** (`lang: ru-RU` → `ru.md`). Каждая локаль может быть другим шоу, поэтому блок или проект, которых нет в локали сцены, — ошибка, даже если они есть в другой локали. Сцена с языком вне `ru`, `en`, `es` — ошибка на строке 1.
 - `media/…` — `PORTFOLIO_MEDIA_CATALOG` из `src/static-pages/data/portfolioMediaCatalog.js` (`id` и `targetIds`). Дубликаты `id` в каталоге — ошибка реестра.
 - `project-card.<slug>`, `project-preview.<slug>`, `project-link.<slug>.(github|demo)`, `projects/<slug>` — слаг должен быть проектом с `ru.md`.
 - Фиксированные id (`profile.experience`, `profile.experience.15-plus`, `profile.contacts`, `profile/photo`, `projects/index`, `project-preview.grid`, `portfolio.show-stage`, `portfolio/header|workspace|viewer`) — резолвер не экспортирует список. Они продублированы в `CV_SHOW_FIXED_TARGET_IDS` с источниками `tour-player/index.js` и `targetResolution.js`. Тест `cvShowMdCheck.test.js` проверяет, что каждый id всё ещё упоминается в этих файлах.
