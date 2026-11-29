@@ -3,14 +3,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 import { SHOW_MEDIA_MODES } from 'symbiote-ui/chat/show-runtime';
+import { parseShowMdV1 } from 'symbiote-ui/chat/show-md-v1.js';
 
 import { classifyCvShowTarget, localeFromLang, readSceneLang } from './cv-show-md-check-registry.js';
 
-export const CV_SHOW_MD_V1_INTENTS = Object.freeze(['go', 'show', 'mark', 'do', 'media', 'select']);
 export const CV_SHOW_MD_V1_DO_ACTIONS = Object.freeze(['click']);
-export const CV_SHOW_MD_V1_UNDERLINE = 'as:underline';
-/** Author override of the default recovery class; see docs/showmd-format.md, section 11. */
-export const CV_SHOW_MD_V1_POLICIES = Object.freeze(['required', 'optional']);
 /**
  * Minimum time between a cue's spoken anchor and the next anchor (or scene end) for a gesture to finish.
  * This is a proposed static bound; the owner has not approved it (see docs/showmd-format.md, open point 2).
@@ -24,15 +21,13 @@ export const CV_SHOW_MD_V1_MIN_GESTURE_WINDOW_MS = 800;
  */
 export const CV_SHOW_MD_V1_MIN_ALIGNED_SHARE = 0.75;
 
-const STEP_HEADING_RE = /^##\s+\[([^\]]+)\]\s+(.+)$/u;
-const COMMENT_RE = /<!--([\s\S]*?)-->/gu;
-
 /**
  * @typedef {{ file: string, line: number, message: string }} CvShowMdCheckError
  */
 
 /**
- * Checks one v1 `.show.md` file: cues, selections, arguments, target registry, and the static gesture budget.
+ * Checks one v1 `.show.md` file: the syntax (owned by symbiote-ui/chat/show-md-v1.js), the target registry,
+ * media modes and action names, the clip manifest, and the static gesture budget.
  * Anchors are the next spoken word; word times come from the scene's `@align` file.
  * @param {string} text
  * @param {{ file: string, registry: object }} options registry from loadCvShowTargetRegistry()
@@ -47,173 +42,33 @@ export function checkShowMdV1(text, { file, registry }) {
     fail(1, `scene lang "${lang}" has no portfolio text (expected ru, en or es)`);
     return Object.freeze({ errors, scenes: 0, cues: 0 });
   }
-  const lines = String(text || '').replace(/\r\n/gu, '\n').split('\n');
-  const scenes = parseScenes(lines, fail);
-  const seenIds = new Set();
-  let cueCount = 0;
-  for (const scene of scenes) {
-    if (seenIds.has(scene.id)) fail(scene.line, `duplicate scene id "${scene.id}"`);
-    seenIds.add(scene.id);
-    cueCount += scene.anchors.length;
-    for (const anchor of scene.anchors) {
-      const verdict = checkTarget(anchor.target, registry, locale);
-      if (verdict) fail(anchor.line, verdict);
-    }
-    if (scene.openSelect) fail(scene.openSelect.line, '@select is not closed by /select');
-    checkSceneClip(scene, file, fail);
-    if (scene.anchors.length) checkSceneBudget(scene, file, fail);
+  const { scene, errors: syntaxErrors } = parseShowMdV1(text);
+  for (const error of syntaxErrors) fail(error.line, error.message);
+  if (!scene) return Object.freeze({ errors: errors.sort((a, b) => a.line - b.line), scenes: 0, cues: 0 });
+  for (const anchor of scene.anchors) {
+    const argumentError = checkArgumentValue(anchor.intent, anchor.argument);
+    if (argumentError) fail(anchor.line, argumentError);
+    const verdict = checkTarget(anchor.target, registry, locale);
+    if (verdict) fail(anchor.line, verdict);
   }
+  checkSceneClip(scene, file, fail);
+  if (scene.anchors.length) checkSceneBudget(scene, file, fail);
   const sorted = errors.sort((a, b) => a.line - b.line);
-  return Object.freeze({ errors: sorted, scenes: scenes.length, cues: cueCount });
+  return Object.freeze({ errors: sorted, scenes: 1, cues: scene.anchors.length });
 }
 
-function parseScenes(lines, fail) {
-  /** @type {any[]} */
-  const scenes = [];
-  let current = null;
-  let inFrontmatter = false;
-  lines.forEach((raw, index) => {
-    const lineNo = index + 1;
-    const line = raw.trim();
-    if (index === 0 && line === '---') {
-      inFrontmatter = true;
-      return;
-    }
-    if (inFrontmatter) {
-      if (line === '---') inFrontmatter = false;
-      return;
-    }
-    if (!line) return;
-    const heading = STEP_HEADING_RE.exec(line);
-    if (heading) {
-      current = createScene(heading[1].split('|')[0].trim(), lineNo);
-      scenes.push(current);
-      return;
-    }
-    if (/^#\s+/u.test(line) && !current) return;
-    if (line.startsWith('##')) {
-      fail(lineNo, 'scene heading must be "## [id | mode=...] title"');
-      return;
-    }
-    if (!current) {
-      fail(lineNo, 'content before the first scene heading');
-      return;
-    }
-    if (line.startsWith('@audio ')) {
-      current.audio = { path: line.slice('@audio '.length).trim(), line: lineNo };
-      return;
-    }
-    if (line.startsWith('@align ')) {
-      current.align = { path: line.slice('@align '.length).trim(), line: lineNo };
-      return;
-    }
-    parseLine(line, lineNo, current, fail);
-  });
-  for (const scene of scenes) {
-    if (!scene.words.length) fail(scene.line, `scene "${scene.id}" has no narration`);
-  }
-  return scenes;
-}
-
-function createScene(id, line) {
-  return { id, line, words: [], anchors: [], openSelect: null, audio: null, align: null };
-}
-
-function parseLine(line, lineNo, scene, fail) {
-  let last = 0;
-  COMMENT_RE.lastIndex = 0;
-  let match;
-  while ((match = COMMENT_RE.exec(line))) {
-    addSpeech(line.slice(last, match.index), lineNo, scene, fail);
-    handleComment(match[1].trim(), lineNo, scene, fail);
-    last = COMMENT_RE.lastIndex;
-  }
-  addSpeech(line.slice(last), lineNo, scene, fail);
-}
-
-function addSpeech(text, lineNo, scene, fail) {
-  if (text.includes('<!--') || text.includes('-->')) {
-    fail(lineNo, 'malformed comment: "<!--" and "-->" must be on the same line');
-    return;
-  }
-  for (const word of text.split(/\s+/u).filter(Boolean)) {
-    scene.words.push({ text: word, line: lineNo });
-  }
-}
-
-function handleComment(body, lineNo, scene, fail) {
-  if (body === '/select') {
-    const open = scene.openSelect;
-    if (!open) {
-      fail(lineNo, 'orphan /select without an open @select');
-      return;
-    }
-    scene.openSelect = null;
-    if (scene.words.length <= open.wordIndex) {
-      fail(open.line, '@select phrase is empty');
-      return;
-    }
-    scene.anchors.push(open);
-    return;
-  }
-  if (!body.startsWith('@')) {
-    fail(lineNo, `malformed comment "<!-- ${body} -->": expected @intent or /select`);
-    return;
-  }
-  const parts = body.slice(1).split(/\s+/u).filter(Boolean);
-  const [intent, target, ...rest] = parts;
-  if (!CV_SHOW_MD_V1_INTENTS.includes(intent)) {
-    fail(lineNo, `unknown intent "@${intent || ''}"`);
-    return;
-  }
-  if (!target) {
-    fail(lineNo, `@${intent} needs a target`);
-    return;
-  }
-  const policyTokens = rest.filter((token) => token.startsWith('policy:'));
-  const positional = rest.filter((token) => !token.startsWith('policy:'));
-  if (positional.length > 1 || policyTokens.length > 1) {
-    fail(lineNo, `@${intent} takes at most one argument and one policy:`);
-    return;
-  }
-  const argument = positional[0];
-  const argumentError = checkArgument(intent, argument);
-  if (argumentError) {
-    fail(lineNo, argumentError);
-    return;
-  }
-  const policy = policyTokens[0] ? policyTokens[0].slice('policy:'.length) : undefined;
-  if (policy !== undefined && !CV_SHOW_MD_V1_POLICIES.includes(policy)) {
-    fail(lineNo, `unknown policy "${policy}"`);
-    return;
-  }
-  const cue = { intent, target, argument, policy, wordIndex: scene.words.length, line: lineNo };
-  if (intent === 'select') {
-    if (scene.openSelect) {
-      fail(lineNo, `nested @select (outer @select opened at line ${scene.openSelect.line})`);
-      return;
-    }
-    scene.openSelect = cue;
-    return;
-  }
-  scene.anchors.push(cue);
-}
-
-function checkArgument(intent, argument) {
-  if (argument === undefined) {
-    if (intent === 'media') return '@media needs a mode';
-    if (intent === 'do') return '@do needs an action';
-    return '';
-  }
-  if (['go', 'show'].includes(intent)) return `@${intent} takes no argument`;
-  if (['mark', 'select'].includes(intent)) {
-    if (argument === CV_SHOW_MD_V1_UNDERLINE) return '';
-    return `@${intent} argument must be ${CV_SHOW_MD_V1_UNDERLINE}`;
-  }
+/**
+ * The syntax parser checks which arguments each intent takes; this checks the values that depend on the runtime.
+ * @returns {string} an error message, or '' when the value is allowed
+ */
+function checkArgumentValue(intent, argument) {
   if (intent === 'do') {
     return CV_SHOW_MD_V1_DO_ACTIONS.includes(argument) ? '' : `unknown @do action "${argument}"`;
   }
-  return SHOW_MEDIA_MODES.includes(argument) ? '' : `unknown @media mode "${argument}"`;
+  if (intent === 'media') {
+    return SHOW_MEDIA_MODES.includes(argument) ? '' : `unknown @media mode "${argument}"`;
+  }
+  return '';
 }
 
 /**
@@ -248,7 +103,7 @@ function checkSceneClip(scene, file, fail) {
   const spoken = scene.words.map((word) => word.text).join(' ');
   const digest = createHash('sha256').update(spoken).digest('hex');
   if (clip.speechSha256 !== digest) {
-    fail(scene.line, 'narration text differs from the recorded clip: re-record the scene or revert the text');
+    fail(scene.heading, 'narration text differs from the recorded clip: re-record the scene or revert the text');
   }
 }
 
@@ -262,14 +117,9 @@ function readManifestClips(file) {
 }
 
 function checkSceneBudget(scene, file, fail) {
-  for (const anchor of scene.anchors) {
-    if (anchor.wordIndex >= scene.words.length) {
-      fail(anchor.line, `@${anchor.intent} has no spoken word after it`);
-    }
-  }
-  if (!scene.audio) fail(scene.line, 'scene with cues needs an @audio line');
+  if (!scene.audio) fail(scene.heading, 'scene with cues needs an @audio line');
   if (!scene.align) {
-    fail(scene.line, 'scene with cues needs an @align line');
+    fail(scene.heading, 'scene with cues needs an @align line');
     return;
   }
   const alignFile = resolve(dirname(file), scene.align.path);
