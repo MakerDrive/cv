@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 import { SHOW_MEDIA_MODES } from 'symbiote-ui/chat/show-runtime';
 
@@ -59,6 +60,7 @@ export function checkShowMdV1(text, { file, registry }) {
       if (verdict) fail(anchor.line, verdict);
     }
     if (scene.openSelect) fail(scene.openSelect.line, '@select is not closed by /select');
+    checkSceneClip(scene, file, fail);
     if (scene.anchors.length) checkSceneBudget(scene, file, fail);
   }
   const sorted = errors.sort((a, b) => a.line - b.line);
@@ -224,6 +226,39 @@ function checkTarget(target, registry, locale) {
   }
   const verdict = classifyCvShowTarget(target, registry, locale);
   return verdict.ok ? '' : verdict.message;
+}
+
+/**
+ * The narration text must be the text the clip was recorded from. The clip's manifest (the folder above `clips/`)
+ * stores the SHA-256 of that text as `speechSha256`; comparing it catches an edit that was not re-recorded.
+ */
+function checkSceneClip(scene, file, fail) {
+  if (!scene.audio) return;
+  const audioFile = resolve(dirname(file), scene.audio.path);
+  const manifestFile = join(dirname(dirname(audioFile)), 'manifest.json');
+  if (!existsSync(manifestFile)) {
+    fail(scene.audio.line, `manifest.json not found next to the clip: ${scene.audio.path}`);
+    return;
+  }
+  const clip = readManifestClips(manifestFile).find((item) => item.id === scene.id);
+  if (!clip) {
+    fail(scene.audio.line, `manifest.json has no clip "${scene.id}"`);
+    return;
+  }
+  const spoken = scene.words.map((word) => word.text).join(' ');
+  const digest = createHash('sha256').update(spoken).digest('hex');
+  if (clip.speechSha256 !== digest) {
+    fail(scene.line, 'narration text differs from the recorded clip: re-record the scene or revert the text');
+  }
+}
+
+function readManifestClips(file) {
+  try {
+    const json = JSON.parse(readFileSync(file, 'utf8'));
+    return Array.isArray(json?.clips) ? json.clips : [];
+  } catch {
+    return [];
+  }
 }
 
 function checkSceneBudget(scene, file, fail) {

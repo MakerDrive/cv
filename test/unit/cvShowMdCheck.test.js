@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,9 +54,16 @@ async function withScene(lines, { narration, trailingMs } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'cv-show-md-check-'));
   const file = join(dir, 'sample.show.md');
   const header = ['---', 'id: sample', 'lang: ru-RU', 'showmd: v1', '---', '', '# CV Show', ''];
-  const text = [...header, ...lines].join('\n');
+  // Clips live in `clips/` under the folder that holds manifest.json, as in the real audio layout.
+  const text = [...header, ...lines.map((line) => line.replace('@audio ./sample.opus', '@audio ./clips/sample.opus'))]
+    .join('\n');
   await writeFile(file, text, 'utf8');
   await writeFile(join(dir, 'sample.json'), JSON.stringify(alignedFor(narration, { trailingMs })), 'utf8');
+  await mkdir(join(dir, 'clips'));
+  const spoken = narration.split(/\s+/u).filter(Boolean).join(' ');
+  await writeFile(join(dir, 'manifest.json'), JSON.stringify({
+    clips: [{ id: 'sample', speechSha256: createHash('sha256').update(spoken).digest('hex') }],
+  }), 'utf8');
   return { dir, file, text, cleanup: () => rm(dir, { recursive: true, force: true }) };
 }
 
@@ -221,6 +229,34 @@ test('scene lang outside ru, en, es is reported at line 1 and not resolved', asy
     assert.equal(result.errors.length, 1, JSON.stringify(result.errors));
     assert.equal(result.errors[0].line, 1);
     assert.match(result.errors[0].message, /scene lang "de-DE" has no portfolio text/u);
+  } finally {
+    await scene.cleanup();
+  }
+});
+
+test('v1 clip: editing the narration without re-recording the clip fails the check', async () => {
+  const scene = await withScene(VALID_LINES, { narration: VALID_NARRATION });
+  try {
+    const edited = scene.text.replace('Первое слово', 'Первое новое слово');
+    const result = checkShowMdSource(edited, { file: scene.file, registry });
+    assert.ok(
+      result.errors.some((error) => /narration text differs from the recorded clip/u.test(error.message)),
+      JSON.stringify(result.errors),
+    );
+  } finally {
+    await scene.cleanup();
+  }
+});
+
+test('v1 clip: a scene with no manifest entry for its id is reported', async () => {
+  const scene = await withScene(VALID_LINES, { narration: VALID_NARRATION });
+  try {
+    const renamed = scene.text.replace('## [sample | mode=read] sample', '## [other | mode=read] other');
+    const result = checkShowMdSource(renamed, { file: scene.file, registry });
+    assert.ok(
+      result.errors.some((error) => /manifest.json has no clip "other"/u.test(error.message)),
+      JSON.stringify(result.errors),
+    );
   } finally {
     await scene.cleanup();
   }

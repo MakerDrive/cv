@@ -9,8 +9,16 @@ validation.
 
 ## Sources and projections
 
+- **Owner decision, 2026-11-29:** the `.show.md` scenes in
+  `src/static-pages/copy-cv-show-md/` are the authoring source of the CV Show
+  cues. This replaces the 2026-09-16 rule "Authoring Project stays canonical".
+  Migration is in progress: until the md → Project path below is implemented,
+  the Project file is still what the runtime reads, and the round-trip test
+  (`test/unit/cvShowMdProject.test.js`) keeps md and Project equal.
 - Accepted authored Project:
-  `src/static-pages/data/cvShowPresentationProject.js`.
+  `src/static-pages/data/cvShowPresentationProject.js`. It binds the approved
+  audio release by revision and hash, so it changes only through the audio
+  workflow `promote` step, never by direct writes.
 - Derived story projection: `src/static-pages/data/tourScripts.js`; never edit
   it as a second source.
 - Generated public audio selector:
