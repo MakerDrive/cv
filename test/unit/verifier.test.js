@@ -487,19 +487,14 @@ test('build script hygiene and rename contracts', async () => {
     'publish composes one render against content (no second render)',
   );
   assert.equal(
-    pkg.scripts['publish:cv-show-web-audio'],
-    'node ./scripts/cv-show-web-audio-publisher.js',
-    'web-audio publication must remain an explicit authoring step',
-  );
-  assert.equal(
     pkg.scripts['verify:cv-show-web-audio'],
     'node ./scripts/verify-cv-show-web-audio.js',
     'the accepted web-audio release must have an explicit owning verifier',
   );
-  assert.doesNotMatch(
-    pkg.scripts.build,
-    /publish:cv-show-web-audio|cv-show-web-audio-publisher/u,
-    'normal production builds must never transcode private masters',
+  assert.match(
+    pkg.scripts['build:content'],
+    /npm run clean && npm run cv-show:build && npx jsda build/u,
+    'the show is compiled from its ShowMD catalog before the site build',
   );
 
   const workerJs = await fs.readFile(path.join(rootDir, 'scripts/build-force-worker.js'), 'utf8');

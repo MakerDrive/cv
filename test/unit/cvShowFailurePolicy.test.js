@@ -493,8 +493,8 @@ function authoredFailureInput(cellId, { narrationStarted = true, code = 'PRESENT
 
 test('continuity: required soft interaction deadline miss degrades after narration started', () => {
   for (const cellId of [
-    'cv-show:cue:workspace.portable-config:scroll',
-    'cv-show:cue:workspace.portable-config',
+    'cv-show:cue:symbiote-workspace.05:scroll',
+    'cv-show:cue:symbiote-workspace.05',
   ]) {
     assert.equal(
       resolveFailureRecovery(authoredFailureInput(cellId)),
@@ -506,8 +506,8 @@ test('continuity: required soft interaction deadline miss degrades after narrati
 
 test('continuity: soft visual cells never pause narration once it started', () => {
   for (const cellId of [
-    'cv-show:cue:workspace.intro-frame',
-    'cv-show:cue:workspace.agent-portal-card',
+    'cv-show:cue:symbiote-workspace.02',
+    'cv-show:cue:symbiote-workspace.06',
   ]) {
     assert.equal(
       resolveFailureRecovery(authoredFailureInput(cellId)),
@@ -518,10 +518,10 @@ test('continuity: soft visual cells never pause narration once it started', () =
 
 test('continuity: scroll inheritance is explicit per-cell, not owner-aliased', () => {
   const scroll = CV_SHOW_PRESENTATION_PROJECT.cells.find(
-    ({ id }) => id === 'cv-show:cue:workspace.portable-config:scroll',
+    ({ id }) => id === 'cv-show:cue:symbiote-workspace.05:scroll',
   );
   const owner = CV_SHOW_PRESENTATION_PROJECT.cells.find(
-    ({ id }) => id === 'cv-show:cue:workspace.portable-config',
+    ({ id }) => id === 'cv-show:cue:symbiote-workspace.05',
   );
   // The scroll cell is a visual preparation gesture: its own layer/kind must
   // classify it soft even when its owner directive is required.
@@ -539,13 +539,13 @@ test('continuity: hard navigation and audio keep their recovery classes', () => 
   // workspace.open is a required navigation setup cell: gate before
   // narration (bounded retry), pause-report if it fails after narration.
   assert.equal(
-    resolveFailureRecovery(authoredFailureInput('cv-show:cue:workspace.open', {
+    resolveFailureRecovery(authoredFailureInput('cv-show:cue:symbiote-workspace.01', {
       narrationStarted: false,
     })),
     CV_SHOW_RECOVERY.PAUSE_RETRY,
   );
   assert.equal(
-    resolveFailureRecovery(authoredFailureInput('cv-show:cue:workspace.open')),
+    resolveFailureRecovery(authoredFailureInput('cv-show:cue:symbiote-workspace.01')),
     CV_SHOW_RECOVERY.PAUSE_REPORT,
   );
   assert.equal(
@@ -565,7 +565,7 @@ test('continuity: hard navigation and audio keep their recovery classes', () => 
 });
 
 test('continuity: pre-narration soft interaction retry stays available', () => {
-  const input = authoredFailureInput('cv-show:cue:workspace.portable-config:scroll', {
+  const input = authoredFailureInput('cv-show:cue:symbiote-workspace.05:scroll', {
     narrationStarted: false,
   });
   const recovery = resolveFailureRecovery(input);

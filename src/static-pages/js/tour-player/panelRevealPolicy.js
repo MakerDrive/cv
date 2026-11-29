@@ -13,6 +13,32 @@
  * Node-safe and free of DOM dependencies.
  */
 
+/** The route whose navigation opens the project map; `portfolio.map.*` targets are nodes of that map. */
+export const CV_SHOW_MAP_ROUTE = 'projects/index';
+
+/**
+ * A cue of the closing scene. Its affordances (project previews, the chat action card and its pointer) may be
+ * absent on the page the finale ends on; the persistent chat actions stay available, so a finale cue whose target
+ * is not mounted is skipped rather than retried.
+ * @param {unknown} id a directive id (`finale.04`) or a cell id (`cv-show:cue:finale.04:scroll`)
+ */
+export function isCvShowFinaleCue(id) {
+  return /^(?:cv-show:cue:)?finale\./u.test(String(id || ''));
+}
+
+/** The finale project-preview focus; when the card is absent it frames the visible article surface instead. */
+export const CV_SHOW_FINALE_PREVIEW_TARGET = 'project-preview.symbiote-workspace';
+
+/**
+ * Graph-targeted action class, decided by the cue target (cue ids are compiled from ShowMD order and carry no
+ * meaning): navigation to the map route or a `portfolio.map.*` node.
+ * @param {unknown} target
+ */
+export function isCvShowMapTarget(target) {
+  const value = String(target || '');
+  return value === CV_SHOW_MAP_ROUTE || value.startsWith('portfolio.map.');
+}
+
 /**
  * @param {{
  *   mobile?: boolean,
@@ -77,7 +103,5 @@ export function resolveCvShowPanelRevealState(state = {}) {
  */
 export function shouldDeferMapAction(state = {}) {
   const panelIsGraph = state.panelType === 'portfolio-graph';
-  const mapSemantic = String(state.actionId || '').endsWith('.map')
-    || String(state.target || '').startsWith('portfolio.map.');
-  return panelIsGraph && !state.open && mapSemantic;
+  return panelIsGraph && !state.open && isCvShowMapTarget(state.target);
 }

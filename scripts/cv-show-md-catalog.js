@@ -24,7 +24,9 @@ const SCENE_DIR_RE = /^(\d{3})-([a-z0-9][a-z0-9-]*)$/u;
  *   id: string,
  *   mainFile: string,
  *   detailsFile: string | null,
+ *   frontmatter: Record<string, string>,
  *   scene: any,
+ *   detailsFrontmatter: Record<string, string> | null,
  *   details: any,
  * }} CatalogScene
  */
@@ -89,7 +91,9 @@ export function readShowCatalog(rootDir) {
         id: main.scene?.id ?? match[2],
         mainFile: label,
         detailsFile: detailsPath,
+        frontmatter: main.frontmatter,
         scene: main.scene,
+        detailsFrontmatter: details?.frontmatter ?? null,
         details: details?.scene ?? null,
       });
     }

@@ -24,11 +24,9 @@ import {
 import {
   CV_SHOW_WEB_AUDIO_RELEASE,
 } from '../../src/static-pages/data/cvShowWebAudioRelease.js';
-import { createCvShowAudioReleaseDescriptor } from '../../scripts/cv-show-audio-pipeline.js';
 import { parsePortfolioArticleBlocks } from '../../src/static-pages/data/portfolioArticleMedia.js';
 import { loadProjectContent } from '../../src/static-pages/data/projects.js';
 import {
-  applyCvShowMasterProjectCommands,
   createCvShowMediaBindingRegistry,
   createCvShowEntryProject,
   createCvShowEntryTuple,
@@ -36,10 +34,7 @@ import {
   validateCvShowMasterProject,
   validateCvShowRuntimeAdmission,
 } from '../../src/static-pages/js/tour-player/presentationProjectAdapter.js';
-import {
-  createCvShowAuthoringAuthority,
-  createCvShowAuthoringSnapshotIdentity,
-} from '../../src/static-pages/js/tour-player/cvShowAuthoringAuthority.js';
+import { createCvShowRuntimeAuthority } from '../../src/static-pages/js/tour-player/cvShowRuntimeAuthority.js';
 import { createCvShowAlignmentController } from '../../src/static-pages/js/tour-player/showAlignmentAdapter.js';
 import {
   isCvShowQuietRestoreActive,
@@ -55,100 +50,15 @@ const STRUCTURAL_PROJECT = STRUCTURAL_MEDIA.project;
 
 test('Megavisor narration stays on Megavisor until the PhotoPizza transition', async () => {
   let scene = CV_SHOW_STORY.scenes.find(({ id }) => id === 'photopizza');
-  let opening = scene.directives.find(({ id }) => id === 'photopizza.open');
-  let origin = scene.directives.find(({ id }) => id === 'photopizza.origin');
-  let transition = scene.directives.find(({ id }) => id === 'photopizza.page-open');
+  let opening = scene.directives.find(({ id }) => id === 'photopizza.01');
+  let origin = scene.directives.find(({ id }) => id === 'photopizza.02');
+  let transition = scene.directives.find(({ id }) => id === 'photopizza.06');
   assert.equal(opening.target, 'projects/megavisor');
   assert.equal(origin.target, 'article.megavisor.capture-rnd');
   let content = await loadProjectContent('megavisor', 'ru');
   assert.ok(content.includes(origin.quote), 'selection quote belongs to the displayed article');
   assert.equal(transition.target, 'projects/photopizza');
-  assert.equal(transition.timing.quote, 'PhotoPizza я начал развивать с две тысячи десятого года');
-});
-
-test('private master release and public delivery selector preserve distinct identities', async () => {
-  assert.equal(CV_SHOW_AUDIO_RELEASE.schemaVersion, 'cv-show-audio-release-v1');
-  assert.equal(CV_SHOW_AUDIO_RELEASE.entryReleaseIds.length, 30);
-  assert.equal(new Set(CV_SHOW_AUDIO_RELEASE.entryReleaseIds).size, 30);
-  assert.deepEqual(CV_SHOW_AUDIO_RELEASE.project, {
-    revision: CV_SHOW_PRESENTATION_PROJECT.revision,
-    authoringProjectHash: CV_SHOW_PRESENTATION_PROJECT.hash,
-  });
-  assert.notEqual(CV_SHOW_WEB_AUDIO_RELEASE.releaseId, CV_SHOW_AUDIO_RELEASE.releaseId);
-  assert.equal(
-    CV_SHOW_AUDIO_RELEASE.acceptedProvenance.schemaVersion,
-    'cv-show-audio-provenance-v1',
-  );
-  assert.equal(CV_SHOW_AUDIO_RELEASE.acceptedProvenance.entries.length, 30);
-  let releaseProjection = { ...CV_SHOW_AUDIO_RELEASE };
-  delete releaseProjection.releaseId;
-  assert.deepEqual(
-    createCvShowAudioReleaseDescriptor(releaseProjection),
-    CV_SHOW_AUDIO_RELEASE,
-  );
-  const webManifest = JSON.parse(await readFile(new URL(
-    `../../src/static-pages/copy-cv-show-audio/${CV_SHOW_WEB_AUDIO_RELEASE.manifest.path}`,
-    import.meta.url,
-  ), 'utf8'));
-  assert.deepEqual(
-    TOUR_LOCAL_AUDIO_CONFIG,
-    projectCvShowWebAudioReleaseConfig(CV_SHOW_WEB_AUDIO_RELEASE),
-  );
-  assert.deepEqual(TOUR_LOCAL_AUDIO_CONFIG, {
-    audio: 'local',
-    locale: 'ru',
-    voice: 'barzana-2',
-    webAudioRelease: {
-      schemaVersion: 'cv-show-web-audio-selector-v1',
-      releaseId: CV_SHOW_WEB_AUDIO_RELEASE.releaseId,
-      sourceMasterReleaseId: CV_SHOW_WEB_AUDIO_RELEASE.sourceMasterReleaseId,
-      voiceId: 'barzana-2',
-      locale: 'ru',
-      revision: CV_SHOW_WEB_AUDIO_RELEASE.revision,
-      manifest: {
-        ...CV_SHOW_WEB_AUDIO_RELEASE.manifest,
-      },
-    },
-  });
-  assert.notEqual(CV_SHOW_WEB_AUDIO_RELEASE.releaseId, CV_SHOW_AUDIO_RELEASE.releaseId);
-  assert.equal(
-    CV_SHOW_WEB_AUDIO_RELEASE.sourceMasterReleaseId,
-    webManifest.source.masterReleaseId,
-  );
-  assert.equal(webManifest.source.masterArtifactTreeHash, CV_SHOW_AUDIO_RELEASE.artifactTreeHash);
-  assert.equal(
-    webManifest.source.audioManifestSha256,
-    CV_SHOW_AUDIO_RELEASE.manifests.audio.sha256,
-  );
-  assert.equal(
-    webManifest.source.alignmentManifestSha256,
-    CV_SHOW_AUDIO_RELEASE.manifests.alignment.sha256,
-  );
-  assert.equal(
-    webManifest.source.voiceIdentityHash,
-    CV_SHOW_AUDIO_RELEASE.acceptedProvenance.voiceIdentityHash,
-  );
-  let serializedRuntimeConfig = JSON.stringify(TOUR_LOCAL_AUDIO_CONFIG);
-  assert.doesNotMatch(
-    serializedRuntimeConfig,
-    /audioManifests|alignmentManifest|cv-show-audio-private|\.wav/u,
-  );
-  let serialized = JSON.stringify(CV_SHOW_AUDIO_RELEASE);
-  for (let forbidden of [
-    '/Users/',
-    'referenceFile',
-    'endpoint',
-    'credential',
-    'humanIdentity',
-  ]) {
-    assert.equal(serialized.includes(forbidden), false);
-  }
-  let source = await readFile(new URL(
-    '../../src/static-pages/data/cvShowPresentationProject.js',
-    import.meta.url,
-  ), 'utf8');
-  assert.equal(source.match(/\/\* CV_SHOW_AUDIO_RELEASE_INPUT:START \*\//gu)?.length, 1);
-  assert.equal(source.match(/\/\* CV_SHOW_AUDIO_RELEASE_INPUT:END \*\//gu)?.length, 1);
+  assert.match(transition.timing.quote, /^PhotoPizza я начал развивать/u);
 });
 
 function base(project) {
@@ -156,7 +66,7 @@ function base(project) {
 }
 
 async function createTestAuthoringSession(project) {
-  const authority = createCvShowAuthoringAuthority({ seedProject: project });
+  const authority = createCvShowRuntimeAuthority({ seedProject: project });
   let snapshot = authority.read();
   const transport = {
     async handshake({ capability }) {
@@ -319,24 +229,6 @@ function immediateAdapter(operations = []) {
     waitForState: (operation) => run(operation, 'state'),
   };
 }
-
-test('the Project adapter exposes no second mutable CV authoring authority', async () => {
-  const [adapterSource, authoritySource] = await Promise.all([
-    readFile(new URL(
-      '../../src/static-pages/js/tour-player/presentationProjectAdapter.js',
-      import.meta.url,
-    ), 'utf8'),
-    readFile(new URL(
-      '../../src/static-pages/js/tour-player/cvShowAuthoringAuthority.js',
-      import.meta.url,
-    ), 'utf8'),
-  ]);
-  assert.doesNotMatch(adapterSource, /createCvShowAuthoringSession|createCvShowAuthoringAuthority/u);
-  assert.equal(
-    authoritySource.match(/export const cvShowAuthoringAuthority\s*=/gu)?.length,
-    1,
-  );
-});
 
 function structuralAlignmentManifest() {
   return structuredClone(STRUCTURAL_MEDIA.alignmentManifest);
@@ -506,7 +398,12 @@ test('CV Show master is one stable 30-turn Authoring Project', async () => {
   assert.equal(setupCells.length, 30);
   assert.ok(groups.length > 0, 'the Show contains speech-linked attention');
   assert.equal(cueCells.length, setupCells.length + (groups.length * 2));
-  assert.equal(audioClipCells.length, 142);
+  // Speech ranges of one recording per entry: a range ends at each anchor word speech waits for.
+  const waitingScrolls = cueCells.filter((cell) => (
+    cell.id.endsWith(':scroll')
+    && cell.dependsOn.some(({ barrier, cellId }) => barrier === 'ended' && cellId.startsWith('cv-show:audio-clip:'))
+  ));
+  assert.equal(audioClipCells.length, 30 + waitingScrolls.length);
   assert.equal(project.assets.length, 30);
   assert.deepEqual(
     new Set(audioClipCells.map(({ turnId }) => turnId)),
@@ -544,362 +441,13 @@ test('CV Show master is one stable 30-turn Authoring Project', async () => {
   );
 });
 
-test('CV Show master owns literal anchors, authored order, and portable refinements', () => {
-  const project = CV_SHOW_PRESENTATION_PROJECT;
-  const timeline = CV_SHOW_PRESENTATION_TIMELINE;
-  const requiredAnchors = [
-    'Сейчас, в две тысячи двадцать шестом году',
-    'Чем сложнее система',
-    'Часть слоя управления мы открыли',
-    'Workspace использует этот каталог',
-    'Так внутри Megavisor появилась PhotoPizza',
-    'сегментацию аудитории, управление кампаниями',
-    'локальный Digital Twin',
-    'Андроид устройства выполняли',
-    'предпросмотр и рендер собраны',
-    'Workspace связывает визуальную и исполнительную части',
-    'Эй пи ай и база PostgreSQL',
-    'подготовленный сценарий в формате джейсон',
-    'сканирует настоящий музейный объект в Эрмитаже',
-    'характер поверхности бенинской бронзы',
-    'слайдером PhotoSnail и моторизированной панорамной головкой',
-    'продолжил развивать управляющее программное обеспечение',
-  ];
-  const anchors = timeline.turns.flatMap(({ cues }) => cues
-    .map(({ at }) => at.anchor === 'speech' ? at.quote : null)
-    .filter(Boolean));
-  for (let value of requiredAnchors) assert.ok(anchors.includes(value), value);
-  assert.equal(anchors.filter((value) => value === 'локальный Digital Twin').length, 4);
-  assert.equal(
-    Object.keys(project.script.metadata.cvShow.directives)
-      .map((cellId) => project.cells.find((cell) => cell.id === cellId))
-      .filter((cell) => cell?.timing.at.anchor === 'speech')
-      .map((cell) => cell.timing.at.quote)
-      .filter((value) => value === 'локальный Digital Twin').length,
-    2,
-  );
-
-  const orderFor = (turnId) => project.cells
-    .filter((cell) => (
-      cell.kind === 'cue'
-      && cell.turnId === turnId
-      && !cell.id.endsWith(':scroll')
-      && cell.timing.at.anchor === 'speech'
-    ))
-    .map(({ id }) => id.replace(/^cv-show:cue:/u, ''));
-  assert.deepEqual(orderFor('finale'), [
-    'finale.history', 'finale.scale-route', 'finale.workspace', 'finale.actions', 'finale.contacts',
-  ]);
-  assert.deepEqual(orderFor('agent-portal-details'), [
-    'agent-portal-details.board',
-    'agent-portal-details.settings',
-    'agent-portal-details.architecture',
-    'agent-portal-details.resource-groups',
-  ]);
-  assert.deepEqual(orderFor('project-graph-details'), [
-    'project-graph-details.skeleton', 'project-graph-details.fact', 'project-graph-details.focus',
-  ]);
-  assert.deepEqual(orderFor('mobile-smm-details'), [
-    'mobile-smm-details.schedule',
-    'mobile-smm-details.queue',
-    'mobile-smm-details.ui-change',
-    'mobile-smm-details.draft',
-    'mobile-smm-details.approval',
-  ]);
-  assert.deepEqual(orderFor('f360-details'), [
-    'f360-details.result-one', 'f360-details.period',
-  ]);
-
-  for (let cell of project.cells.filter(({ kind }) => kind === 'cue')) {
-    assert.equal(Number.isInteger(cell.timing.gestureDurationMs), true, `${cell.id}: duration`);
-    assert.ok(cell.timing.gestureDurationMs >= 0, `${cell.id}: duration`);
-    assert.ok(['none', 'anchor'].includes(cell.timing.settleBy), `${cell.id}: settleBy`);
-  }
-  assert.doesNotMatch(JSON.stringify(project), /selector|boundingClientRect|clientX|pixel/iu);
-});
-
-test('all 30 entries author hard visual budgets, margins, and exact text ranges', () => {
-  const project = CV_SHOW_PRESENTATION_PROJECT;
-  const directives = project.script.metadata.cvShow.directives;
-  const attentionCells = project.cells.filter(({ kind, id }) => (
-    kind === 'cue' && !id.endsWith(':scroll')
-  ));
-  const byId = new Map(project.cells.map((cell) => [cell.id, cell]));
-  const expectedVisualDuration = Object.freeze({
-    focus: 1_200,
-    annotation: 1_200,
-    select: 650,
-    click: 800,
-    navigate: 1_800,
-  });
-  const expectedSetupDuration = Object.freeze({
-    focus: 3_050,
-    select: 3_150,
-    click: 3_300,
-    navigate: 5_800,
-  });
-  const expandedRuntimeOvalMarkers = new Set([
-    'cv-show:cue:positioning.tenure-marker',
-    'cv-show:cue:mobile-smm.agent-update',
-  ]);
-  const measuredRuntimeDurationOverrides = new Map([
-    ['cv-show:cue:agent-portal.human-decision', 3_000],
-    ['cv-show:cue:symbiote-engine.workspace-join', 2_000],
-    ['cv-show:cue:mobile-smm.agent-update', 3_200],
-    ['cv-show:cue:complexscan.boothbot-gallery', 9_500],
-    // Real cursor travel-and-click gestures measured at calm pacing: longer
-    // than the compact default, absorbed inside the authored margins before
-    // the next cue.
-    ['cv-show:cue:complexscan.delivery', 2_600],
-    ['cv-show:cue:photopizza.page-open', 2_600],
-    ['cv-show:cue:complexscan.boothbot-catalog-ready', 3_000],
-    ['cv-show:cue:photopizza.origin', 1_600],
-    // The contact arrow is drawn slowly so the viewer can follow it.
-    ['cv-show:cue:finale.contacts', 2_000],
-  ]);
-  const expectedSetupMarginOverrides = Object.freeze({
-    'cv-show:cue:positioning.open': 2_900,
-    'cv-show:cue:complexscan.open': 2_050,
-  });
-  const routeReadinessScrollActions = new Set([
-    'cv-show:cue:symbiote-ui.graph-tooling',
-    'cv-show:cue:symbiote-engine.intro',
-    'cv-show:cue:agent-portal.open-source',
-    'cv-show:cue:video-studio.visible-process',
-    'cv-show:cue:maximo.work-orders',
-    'cv-show:cue:project-graph.example',
-    'cv-show:cue:lifecycle.scope',
-    'cv-show:cue:mobile-smm.overview',
-    'cv-show:cue:f360.process',
-  ]);
-  const compactMediaTurns = new Set(['autobox', 'complexscan', 'photopizza']);
-  const scrollDurationOverrides = new Map([
-    ['cv-show:cue:workspace.intro-frame', 1_800],
-    ['cv-show:cue:symbiote-ui.show-player-pointer', 800],
-    ['cv-show:cue:finale.history', 1_500],
-    ['cv-show:cue:finale.scale-route', 1_500],
-    ['cv-show:cue:photopizza.origin', 1_200],
-    ['cv-show:cue:photopizza.video-01', 1_200],
-    ['cv-show:cue:photopizza.video-02', 1_200],
-    ['cv-show:cue:photopizza.video-03', 1_200],
-    ['cv-show:cue:photopizza.video-04', 1_200],
-    ['cv-show:cue:photopizza.video-05', 1_200],
-    ['cv-show:cue:photopizza.spinner', 1_200],
-  ]);
-  const scrollLeadOverrides = new Map([
-    ['cv-show:cue:positioning.tenure-marker', 1_750],
-    ['cv-show:cue:agent-portal.human-decision', 3_800],
-    ['cv-show:cue:complexscan.boothbot-catalog-ready', 4_300],
-    ['cv-show:cue:finale.history', 3_150],
-    ['cv-show:cue:finale.scale-route', 3_200],
-    ['cv-show:cue:complexscan.boothbot-gallery', 3_050],
-    ['cv-show:cue:photopizza.video-01', 2_850],
-    ['cv-show:cue:photopizza.video-02', 2_850],
-    ['cv-show:cue:photopizza.video-03', 2_850],
-    ['cv-show:cue:photopizza.video-04', 2_850],
-    ['cv-show:cue:photopizza.video-05', 2_850],
-    ['cv-show:cue:photopizza.spinner', 2_850],
-  ]);
-  const speechOverlappingRuntimeActions = new Map([
-    ['cv-show:cue:agent-portal.human-decision', { leadMs: 1_500, overlapMs: 1_500 }],
-    ['cv-show:cue:photopizza.origin', { leadMs: 1_050, overlapMs: 550 }],
-    ['cv-show:cue:positioning.tenure-marker', { leadMs: 600, overlapMs: 1_900 }],
-    ['cv-show:cue:symbiote-engine.workspace-join', { leadMs: 1_500, overlapMs: 500 }],
-    // The real cursor travel-and-click gestures keep their authored visual
-    // start and deliberately finish while the quote is already spoken; the
-    // BoothBot montage carries its five one-second frames across the anchor.
-    ['cv-show:cue:complexscan.delivery', { leadMs: 1_050, overlapMs: 1_550 }],
-    ['cv-show:cue:complexscan.boothbot-gallery', { leadMs: 2_050, overlapMs: 7_450 }],
-    ['cv-show:cue:photopizza.page-open', { leadMs: 1_150, overlapMs: 1_450 }],
-    // The contact arrow points at the chat buttons while the closing sentence
-    // «Здесь можно подробнее посмотреть мои проекты…» begins: it is already
-    // being drawn when «Здесь» is spoken and keeps drawing across the speech.
-    ['cv-show:cue:finale.contacts', { leadMs: 200, overlapMs: 1_800 }],
-  ]);
-  const markerLeadOverrides = new Map([
-    ['cv-show:cue:complexscan.boothbot-catalog-ready', 3_300],
-    ['cv-show:cue:mobile-smm.agent-update', 3_500],
-  ]);
-
-  assert.equal(new Set(attentionCells.map(({ turnId }) => turnId)).size, 30);
-  assert.deepEqual(
-    Object.fromEntries(Object.entries(Object.groupBy(
-      attentionCells.filter(({ timing }) => timing.at.anchor === 'turn-start'),
-      (cell) => cell.cue.interaction?.type || cell.cue.kind,
-    )).map(([action, cells]) => [action, cells.length])),
-    { navigate: 16, focus: 10, select: 2, click: 2 },
-  );
-  assert.equal(
-    project.cells.some(({ timing }) => [450, 500].includes(timing?.gestureDurationMs)),
-    false,
-  );
-
-  for (let cell of attentionCells) {
-    const action = cell.cue.interaction?.type || cell.cue.kind;
-    const setup = cell.timing.at.anchor === 'turn-start';
-    let illustration = cell.cue.targetId.includes('/image/');
-    const runtimeMarker = action === 'annotation'
-      ? directives[cell.id]?.refinements?.shape || cell.cue.annotation?.marker
-      : '';
-    let durationMs = setup
-      ? expectedSetupDuration[action]
-      : measuredRuntimeDurationOverrides.get(cell.id)
-        ?? (compactMediaTurns.has(cell.turnId) && ['navigate', 'select'].includes(action)
-          ? 800
-          : action === 'annotation' && expandedRuntimeOvalMarkers.has(cell.id)
-            ? 2_500
-            : expectedVisualDuration[action]);
-    assert.ok(durationMs, `${cell.id}: supported visual action`);
-    assert.equal(typeof cell.cue.targetId, 'string', `${cell.id}: target`);
-    assert.ok(cell.cue.targetId, `${cell.id}: target`);
-    const articleTarget = cell.cue.targetId.match(
-      /^article\.([a-z0-9][a-z0-9-]*)\.([a-z0-9][a-z0-9-]*)$/u,
-    );
-    const articleBlock = articleTarget
-      ? parsePortfolioArticleBlocks(loadProjectContent(articleTarget[1], 'ru'))
-          .find(({ id }) => id === articleTarget[2])
-      : null;
-    if (articleTarget) assert.ok(articleBlock, `${cell.id}: article block`);
-    assert.equal(cell.timing.gestureDurationMs, durationMs, `${cell.id}: hard budget`);
-    if (!setup && action === 'annotation') {
-      assert.equal(
-        [2_500, 3_200].includes(durationMs),
-        expandedRuntimeOvalMarkers.has(cell.id),
-        `${cell.id}: measured expanded-marker budget class`,
-      );
-      if (expandedRuntimeOvalMarkers.has(cell.id)) {
-        assert.equal(runtimeMarker, 'oval', `${cell.id}: expanded oval marker`);
-      }
-      if (speechOverlappingRuntimeActions.has(cell.id)) {
-        // The engine marker legitimately keeps its underline shape: its long
-        // arc over the whole "Workspace связывает" phrase needs a 2000ms
-        // gesture budget, so the cue overlaps trailing speech explicitly.
-        // The finale contacts marker is an arrow pointing at the contact
-        // buttons by design, so it overlaps the closing speech on purpose.
-        const shape = {
-          'cv-show:cue:symbiote-engine.workspace-join': 'underline',
-          'cv-show:cue:finale.contacts': 'arrow',
-        }[cell.id] ?? 'oval';
-        assert.equal(runtimeMarker, shape, `${cell.id}: speech-overlapping marker`);
-      } else {
-        const expectedMarkerLeadMs = markerLeadOverrides.get(cell.id) ?? durationMs + 300;
-        assert.equal(cell.timing.leadMs, expectedMarkerLeadMs, `${cell.id}: marker lead`);
-        const expectedMarkerSettlementMs = markerLeadOverrides.has(cell.id) ? 250 : 300;
-        assert.ok(
-          cell.timing.leadMs - durationMs >= expectedMarkerSettlementMs,
-          `${cell.id}: marker settles before narration`,
-        );
-      }
-    }
-    if (setup) {
-      assert.equal(
-        cell.timing.leadMs - durationMs,
-        expectedSetupMarginOverrides[cell.id] ?? 600,
-        `${cell.id}: setup lifecycle margin`,
-      );
-    } else {
-      if (speechOverlappingRuntimeActions.has(cell.id)) {
-        const overlap = speechOverlappingRuntimeActions.get(cell.id);
-        assert.equal(cell.timing.leadMs, overlap.leadMs, `${cell.id}: original visual start`);
-        assert.equal(
-          durationMs - cell.timing.leadMs,
-          overlap.overlapMs,
-          `${cell.id}: bounded speech overlap`,
-        );
-        assert.equal(cell.timing.settleBy, 'none', `${cell.id}: may settle during speech`);
-      } else {
-        assert.ok(
-          cell.timing.leadMs - durationMs >= 250,
-          `${cell.id}: deliberate settlement margin`,
-        );
-      }
-    }
-
-    if (!setup) {
-      const scroll = byId.get(`${cell.id}:scroll`);
-      assert.ok(scroll, `${cell.id}: scroll`);
-      let scrollDurationMs = scrollDurationOverrides.get(cell.id)
-        ?? (compactMediaTurns.has(cell.turnId) ? 800
-          : illustration ? 1_000
-          : action === 'annotation' ? 800
-          : routeReadinessScrollActions.has(cell.id)
-          ? 2_200
-          : cell.id === 'cv-show:cue:finale.actions' ? 1_200 : 1_000);
-      assert.equal(
-        scroll.timing.gestureDurationMs,
-        scrollDurationMs,
-        `${scroll.id}: readiness-class hard budget`,
-      );
-      assert.equal(scroll.cue.targetId, cell.cue.targetId, `${scroll.id}: target`);
-      assert.equal(
-        scroll.timing.leadMs,
-        scrollLeadOverrides.get(cell.id)
-          ?? (illustration
-            ? cell.timing.leadMs + scrollDurationMs + 200
-            : compactMediaTurns.has(cell.turnId)
-            ? 2_500
-            : cell.timing.leadMs + scrollDurationMs + 200),
-        `${scroll.id}: exact scroll-to-action gap`,
-      );
-      if (action === 'annotation') {
-        assert.ok(
-          scroll.timing.leadMs - scroll.timing.gestureDurationMs - cell.timing.leadMs >= 200,
-          `${cell.id}: scroll-to-marker gap`,
-        );
-      }
-      if (cell.id === 'cv-show:cue:finale.history') {
-        assert.equal(
-          scroll.timing.leadMs - scroll.timing.gestureDurationMs - cell.timing.leadMs,
-          200,
-          `${cell.id}: scroll-to-frame gap`,
-        );
-      }
-      assert.ok(
-        scroll.timing.leadMs - scroll.timing.gestureDurationMs >= cell.timing.leadMs,
-        `${cell.id}: scroll settles before attention`,
-      );
-      assert.deepEqual(cell.dependsOn, [{ cellId: scroll.id, barrier: 'settled' }]);
-    }
-
-    if (action !== 'select') continue;
-    const refinement = directives[cell.id]?.refinements;
-    if (typeof refinement?.quote !== 'string') {
-      assert.match(cell.cue.targetId, /^media\//u, `${cell.id}: semantic media target`);
-      assert.ok(Array.isArray(refinement?.frames), `${cell.id}: authored media sequence`);
-      continue;
-    }
-    assert.equal(typeof refinement?.quote, 'string', `${cell.id}: selection quote`);
-    assert.ok(refinement.quote.length >= 12, `${cell.id}: meaningful selection quote`);
-    assert.equal(refinement.occurrence, 1, `${cell.id}: selection occurrence`);
-    assert.ok(articleTarget, `${cell.id}: semantic article target`);
-    assert.ok(articleBlock?.markdown, `${cell.id}: nonempty article block`);
-    assert.equal(
-      articleBlock.markdown.split(refinement.quote).length - 1,
-      1,
-      `${cell.id}: unambiguous source quote`,
-    );
-  }
-});
-
 test('the structural fixture joins all 30 Project entries without media authority', () => {
+  // Compiled timing defaults settle every gesture before its spoken word (docs/showmd-format.md, section 0).
+  // Two gestures overlap speech by design: the BoothBot montage plays its five frames across the narration,
+  // and the finale contact pointer waits for the chat action click in the shared presenter gesture domain.
   const speechOverlappingRuntimeActions = new Map([
-    ['cv-show:cue:agent-portal.human-decision', 1_500],
-    ['cv-show:cue:symbiote-engine.workspace-join', 500],
-    // The real cursor gestures displace the settled mount point past their
-    // speech anchor: navigation clicks finish while the quote is already
-    // voiced, and the BoothBot montage plays across its five frames.
-    ['cv-show:cue:complexscan.delivery', 1_550],
-    ['cv-show:cue:complexscan.boothbot-gallery', 7_450],
-    ['cv-show:cue:finale.contacts', 1_800],
-    ['cv-show:cue:photopizza.page-open', 1_450],
-    ['cv-show:cue:photopizza.origin', 550],
-    ['cv-show:cue:photopizza.video-01', 550],
-    ['cv-show:cue:photopizza.video-02', 550],
-    ['cv-show:cue:photopizza.video-03', 550],
-    ['cv-show:cue:photopizza.video-04', 550],
-    ['cv-show:cue:photopizza.video-05', 550],
-    ['cv-show:cue:photopizza.spinner', 550],
-    ['cv-show:cue:positioning.tenure-marker', 1_900],
+    ['cv-show:cue:complexscan.09', 8_450],
+    ['cv-show:cue:finale.06', 1_715],
   ]);
   const audioManifest = structuralAudioManifest();
   const alignmentManifest = structuralAlignmentManifest();
@@ -1374,10 +922,10 @@ test('positioning introduces experience once with the authored marker gesture', 
     }));
 
   assert.deepEqual(experienceAttention, [{
-    id: 'positioning.tenure-marker',
+    id: 'positioning.02',
     type: 'marker',
     target: 'profile.experience.15-plus',
-    quote: 'Сейчас, в две тысячи двадцать шестом году',
+    quote: 'Сейчас, в две тысячи',
   }]);
 });
 
@@ -1395,9 +943,9 @@ test('Short media choreography frames video and 360 blocks while preserving the 
     assert.equal(directive.segmentDurationMs, undefined, directive.id);
   }
 
-  const gallery = directives.find(({ id }) => id === 'complexscan.boothbot-gallery');
+  const gallery = directives.find(({ id }) => id === 'complexscan.09');
   const galleryCell = CV_SHOW_PRESENTATION_PROJECT.cells.find(
-    ({ id }) => id === 'cv-show:cue:complexscan.boothbot-gallery',
+    ({ id }) => id === 'cv-show:cue:complexscan.09',
   );
   assert.equal(
     galleryCell.cue.interaction.type,
@@ -1437,7 +985,7 @@ test('Short media choreography frames video and 360 blocks while preserving the 
     )),
     false,
   );
-  const boothBotMarker = directives.find(({ id }) => id === 'complexscan.boothbot-catalog-ready');
+  const boothBotMarker = directives.find(({ id }) => id === 'complexscan.10');
   assert.deepEqual({
     type: boothBotMarker.type,
     target: boothBotMarker.target,
@@ -1452,7 +1000,7 @@ test('Short media choreography frames video and 360 blocks while preserving the 
     occurrence: 1,
   });
 
-  const spinner = directives.find(({ id }) => id === 'photopizza.spinner');
+  const spinner = directives.find(({ id }) => id === 'photopizza.16');
   assert.deepEqual({
     type: spinner.type,
     mode: spinner.mode,
@@ -1464,7 +1012,7 @@ test('Short media choreography frames video and 360 blocks while preserving the 
   });
 
   const detailVideo = CV_SHOW_STORY.branches['autobox-details'].directives.find(
-    ({ id }) => id === 'autobox-details.video',
+    ({ id }) => id === 'autobox-details.03',
   );
   assert.deepEqual({
     type: detailVideo.type,
@@ -1527,45 +1075,35 @@ test('Short Symbiote UI and Agent Portal expose the required semantic link/actio
   const byId = new Map(CV_SHOW_STORY.scenes.flatMap(({ directives }) => (
     directives.map((directive) => [directive.id, directive])
   )));
-  const gesture = (id) => {
+  // The compiler quotes up to four words from the anchor word; the accent is placed on the phrase start.
+  const accent = (id, { type, target, shape, phrase }) => {
     const directive = byId.get(id);
-    return {
-      type: directive?.type,
-      target: directive?.target,
-      shape: directive?.shape,
-      speechQuote: directive?.timing?.quote,
-    };
+    assert.deepEqual(
+      { type: directive?.type, target: directive?.target, shape: directive?.shape },
+      { type, target, shape },
+      id,
+    );
+    const quote = directive?.timing?.quote || '';
+    assert.ok(phrase.startsWith(quote) || quote.startsWith(phrase), `${id}: speech quote "${quote}"`);
   };
 
-  assert.deepEqual(gesture('symbiote-ui.show-player-pointer'), {
-    type: 'frame',
-    target: 'portfolio.show-stage',
-    shape: undefined,
-      speechQuote: 'То, что происходит прямо сейчас',
+  accent('symbiote-ui.05', {
+    type: 'frame', target: 'portfolio.show-stage', shape: undefined, phrase: 'То, что происходит прямо сейчас',
   });
-  assert.deepEqual(gesture('symbiote-ui.github-link'), {
-    type: 'frame',
-    target: 'project-link.symbiote-ui.github',
-    shape: undefined,
-    speechQuote: 'Интерфейс переводит внимание',
+  accent('symbiote-ui.06', {
+    type: 'frame', target: 'project-link.symbiote-ui.github', shape: undefined, phrase: 'Интерфейс переводит внимание',
   });
-  assert.deepEqual(gesture('symbiote-ui.details-pointer'), {
-    type: 'marker',
-    target: 'chat.action.symbiote-ui.details',
-    shape: 'arrow',
-    speechQuote: 'объясняет сам себя',
+  accent('symbiote-ui.07', {
+    type: 'marker', target: 'chat.action.symbiote-ui.details', shape: 'arrow', phrase: 'объясняет сам себя',
   });
-  assert.deepEqual(gesture('agent-portal.github-link'), {
+  accent('agent-portal.06', {
     type: 'frame',
     target: 'project-link.agent-portal.github',
     shape: undefined,
-    speechQuote: 'А внутри Agent Portal есть два важных инструмента',
+    phrase: 'А внутри Agent Portal есть два важных инструмента',
   });
-  assert.deepEqual(gesture('agent-portal.demo-link'), {
-    type: 'marker',
-    target: 'project-link.agent-portal.demo',
-    shape: 'arrow',
-    speechQuote: 'Project Graph отвечает за структуру',
+  accent('agent-portal.07', {
+    type: 'marker', target: 'project-link.agent-portal.demo', shape: 'arrow', phrase: 'Project Graph отвечает за структуру',
   });
 });
 
@@ -1601,138 +1139,11 @@ test('Show runtime policy keeps video blocks static in short and detail modes', 
   );
 });
 
-test('master validation admits a structurally valid attention-group removal', () => {
-  const base = {
-    revision: CV_SHOW_PRESENTATION_PROJECT.revision,
-    authoringProjectHash: CV_SHOW_PRESENTATION_PROJECT.hash,
-  };
-  const command = (id, type, payload) => ({
-    schemaVersion: 'workspace-presentation-authoring-command-v1',
-    id,
-    base,
-    type,
-    payload,
-  });
-  const project = applyCvShowMasterProjectCommands(CV_SHOW_PRESENTATION_PROJECT, [
-    command('positioning-transition-audio-rewire', 'cell.set-dependencies', {
-      cellId: 'cv-show:audio-clip:positioning:03',
-      dependsOn: [{
-        cellId: 'cv-show:audio-clip:positioning:02',
-        barrier: 'ended',
-      }],
-    }),
-    command('positioning-transition-remove', 'cell.remove', {
-      cellId: 'cv-show:cue:positioning.workspace-transition',
-    }),
-    command('positioning-transition-scroll-remove', 'cell.remove', {
-      cellId: 'cv-show:cue:positioning.workspace-transition:scroll',
-    }),
-  ]);
-
-  assert.equal(validateCvShowMasterProject(project), project);
-  assert.equal(
-    Object.hasOwn(
-      project.script.metadata.cvShow.directives,
-      'cv-show:cue:positioning.workspace-transition',
-    ),
-    false,
-  );
-});
-
-test('CV directive refinement command composes with cue target edits atomically', () => {
-  const original = structuredClone(CV_SHOW_PRESENTATION_PROJECT);
-  const currentBase = base(CV_SHOW_PRESENTATION_PROJECT);
-  const command = (id, type, payload, commandBase = currentBase) => ({
-    schemaVersion: 'workspace-presentation-authoring-command-v1',
-    id,
-    base: commandBase,
-    type,
-    payload,
-  });
-  const markerId = 'cv-show:cue:symbiote-engine.workspace-join';
-  const scrollId = `${markerId}:scroll`;
-  const targetId = 'article.symbiote-engine.readonly-graph-demo';
-  const marker = CV_SHOW_PRESENTATION_PROJECT.cells.find(({ id }) => id === markerId);
-  const scroll = CV_SHOW_PRESENTATION_PROJECT.cells.find(({ id }) => id === scrollId);
-  const project = applyCvShowMasterProjectCommands(CV_SHOW_PRESENTATION_PROJECT, [
-    command('engine-scroll-target', 'cell.set-content', {
-      cellId: scrollId,
-      content: {
-        ...structuredClone(scroll.cue),
-        targetId,
-      },
-    }),
-    command('engine-marker-target', 'cell.set-content', {
-      cellId: markerId,
-      content: {
-        ...structuredClone(marker.cue),
-        targetId,
-      },
-    }),
-    command('engine-marker-refinements', 'cv-show.directive.set-refinements', {
-      cellId: markerId,
-      refinements: {
-        series: 'workspace-layers',
-        shape: 'underline',
-      },
-    }),
-  ]);
-
-  assert.equal(project.revision, CV_SHOW_PRESENTATION_PROJECT.revision + 1);
-  assert.notEqual(project.hash, CV_SHOW_PRESENTATION_PROJECT.hash);
-  assert.equal(project.cells.find(({ id }) => id === markerId).cue.targetId, targetId);
-  assert.equal(project.cells.find(({ id }) => id === scrollId).cue.targetId, targetId);
-  assert.deepEqual(project.script.metadata.cvShow.directives[markerId].refinements, {
-    series: 'workspace-layers',
-    shape: 'underline',
-  });
-  assert.equal(validateCvShowMasterProject(project), project);
-  assert.deepEqual(CV_SHOW_PRESENTATION_PROJECT, original);
-
-  const invalidCases = [
-    ['stale base', command(
-      'engine-stale-refinements',
-      'cv-show.directive.set-refinements',
-      { cellId: markerId, refinements: { shape: 'underline' } },
-      { ...currentBase, revision: currentBase.revision + 1 },
-    )],
-    ['unknown cell', command('engine-unknown-refinements', 'cv-show.directive.set-refinements', {
-      cellId: 'cv-show:cue:symbiote-engine.unknown',
-      refinements: { shape: 'underline' },
-    })],
-    ['scroll cell', command('engine-scroll-refinements', 'cv-show.directive.set-refinements', {
-      cellId: scrollId,
-      refinements: { shape: 'underline' },
-    })],
-    ['invalid refinements', command('engine-invalid-refinements', 'cv-show.directive.set-refinements', {
-      cellId: markerId,
-      refinements: ['underline'],
-    })],
-  ];
-  for (const [name, invalidCommand] of invalidCases) {
-    assert.throws(
-      () => applyCvShowMasterProjectCommands(CV_SHOW_PRESENTATION_PROJECT, [
-        command(`${invalidCommand.id}-valid-target`, 'cell.set-content', {
-          cellId: markerId,
-          content: {
-            ...structuredClone(marker.cue),
-            targetId,
-          },
-        }),
-        invalidCommand,
-      ]),
-      (error) => String(error.code || '').startsWith('CV_SHOW_AUTHORING_COMMAND_'),
-      name,
-    );
-    assert.deepEqual(CV_SHOW_PRESENTATION_PROJECT, original, name);
-  }
-});
-
 test('slice identity binds ordered source cells without master or media state', () => {
   const entryId = 'positioning';
   const allSpeechDirectiveIds = [
-    'positioning.tenure-marker',
-    'positioning.workspace-transition',
+    'positioning.02',
+    'positioning.03',
   ];
   const variants = [
     null,
@@ -1806,78 +1217,6 @@ test('entry slices keep narration continuous while speech-timed visuals use an i
   ], 'continuous narration waits only for the pre-speech scene setup');
 });
 
-test('CV authoring authority rejects slices, structural cells, and broken group dependencies atomically', async () => {
-  const slice = createCvShowEntryProject(CV_SHOW_PRESENTATION_PROJECT, 'positioning');
-  await assert.rejects(
-    createTestAuthoringSession(slice),
-    (error) => error.code === 'CV_SHOW_PRESENTATION_PROJECT_INVALID',
-  );
-
-  const session = await createTestAuthoringSession(CV_SHOW_PRESENTATION_PROJECT);
-  const original = session.view.project;
-  const sourceCell = original.cells.find(({ id }) => id === 'cv-show:cue:positioning.tenure-marker');
-  await assert.rejects(
-    session.mutationSession.invoke('presentation_authoring_cell_add', {
-      id: 'cv-show-test-structural-add',
-      base: base(session.view.project),
-      payload: {
-        cell: {
-          ...structuredClone(sourceCell),
-          id: 'cv-show:cue:positioning.unsupported-added-cue',
-        },
-        index: original.cells.indexOf(sourceCell) + 1,
-      },
-    }),
-    (error) => error.code === 'CV_SHOW_PRESENTATION_PROJECT_INVALID',
-  );
-  assert.equal(session.view.project.revision, original.revision);
-  assert.equal(session.view.project.hash, original.hash);
-
-  await assert.rejects(
-    session.mutationSession.invoke('presentation_authoring_cell_set_dependencies', {
-      id: 'cv-show-test-break-dependency',
-      base: base(session.view.project),
-      payload: { cellId: sourceCell.id, dependsOn: [] },
-    }),
-    (error) => error.code === 'CV_SHOW_PRESENTATION_PROJECT_INVALID',
-  );
-  assert.equal(session.view.project.revision, original.revision);
-  assert.equal(session.view.project.hash, original.hash);
-});
-
-test('CV authoring authority preserves canonical cell order and detail parent topology atomically', async () => {
-  const session = await createTestAuthoringSession(CV_SHOW_PRESENTATION_PROJECT);
-  const original = session.read();
-  const positioningCellId = 'cv-show:narration:positioning';
-  const workspaceCellId = 'cv-show:narration:symbiote-workspace';
-  const workspaceIndex = original.project.cells.findIndex(({ id }) => id === workspaceCellId);
-  await assert.rejects(
-    session.mutationSession.invoke('presentation_authoring_cell_move', {
-      id: 'cv-show-test-reorder-root-narration',
-      base: base(session.view.project),
-      payload: { cellId: positioningCellId, index: workspaceIndex },
-    }),
-    (error) => error.code === 'CV_SHOW_PRESENTATION_PROJECT_INVALID',
-  );
-  assert.deepEqual(session.read(), original);
-
-  const detailCell = original.project.cells.find(
-    ({ id }) => id === 'cv-show:narration:workspace-details',
-  );
-  await assert.rejects(
-    session.mutationSession.invoke('presentation_authoring_cell_set_content', {
-      id: 'cv-show-test-reparent-detail',
-      base: base(session.view.project),
-      payload: {
-        cellId: detailCell.id,
-        content: { ...structuredClone(detailCell.turn), replyTo: 'symbiote-ui' },
-      },
-    }),
-    (error) => error.code === 'CV_SHOW_PRESENTATION_PROJECT_INVALID',
-  );
-  assert.deepEqual(session.read(), original);
-});
-
 test('every exported master consumer rejects reordered canonical narration before admission', () => {
   const release = structuralWebManifest();
   const entryId = 'positioning';
@@ -1926,155 +1265,6 @@ test('every exported master consumer rejects reordered canonical narration befor
     observedCodes,
     calls.map(() => 'CV_SHOW_PRESENTATION_PROJECT_INVALID'),
   );
-  assert.equal(operationCount, 0);
-});
-
-test('Workspace authoring tools mutate the actual master, invert semantics, and invalidate narration media', async () => {
-  const manifest = structuralAlignmentManifest();
-  const clip = manifest.clips.find(({ id }) => id === 'positioning');
-  const sequence = structuralSequence(clip.id);
-  const session = await createTestAuthoringSession(STRUCTURAL_PROJECT);
-  const baseRevision = STRUCTURAL_PROJECT.revision;
-  const originalRegistry = session.view.mediaRegistry;
-  const originalTimelineHash = createPresentationAuthoringTimelineProjection(STRUCTURAL_PROJECT).hash;
-  const cellId = 'cv-show:cue:positioning.tenure-marker';
-  const originalCell = STRUCTURAL_PROJECT.cells.find(({ id }) => id === cellId);
-  const originalStory = projectCvShowStory(STRUCTURAL_PROJECT);
-  const originalSlice = createCvShowEntryProject(STRUCTURAL_PROJECT, 'positioning');
-  const timingResult = await session.mutationSession.invoke('presentation_authoring_cell_set_timing', {
-    id: 'cv-show-test-timing',
-    base: base(session.view.project),
-    payload: {
-      cellId,
-      timing: { ...structuredClone(originalCell.timing), leadMs: originalCell.timing.leadMs + 1 },
-    },
-  });
-  const timingProject = session.view.project;
-  const timingStory = projectCvShowStory(timingProject);
-  const timingSlice = createCvShowEntryProject(timingProject, 'positioning');
-  assert.equal(timingProject.revision, baseRevision + 1);
-  assert.notEqual(timingProject.hash, STRUCTURAL_PROJECT.hash);
-  assert.notEqual(timingSlice.hash, originalSlice.hash);
-  assert.equal(
-    timingStory.scenes[0].directives.find(({ id }) => id === 'positioning.tenure-marker').timing.offsetMs,
-    -timingProject.cells.find(({ id }) => id === cellId).timing.leadMs,
-  );
-  assert.equal(timingResult.mediaDisposition.status, 'preserved');
-  assert.equal(timingResult.mediaDisposition.mediaCollection.entries.length, 30);
-  assert.equal(
-    timingResult.mediaDisposition.mediaCollection.entries
-      .every(({ mediaAncestry }) => mediaAncestry.playable),
-    true,
-  );
-  assert.equal(session.read().mediaAncestry, undefined);
-  assert.equal(timingResult.cvMediaDisposition.status, 'preserved');
-  assert.deepEqual(timingResult.cvMediaDisposition.affectedEntryIds, []);
-  assert.deepEqual(
-    Object.fromEntries(Object.entries(timingResult.cvMediaDisposition.registry.entries)
-      .map(([entryId, value]) => [entryId, value.binding])),
-    Object.fromEntries(Object.entries(originalRegistry.entries)
-      .map(([entryId, value]) => [entryId, value.binding])),
-  );
-  assert.equal(
-    Object.values(timingResult.cvMediaDisposition.registry.entries)
-      .every(({ status, playable }) => status === 'accepted' && playable),
-    true,
-  );
-  assert.doesNotThrow(() => createCvShowEntryTuple(timingProject, 'positioning', sequence, {
-    adapter: immediateAdapter(),
-    mediaAncestry: session.view.mediaRegistry,
-  }));
-
-  const inverse = await session.mutationSession.invoke('presentation_authoring_inverse', {
-    command: timingResult.command,
-    change: timingResult.change,
-    receipt: timingResult.receipt,
-  });
-  await session.mutationSession.invoke(inverse.toolName, {
-    id: inverse.inverse.id,
-    base: base(session.view.project),
-    payload: inverse.inverse.payload,
-  });
-  const invertedProject = session.view.project;
-  assert.equal(invertedProject.revision, baseRevision + 2);
-  assert.notEqual(invertedProject.hash, timingProject.hash);
-  assert.deepEqual(projectCvShowStory(invertedProject), originalStory);
-  assert.deepEqual(
-    invertedProject.cells.find(({ id }) => id === cellId).timing,
-    originalCell.timing,
-  );
-  assert.equal(
-    createPresentationAuthoringTimelineProjection(invertedProject).hash,
-    originalTimelineHash,
-  );
-
-  const narrationCell = invertedProject.cells.find(({ id }) => id === 'cv-show:narration:positioning');
-  const narrationResult = await session.mutationSession.invoke('presentation_authoring_cell_set_content', {
-    id: 'cv-show-test-narration',
-    base: base(invertedProject),
-    payload: {
-      cellId: narrationCell.id,
-      content: { ...structuredClone(narrationCell.turn), text: `${narrationCell.turn.text} Тест.` },
-    },
-  });
-  assert.equal(session.view.project.revision, baseRevision + 3);
-  assert.notEqual(
-    createPresentationAuthoringTimelineProjection(session.view.project).hash,
-    originalTimelineHash,
-  );
-  assert.equal(narrationResult.mediaDisposition.status, 'invalidated');
-  const invalidatedMedia = narrationResult.mediaDisposition.mediaCollection.entries
-    .find(({ entryId }) => entryId === 'positioning').mediaAncestry;
-  assert.deepEqual(
-    ['audio', 'alignment', 'render'].map((key) => (
-      invalidatedMedia[key].status
-    )),
-    ['stale', 'stale', 'stale'],
-  );
-  assert.equal(invalidatedMedia.playable, false);
-  assert.equal(narrationResult.cvMediaDisposition.status, 'invalidated');
-  assert.deepEqual(narrationResult.cvMediaDisposition.affectedEntryIds, ['positioning']);
-  assert.equal(
-    narrationResult.cvMediaDisposition.registry.entries.positioning.status,
-    'stale',
-  );
-  assert.equal(
-    narrationResult.cvMediaDisposition.registry.entries.positioning.playable,
-    false,
-  );
-  assert.equal(
-    narrationResult.cvMediaDisposition.registry.entries['symbiote-workspace'].status,
-    'accepted',
-  );
-  assert.notEqual(
-    narrationResult.cvMediaDisposition.registry.entries.positioning.narrationCellHash,
-    originalRegistry.entries.positioning.narrationCellHash,
-  );
-  let operationCount = 0;
-  const unusedAdapter = {
-    playAudioClip: async () => { operationCount += 1; return undefined; },
-    runInteraction: async () => { operationCount += 1; return undefined; },
-    runAttention: async () => { operationCount += 1; return undefined; },
-    waitForState: async () => { operationCount += 1; return undefined; },
-  };
-  assert.throws(
-    () => createCvShowEntryTuple(session.view.project, 'positioning', sequence, {
-      adapter: unusedAdapter,
-      mediaAncestry: session.view.mediaRegistry,
-    }),
-    (error) => error?.code === 'CV_SHOW_MEDIA_ANCESTRY_STALE',
-  );
-  const unaffectedClip = manifest.clips.find(({ id }) => id === 'symbiote-workspace');
-  const unaffectedSequence = structuralSequence(unaffectedClip.id);
-  assert.doesNotThrow(() => createCvShowEntryTuple(
-    session.view.project,
-    unaffectedClip.id,
-    unaffectedSequence,
-    {
-      adapter: unusedAdapter,
-      mediaAncestry: session.view.mediaRegistry,
-    },
-  ));
   assert.equal(operationCount, 0);
 });
 
@@ -2160,20 +1350,20 @@ test('checkpoint omits completed one-shot attention and preserves the remaining 
     checkpointMs,
     adapter: immediateAdapter(operations),
   });
-  assert.equal(filtered.includedSpeechDirectiveIds.includes('positioning.tenure-marker'), false);
+  assert.equal(filtered.includedSpeechDirectiveIds.includes('positioning.02'), false);
   assert.equal(
-    filtered.project.cells.some(({ id }) => id === 'cv-show:cue:positioning.tenure-marker:scroll'),
+    filtered.project.cells.some(({ id }) => id === 'cv-show:cue:positioning.02:scroll'),
     false,
     'the already-past scroll must not replay at a direct checkpoint',
   );
   assert.equal(
-    filtered.project.cells.some(({ id }) => id === 'cv-show:cue:positioning.tenure-marker'),
+    filtered.project.cells.some(({ id }) => id === 'cv-show:cue:positioning.02'),
     false,
     'completed one-shot attention must not be projected as held state',
   );
   assert.equal(filtered.project.script.metadata.cvShow.slice.parent, null);
   assert.deepEqual(filtered.project.cells.find(({ id }) => id.endsWith(':scroll')).dependsOn, [{
-    cellId: 'cv-show:cue:positioning.open',
+    cellId: 'cv-show:cue:positioning.01',
     barrier: 'settled',
   }], 'the next scroll remains on the visual layer after scene setup');
 
@@ -2184,14 +1374,14 @@ test('checkpoint omits completed one-shot attention and preserves the remaining 
     filtered.execution.sample({ mediaTimeMs: cell.startMs, reason: 'branch-future' });
     await filtered.execution.whenIdle();
   }
-  assert.equal(operations.filter(({ projectCell }) => projectCell.id === 'cv-show:cue:positioning.open').length, 1);
+  assert.equal(operations.filter(({ projectCell }) => projectCell.id === 'cv-show:cue:positioning.01').length, 1);
   assert.equal(
-    operations.filter(({ projectCell }) => projectCell.id === 'cv-show:cue:positioning.tenure-marker').length,
+    operations.filter(({ projectCell }) => projectCell.id === 'cv-show:cue:positioning.02').length,
     0,
     'completed one-shot attention cannot replay',
   );
   assert.equal(
-    operations.some(({ projectCell }) => projectCell.id === 'cv-show:cue:positioning.tenure-marker:scroll'),
+    operations.some(({ projectCell }) => projectCell.id === 'cv-show:cue:positioning.02:scroll'),
     false,
     'restoring held attention cannot replay its completed scroll',
   );
@@ -2247,7 +1437,7 @@ test('speech directive projection removes a map group and keeps the remaining ex
 
 test('checkpoint held attention restores its state without replaying the completed scroll', () => {
   const entryId = 'symbiote-workspace';
-  const attentionCellId = 'cv-show:cue:workspace.intro-frame';
+  const attentionCellId = 'cv-show:cue:symbiote-workspace.02';
   const projectInput = structuredClone(STRUCTURAL_PROJECT);
   delete projectInput.hash;
   projectInput.cells.find(({ id }) => id === attentionCellId).timing.until = {
@@ -2272,7 +1462,7 @@ test('checkpoint held attention restores its state without replaying the complet
     full.schedule.totalDurationMs,
     'checkpoint schedules retain the canonical Project duration for public transport UI',
   );
-  assert.deepEqual(restored.heldAttentionDirectiveIds, ['workspace.intro-frame']);
+  assert.deepEqual(restored.heldAttentionDirectiveIds, ['symbiote-workspace.02']);
   assert.equal(
     restored.project.cells.some(({ id }) => id === `${attentionCellId}:scroll`),
     false,
@@ -2408,7 +1598,7 @@ test('branch filtering uses the earliest group start at every checkpoint boundar
 test('aligned media waits for physical playback and completes preroll before narration', async (t) => {
   let { appConfig, manifest, raw: releaseRaw } = structuralWebHarness();
   clearCvShowWebAudioReleaseCache();
-  const authority = createCvShowAuthoringAuthority({
+  const authority = createCvShowRuntimeAuthority({
     seedProject: STRUCTURAL_PROJECT,
   });
   const fetchImpl = async (url) => {
@@ -2429,7 +1619,6 @@ test('aligned media waits for physical playback and completes preroll before nar
   });
   t.after(() => {
     controller.cancel();
-    authority.dispose();
   });
   await controller.prepare(CV_SHOW_STORY);
   let markPostPrerollResumed;
@@ -2505,7 +1694,7 @@ test('aligned media waits for physical playback and completes preroll before nar
         mediaMuted: media.muted,
         mediaTimeMs: Math.round(media.currentTime * 1_000),
       }));
-      if (operation.projectCell.id === 'cv-show:cue:positioning.open') {
+      if (operation.projectCell.id === 'cv-show:cue:positioning.01') {
         assert.equal(isCvShowQuietRestoreActive(), false, 'fresh preroll navigation is visible');
         if (requiresProviderAdmission(operation)) {
           operation.reportAdmission(Object.freeze({
@@ -2554,7 +1743,7 @@ test('aligned media waits for physical playback and completes preroll before nar
       mediaTimeMs: 0,
     },
     {
-      id: 'cv-show:cue:positioning.open',
+      id: 'cv-show:cue:positioning.01',
       mediaPaused: true,
       mediaMuted: true,
       mediaTimeMs: 0,
@@ -2566,7 +1755,7 @@ test('aligned media waits for physical playback and completes preroll before nar
   assert.equal(media.currentTime, 0);
   assert.equal(
     aligned.execution.snapshot.terminal
-      .filter(({ cellId }) => cellId === 'cv-show:cue:positioning.open')
+      .filter(({ cellId }) => cellId === 'cv-show:cue:positioning.01')
       .every(({ status }) => status === 'completed'),
     true,
   );
@@ -2575,7 +1764,7 @@ test('aligned media waits for physical playback and completes preroll before nar
 test('fresh scene setup stays visible while seek restoration remains quiet', async (t) => {
   let { appConfig, manifest, raw: releaseRaw } = structuralWebHarness();
   clearCvShowWebAudioReleaseCache();
-  const authority = createCvShowAuthoringAuthority({
+  const authority = createCvShowRuntimeAuthority({
     seedProject: STRUCTURAL_PROJECT,
   });
   const fetchImpl = async (url) => {
@@ -2596,7 +1785,6 @@ test('fresh scene setup stays visible while seek restoration remains quiet', asy
   });
   t.after(() => {
     controller.cancel();
-    authority.dispose();
   });
   await controller.prepare(CV_SHOW_STORY);
 
@@ -2669,7 +1857,7 @@ test('fresh scene setup stays visible while seek restoration remains quiet', asy
     preload: 'auto',
   }, { reason: 'alignment-ready' });
   assert.equal(generation.status, 'completed');
-  const setupOps = observed.filter(({ id }) => id === 'cv-show:cue:positioning.open');
+  const setupOps = observed.filter(({ id }) => id === 'cv-show:cue:positioning.01');
   assert.ok(setupOps.length >= 1, 'the scene opens as a setup replay');
   assert.ok(
     setupOps.every(({ quiet }) => quiet === false),

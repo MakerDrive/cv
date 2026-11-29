@@ -60,7 +60,14 @@ import {
   pointerAffordanceFromPath,
   resolveCvShowGestureClear,
 } from './gestureClearPolicy.js';
-import { resolveCvShowPanelRevealState, shouldDeferMapAction } from './panelRevealPolicy.js';
+import {
+  CV_SHOW_FINALE_PREVIEW_TARGET,
+  CV_SHOW_MAP_ROUTE,
+  isCvShowFinaleCue,
+  isCvShowMapTarget,
+  resolveCvShowPanelRevealState,
+  shouldDeferMapAction,
+} from './panelRevealPolicy.js';
 import { bindStaleNavDrawerCloser, createStaleNavDrawerCloser, shouldCloseStaleNavDrawer } from './drawerTransitionPolicy.js';
 import { createCvShowMediaTargetResolver } from './showMediaTargetResolution.js';
 import { createImsShowMediaTarget } from './imsShowMediaAdapter.js';
@@ -68,12 +75,8 @@ import { createCvShowPauseGate } from './pauseGate.js';
 import { createYouTubeNoCookieEmbedUrl } from './youtubeEmbedUrl.js';
 import { resolveVisibleShowPlayer } from '../showPlayerResolver.js';
 import { resolvePortfolioTreeHighlightId } from '../portfolioPulseRuntime.js';
-import { attachCvShowMdEngine } from '../show-md/cvShowMdRuntimeSource.js';
 
 export const cvShowRuntimeAuthority = getCvShowRuntimeAuthority();
-
-// `?showEngine=md`: the `.show.md` scenes become the source of the Show (see cvShowMdRuntimeSource.js).
-void attachCvShowMdEngine({ authority: cvShowRuntimeAuthority });
 
 /** Keeps the real player visible while Show cues remain passive and never press Play. */
 export function configurePortfolioYouTubeIframe(iframe, videoId) {
@@ -236,8 +239,8 @@ function resolveTargetElement(workspace, runtime, targetId) {
   return null;
 }
 
-function panelTypeForTarget(targetId, runtime, actionId = '') {
-  if (String(actionId).endsWith('.map')) return 'portfolio-graph';
+function panelTypeForTarget(targetId, runtime) {
+  if (targetId === CV_SHOW_MAP_ROUTE) return 'portfolio-graph';
   if (targetId.startsWith('project-card.') || runtime.entries.has(targetId)) {
     return 'portfolio-tree';
   }
@@ -261,7 +264,7 @@ function panelActionSurfaceForTarget(targetId) {
 }
 
 function resolvePanelActionTarget(workspace, runtime, action) {
-  if (String(action?.id || '').endsWith('.map')) {
+  if (action?.target === CV_SHOW_MAP_ROUTE) {
     const nodeId = escapeAttributeSelectorValue(action?.target || '');
     const panel = workspace.querySelector('portfolio-graph-panel');
     const node = panel?.querySelector(`graph-node[node-id="${nodeId}"]`);
@@ -538,8 +541,8 @@ async function expandPanelWithClaw(layout, panelId, panelType, cursor, signal) {
   return !node.hasAttribute('collapsed');
 }
 
-function inspectTargetPanel(workspace, runtime, targetId, actionId = '') {
-  const panelType = panelTypeForTarget(targetId, runtime, actionId);
+function inspectTargetPanel(workspace, runtime, targetId) {
+  const panelType = panelTypeForTarget(targetId, runtime);
   const surface = panelActionSurfaceForTarget(targetId);
   const layout = /** @type {any} */ (workspace.querySelector('.portfolio-layout'));
   const panel = findPanelNode(layout?.$.layoutTree, panelType);
@@ -601,7 +604,7 @@ function inspectTargetPanel(workspace, runtime, targetId, actionId = '') {
 }
 
 export function createPanelActionAdapter(workspace, runtime, { prepareMedia = null, getCursor = () => null } = {}) {
-  const inspect = ({ action }) => inspectTargetPanel(workspace, runtime, action.target, action.id);
+  const inspect = ({ action }) => inspectTargetPanel(workspace, runtime, action.target);
   const reveal = async ({ action, inspected, signal }) => {
     const layout = /** @type {any} */ (workspace.querySelector('.portfolio-layout'));
     const agentDock = /** @type {any} */ (workspace.querySelector('agent-dock-shell'));
@@ -619,7 +622,7 @@ export function createPanelActionAdapter(workspace, runtime, { prepareMedia = nu
       return {
         changed: false,
         mapDeferred: true,
-        ...inspectTargetPanel(workspace, runtime, action.target, action.id),
+        ...inspectTargetPanel(workspace, runtime, action.target),
       };
     }
     if (inspected?.railRevealed && inspected.panelId) {
@@ -627,7 +630,7 @@ export function createPanelActionAdapter(workspace, runtime, { prepareMedia = nu
       return {
         changed: false,
         railSelected: true,
-        ...inspectTargetPanel(workspace, runtime, action.target, action.id),
+        ...inspectTargetPanel(workspace, runtime, action.target),
       };
     }
     const innerChanged = Boolean(inspected?.panelId && !inspected.open);
@@ -663,7 +666,7 @@ export function createPanelActionAdapter(workspace, runtime, { prepareMedia = nu
       outerChanged,
       outerOpened,
       outerClosed,
-      ...inspectTargetPanel(workspace, runtime, action.target, action.id),
+      ...inspectTargetPanel(workspace, runtime, action.target),
     };
   };
   const awaitTransition = async ({ action, inspected, signal }) => {
@@ -685,7 +688,7 @@ export function createPanelActionAdapter(workspace, runtime, { prepareMedia = nu
     const ready = await waitForShowDomReadiness({
       document,
       target: () => {
-        const state = inspectTargetPanel(workspace, runtime, action.target, action.id);
+        const state = inspectTargetPanel(workspace, runtime, action.target);
         const layout = workspace.querySelector('.portfolio-layout');
         const outerReady = inspected.railMode
           || !inspected.outerMobile
@@ -714,7 +717,7 @@ export function createPanelActionAdapter(workspace, runtime, { prepareMedia = nu
     return { ready: true, panelId: inspected.panelId, target: ready.target };
   };
   const awaitTarget = async ({ action, context, signal }) => {
-    const current = inspectTargetPanel(workspace, runtime, action.target, action.id);
+    const current = inspectTargetPanel(workspace, runtime, action.target);
     if (shouldDeferMapAction({
       panelType: current.panelType,
       open: current.open,
@@ -727,20 +730,11 @@ export function createPanelActionAdapter(workspace, runtime, { prepareMedia = nu
       // phase satisfies map-deferred cues silently, and no drawer opens.
       return null;
     }
-    // The final contact affordance is optional: persistent chat actions remain
-    // available when the profile contact section is not mounted on this route.
-    // Return a ready null target so the shared lifecycle reaches the product
-    // skip branch instead of timing out during its target phase and retrying
-    // the whole scene.
-    if (String(action?.id || '').startsWith('finale.contacts')) {
-      const contactTarget = visibleElement(resolvePanelActionTarget(workspace, runtime, action));
-      if (!contactTarget) return { ready: true, panelId: current.panelId, target: null };
-    }
     // The finale workspace focus is optional, but its attention cell still
     // uses the native provider contract. When the project card is absent,
     // focus the visible article/workspace surface as a stable fallback so the
     // provider can admit and settle the authored gesture without retrying.
-    if (action?.id === 'finale.workspace') {
+    if (isCvShowFinaleCue(action?.id) && action?.target === CV_SHOW_FINALE_PREVIEW_TARGET) {
       return {
         ready: true,
         panelId: current.panelId,
@@ -750,6 +744,15 @@ export function createPanelActionAdapter(workspace, runtime, { prepareMedia = nu
           || workspace,
         ),
       };
+    }
+    // Other finale affordances are optional: return a ready null target when
+    // they are not mounted, so the shared lifecycle reaches the product skip
+    // branch instead of timing out during its target phase and retrying the
+    // whole scene. Map targets keep their own defer rule: a visible map with
+    // an unresolved node must still reject.
+    if (isCvShowFinaleCue(action?.id) && !isCvShowMapTarget(action?.target)) {
+      const finaleTarget = visibleElement(resolvePanelActionTarget(workspace, runtime, action));
+      if (!finaleTarget) return { ready: true, panelId: current.panelId, target: null };
     }
     ensureCvShowArticleProject(runtime, action?.target);
     ensureCvShowMediaProject(runtime, action?.target);
@@ -886,7 +889,7 @@ export function createPanelActionAdapter(workspace, runtime, { prepareMedia = nu
       return { changed: false };
     }
     const layout = /** @type {any} */ (workspace.querySelector('.portfolio-layout'));
-    const current = inspectTargetPanel(workspace, runtime, action.target, action.id);
+    const current = inspectTargetPanel(workspace, runtime, action.target);
     if (revealReceipt.innerChanged && current.mobile) layout?.closeDrawer?.(current.dock);
     else if (revealReceipt.innerChanged) {
       setDesktopPanelCollapsed(layout, inspected.panelId, inspected.panelType, true);
@@ -1350,7 +1353,7 @@ export function installPortfolioTour({ workspace, runtime, title }) {
     const configurePresentationProjection = (target) => {
       target?.setPresentationDirectiveFilter?.((directive) => {
         if (!isDeferredMapAction(directive)) return true;
-        return inspectTargetPanel(workspace, runtime, directive.target, directive.id).open;
+        return inspectTargetPanel(workspace, runtime, directive.target).open;
       });
       return target;
     };

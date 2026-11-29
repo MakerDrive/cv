@@ -95,7 +95,7 @@ test('degraded interaction settlement reports exactly the missing settled receip
   const operation = {
     kind: 'interaction',
     projectCell: {
-      id: 'cv-show:cue:workspace.portable-config:scroll',
+      id: 'cv-show:cue:symbiote-workspace.05:scroll',
       cue: { kind: 'interaction', interaction: { type: 'scroll' }, targetId: 'x' },
     },
     signal: { aborted: false },

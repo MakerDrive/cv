@@ -78,11 +78,11 @@ const VALID_LINES = [
     + '<!-- @show project-card.symbiote-workspace -->тут.',
 ];
 
-test('legacy scenes: every one of the 30 CV scenes passes the static check', () => {
+test('catalog: every CV scene passes the static check', () => {
   const sink = collect();
   const code = runCvShowMdCheck({ out: sink.out });
   assert.equal(code, 0, sink.text());
-  assert.match(sink.text(), /cv-show:check OK: 30 files, 30 scenes, 300 cues, 0 errors/u);
+  assert.match(sink.text(), /cv-show:check OK: 30 files, 30 scenes, 165 cues, 0 errors/u);
 });
 
 test('registry: every fixed id mirrored from the resolver is still a literal in its source', async () => {
@@ -97,20 +97,20 @@ test('registry: every fixed id mirrored from the resolver is still a literal in 
   }
 });
 
-test('broken legacy markdown: CLI exits non-zero and reports file:line', async () => {
+test('broken markdown: CLI exits non-zero and reports file:line', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'cv-show-md-broken-'));
   const file = join(dir, 'broken.show.md');
   await writeFile(file, [
     '---',
     'id: broken',
     'lang: ru-RU',
+    'showmd: v1',
     '---',
     '',
     '# CV Show',
     '',
     '## [broken | mode=read] broken',
-    '@teleport projects/complexscan lead:100',
-    'Текст сцены.',
+    '<!-- @teleport projects/complexscan -->Текст сцены.',
     '',
   ].join('\n'), 'utf8');
   try {
@@ -120,7 +120,7 @@ test('broken legacy markdown: CLI exits non-zero and reports file:line', async (
       });
     });
     assert.notEqual(result.code, 0);
-    assert.match(result.stdout, /broken\.show\.md:9: unknown cue "@teleport"/u);
+    assert.match(result.stdout, /broken\.show\.md:10: unknown intent "@teleport"/u);
     assert.match(result.stdout, /cv-show:check FAILED/u);
   } finally {
     await rm(dir, { recursive: true, force: true });
@@ -198,7 +198,7 @@ test('v1 registry rejects an article block that the project does not define', as
   }
 });
 
-test('cv-show:check default directory is the 30-scene CV source', () => {
+test('cv-show:check default directory is the CV scene catalog', () => {
   assert.match(CV_SHOW_MD_DEFAULT_DIR, /copy-cv-show-md$/u);
 });
 

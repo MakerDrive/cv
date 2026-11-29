@@ -219,9 +219,9 @@ test('AUTOBOX full-video target owns the exact playable netsuke media', () => {
 
 test('every selected CV Show article target produces a semantic anchor in EN, RU, and ES', () => {
   for (let [cellId, targetId] of [
-    ['cv-show:cue:video-studio.visible-process', 'article.symbiote-video-studio.semantic-flow'],
-    ['cv-show:cue:project-graph.context', 'article.project-graph-mcp.browser-fact'],
-    ['cv-show:cue:symbiote-engine-details.execution', 'article.symbiote-engine.readonly-graph-demo'],
+    ['cv-show:cue:symbiote-video-studio.03', 'article.symbiote-video-studio.semantic-flow'],
+    ['cv-show:cue:project-graph-mcp.05', 'article.project-graph-mcp.browser-fact'],
+    ['cv-show:cue:symbiote-engine-details.02', 'article.symbiote-engine.readonly-graph-demo'],
   ]) {
     let cell = CV_SHOW_PRESENTATION_PROJECT.cells.find(({ id }) => id === cellId);
     assert.equal(cell?.cue?.targetId, targetId, cellId);

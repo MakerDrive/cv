@@ -5,6 +5,11 @@ import {
   waitForShowVisualSettlement,
 } from 'symbiote-ui/chat/show-runtime';
 import { isCvShowDecorativeCell } from './failurePolicy.js';
+import {
+  CV_SHOW_FINALE_PREVIEW_TARGET,
+  isCvShowFinaleCue,
+  isCvShowMapTarget,
+} from './panelRevealPolicy.js';
 import { createNavigationBudget, runBudgetedNavigationGesture } from './effectBudget.js';
 import { getShowLog } from '../show-log/index.js';
 
@@ -32,17 +37,12 @@ function runtimeCleanupReport(operation, reason, error) {
 }
 
 /**
- * Graph-targeted action class: cue ids carry a `.map` suffix or the semantic
- * target is a `portfolio.map.*` node. These actions resolve to the project
- * map panel; while the map stays hidden (autonomous user surface) they are
+ * Graph-targeted action class (`isCvShowMapTarget`): the map route or a
+ * `portfolio.map.*` node. These actions resolve to the project map panel; while the map stays hidden (autonomous user surface) they are
  * satisfied silently instead of force-opening the drawer.
  */
 export function isDeferredMapAction(source = {}) {
-  const target = source?.target ?? source?.targetId;
-  return Boolean(
-    String(source?.id || '').endsWith('.map')
-    || String(target || '').startsWith('portfolio.map.'),
-  );
+  return isCvShowMapTarget(source?.target ?? source?.targetId);
 }
 
 /**
@@ -1188,30 +1188,26 @@ export function createCvShowDirectiveRunner(options = {}) {
                   reportInteractionSettled();
                   return { status: 'success', skipped: 'hidden-map-deferred' };
                 }
-                // The finale contact cue is an optional visual affordance. The
-                // persistent chat actions remain available even when the
-                // profile contact section is not mounted on the current page.
-                if (!presentationTarget && String(source.id || '').includes('finale.contacts')) {
+                // Finale affordances may be absent on the page the finale ends on (`isCvShowFinaleCue`).
+                const finaleCue = isCvShowFinaleCue(source.id)
+                  && !isCvShowMapTarget(source.target ?? source.targetId);
+                const finaleTarget = String(source.target || source.targetId || '');
+                if (finaleCue && !presentationTarget) {
                   reportInteractionActed();
                   reportInteractionSettled();
                   return { status: 'success', skipped: 'finale-target-unavailable' };
                 }
-                if (!presentation && source.id === 'finale.workspace') {
+                if (finaleCue && !presentation && finaleTarget === CV_SHOW_FINALE_PREVIEW_TARGET) {
                   return { status: 'success', skipped: 'finale-target-unavailable' };
                 }
-                // Finale scroll cues are optional visual affordances. The targeted
-                // elements (project cards, contacts section) may be absent on
-                // pulse/alias pages. Skip gracefully instead of failing the setup.
-                // Also skip the click cue (cv-show:cue:finale.actions) since it
-                // targets the same chat.actions.finale element and would fail
-                // if the action card isn't rendered yet or has stale actions.
+                // Finale scrolls are optional: their targets may be absent on pulse or alias pages. The chat
+                // action click is skipped as well: the card may not be rendered yet or may hold stale actions.
                 if (
-                  source.id === 'cv-show:cue:finale.workspace:scroll'
-                  || source.id === 'cv-show:cue:finale.contacts:scroll'
-                  || source.id === 'cv-show:cue:finale.actions:scroll'
-                  || source.id === 'cv-show:cue:finale.actions'
-                  || source.id === 'cv-show:cue:finale.history:scroll'
-                  || source.id === 'cv-show:cue:finale.scale-route:scroll'
+                  finaleCue
+                  && (
+                    String(source.id || '').endsWith(':scroll')
+                    || (finaleTarget === 'chat.actions.finale' && source.type !== 'marker')
+                  )
                 ) {
                   reportInteractionActed();
                   reportInteractionSettled();

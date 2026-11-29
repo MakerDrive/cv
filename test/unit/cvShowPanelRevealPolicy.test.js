@@ -9,7 +9,7 @@ test('hidden graph-targeted action defers (autonomous hidden map)', () => {
   assert.equal(shouldDeferMapAction({
     panelType: 'portfolio-graph',
     open: false,
-    actionId: 'cv-show:cue:finale.map',
+    actionId: 'cv-show:cue:finale.01',
     target: 'projects/index',
   }), true);
   assert.equal(shouldDeferMapAction({
@@ -24,7 +24,7 @@ test('visible map with unresolved target must NOT falsely defer', () => {
   assert.equal(shouldDeferMapAction({
     panelType: 'portfolio-graph',
     open: true,
-    actionId: 'cv-show:cue:finale.map',
+    actionId: 'cv-show:cue:finale.01',
     target: 'projects/index',
   }), false);
 });
@@ -33,13 +33,13 @@ test('non-graph or non-map actions never defer as hidden map', () => {
   assert.equal(shouldDeferMapAction({
     panelType: 'portfolio-viewer',
     open: false,
-    actionId: 'positioning.open',
+    actionId: 'positioning.01',
     target: 'profile/photo',
   }), false);
   assert.equal(shouldDeferMapAction({
     panelType: 'portfolio-graph',
     open: false,
-    actionId: 'positioning.open',
+    actionId: 'positioning.01',
     target: 'profile/photo',
   }), false);
 });

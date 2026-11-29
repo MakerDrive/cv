@@ -41,9 +41,8 @@ import {
 import { CV_SHOW_WEB_AUDIO_RELEASE } from '../../src/static-pages/data/cvShowWebAudioRelease.js';
 import { CV_SHOW_SCHEDULE_DURATIONS } from '../../src/static-pages/data/cvShowScheduleDurations.js';
 import {
-  createCvShowAuthoringAuthority,
-} from '../../src/static-pages/js/tour-player/cvShowAuthoringAuthority.js';
-import {
+  createCvShowRuntimeAuthority,
+  createCvShowRuntimeState,
   getCvShowRuntimeAuthority,
 } from '../../src/static-pages/js/tour-player/cvShowRuntimeAuthority.js';
 import {
@@ -267,7 +266,7 @@ test('mobile panel actions preserve the surface that owns their target', async (
   closed.workspace.remove();
 
   const finale = createFixture({ open: true });
-  const finaleAction = { id: 'finale.contacts', target: 'profile.contacts', type: 'scroll' };
+  const finaleAction = { id: 'finale.06', target: 'profile.contacts', type: 'scroll' };
   const finaleInspected = finale.adapter.inspect({ action: finaleAction });
   const finaleReady = await finale.adapter.awaitTarget({
     action: finaleAction,
@@ -477,8 +476,8 @@ test('CV Show setup navigation never scrolls the tree before selecting its artic
     target: 'article.autobox-v1.working-system',
     timing: { phase: 'setup' },
   }, { scrollOperation: true }), false);
-  assert.equal(shouldDeferCvShowNavigationTarget({ type: 'navigate', id: 'example.open' }), true);
-  assert.equal(shouldDeferCvShowNavigationTarget({ type: 'navigate', id: 'finale.map' }), false);
+  assert.equal(shouldDeferCvShowNavigationTarget({ type: 'navigate', target: 'projects/example' }), true);
+  assert.equal(shouldDeferCvShowNavigationTarget({ type: 'navigate', target: 'projects/index' }), false);
 });
 
 test('checkpoint-held attention restores its target instantly before provider admission', async () => {
@@ -817,8 +816,8 @@ test('CV Show data exposes the approved Russian Short and detail-branch contract
   assert.equal(new Set(TOUR_SCENES.map(scene => scene.id)).size, 16);
   assert.equal(CV_SHOW_STORY.scenes.length, 16);
   assert.equal(Object.keys(CV_SHOW_STORY.branches).length, 14);
-  assert.deepEqual(CV_SHOW_STORY.scenes[0].directives.at(-1), {
-    id: 'positioning.open',
+  assert.deepEqual(CV_SHOW_STORY.scenes[0].directives.find(({ timing }) => timing.phase === 'setup'), {
+    id: 'positioning.01',
     type: 'navigate',
     target: 'profile/photo',
     policy: 'required',
@@ -915,12 +914,7 @@ test('all narrated entries expose one pre-audio subject setup and explicit led s
       assert.equal(at.quote, expected.quote, `${source.id}: recognized phrase`);
       assert.equal(at.offsetMs < 0, true, `${source.id}: lead`);
       assert.equal(-at.offsetMs, expected.leadMs, `${source.id}: explicit lead`);
-      if (source.id === 'finale.contacts') {
-        // The authored contact pointer appears as the narrator names the action.
-        assert.equal(expected.leadMs, 200, 'contact pointer lead');
-      } else {
-        assert.ok(expected.leadMs >= 600, `${source.id}: settlement margin`);
-      }
+      assert.ok(expected.leadMs >= 600, `${source.id}: settlement margin`);
       assert.equal(absentTargets.has(source.target), false, `${source.id}: target`);
     }
   }
@@ -928,7 +922,7 @@ test('all narrated entries expose one pre-audio subject setup and explicit led s
 
 test('narration accepts only a successfully settled subject setup', () => {
   const completedAction = Object.freeze({
-    id: 'positioning.open',
+    id: 'positioning.01',
     status: 'success',
     result: Object.freeze({ status: 'completed' }),
   });
@@ -1395,53 +1389,25 @@ test('pending routed Show transport stops and restarts without stale lifecycle r
 });
 
 test('detail admission rejects stale live media before branch or presentation mutation', async (t) => {
-  const authority = createCvShowAuthoringAuthority();
-  const staleSnapshot = structuredClone(authority.read());
+  const staleSnapshot = structuredClone(createCvShowRuntimeState({ project: CV_SHOW_PRESENTATION_PROJECT }).snapshot);
   const staleEntry = staleSnapshot.mediaCollection.entries.find(
     ({ entryId }) => entryId === 'workspace-details',
   );
   staleEntry.mediaAncestry.render.status = 'stale';
   staleEntry.mediaAncestry.playable = false;
-  const capability = Object.freeze({
-    local: true,
-    authorized: true,
-    sessionId: 'detail-admission-test',
-  });
-  await authority.enableLocal({
-    capability,
-    transport: {
-      async handshake() {
-        return Object.freeze({
-          schemaVersion: 'cv-show-authoring-handshake-receipt-v1',
-          status: 'authorized',
-          sessionId: capability.sessionId,
-        });
-      },
-      async load() {
-        return Object.freeze({
-          schemaVersion: 'cv-show-authoring-load-receipt-v1',
-          status: 'loaded',
-          snapshot: staleSnapshot,
-          dirty: false,
-          materialized: false,
-        });
-      },
-      async transact() {
-        throw new Error('detail admission must not mutate the authoring authority');
-      },
-    },
-  });
-  const detachRuntimeSource = cvShowRuntimeAuthority.attachSource(authority);
-  t.after(() => {
-    detachRuntimeSource();
-    authority.dispose();
-  });
+  const staleState = createCvShowRuntimeState(staleSnapshot);
+  const detachRuntimeSource = cvShowRuntimeAuthority.attachSource(Object.freeze({
+    read: () => staleState.snapshot,
+    getView: () => staleState.view,
+    subscribe: () => () => {},
+  }));
+  t.after(() => detachRuntimeSource());
   assert.equal(
-    authority.view.mediaRegistry.entries['workspace-details'].playable,
+    staleState.view.mediaRegistry.entries['workspace-details'].playable,
     false,
   );
   assert.equal(
-    authority.view.mediaRegistry.entries['symbiote-ui-details'].playable,
+    staleState.view.mediaRegistry.entries['symbiote-ui-details'].playable,
     true,
   );
 
@@ -1644,7 +1610,7 @@ test('detail admission rejects stale live media before branch or presentation mu
   assert.equal(phases.length > beforeStaleDetail.phases, true);
   assert.deepEqual(
     phases[beforeStaleDetail.phases]?.directives?.map(({ id }) => id),
-    ['symbiote-ui.open'],
+    ['symbiote-ui.01'],
     'a historical detail branch must first restore its owner article setup',
   );
   assert.equal(narrationHandoffs.length, beforeStaleDetail.narrationHandoffs + 1);
@@ -1722,7 +1688,7 @@ test('detail admission rejects stale live media before branch or presentation mu
   );
   assert.deepEqual(
     terminalPhaseEvent.detail.directives.map(({ id }) => id),
-    ['symbiote-ui.open'],
+    ['symbiote-ui.01'],
     'terminal detail review restores the owner article before branch setup',
   );
   assert.equal(player.$.inBranch, true);
@@ -2270,15 +2236,15 @@ test('CV finale contact cue remains optional when the profile target is not moun
 
   const result = await runner.run([
     {
-      id: 'finale.contacts',
-      type: 'activate',
-      target: 'profile.contacts',
+      id: 'finale.06',
+      type: 'marker',
+      target: 'chat.actions.finale',
       policy: 'required',
     },
     {
-      id: 'finale.workspace',
+      id: 'finale.04',
       type: 'frame',
-      target: 'project-card.symbiote-workspace',
+      target: 'project-preview.symbiote-workspace',
       policy: 'required',
     },
   ]);
@@ -2315,7 +2281,7 @@ test('CV show never frames a navigation row before the transition clicks it', as
 
   const result = await runner.run([
     {
-      id: 'positioning.workspace-transition',
+      id: 'positioning.03',
       type: 'frame',
       target: 'project-card.symbiote-workspace',
       policy: 'required',
@@ -2786,7 +2752,7 @@ test('CV map navigation preserves the graph target supplied by the panel lifecyc
   });
 
   const result = await runner.run([{
-    id: 'finale.map',
+    id: 'finale.01',
     type: 'navigate',
     target: 'projects/index',
     policy: 'required',
@@ -2821,7 +2787,7 @@ test('CV semantic map attention settles from canvas focus without provider admis
   });
 
   const result = await runner.run([{
-    id: 'finale.scale-route',
+    id: 'finale.03',
     type: 'frame',
     target: 'portfolio.map.engineering-scale-route',
     policy: 'required',
@@ -3284,11 +3250,11 @@ test('admitted attention relays exact v2 admission and first-frame evidence', as
 
 test('map deferral recognizes canonical attention targetId', () => {
   assert.equal(isDeferredMapAction({
-    id: 'finale.history',
+    id: 'finale.02',
     targetId: 'portfolio.map.historical-branch',
   }), true);
   assert.equal(isDeferredMapAction({
-    id: 'finale.workspace',
+    id: 'finale.04',
     targetId: 'project-card.symbiote-workspace',
   }), false);
 });
@@ -3837,7 +3803,7 @@ function createInstalledProjectTuple(entryId, directiveId) {
 
 function createInstalledProviderHarness({
   entryId = 'positioning',
-  directiveId = 'positioning.tenure-marker',
+  directiveId = 'positioning.02',
   focusDurationMs = 220,
   hostless = false,
   reducedMotion = false,
@@ -4099,7 +4065,7 @@ test('installed UI, CV and Workspace preserve the provider-v2 execution contract
       let record = harness.recordFor(harness.targetCellId);
       assert.equal(providerAdmission.version, SHOW_ATTENTION_ADMISSION_VERSION);
       assert.equal(providerAdmission.status, 'admitted');
-      assert.equal(providerAdmission.budget.limitMs, 2_500);
+      assert.equal(providerAdmission.budget.limitMs, 3_200);
       assert.equal(providerAdmission.budget.plannedDurationMs, 220);
       assert.equal(record.admissionInputs[0].providerAdmission, providerAdmission);
       assert.equal(harness.events.some((event) => event.startsWith('ui:pixel:')), false);
@@ -4187,7 +4153,7 @@ test('installed UI, CV and Workspace preserve the provider-v2 execution contract
     run: async () => {
       let harness = createInstalledProviderHarness({
         entryId: 'symbiote-workspace',
-        directiveId: 'workspace.portable-config',
+        directiveId: 'symbiote-workspace.05',
       });
       await harness.completePrerequisites();
       harness.events.length = 0;
@@ -4239,12 +4205,12 @@ test('installed UI, CV and Workspace preserve the provider-v2 execution contract
     name: 'rejected admissions degrade decorative cells with preserved evidence',
     run: async () => {
       let rejections = [{
-        options: { focusDurationMs: 2_501 },
+        options: { focusDurationMs: 3_201 },
         assertEvidence(providerAdmission) {
           assert.equal(providerAdmission.reason.code, 'budget-exceeded');
           assert.deepEqual(
             providerAdmission.budget,
-            { limitMs: 2_500, plannedDurationMs: 2_501 },
+            { limitMs: 3_200, plannedDurationMs: 3_201 },
           );
         },
       }, {
@@ -4312,7 +4278,7 @@ test('installed UI, CV and Workspace preserve the provider-v2 execution contract
     run: async () => {
       let harness = createInstalledProviderHarness({
         entryId: 'symbiote-video-studio',
-        directiveId: 'video-studio.demo',
+        directiveId: 'symbiote-video-studio.04',
       });
       harness.execution.sample({
         mediaTimeMs: harness.schedule.cells.find(({ cellId }) => (
@@ -4357,8 +4323,8 @@ test('installed UI, CV and Workspace preserve the provider-v2 execution contract
       }
       assert.equal(harness.attention.lastAdmission, null);
       assert.equal(harness.runtime.selectedId, 'projects/symbiote-video-studio');
-      assert.ok(harness.events.includes('action:reveal:video-studio.open'));
-      assert.ok(harness.events.includes('action:reveal:video-studio.demo'));
+      assert.ok(harness.events.includes('action:reveal:symbiote-video-studio.01'));
+      assert.ok(harness.events.includes('action:reveal:symbiote-video-studio.04'));
       assert.ok(harness.events.includes(`dom:dispatch:${harness.effectTarget.id}`));
       assert.equal(harness.execution.snapshot.activeCount, 0);
       assert.equal(harness.execution.snapshot.pendingCount, 0);
@@ -4550,7 +4516,7 @@ test('CV runner preserves DOM targets whose public target property is link metad
   });
 
   const result = await runner.run([{
-    id: 'symbiote-ui.github-link',
+    id: 'symbiote-ui.06',
     type: 'frame',
     target: 'project-link.symbiote-ui.github',
     policy: 'required',
@@ -4674,7 +4640,7 @@ test('finale contact is presented without native activation and navigates only f
   const contact = fakeAnchor('https://www.linkedin.com/in/example');
   const finaleContact = TOUR_SCENES
     .find(({ id }) => id === 'finale')
-    .directives.find(({ id }) => id === 'finale.contacts');
+    .directives.find(({ id }) => id === 'finale.06');
   assert.equal(finaleContact.safePath, undefined);
 
   const result = activateCvShowTarget(contact, finaleContact, {
@@ -5074,7 +5040,7 @@ test('narration and alignment share one verified public manifest fetch', async (
 test('deferred aligned startup loads paused media without presentation admission', async (t) => {
   let { appConfig, manifest, raw } = createWebAudioHarness();
   clearCvShowWebAudioReleaseCache();
-  const authority = createCvShowAuthoringAuthority({
+  const authority = createCvShowRuntimeAuthority({
     seedProject: CV_SHOW_STRUCTURAL_MEDIA_FIXTURE.project,
   });
   const fetchImpl = async (url) => {
@@ -5095,7 +5061,6 @@ test('deferred aligned startup loads paused media without presentation admission
   });
   t.after(() => {
     alignment.cancel();
-    authority.dispose();
   });
   assert.equal((await alignment.prepare(CV_SHOW_STORY)).available, true);
 
@@ -5336,31 +5301,31 @@ test('deferred aligned startup loads paused media without presentation admission
   assert.equal(restored.runtime.presentationPositionMs, restoredProjectCheckpointMs);
   assert.deepEqual(
     restoredOperations,
-    ['cv-show:cue:workspace.open'],
+    ['cv-show:cue:symbiote-workspace.01'],
     'a paused checkpoint restores setup without inventing an attention cue that is no longer held',
   );
   assert.deepEqual(restored.heldAttentionDirectiveIds, []);
   assert.deepEqual(restored.includedSpeechDirectiveIds, [
-    'symbiote-workspace.illustration-task',
-    'symbiote-workspace.video-agentic',
-    'workspace.portable-config',
-    'workspace.agent-portal-card',
+    'symbiote-workspace.03',
+    'symbiote-workspace.04',
+    'symbiote-workspace.05',
+    'symbiote-workspace.06',
   ]);
   assert.deepEqual(
     restored.playbackPlan.cells
       .filter(({ kind }) => kind !== 'narration')
       .map(({ id }) => id),
     [
-      'cv-show:cue:workspace.open',
+      'cv-show:cue:symbiote-workspace.01',
       'cv-show:audio-clip:symbiote-workspace:01',
-      'cv-show:cue:symbiote-workspace.illustration-task:scroll',
-      'cv-show:cue:symbiote-workspace.illustration-task',
-      'cv-show:cue:symbiote-workspace.video-agentic:scroll',
-      'cv-show:cue:symbiote-workspace.video-agentic',
-      'cv-show:cue:workspace.portable-config:scroll',
-      'cv-show:cue:workspace.portable-config',
-      'cv-show:cue:workspace.agent-portal-card:scroll',
-      'cv-show:cue:workspace.agent-portal-card',
+      'cv-show:cue:symbiote-workspace.03:scroll',
+      'cv-show:cue:symbiote-workspace.03',
+      'cv-show:cue:symbiote-workspace.04:scroll',
+      'cv-show:cue:symbiote-workspace.04',
+      'cv-show:cue:symbiote-workspace.05:scroll',
+      'cv-show:cue:symbiote-workspace.05',
+      'cv-show:cue:symbiote-workspace.06:scroll',
+      'cv-show:cue:symbiote-workspace.06',
     ],
     'the checkpoint preserves one continuous speech layer and only future visual events',
   );
@@ -5374,7 +5339,7 @@ test('deferred aligned startup loads paused media without presentation admission
           sourceInMs: 0,
           sourceOutMs: 141_260,
         },
-        dependsOn: [{ cellId: 'cv-show:cue:workspace.open', barrier: 'settled' }],
+        dependsOn: [{ cellId: 'cv-show:cue:symbiote-workspace.01', barrier: 'settled' }],
       },
     ],
     'checkpoint restoration seeks inside the same uninterrupted narration clip',
@@ -5392,7 +5357,7 @@ async function waitForCvShowPlayback(condition, message) {
 test('Project playback keeps narration active while speech-timed actions settle', async (t) => {
   let { appConfig, manifest, raw } = createWebAudioHarness();
   clearCvShowWebAudioReleaseCache();
-  const authority = createCvShowAuthoringAuthority({
+  const authority = createCvShowRuntimeAuthority({
     seedProject: CV_SHOW_STRUCTURAL_MEDIA_FIXTURE.project,
   });
   const fetchImpl = async (url) => {
@@ -5413,7 +5378,6 @@ test('Project playback keeps narration active while speech-timed actions settle'
   });
   t.after(() => {
     alignment.cancel();
-    authority.dispose();
   });
   assert.equal((await alignment.prepare(CV_SHOW_STORY)).available, true);
 
@@ -5515,10 +5479,10 @@ test('Project playback keeps narration active while speech-timed actions settle'
   assert.equal(aligned.playbackPlan.clips.length, 1);
   const [speechClip] = aligned.playbackPlan.clips;
   const originScroll = aligned.playbackPlan.events.find(({ id }) => (
-    id === 'cv-show:cue:photopizza.origin:scroll'
+    id === 'cv-show:cue:photopizza.02:scroll'
   ));
   const originFocus = aligned.playbackPlan.events.find(({ id }) => (
-    id === 'cv-show:cue:photopizza.origin'
+    id === 'cv-show:cue:photopizza.02'
   ));
   aligned.runtime.resume();
   await waitForCvShowPlayback(
@@ -5550,8 +5514,8 @@ test('Project playback keeps narration active while speech-timed actions settle'
 
   const sequence = [
     `audio:play:${speechClip.audio.sourceInMs}`,
-    'receipt:cv-show:cue:photopizza.origin:scroll:settled',
-    'receipt:cv-show:cue:photopizza.origin:settled',
+    'receipt:cv-show:cue:photopizza.02:scroll:settled',
+    'receipt:cv-show:cue:photopizza.02:settled',
   ].map((event) => events.indexOf(event));
   assert.ok(sequence.every((index) => index >= 0), `missing playback evidence: ${events.join(', ')}`);
   assert.deepEqual(
@@ -5560,8 +5524,8 @@ test('Project playback keeps narration active while speech-timed actions settle'
     'the visual dependency graph settles in order while narration remains active',
   );
   assert.deepEqual(operations, [
-    'cv-show:cue:photopizza.origin:scroll',
-    'cv-show:cue:photopizza.origin',
+    'cv-show:cue:photopizza.02:scroll',
+    'cv-show:cue:photopizza.02',
   ]);
   media.finishClip(speechClip.audio.sourceOutMs);
   media.ended = true;
@@ -5576,7 +5540,7 @@ test('Project playback keeps narration active while speech-timed actions settle'
 test('Project playback keeps speech running through a framed media focus and retries after pause', async (t) => {
   let { appConfig, manifest, raw } = createWebAudioHarness();
   clearCvShowWebAudioReleaseCache();
-  const authority = createCvShowAuthoringAuthority({
+  const authority = createCvShowRuntimeAuthority({
     seedProject: CV_SHOW_STRUCTURAL_MEDIA_FIXTURE.project,
   });
   const fetchImpl = async (url) => {
@@ -5597,7 +5561,6 @@ test('Project playback keeps speech running through a framed media focus and ret
   });
   t.after(() => {
     alignment.cancel();
-    authority.dispose();
   });
   assert.equal((await alignment.prepare(CV_SHOW_STORY)).available, true);
 
@@ -5665,7 +5628,7 @@ test('Project playback keeps speech running through a framed media focus and ret
         mediaPaused: media.paused,
         mediaTimeMs: Math.round(media.currentTime * 1_000),
       }));
-      if (operation.projectCell.id === 'cv-show:cue:photopizza.video-01') {
+      if (operation.projectCell.id === 'cv-show:cue:photopizza.07') {
         reportAttentionStarted();
         await attentionReadiness;
       }
@@ -5730,10 +5693,10 @@ test('Project playback keeps speech running through a framed media focus and ret
   assert.equal(aligned.playbackPlan.clips.length, 1);
   const [speechClip] = aligned.playbackPlan.clips;
   const videoScroll = aligned.playbackPlan.events.find(({ id }) => (
-    id === 'cv-show:cue:photopizza.video-01:scroll'
+    id === 'cv-show:cue:photopizza.07:scroll'
   ));
   const videoFocus = aligned.playbackPlan.events.find(({ id }) => (
-    id === 'cv-show:cue:photopizza.video-01'
+    id === 'cv-show:cue:photopizza.07'
   ));
   aligned.runtime.resume();
   await waitForCvShowPlayback(() => media.playCount === 1, 'narration did not start');
@@ -5758,7 +5721,7 @@ test('Project playback keeps speech running through a framed media focus and ret
 
   releaseAttentionReadiness();
   await waitForCvShowPlayback(
-    () => events.includes('receipt:cv-show:cue:photopizza.video-01:settled'),
+    () => events.includes('receipt:cv-show:cue:photopizza.07:settled'),
     'the required media-block focus must settle on its own visual layer',
   );
   assert.equal(media.playCount, 1, 'focus settlement does not create an audio boundary');
@@ -5784,13 +5747,13 @@ test('Project playback keeps speech running through a framed media focus and ret
 test('fresh scene turn-start navigation is the one Project setup cell', () => {
   const entry = CV_SHOW_STORY.scenes.find(({ id }) => id === 'symbiote-workspace');
   const partition = partitionCvShowAlignedDirectives(entry.directives);
-  assert.deepEqual(partition.sceneSetup.map(({ id }) => id), ['workspace.open']);
+  assert.deepEqual(partition.sceneSetup.map(({ id }) => id), ['symbiote-workspace.01']);
   assert.deepEqual(partition.scheduled.map(({ source }) => source.id), [
-    'workspace.intro-frame',
-    'symbiote-workspace.illustration-task',
-    'symbiote-workspace.video-agentic',
-    'workspace.portable-config',
-    'workspace.agent-portal-card',
+    'symbiote-workspace.02',
+    'symbiote-workspace.03',
+    'symbiote-workspace.04',
+    'symbiote-workspace.05',
+    'symbiote-workspace.06',
   ]);
 
   const setup = CV_SHOW_PRESENTATION_PROJECT.cells.filter(({ id, kind, turnId, timing }) => (
@@ -5799,7 +5762,7 @@ test('fresh scene turn-start navigation is the one Project setup cell', () => {
     && !id.endsWith(':scroll')
     && timing?.at.anchor === 'turn-start'
   ));
-  assert.deepEqual(setup.map(({ id }) => id), ['cv-show:cue:workspace.open']);
+  assert.deepEqual(setup.map(({ id }) => id), ['cv-show:cue:symbiote-workspace.01']);
   assert.deepEqual(setup[0].timing.at, { anchor: 'turn-start', offsetMs: 0 });
 });
 test('public alignment keeps authored speech anchors without private model diagnostics', () => {
@@ -5807,12 +5770,12 @@ test('public alignment keeps authored speech anchors without private model diagn
     id: 'unknown.frame', type: 'frame',
   }, 1, 4), /directive timing unknown\.frame/);
   assert.deepEqual(resolveCvShowAudioAnchor({
-    id: 'workspace.open',
+    id: 'symbiote-workspace.01',
     type: 'navigate',
     timing: { phase: 'setup' },
   }, 0, 5), { anchor: 'turn-start', offsetMs: 0 });
   assert.deepEqual(resolveCvShowAudioAnchor({
-    id: 'workspace.portable-config',
+    id: 'symbiote-workspace.05',
     type: 'native-selection',
     timing: {
       phase: 'speech',
@@ -6642,8 +6605,8 @@ test('Show captions keep canonical Whisper timing and the header action answers 
   assert.equal(caption.words.some(({ text }) => text.includes('фотоэтица')), false);
 
   const controls = createCvShowVideoControls([
-    { id: 'autobox.video-01', type: 'media', mode: 'short-muted-montage' },
-    { id: 'autobox.video-02', type: 'media', mode: 'short-muted-montage' },
+    { id: 'autobox.04', type: 'media', mode: 'short-muted-montage' },
+    { id: 'autobox.05', type: 'media', mode: 'short-muted-montage' },
     { id: 'autobox.full-video', type: 'media', mode: 'full-with-media-audio' },
   ], (key) => key);
   assert.deepEqual(controls, [], 'media directives stay cue-owned: no control strip');
@@ -7404,7 +7367,7 @@ test('a seek back into a replaced segment runs the owner scene setup before the 
   const ownerSceneSetupRan = sceneSetupPhases.some((phase) => (
     phase.directives.some((directive) => (
       directive.type === 'navigate'
-      && directive.id === 'symbiote-ui.open'
+      && directive.id === 'symbiote-ui.01'
     ))
   ));
   assert.equal(
@@ -7491,7 +7454,7 @@ test('an interrupted owner scene setup is re-run when the same replaced segment 
   // test would prove nothing about re-running an interrupted setup.
   const heldOwnerSetups = [];
   const isOwnerSetup = (directives) => directives.some((directive) => (
-    directive.type === 'navigate' && directive.id === 'symbiote-ui.open'
+    directive.type === 'navigate' && directive.id === 'symbiote-ui.01'
   ));
   player.addEventListener('portfolio-show-phase', (event) => {
     const directives = event.detail?.directives || [];
@@ -7590,7 +7553,7 @@ test('an interrupted owner scene setup is re-run when the same replaced segment 
   const ownerSceneSetupReRan = sceneSetupPhases.some((phase) => (
     phase.directives.some((directive) => (
       directive.type === 'navigate'
-      && directive.id === 'symbiote-ui.open'
+      && directive.id === 'symbiote-ui.01'
     ))
   ));
   assert.equal(

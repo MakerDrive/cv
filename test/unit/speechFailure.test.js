@@ -95,7 +95,7 @@ test('surfaces the inner operation cause and failed targets', () => {
       reason: 'PRESENTATION_PLAYBACK_CELL_FAILED',
       phase: 'presentation-playback',
       details: {
-        message: 'Presentation cell failed: cv-show:cue:complexscan.boothbot-gallery',
+        message: 'Presentation cell failed: cv-show:cue:complexscan.09',
         cause: 'media-unresolved',
         targets: 'media/boothbot/ims/gallery:media-unresolved',
       },

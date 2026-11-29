@@ -1010,7 +1010,8 @@ test('the player timeline reads on the same composition clock the route carries'
 
   // The two audited links: the visible clock must start reading the same value
   // the URL carries, in every mode.
-  for (const [timeMs, entryId] of [[236180, 'symbiote-ui'], [478460, 'agent-portal']]) {
+  for (const entryId of ['symbiote-ui', 'agent-portal']) {
+    const timeMs = segmentById.get(entryId).startMs;
     const resolved = resolveCvShowCompositionAt(composition, timeMs);
     assert.equal(resolved.entryId, entryId);
     for (const mode of ['short', 'full']) {

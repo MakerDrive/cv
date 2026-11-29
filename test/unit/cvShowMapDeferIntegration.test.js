@@ -81,7 +81,7 @@ function makeWorkspace({ graphOpen, rail = false, railExcluded = true }) {
 test('adapter.awaitTarget: visible unresolved rejects; hidden graph defers (null)', async () => {
   const createPanelActionAdapter = await loadAdapter();
   const runtime = { entries: new Map(), selectedId: '', viewer: null };
-  const action = { id: 'cv-show:cue:finale.history', target: 'portfolio.map.unresolved-node' };
+  const action = { id: 'cv-show:cue:finale.02', target: 'portfolio.map.unresolved-node' };
   const context = { scrollOperation: false };
 
   const visibleWs = makeWorkspace({ graphOpen: true }).workspace;
@@ -101,7 +101,7 @@ test('adapter.awaitTarget: visible unresolved rejects; hidden graph defers (null
 test('rail mode keeps the swipe-excluded map deferred and reveals rail panels', async () => {
   const createPanelActionAdapter = await loadAdapter();
   const runtime = { entries: new Map(), selectedId: '', viewer: null };
-  const action = { id: 'cv-show:cue:finale.history', target: 'portfolio.map.unresolved-node' };
+  const action = { id: 'cv-show:cue:finale.02', target: 'portfolio.map.unresolved-node' };
   const context = { scrollOperation: false };
   globalThis.innerWidth = 390;
   try {

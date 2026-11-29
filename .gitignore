@@ -25,6 +25,10 @@ cit/cit-store/
 cit/social-card-sources/
 cit/CIT_API_KEY
 
+## Generated
+/src/static-pages/data/cvShowCompiledProject.js
+/src/static-pages/data/cvShowScheduleDurations.js
+
 ## Runtime
 secrets/
 .env

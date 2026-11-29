@@ -1,4 +1,5 @@
 import { getShowLog } from '../show-log/index.js';
+import { CV_SHOW_MAP_ROUTE } from './panelRevealPolicy.js';
 
 const PORTFOLIO_MAP_TARGET_PREFIX = 'portfolio.map.';
 
@@ -617,7 +618,7 @@ export function restoreCvShowHeldAttentionTarget(target, {
 }
 
 export function shouldDeferCvShowNavigationTarget(action) {
-  return action?.type === 'navigate' && !String(action?.id || '').endsWith('.map');
+  return action?.type === 'navigate' && String(action?.target || '') !== CV_SHOW_MAP_ROUTE;
 }
 
 function abortError(signal) {

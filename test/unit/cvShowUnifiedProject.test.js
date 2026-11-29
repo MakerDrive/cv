@@ -16,7 +16,6 @@ import {
   CV_SHOW_WEB_AUDIO_RELEASE,
 } from '../../src/static-pages/data/cvShowWebAudioRelease.js';
 import {
-  applyCvShowMasterProjectCommands,
   createCvShowEntryTuple,
   projectCvShowPlaybackCheckpoint,
 } from '../../src/static-pages/js/tour-player/presentationProjectAdapter.js';
@@ -327,36 +326,3 @@ test('hidden CV transport persists Project time instead of raw source-audio time
   assert.doesNotMatch(routePolicySource, /getDurationMs|durationMilliseconds/u);
 });
 
-test('an agent split remains a valid CV Project graph and moves downstream events after the right clip', () => {
-  const left = CV_SHOW_PRESENTATION_PROJECT.cells.find((cell) => (
-    cell.kind === 'audio-clip' && cell.turnId === 'positioning'
-  ));
-  const downstream = CV_SHOW_PRESENTATION_PROJECT.cells.find((cell) => (
-    cell.dependsOn?.some(({ cellId, barrier }) => cellId === left.id && barrier === 'ended')
-  ));
-  const rightCellId = `${left.id}:agent-split`;
-  const project = applyCvShowMasterProjectCommands(CV_SHOW_PRESENTATION_PROJECT, [{
-    schemaVersion: 'workspace-presentation-authoring-command-v1',
-    id: 'agent-split-positioning-audio',
-    base: {
-      revision: CV_SHOW_PRESENTATION_PROJECT.revision,
-      authoringProjectHash: CV_SHOW_PRESENTATION_PROJECT.hash,
-    },
-    type: 'audio-clip.split',
-    payload: {
-      cellId: left.id,
-      sourceAtMs: left.audio.sourceInMs + 1,
-      rightCellId,
-    },
-  }]);
-  const right = project.cells.find(({ id }) => id === rightCellId);
-  const movedDownstream = project.cells.find(({ id }) => id === downstream.id);
-
-  assert.deepEqual(right.dependsOn, [{ cellId: left.id, barrier: 'ended' }]);
-  assert.equal(
-    movedDownstream.dependsOn.some(({ cellId, barrier }) => (
-      cellId === right.id && barrier === 'ended'
-    )),
-    true,
-  );
-});
