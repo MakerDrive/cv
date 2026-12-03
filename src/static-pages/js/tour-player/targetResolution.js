@@ -59,16 +59,20 @@ export function ensureCvShowMediaProject(runtime, targetId) {
   return Object.freeze({ projectId, changed: true });
 }
 
-/** Ensures a direct Details entry renders the article that owns its semantic target. */
+/** Ensures a direct entry renders the project or direction article that owns its semantic target. */
 export function ensureCvShowArticleProject(runtime, targetId) {
-  const match = String(targetId || '').match(
+  let match = String(targetId || '').match(
     /^article\.([a-z0-9][a-z0-9-]*)\.[a-z0-9][a-z0-9-]*$/u,
   );
   if (!match) return null;
-  const projectId = `projects/${match[1]}`;
-  if (!runtime?.entries?.has?.(projectId)) return null;
+  let projectId = runtime?.entries?.has?.(`projects/${match[1]}`)
+    ? `projects/${match[1]}`
+    : runtime?.entries?.has?.(`directions/${match[1]}`)
+      ? `directions/${match[1]}`
+      : '';
+  if (!projectId) return null;
   if (runtime.selectedId === projectId) return Object.freeze({ projectId, changed: false });
-  const selected = runtime.select?.(projectId, { focus: true, updateUrl: false });
+  let selected = runtime.select?.(projectId, { focus: true, updateUrl: false });
   if (selected === false) return null;
   return Object.freeze({ projectId, changed: true });
 }
@@ -934,20 +938,34 @@ export function animateCvShowScrollWithHand(target, { document, signal, duration
  * @param {Element} target
  * @param {{
  *   document?: Document, signal?: AbortSignal, cursor?: any,
- *   budgetMs?: number, durationMs?: number, overrunMs?: number,
+ *   budgetMs?: number, durationMs?: number, overrunMs?: number, playbackRate?: number,
  * }} [options] `budgetMs`: the room the gesture has; `durationMs`: the plain animation's length;
- *   `overrunMs`: deadline grace the push may also spend
+ *   `overrunMs`: deadline grace the push may also spend; `playbackRate`: narration speed multiplier
  * @returns {Promise<void>}
  */
 export function scrollCvShowSpaceIntoView(target, {
-  document, signal, cursor = null, budgetMs = 0, durationMs = 300, overrunMs = 0,
+  document, signal, cursor = null, budgetMs = 0, durationMs = 300, overrunMs = 0, playbackRate = 1,
 } = {}) {
-  let handMs = Math.max(360, budgetMs - 350 + Math.max(0, Number(overrunMs) || 0));
-  if (Number(budgetMs) >= HAND_SCROLL_MIN_BUDGET_MS && cursor) {
+  let rate = Math.max(1, Number(playbackRate) || 1);
+  let effectiveBudgetMs = Number(budgetMs) > 0 ? Math.round(Number(budgetMs) / rate) : 0;
+  let effectiveOverrunMs = rate > 1 ? 0 : Math.max(0, Number(overrunMs) || 0);
+  let minHandMs = rate > 1 ? 220 : 360;
+  let reserveMs = rate > 1 ? 180 : 350;
+  let handMs = Math.max(minHandMs, effectiveBudgetMs - reserveMs + effectiveOverrunMs);
+  let minBudgetForHand = rate > 1
+    ? Math.round(HAND_SCROLL_MIN_BUDGET_MS / rate)
+    : HAND_SCROLL_MIN_BUDGET_MS;
+  if (effectiveBudgetMs >= minBudgetForHand && cursor) {
     return animateCvShowScrollWithHand(target, { document, signal, cursor, durationMs: handMs });
   }
-  getShowLog().info('scroll', 'motion', { mode: 'plain', durationMs, budgetMs, cursor: Boolean(cursor) });
-  return animateCvShowScrollIntoView(target, { document, signal, durationMs });
+  let plainDurationMs = rate > 1 ? Math.max(120, Math.round(durationMs / rate)) : durationMs;
+  getShowLog().info('scroll', 'motion', {
+    mode: 'plain',
+    durationMs: plainDurationMs,
+    budgetMs: effectiveBudgetMs,
+    cursor: Boolean(cursor),
+  });
+  return animateCvShowScrollIntoView(target, { document, signal, durationMs: plainDurationMs });
 }
 
 export const HAND_SCROLL_MIN_BUDGET_MS = 600;

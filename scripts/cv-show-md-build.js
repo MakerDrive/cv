@@ -46,7 +46,7 @@ export function buildCvShow({ out }) {
   }
   if (previous !== source) writeFileSync(CV_SHOW_COMPILED_MODULE, source);
   // Durations need the compiled module on disk and a fresh import of it, so they run in their own process.
-  execFileSync(process.execPath, [join(REPO_ROOT, 'scripts/cv-show-schedule-durations.js')], { stdio: 'ignore' });
+  execFileSync(process.execPath, [join(REPO_ROOT, 'scripts/cv-show-schedule-durations.js')], { stdio: ['ignore', 'ignore', 'inherit'] });
   const scenes = project.cells.filter((cell) => cell.kind === 'narration').length;
   out.write(`cv-show:build OK: ${scenes} scenes -> ${relative(REPO_ROOT, CV_SHOW_COMPILED_MODULE)}\n`);
   return 0;

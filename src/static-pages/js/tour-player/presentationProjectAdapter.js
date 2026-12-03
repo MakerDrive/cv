@@ -169,24 +169,27 @@ export function validateCvShowMasterProject(projectInput) {
   const timeline = createPresentationAuthoringTimelineProjection(project);
   const narrationCells = project.cells.filter(({ kind }) => kind === 'narration');
   const audioCells = project.cells.filter(({ kind }) => kind === 'audio-clip');
+  let declaredIds = Object.keys(cvShow.entries);
+  let expectedTurns = declaredIds.length;
+  let mainTurnIds = new Set(timeline.turns.filter(({ replyTo }) => !replyTo).map(({ id }) => id));
   if (
     project.id !== 'cv-show'
     || cvShow.slice
-    || timeline.turns.length !== 30
-    || timeline.turns.filter(({ replyTo }) => !replyTo).length !== 16
-    || narrationCells.length !== 30
-    || project.assets.length !== 30
-    || audioCells.length < 30
-    || Object.keys(cvShow.entries).length !== 30
+    || expectedTurns < 1
+    || mainTurnIds.size < 1
+    || timeline.turns.length !== expectedTurns
+    || narrationCells.length !== expectedTurns
+    || project.assets.length !== expectedTurns
+    || audioCells.length < expectedTurns
   ) {
-    throw invalidProject('canonical 30-turn master required');
+    throw invalidProject(`canonical ${expectedTurns}-turn master required`);
   }
   const turnIds = timeline.turns.map(({ id }) => id);
   if (
-    new Set(turnIds).size !== 30
-    || turnIds.some((entryId, index) => entryId !== CANONICAL_MASTER_SHAPE.turns[index]?.id)
-    || timeline.turns.some(({ replyTo }, index) => (
-      (replyTo || null) !== CANONICAL_MASTER_SHAPE.turns[index]?.replyTo
+    new Set(turnIds).size !== expectedTurns
+    || turnIds.some((entryId, index) => entryId !== declaredIds[index])
+    || timeline.turns.some(({ id, replyTo }) => (
+      replyTo && (!mainTurnIds.has(replyTo) || cvShow.entries[id]?.sceneId !== replyTo)
     ))
     || turnIds.some((entryId) => !cvShow.entries[entryId])
     || narrationCells.some(({ turnId }) => !cvShow.entries[turnId])
@@ -498,34 +501,35 @@ function projectContinuousSpeechCells(
     cell.kind === 'cue' && cell.id !== setupCellId
   ));
   let activeNavigationCellId = setupCellId;
-  let previousVisualCellId = setupCellId;
-  const projectedSpeechCells = speechCells.map((cell) => {
+  let projectedSpeechCells = speechCells.map((cell) => {
     if (cell.id.endsWith(':scroll')) {
       return {
         ...cell,
-        dependsOn: [{ cellId: previousVisualCellId, barrier: 'settled' }],
-      };
-    }
-    if (decoupleMidSceneNavigation && cell.cue?.interaction?.type === 'navigate') {
-      let projected = {
-        ...cell,
         dependsOn: [{ cellId: activeNavigationCellId, barrier: 'settled' }],
       };
+    }
+    if (cell.cue?.interaction?.type === 'navigate') {
+      let scrollCellId = `${cell.id}:scroll`;
+      let hasScroll = !decoupleMidSceneNavigation && speechCells.some(({ id }) => id === scrollCellId);
+      let projected = {
+        ...cell,
+        dependsOn: [{
+          cellId: hasScroll ? scrollCellId : activeNavigationCellId,
+          barrier: 'settled',
+        }],
+      };
       activeNavigationCellId = cell.id;
-      previousVisualCellId = cell.id;
       return projected;
     }
-    const scrollCellId = `${cell.id}:scroll`;
-    const hasScroll = speechCells.some(({ id }) => id === scrollCellId);
-    const projected = {
+    let scrollCellId = `${cell.id}:scroll`;
+    let hasScroll = speechCells.some(({ id }) => id === scrollCellId);
+    return {
       ...cell,
       dependsOn: [{
-        cellId: hasScroll ? scrollCellId : previousVisualCellId,
+        cellId: hasScroll ? scrollCellId : activeNavigationCellId,
         barrier: 'settled',
       }],
     };
-    previousVisualCellId = cell.id;
-    return projected;
   });
   const projectedSpeechById = new Map(projectedSpeechCells.map((cell) => [cell.id, cell]));
   return cloned.flatMap((cell) => {

@@ -67,6 +67,10 @@ function formatProgress(message, current, total) {
   return message.replace('{current}', String(current)).replace('{total}', String(total));
 }
 
+function isRussianNarrationLocale(value) {
+  return String(value || '').trim().split(/[-_]/u)[0].toLowerCase() === 'ru';
+}
+
 function actionPart(id, actions, payload = null) {
   return {
     type: 'actions',
@@ -218,22 +222,25 @@ const CV_SHOW_SECTION_LINK_GLYPHS = Object.freeze({
 });
 
 const CV_SHOW_SPEED_CONTROL_MARKUP =
-  '<button type="button" class="chat-show-speed-control" data-cv-show-action="speed">1.5x</button>';
+  '<button type="button" class="chat-show-speed-control" data-cv-show-action="speed">1.3x</button>';
 
 const CV_SHOW_PLAYBACK_RATE_NORMAL = 1;
+const CV_SHOW_PLAYBACK_RATE_BRISK = 1.3;
 const CV_SHOW_PLAYBACK_RATE_MEDIUM = 1.5;
 const CV_SHOW_PLAYBACK_RATE_FAST = 2;
-const CV_SHOW_DEFAULT_PLAYBACK_RATE = CV_SHOW_PLAYBACK_RATE_MEDIUM;
-// The transport speed toggle cycles through three rates. The narration media
+const CV_SHOW_DEFAULT_PLAYBACK_RATE = CV_SHOW_PLAYBACK_RATE_BRISK;
+// The transport speed toggle cycles through four rates. The narration media
 // element carries the selected one, and the player-facing clock is rescaled by
 // it (see #displayTimeline), so the displayed time reflects the real pace.
 const CV_SHOW_PLAYBACK_RATE_CYCLE = Object.freeze([
   CV_SHOW_PLAYBACK_RATE_NORMAL,
+  CV_SHOW_PLAYBACK_RATE_BRISK,
   CV_SHOW_PLAYBACK_RATE_MEDIUM,
   CV_SHOW_PLAYBACK_RATE_FAST,
 ]);
 const CV_SHOW_PLAYBACK_RATE_MESSAGES = Object.freeze({
   [CV_SHOW_PLAYBACK_RATE_NORMAL]: 'tour.speed.normal',
+  [CV_SHOW_PLAYBACK_RATE_BRISK]: 'tour.speed.brisk',
   [CV_SHOW_PLAYBACK_RATE_MEDIUM]: 'tour.speed.medium',
   [CV_SHOW_PLAYBACK_RATE_FAST]: 'tour.speed',
 });
@@ -397,8 +404,6 @@ export class PortfolioShowChat extends HTMLElement {
   /** @type {ReturnType<typeof globalThis.setTimeout> | null} */
   #sectionLinkFeedbackTimer = null;
   #playbackRate = CV_SHOW_DEFAULT_PLAYBACK_RATE;
-  // Set once the listener picks a speed themselves: from then on no default overrides it.
-  #playbackRateChosen = false;
   #noVoiceReported = false;
 
   constructor() {
@@ -1225,7 +1230,7 @@ export class PortfolioShowChat extends HTMLElement {
       if (!button) return;
       button.addEventListener('click', () => this.#togglePlaybackRate());
     }
-    // Three rates do not fit a pressed flag: the visible text names the rate
+    // Four rates do not fit a pressed flag: the visible text names the rate
     // the Show plays at, and the accessible label announces the same state.
     const label = this.#message(CV_SHOW_PLAYBACK_RATE_MESSAGES[this.#playbackRate] || 'tour.speed');
     button.textContent = `${this.#playbackRate}x`;
@@ -1234,15 +1239,16 @@ export class PortfolioShowChat extends HTMLElement {
   }
 
   #togglePlaybackRate() {
-    this.#playbackRateChosen = true;
-    const rates = CV_SHOW_PLAYBACK_RATE_CYCLE;
-    const at = rates.indexOf(this.#playbackRate);
+    let rates = CV_SHOW_PLAYBACK_RATE_CYCLE;
+    let at = rates.indexOf(this.#playbackRate);
     this.#setPlaybackRate(rates[(at + 1) % rates.length] ?? CV_SHOW_DEFAULT_PLAYBACK_RATE);
   }
 
   #setPlaybackRate(rate) {
     this.#playbackRate = rate;
-    this.#applyPlaybackRate(this.#alignedEntry?.media || this.#speech.media);
+    for (let media of new Set([this.#alignedEntry?.media, this.#speech.media])) {
+      this.#applyPlaybackRate(media);
+    }
     this.#ensureSpeedControl();
     // The player-facing clock speaks real time at the selected rate, so a
     // speed change rescales the displayed timeline and position in one rebind.
@@ -1313,10 +1319,10 @@ export class PortfolioShowChat extends HTMLElement {
       const locale = CV_SHOW_LOCALES[lang];
       if (story && lang !== 'ru' && locale) story = localizeShowStory(story, lang, locale);
       this.#story = story;
-      this.$.isReady = story?.version === 1
+      this.$.isReady = Boolean(story?.version)
         && Boolean(story?.narrationLocale)
-        && story.short?.length === 16
-        && Object.keys(story.branches || {}).length === 14
+        && Array.isArray(story.short)
+        && story.short.length > 0
         && story.short.every((id) => sceneIds.has(id))
         && branchesValid;
     } catch {
@@ -1551,14 +1557,6 @@ export class PortfolioShowChat extends HTMLElement {
   async #prepareNarrationResources() {
     this.#narrationReady = this.#speech.prepare(this.#story).then((snapshot) => {
       this.dataset.narrationSource = snapshot.source;
-      // The generative (browser) voice of the languages without recorded audio is already quick and natural
-      // at its own pace: it starts at 1x, while the recorded narration keeps its 1.5x. A speed the listener
-      // picked is never overridden. (The Russian browser fallback keeps the recorded default.)
-      if (!this.#playbackRateChosen) {
-        const generative = snapshot.source === 'browser' && this.#story?.narrationLocale !== 'ru';
-        const wanted = generative ? CV_SHOW_PLAYBACK_RATE_NORMAL : CV_SHOW_DEFAULT_PLAYBACK_RATE;
-        if (wanted !== this.#playbackRate) this.#setPlaybackRate(wanted);
-      }
       return snapshot;
     });
     this.#alignmentReady = this.#narrationReady.then(async (snapshot) => {
@@ -1948,7 +1946,7 @@ export class PortfolioShowChat extends HTMLElement {
     let setupFinished = null;
     let rejectSetup = null;
     let cueChain = Promise.resolve();
-    const timedCues = this.#alignment.available || this.#story.narrationLocale === 'ru' ? [] : buildTimedCues(visualDirectives);
+    let timedCues = this.#alignment.available || isRussianNarrationLocale(this.#story.narrationLocale) ? [] : buildTimedCues(visualDirectives);
     const onCue = (cue) => {
       let completion = cueChain.then(async () => {
         await setupFinished;
@@ -2071,8 +2069,10 @@ export class PortfolioShowChat extends HTMLElement {
   }
 
   #disposeAlignedEntry() {
-    const alignedEntry = this.#alignedEntry;
+    let alignedEntry = this.#alignedEntry;
     alignedEntry?.media?.removeEventListener?.('timeupdate', alignedEntry.onCaptionTimeUpdate);
+    alignedEntry?.media?.removeEventListener?.('play', alignedEntry.onPlaybackRateSync);
+    alignedEntry?.media?.removeEventListener?.('loadedmetadata', alignedEntry.onPlaybackRateSync);
     this.#alignedEntry?.runtime?.dispose?.();
     this.#alignedEntry = null;
     this.#lastExecutionReceipt = null;
@@ -2122,6 +2122,19 @@ export class PortfolioShowChat extends HTMLElement {
   #repeatCurrentEntry() {
     if (!this.$.isRunning) return;
     this.#cancelSceneRetry();
+    let wasPaused = this.$.isPaused;
+    let emitResumeIfPaused = () => {
+      if (!wasPaused) return;
+      this.$.isPaused = false;
+      this.$.resumeRequired = false;
+      this.#session.resume();
+      if (this.#presentationAdmitted) {
+        this.dispatchEvent(new CustomEvent('portfolio-show-resume', {
+          bubbles: true,
+          composed: true,
+        }));
+      }
+    };
     if (this.$.inBranch) {
       // Retry inside a Detail branch: leave the failed branch session and
       // re-enter the same Detail with its owner scene setup forced, so the
@@ -2137,6 +2150,7 @@ export class PortfolioShowChat extends HTMLElement {
       this.$.isError = false;
       this.$.errorText = '';
       this.#clearSystemErrors();
+      emitResumeIfPaused();
       void this.#enterDetails(branchId, {
         contextualCardId: `${branch.sceneId}.actions`,
         contextualActionId: 'details',
@@ -2154,6 +2168,7 @@ export class PortfolioShowChat extends HTMLElement {
     this.$.isError = false;
     this.$.errorText = '';
     this.#clearSystemErrors();
+    emitResumeIfPaused();
     this.#presentEntry(entry, { startPaused: false });
   }
 
@@ -2409,20 +2424,29 @@ export class PortfolioShowChat extends HTMLElement {
       return null;
     }
     this.#disposeAlignedEntry();
-    const onCaptionTimeUpdate = () => {
+    let onCaptionTimeUpdate = () => {
       // The runtime has reported the restored position — drop the pending
       // seek marker so subsequent `#presentationPositionMs` reads come from
       // the runtime, not the stale snapshot.
       this.#pendingSeekPositionMs = null;
       if (requestId === this.#requestId) this.#syncPlayer();
     };
-    if (aligned) media.addEventListener?.('timeupdate', onCaptionTimeUpdate);
+    let onPlaybackRateSync = () => {
+      if (requestId === this.#requestId) this.#applyPlaybackRate(media);
+    };
+    if (aligned) {
+      media.addEventListener?.('timeupdate', onCaptionTimeUpdate);
+      media.addEventListener?.('play', onPlaybackRateSync);
+      media.addEventListener?.('loadedmetadata', onPlaybackRateSync);
+    }
     this.#alignedEntry = aligned ? Object.freeze({
       ...aligned,
       entryId: entry.id,
       media,
       onCaptionTimeUpdate,
+      onPlaybackRateSync,
     }) : null;
+    this.#applyPlaybackRate(media);
     // Completion handoff: the presentation plan exhausting its non-narration
     // cells is the authoritative end of the final scene. The physical
     // narration 'ended' stays the middle-scene advance trigger; a last entry
@@ -2464,6 +2488,7 @@ export class PortfolioShowChat extends HTMLElement {
     // marker so future `#presentationPositionMs` reads come from the runtime.
     this.#pendingSeekPositionMs = null;
     if (requestId !== this.#requestId) return receipt;
+    this.#applyPlaybackRate(media);
     this.#lastAlignedGenerationReceipt = receipt;
     // The restored coordinate is the position the audience is actually at.
     // Publishing it here keeps the shareable route coordinate truthful instead
@@ -2499,7 +2524,7 @@ export class PortfolioShowChat extends HTMLElement {
       this.pauseShow('narration-unavailable');
       // Only Russian has recorded narration: for another language the way out is to switch to it.
       this.#appendSystemMessage(this.#message(
-        this.#story?.narrationLocale === 'ru' ? 'tour.unavailable' : 'tour.unavailable.switch',
+        isRussianNarrationLocale(this.#story?.narrationLocale) ? 'tour.unavailable' : 'tour.unavailable.switch',
       ));
       return;
     }
@@ -2562,7 +2587,7 @@ export class PortfolioShowChat extends HTMLElement {
     // A browser without a voice for the language is told once, in the chat, with the way out.
     if (
       !this.#noVoiceReported
-      && this.#story?.narrationLocale !== 'ru'
+      && !isRussianNarrationLocale(this.#story?.narrationLocale)
       && this.#speech.snapshot.source === 'browser'
       && this.#speech.hasVoice?.(this.#story.narrationLocale) === false
     ) {

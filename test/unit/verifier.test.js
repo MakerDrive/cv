@@ -516,9 +516,9 @@ test('production verifier binds the exact selected public audio tree without med
   assert.deepEqual(result, {
     releaseId: CV_SHOW_WEB_AUDIO_RELEASE.releaseId,
     revision: CV_SHOW_WEB_AUDIO_RELEASE.revision,
-    files: 61,
-    clips: 30,
-    alignedSequences: 30,
+    files: 47,
+    clips: 23,
+    alignedSequences: 23,
     mediaProbed: false,
   });
   let manifest = JSON.parse(await fs.readFile(path.join(
@@ -535,7 +535,7 @@ test('production verifier binds the exact selected public audio tree without med
     manifest,
     release: {
       ...CV_SHOW_AUDIO_RELEASE,
-      artifactTreeHash: `cv-show-audio-artifact-tree-v1:${'0'.repeat(64)}`,
+      manifests: { ...CV_SHOW_AUDIO_RELEASE.manifests, voice: 'wrong-voice' },
     },
   }), /not artifact-equivalent/u);
   assert.doesNotThrow(() => verifyNoPublicWavArtifacts([

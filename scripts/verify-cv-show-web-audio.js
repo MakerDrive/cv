@@ -51,6 +51,10 @@ function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
+function primaryLocale(value) {
+  return String(value || '').trim().toLowerCase().split(/[-_]/u)[0];
+}
+
 export const CV_SHOW_WEB_AUDIO_COMMAND_SHA256 = sha256(
   Buffer.from(`ffmpeg ${FFMPEG_ARGUMENT_TEMPLATE.join(' ')}`, 'utf8'),
 );
@@ -74,6 +78,19 @@ export const CV_SHOW_WEB_AUDIO_PROFILE = Object.freeze({
   toolchainIdentity: `ffmpeg-6.1.1-3ubuntu5-libopus-1.4:sha256:${LOCKED_FFMPEG_SHA256}`,
 });
 
+export const CV_SHOW_WEB_AUDIO_MP3_PROFILE_KEYS = Object.freeze([
+  'id',
+  'extension',
+  'mimeType',
+  'codecType',
+  'container',
+  'codec',
+  'channels',
+  'sampleRate',
+  'targetBitrate',
+  'toolchainIdentity',
+]);
+
 export const CV_SHOW_WEB_AUDIO_FFMPEG_ARGUMENT_TEMPLATE = FFMPEG_ARGUMENT_TEMPLATE;
 
 const MANIFEST_KEYS = Object.freeze([
@@ -88,7 +105,7 @@ const MANIFEST_KEYS = Object.freeze([
   'profile',
   'clips',
 ]);
-const SOURCE_KEYS = Object.freeze([
+const LEGACY_SOURCE_KEYS = Object.freeze([
   'masterReleaseId',
   'masterArtifactTreeHash',
   'projectRevision',
@@ -99,6 +116,10 @@ const SOURCE_KEYS = Object.freeze([
   'alignmentInputHash',
   'alignmentManifestSha256',
 ]);
+const ROBLA_SOURCE_KEYS = Object.freeze([
+  'generator',
+  'masterReleaseId',
+]);
 const STORY_KEYS = Object.freeze([
   'version',
   'contractRevision',
@@ -106,7 +127,7 @@ const STORY_KEYS = Object.freeze([
   'shortCount',
   'detailCount',
 ]);
-const PROFILE_KEYS = Object.freeze(Object.keys(CV_SHOW_WEB_AUDIO_PROFILE));
+const OPUS_PROFILE_KEYS = Object.freeze(Object.keys(CV_SHOW_WEB_AUDIO_PROFILE));
 const CLIP_KEYS = Object.freeze([
   'index',
   'kind',
@@ -295,11 +316,69 @@ function verifySelector(selector, manifestBytes) {
   );
 }
 
+function verifyProfile(profile) {
+  if (profile?.id === 'mpeg-mp3-v1') {
+    exactKeys(profile, CV_SHOW_WEB_AUDIO_MP3_PROFILE_KEYS, 'manifest profile');
+    assertExact(
+      profile.extension === '.mp3'
+        && profile.mimeType === 'audio/mpeg'
+        && profile.codecType === 'audio/mpeg'
+        && profile.container === 'mpeg'
+        && profile.codec === 'mp3'
+        && Number.isSafeInteger(profile.channels)
+        && profile.channels >= 1
+        && Number.isSafeInteger(profile.sampleRate)
+        && profile.sampleRate > 0
+        && Number.isSafeInteger(profile.targetBitrate)
+        && profile.targetBitrate > 0
+        && typeof profile.toolchainIdentity === 'string'
+        && profile.toolchainIdentity.length > 0,
+      'CV_SHOW_WEB_AUDIO_PROFILE_MISMATCH',
+      'The public release does not use a valid MP3 delivery profile.',
+    );
+    return;
+  }
+  exactKeys(profile, OPUS_PROFILE_KEYS, 'manifest profile');
+  assertExact(
+    canonicalize(profile) === canonicalize(CV_SHOW_WEB_AUDIO_PROFILE),
+    'CV_SHOW_WEB_AUDIO_PROFILE_MISMATCH',
+    'The public release does not use the locked Opus delivery profile.',
+  );
+}
+
+function verifySource(source, expectedSource) {
+  let isRoblaSource = isObject(source) && source.generator === 'robla';
+  if (isRoblaSource) {
+    exactKeys(source, ROBLA_SOURCE_KEYS, 'manifest source');
+    assertExact(
+      typeof source.masterReleaseId === 'string' && source.masterReleaseId.length > 0,
+      'CV_SHOW_WEB_AUDIO_SCHEMA_INVALID',
+      'manifest source masterReleaseId has an invalid value.',
+      { key: 'masterReleaseId' },
+    );
+  } else {
+    exactKeys(source, LEGACY_SOURCE_KEYS, 'manifest source');
+    for (let [key, value] of Object.entries(source)) {
+      assertExact(
+        key === 'projectRevision' ? Number.isSafeInteger(value) && value > 0 : typeof value === 'string' && value,
+        'CV_SHOW_WEB_AUDIO_SCHEMA_INVALID',
+        `manifest source ${key} has an invalid value.`,
+        { key },
+      );
+    }
+    assertHash(source.audioManifestSha256, 'audioManifestSha256');
+    assertHash(source.alignmentManifestSha256, 'alignmentManifestSha256');
+  }
+  assertExact(
+    !expectedSource || canonicalize(source) === canonicalize(expectedSource),
+    'CV_SHOW_WEB_AUDIO_SOURCE_MISMATCH',
+    'The public release source identity does not match the selected private master.',
+  );
+}
+
 function verifyManifestContract(manifest, manifestBytes, expectedSource) {
   exactKeys(manifest, MANIFEST_KEYS, 'manifest');
-  exactKeys(manifest.source, SOURCE_KEYS, 'manifest source');
   exactKeys(manifest.story, STORY_KEYS, 'manifest story');
-  exactKeys(manifest.profile, PROFILE_KEYS, 'manifest profile');
   assertExact(
     manifest.schemaVersion === MANIFEST_SCHEMA,
     'CV_SHOW_WEB_AUDIO_SCHEMA_INVALID',
@@ -317,47 +396,35 @@ function verifyManifestContract(manifest, manifestBytes, expectedSource) {
     'CV_SHOW_WEB_AUDIO_RELEASE_IDENTITY_MISMATCH',
     'The public release identity is not the canonical projection SHA-256.',
   );
+  verifyProfile(manifest.profile);
+  let shortCount = manifest.story.shortCount;
+  let detailCount = manifest.story.detailCount;
   assertExact(
-    canonicalize(manifest.profile) === canonicalize(CV_SHOW_WEB_AUDIO_PROFILE),
-    'CV_SHOW_WEB_AUDIO_PROFILE_MISMATCH',
-    'The public release does not use the locked Opus delivery profile.',
-  );
-  assertExact(
-    manifest.locale === 'ru'
-      && manifest.voiceId === 'barzana-2'
+    typeof manifest.locale === 'string'
+      && manifest.locale.length > 0
+      && typeof manifest.voiceId === 'string'
+      && manifest.voiceId.length > 0
       && manifest.alignedSequenceVersion === 'workspace-aligned-sequence-v3'
-      && manifest.story.narrationLocale === manifest.locale
-      && manifest.story.shortCount === 16
-      && manifest.story.detailCount === 14,
+      && primaryLocale(manifest.story.narrationLocale) === primaryLocale(manifest.locale)
+      && Number.isSafeInteger(shortCount)
+      && shortCount >= 1
+      && Number.isSafeInteger(detailCount)
+      && detailCount >= 0,
     'CV_SHOW_WEB_AUDIO_RELEASE_IDENTITY_MISMATCH',
-    'The public release does not describe the locked story, locale, voice, and alignment contract.',
+    'The public release does not describe a valid story, locale, voice, and alignment contract.',
   );
-  for (let [key, value] of Object.entries(manifest.source)) {
-    assertExact(
-      key === 'projectRevision' ? Number.isSafeInteger(value) && value > 0 : typeof value === 'string' && value,
-      'CV_SHOW_WEB_AUDIO_SCHEMA_INVALID',
-      `manifest source ${key} has an invalid value.`,
-      { key },
-    );
-  }
-  assertHash(manifest.source.audioManifestSha256, 'audioManifestSha256');
-  assertHash(manifest.source.alignmentManifestSha256, 'alignmentManifestSha256');
+  verifySource(manifest.source, expectedSource);
   assertExact(
-    !expectedSource || canonicalize(manifest.source) === canonicalize(expectedSource),
-    'CV_SHOW_WEB_AUDIO_SOURCE_MISMATCH',
-    'The public release source identity does not match the selected private master.',
-  );
-  assertExact(
-    Array.isArray(manifest.clips) && manifest.clips.length === 30,
+    Array.isArray(manifest.clips) && manifest.clips.length === shortCount + detailCount,
     'CV_SHOW_WEB_AUDIO_CLIP_COUNT_MISMATCH',
-    'The public release must contain exactly 30 ordered clips.',
+    `The public release must contain exactly ${shortCount + detailCount} ordered clips.`,
   );
 }
 
-function verifyClipContract(clip, expectedIndex) {
+function verifyClipContract(clip, expectedIndex, { shortCount, profile }) {
   exactKeys(clip, CLIP_KEYS, `clip ${expectedIndex}`);
-  let kind = expectedIndex <= 16 ? 'short' : 'detail';
-  let order = expectedIndex <= 16 ? expectedIndex : expectedIndex - 16;
+  let kind = expectedIndex <= shortCount ? 'short' : 'detail';
+  let order = expectedIndex <= shortCount ? expectedIndex : expectedIndex - shortCount;
   let prefix = `${String(expectedIndex).padStart(2, '0')}-${kind}-`;
   assertExact(
     clip.index === expectedIndex
@@ -381,14 +448,16 @@ function verifyClipContract(clip, expectedIndex) {
     ['deliverySha256', clip.deliverySha256],
     ['alignedSequenceSha256', clip.alignedSequenceSha256],
   ]) assertHash(value, `${label} for clip ${expectedIndex}`);
-  assertExact(
-    clip.masterWavSha256 !== clip.deliverySha256,
-    'CV_SHOW_WEB_AUDIO_MEDIA_IDENTITY_COLLISION',
-    `Clip ${expectedIndex} must keep master and compressed delivery identities separate.`,
-  );
+  if (profile.extension === '.opus') {
+    assertExact(
+      clip.masterWavSha256 !== clip.deliverySha256,
+      'CV_SHOW_WEB_AUDIO_MEDIA_IDENTITY_COLLISION',
+      `Clip ${expectedIndex} must keep master and compressed delivery identities separate.`,
+    );
+  }
   let orderedName = `${prefix}${clip.id}`;
   assertExact(
-    clip.deliveryFile === `clips/${orderedName}-${clip.deliverySha256.slice(0, 12)}.opus`
+    clip.deliveryFile === `clips/${orderedName}-${clip.deliverySha256.slice(0, 12)}${profile.extension}`
       && clip.alignedSequenceFile === `aligned/${orderedName}.json`,
     'CV_SHOW_WEB_AUDIO_CLIP_PATH_MISMATCH',
     `Clip ${expectedIndex} paths do not use the locked ordered/hash-suffixed names.`,
@@ -397,7 +466,7 @@ function verifyClipContract(clip, expectedIndex) {
   return orderedName;
 }
 
-function verifyAlignedSequence(sequence, clip) {
+function verifyAlignedSequence(sequence, clip, locale) {
   assertExact(
     isObject(sequence)
       && sequence.contractVersion === 'workspace-aligned-sequence-v3'
@@ -405,14 +474,91 @@ function verifyAlignedSequence(sequence, clip) {
       && sequence.timelineHash === clip.timelineHash
       && sequence.media?.hash === `sha256:${clip.masterWavSha256}`
       && sequence.media?.durationMs === clip.masterDurationMs
-      && sequence.media?.locale === 'ru',
+      && primaryLocale(sequence.media?.locale) === primaryLocale(locale),
     'CV_SHOW_WEB_AUDIO_ALIGNED_IDENTITY_MISMATCH',
     `Aligned sequence ${clip.index} does not retain the master media clock and hash.`,
     { index: clip.index },
   );
 }
 
+function hasMp3Header(bytes) {
+  if (bytes.byteLength < 4) return false;
+  if (bytes.subarray(0, 3).toString('ascii') === 'ID3') return true;
+  return bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0;
+}
+
+const MPEG1_L3_BITRATES = Object.freeze([0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0]);
+const MPEG2_L3_BITRATES = Object.freeze([0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0]);
+const MPEG_SAMPLE_RATES = Object.freeze({
+  3: Object.freeze([44_100, 48_000, 32_000]),
+  2: Object.freeze([22_050, 24_000, 16_000]),
+  0: Object.freeze([11_025, 12_000, 8_000]),
+});
+
+/**
+ * Pure-JS MPEG Layer III frame inspector so `.mp3` releases verify on any platform without ffmpeg.
+ * @param {Buffer} bytes
+ */
+export function probeCvShowMp3Buffer(bytes) {
+  let offset = 0;
+  if (bytes.byteLength >= 10 && bytes.subarray(0, 3).toString('ascii') === 'ID3') {
+    let tagSize = ((bytes[6] & 0x7f) << 21)
+      | ((bytes[7] & 0x7f) << 14)
+      | ((bytes[8] & 0x7f) << 7)
+      | (bytes[9] & 0x7f);
+    offset = 10 + tagSize;
+  }
+  while (offset + 4 <= bytes.byteLength) {
+    if (bytes[offset] === 0xff && (bytes[offset + 1] & 0xe0) === 0xe0) break;
+    offset += 1;
+  }
+  let frames = 0;
+  let totalSamples = 0;
+  let sampleRate = 0;
+  let channels = 0;
+  while (offset + 4 <= bytes.byteLength) {
+    if (bytes[offset] !== 0xff || (bytes[offset + 1] & 0xe0) !== 0xe0) break;
+    let versionBits = (bytes[offset + 1] >> 3) & 0x03;
+    let layerBits = (bytes[offset + 1] >> 1) & 0x03;
+    let bitrateIndex = (bytes[offset + 2] >> 4) & 0x0f;
+    let sampleRateIndex = (bytes[offset + 2] >> 2) & 0x03;
+    let padding = (bytes[offset + 2] >> 1) & 0x01;
+    let channelMode = (bytes[offset + 3] >> 6) & 0x03;
+    if (versionBits === 1 || layerBits !== 1 || bitrateIndex === 0 || bitrateIndex === 15 || sampleRateIndex === 3) {
+      break;
+    }
+    let rates = MPEG_SAMPLE_RATES[versionBits];
+    let frameSampleRate = rates[sampleRateIndex];
+    let bitrateKbps = versionBits === 3 ? MPEG1_L3_BITRATES[bitrateIndex] : MPEG2_L3_BITRATES[bitrateIndex];
+    let samplesPerFrame = versionBits === 3 ? 1152 : 576;
+    let frameBytes = Math.floor(((samplesPerFrame / 8) * (bitrateKbps * 1000)) / frameSampleRate) + padding;
+    if (frameBytes < 4 || offset + frameBytes > bytes.byteLength) break;
+    if (!sampleRate) sampleRate = frameSampleRate;
+    if (!channels) channels = channelMode === 3 ? 1 : 2;
+    frames += 1;
+    totalSamples += samplesPerFrame;
+    offset += frameBytes;
+  }
+  assertExact(
+    frames > 0 && sampleRate > 0,
+    'CV_SHOW_WEB_AUDIO_PROBE_FAILED',
+    'Could not parse MPEG Layer III frames in MP3 clip.',
+  );
+  let durationMs = (totalSamples / sampleRate) * 1000;
+  return Object.freeze({
+    codec: 'mp3',
+    container: 'mpeg',
+    sampleRate,
+    channels,
+    startTimeMs: 0,
+    rawDurationMs: durationMs,
+    decodedDurationMs: durationMs,
+    decodedSamples: totalSamples,
+  });
+}
+
 function verifyProbe(probe, clip, profile) {
+  let toleranceMs = profile.durationToleranceMs ?? 250;
   let rawDriftMs = Math.abs(probe.rawDurationMs - clip.masterDurationMs);
   let decodedDriftMs = Math.abs(probe.decodedDurationMs - clip.masterDurationMs);
   assertExact(
@@ -426,12 +572,12 @@ function verifyProbe(probe, clip, profile) {
   );
   assertExact(
     Number.isFinite(probe.startTimeMs)
-      && Math.abs(probe.startTimeMs) <= profile.durationToleranceMs
+      && Math.abs(probe.startTimeMs) <= toleranceMs
       && Number.isFinite(probe.rawDurationMs)
       && Number.isFinite(probe.decodedDurationMs)
       && Number.isSafeInteger(probe.decodedSamples)
-      && rawDriftMs <= profile.durationToleranceMs
-      && decodedDriftMs <= profile.durationToleranceMs,
+      && rawDriftMs <= toleranceMs
+      && decodedDriftMs <= toleranceMs,
     'CV_SHOW_WEB_AUDIO_DURATION_DRIFT',
     `Compressed clip ${clip.index} exceeds the locked duration tolerance.`,
     { index: clip.index, startTimeMs: probe.startTimeMs, rawDriftMs, decodedDriftMs },
@@ -548,9 +694,14 @@ export async function verifyCvShowWebAudio({
     );
   }
 
+  let clipCount = manifest.clips.length;
+  let expectedFileCount = 1 + clipCount * 2;
   let expectedFiles = new Set(['manifest.json']);
   for (let [offset, clip] of manifest.clips.entries()) {
-    verifyClipContract(clip, offset + 1);
+    verifyClipContract(clip, offset + 1, {
+      shortCount: manifest.story.shortCount,
+      profile: manifest.profile,
+    });
     assertExact(
       !expectedFiles.has(clip.deliveryFile) && !expectedFiles.has(clip.alignedSequenceFile),
       'CV_SHOW_WEB_AUDIO_CLIP_PATH_MISMATCH',
@@ -574,13 +725,13 @@ export async function verifyCvShowWebAudio({
   let unexpectedFiles = observed.files.filter((file) => !expectedFiles.has(file));
   let missingFiles = [...expectedFiles].filter((file) => !observed.files.includes(file));
   assertExact(
-    observed.files.length === 61
+    observed.files.length === expectedFileCount
       && JSON.stringify(observed.directories) === JSON.stringify(['aligned', 'clips'])
-      && expectedFiles.size === 61
+      && expectedFiles.size === expectedFileCount
       && unexpectedFiles.length === 0
       && missingFiles.length === 0,
     'CV_SHOW_WEB_AUDIO_INVENTORY_MISMATCH',
-    'The public release must contain exactly one manifest, 30 Opus clips, and 30 aligned sequences.',
+    `The public release must contain exactly one manifest, ${clipCount} audio clips, and ${clipCount} aligned sequences.`,
     {
       files: observed.files.length,
       directories: observed.directories,
@@ -589,7 +740,11 @@ export async function verifyCvShowWebAudio({
     },
   );
 
-  let selectedProbe = probeAudio || ((file) => probeCvShowOpus(file, { ffmpegPath, ffprobePath }));
+  let selectedProbe = probeAudio || ((file, _clip, profile, deliveryBytes) => (
+    profile.extension === '.mp3'
+      ? probeCvShowMp3Buffer(deliveryBytes)
+      : probeCvShowOpus(file, { ffmpegPath, ffprobePath })
+  ));
   let totalDeliveryBytes = 0;
   let treeInventory = [{
     path: 'manifest.json',
@@ -610,13 +765,22 @@ export async function verifyCvShowWebAudio({
       `Compressed clip ${clip.index} does not match its manifest identity.`,
       { index: clip.index },
     );
-    assertExact(
-      deliveryBytes.subarray(0, 4).toString('ascii') === 'OggS'
-        && deliveryBytes.includes(Buffer.from('OpusHead', 'ascii')),
-      'CV_SHOW_WEB_AUDIO_CODEC_MISMATCH',
-      `Compressed clip ${clip.index} is not an Ogg Opus payload.`,
-      { index: clip.index },
-    );
+    if (manifest.profile.extension === '.mp3') {
+      assertExact(
+        hasMp3Header(deliveryBytes),
+        'CV_SHOW_WEB_AUDIO_CODEC_MISMATCH',
+        `Compressed clip ${clip.index} is not an MP3 payload.`,
+        { index: clip.index },
+      );
+    } else {
+      assertExact(
+        deliveryBytes.subarray(0, 4).toString('ascii') === 'OggS'
+          && deliveryBytes.includes(Buffer.from('OpusHead', 'ascii')),
+        'CV_SHOW_WEB_AUDIO_CODEC_MISMATCH',
+        `Compressed clip ${clip.index} is not an Ogg Opus payload.`,
+        { index: clip.index },
+      );
+    }
     let alignedBytes = await readFile(
       resolvedRoot,
       clip.alignedSequenceFile,
@@ -629,10 +793,10 @@ export async function verifyCvShowWebAudio({
       `Aligned sequence ${clip.index} does not match its raw-byte identity.`,
       { index: clip.index },
     );
-    verifyAlignedSequence(parseJson(alignedBytes, `aligned sequence ${clip.index}`), clip);
+    verifyAlignedSequence(parseJson(alignedBytes, `aligned sequence ${clip.index}`), clip, manifest.locale);
     if (verifyMedia) {
       verifyProbe(
-        await selectedProbe(path.join(resolvedRoot, clip.deliveryFile), clip, manifest.profile),
+        await selectedProbe(path.join(resolvedRoot, clip.deliveryFile), clip, manifest.profile, deliveryBytes),
         clip,
         manifest.profile,
       );
@@ -655,8 +819,8 @@ export async function verifyCvShowWebAudio({
     treeInventorySha256: sha256(Buffer.from(canonicalize(treeInventory), 'utf8')),
     totalDeliveryBytes,
     files: observed.files.length,
-    clips: 30,
-    alignedSequences: 30,
+    clips: clipCount,
+    alignedSequences: clipCount,
     symlinks: 0,
     mediaProbed: verifyMedia,
   });

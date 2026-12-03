@@ -14,6 +14,7 @@ import {
   PRESENTATION_EFFECT_ADMISSION_VERSION,
   PRESENTATION_EFFECT_RECEIPT_VERSION,
   createPresentationAlignedSequence,
+  createPresentationAuthoringProject,
   createPresentationAuthoringTimelineProjection,
   createPresentationExecutionController,
   createPresentationScheduleV2,
@@ -30,12 +31,13 @@ import { createCvShowCompositionTimeline, cvShowGlobalTimeOf } from '../../src/s
 const ROUTE_SHORT_TIMELINE = createCvShowCompositionTimeline(CV_SHOW_STORY);
 const globalRoute = (entryId, localMs = 0, play = false) => ({ mode: 'short', timeMs: cvShowGlobalTimeOf(ROUTE_SHORT_TIMELINE, entryId, localMs), play });
 const globalTimeOf = (entryId, localMs = 0) => cvShowGlobalTimeOf(ROUTE_SHORT_TIMELINE, entryId, localMs);
-// The Show transport speaks display time at the current rate (1.5x by
+// The Show transport speaks display time at the current rate (1.3x by
 // default), so a composition-time seek intent is expressed through this
 // conversion and the assertions keep reading composition coordinates.
-const transportMs = (compositionMs) => compositionMs / 1.5;
+const transportMs = (compositionMs) => compositionMs / 1.3;
 import {
   CV_SHOW_AUDIO_RELEASE,
+  CV_SHOW_AUTHORING_PROJECT_INPUT,
   CV_SHOW_PRESENTATION_PROJECT,
 } from '../../src/static-pages/data/cvShowPresentationProject.js';
 import { CV_SHOW_WEB_AUDIO_RELEASE } from '../../src/static-pages/data/cvShowWebAudioRelease.js';
@@ -124,40 +126,163 @@ import {
 
 const cvShowRuntimeAuthority = getCvShowRuntimeAuthority();
 const EXPECTED_SHORT_SEQUENCE = Object.freeze([
-  'positioning',
-  'symbiote-workspace',
+  'overview',
+  'digital-employee',
+  'web-automation',
+  'mobile-smm-platform',
+  'ai-infrastructure',
+  'product-ui',
+  'robla',
   'symbiote-ui',
   'symbiote-engine',
-  'agent-portal',
-  'symbiote-video-studio',
+  'symbiote-workspace',
   'adaptive-maximo-workbench',
-  'agent-pool-mcp',
+  'symbiote-video-studio',
   'project-graph-mcp',
+  'agent-pool-mcp',
+  'agent-portal',
   'lifecycle-messaging-platform',
-  'mobile-smm-platform',
-  'f360-studio',
-  'autobox',
-  'complexscan',
+  'megavisor',
   'photopizza',
+  'complexscan',
+  'boothbot',
+  'autobox',
+  'f360-studio',
   'finale',
 ]);
 
-const EXPECTED_DETAIL_BRANCHES = Object.freeze([
-  'workspace-details',
-  'symbiote-ui-details',
-  'symbiote-engine-details',
-  'agent-portal-details',
-  'video-studio-details',
-  'maximo-workbench-details',
-  'agent-pool-details',
-  'project-graph-details',
-  'lifecycle-platform-details',
-  'mobile-smm-details',
-  'f360-details',
-  'autobox-details',
-  'complexscan-details',
-  'photopizza-details',
-]);
+const EXPECTED_DETAIL_BRANCHES = Object.freeze([]);
+
+function createBranchedTourRuntimeFixture({ staleEntryId = '' } = {}) {
+  let mainIds = ['overview', 'symbiote-workspace', 'symbiote-ui', 'symbiote-engine'];
+  let branchPairs = [
+    ['workspace-details', 'symbiote-workspace', 'Подробнее о Symbiote Workspace', 42_000],
+    ['symbiote-ui-details', 'symbiote-ui', 'Подробнее о Symbiote UI', 41_000],
+  ];
+  let input = structuredClone(CV_SHOW_AUTHORING_PROJECT_INPUT);
+  let orderedCells = [];
+  for (let id of mainIds) {
+    orderedCells.push(...input.cells.filter(({ turnId }) => turnId === id));
+  }
+  input.cells = orderedCells;
+  input.assets = mainIds.map((id) => input.assets.find((asset) => asset.id === `cv-show:audio:${id}`));
+  let usedCellIds = new Set(input.cells.map(({ id }) => id));
+  let entries = {};
+  let durations = {};
+  for (let id of mainIds) {
+    entries[id] = structuredClone(input.script.metadata.cvShow.entries[id]);
+    durations[id] = CV_SHOW_SCHEDULE_DURATIONS.durations[id];
+  }
+  let directives = Object.fromEntries(
+    Object.entries(input.script.metadata.cvShow.directives).filter(([cellId]) => usedCellIds.has(cellId)),
+  );
+  for (let [branchId, ownerId, actionLabel, durationMs] of branchPairs) {
+    entries[ownerId].branchId = branchId;
+    entries[ownerId].chat = { ...entries[ownerId].chat, actionLabel };
+    let ownerNarration = input.cells.find(({ kind, turnId }) => kind === 'narration' && turnId === ownerId);
+    let ownerSetup = input.cells.find(({ id }) => id === `cv-show:cue:${ownerId}.01`);
+    let ownerSpeechCue = input.cells.find(({ id }) => id === `cv-show:cue:${ownerId}.02`);
+    let ownerSpeechScroll = input.cells.find(({ id }) => id === `cv-show:cue:${ownerId}.02:scroll`);
+    let ownerAsset = input.assets.find(({ id }) => id === `cv-show:audio:${ownerId}`);
+    let setupCellId = `cv-show:cue:${branchId}.01`;
+    let speechCellId = `cv-show:cue:${branchId}.02`;
+    let scrollCellId = `${speechCellId}:scroll`;
+    let assetId = `cv-show:audio:${branchId}`;
+    input.cells.push(
+      {
+        ...structuredClone(ownerNarration),
+        id: `cv-show:narration:${branchId}`,
+        turnId: branchId,
+        turn: {
+          ...structuredClone(ownerNarration.turn),
+          id: branchId,
+          replyTo: ownerId,
+          text: `Подробный разбор: ${ownerNarration.turn.text}`,
+        },
+      },
+      {
+        ...structuredClone(ownerSetup),
+        id: setupCellId,
+        turnId: branchId,
+      },
+      {
+        ...structuredClone(ownerSpeechScroll),
+        id: scrollCellId,
+        turnId: branchId,
+        dependsOn: [{ cellId: setupCellId, barrier: 'settled' }],
+      },
+      {
+        ...structuredClone(ownerSpeechCue),
+        id: speechCellId,
+        turnId: branchId,
+        dependsOn: [{ cellId: scrollCellId, barrier: 'settled' }],
+      },
+      {
+        id: `cv-show:audio-clip:${branchId}:01`,
+        kind: 'audio-clip',
+        layerId: 'cv-show:layer:audio',
+        turnId: branchId,
+        dependsOn: [{ cellId: setupCellId, barrier: 'settled' }],
+        timing: { at: { anchor: 'turn-start', offsetMs: 0 } },
+        audio: { assetId, sourceInMs: 0, sourceOutMs: ownerAsset.durationMs },
+      },
+    );
+    input.assets.push({ ...structuredClone(ownerAsset), id: assetId });
+    entries[branchId] = {
+      sceneId: ownerId,
+      subtitle: `Детали: ${ownerId}`,
+      return: { resume: 'paused', anchor: `short.after.${ownerId}` },
+      chat: { text: `Подробный контекст ${ownerId}.` },
+      media: structuredClone(entries[ownerId].media),
+    };
+    directives[setupCellId] = { policy: 'required', refinements: {} };
+    directives[speechCellId] = structuredClone(
+      input.script.metadata.cvShow.directives[`cv-show:cue:${ownerId}.02`],
+    );
+    durations[branchId] = durationMs;
+  }
+  let usedSourceIds = new Set(
+    input.cells.filter(({ kind }) => kind === 'narration').flatMap(({ turn }) => (
+      (turn.sourceRefs || []).map(({ sourceId }) => sourceId)
+    )),
+  );
+  input.script.grounding.sources = input.script.grounding.sources.filter(({ id }) => usedSourceIds.has(id));
+  input.script.metadata.cvShow.entries = entries;
+  input.script.metadata.cvShow.directives = directives;
+  input.script.metadata.cvShow.durations = durations;
+  let project = createPresentationAuthoringProject(input);
+  let runtimeState = createCvShowRuntimeState({ project });
+  if (staleEntryId) {
+    let snapshot = structuredClone(runtimeState.snapshot);
+    let staleEntry = snapshot.mediaCollection.entries.find(({ entryId }) => entryId === staleEntryId);
+    staleEntry.mediaAncestry.render.status = 'stale';
+    staleEntry.mediaAncestry.playable = false;
+    runtimeState = createCvShowRuntimeState(snapshot);
+  }
+  let story = runtimeState.view.story;
+  let timeline = createCvShowCompositionTimeline(story);
+  return Object.freeze({
+    project,
+    story,
+    timeline,
+    runtimeState,
+    globalTimeOf: (entryId, localMs = 0) => cvShowGlobalTimeOf(timeline, entryId, localMs),
+    globalRoute: (entryId, localMs = 0, play = false) => ({
+      mode: 'short',
+      timeMs: cvShowGlobalTimeOf(timeline, entryId, localMs),
+      play,
+    }),
+    attach(t) {
+      let detach = cvShowRuntimeAuthority.attachSource(Object.freeze({
+        read: () => runtimeState.snapshot,
+        getView: () => runtimeState.view,
+        subscribe: () => () => {},
+      }));
+      t.after(() => detach());
+      return detach;
+    },
+  });
+}
 
 test('mobile panel actions preserve the surface that owns their target', async (t) => {
   const { parseHTML } = await import('linkedom');
@@ -802,22 +927,22 @@ test('native selection waits for rendered text and permits the locale-safe fallb
   }), false);
 });
 
-test('CV Show data exposes the approved Russian Short and detail-branch contract', () => {
-  assert.equal(CV_SHOW_STORY.version, 1);
+test('CV Show data exposes the approved Russian Short contract', () => {
+  assert.equal(CV_SHOW_STORY.version, 'robla-cv-show-v5');
   assert.equal(
     CV_SHOW_STORY.contractRevision,
-    '34c3d40c1c53cd320362aff9888c1727c977b9b3c7dcfb0d3cc73683bcf29af9',
+    'b655d0001dd62d4d5747a5d0f8b00ad962a1787943d15bca38164fded71ea0ea',
   );
-  assert.equal(CV_SHOW_STORY.narrationLocale, 'ru');
+  assert.equal(CV_SHOW_STORY.narrationLocale, 'ru-RU');
   assert.deepEqual(TOUR_SHORT_SEQUENCE, EXPECTED_SHORT_SEQUENCE);
   assert.deepEqual(CV_SHOW_STORY.short, EXPECTED_SHORT_SEQUENCE);
   assert.deepEqual(Object.keys(TOUR_DETAIL_BRANCHES), EXPECTED_DETAIL_BRANCHES);
-  assert.equal(TOUR_SCENES.length, 16);
-  assert.equal(new Set(TOUR_SCENES.map(scene => scene.id)).size, 16);
-  assert.equal(CV_SHOW_STORY.scenes.length, 16);
-  assert.equal(Object.keys(CV_SHOW_STORY.branches).length, 14);
+  assert.equal(TOUR_SCENES.length, EXPECTED_SHORT_SEQUENCE.length);
+  assert.equal(new Set(TOUR_SCENES.map(scene => scene.id)).size, EXPECTED_SHORT_SEQUENCE.length);
+  assert.equal(CV_SHOW_STORY.scenes.length, EXPECTED_SHORT_SEQUENCE.length);
+  assert.equal(Object.keys(CV_SHOW_STORY.branches).length, EXPECTED_DETAIL_BRANCHES.length);
   assert.deepEqual(CV_SHOW_STORY.scenes[0].directives.find(({ timing }) => timing.phase === 'setup'), {
-    id: 'positioning.01',
+    id: 'overview.01',
     type: 'navigate',
     target: 'profile/photo',
     policy: 'required',
@@ -844,7 +969,7 @@ test('CV Show directives stay semantic and keep shared UI behavior provider-owne
   ];
   assert.deepEqual(
     [...new Set(directives.map(({ type }) => type))].sort(),
-    ['activate', 'chat-action', 'frame', 'marker', 'media', 'native-selection', 'navigate'],
+    ['chat-action', 'frame', 'marker', 'media', 'native-selection', 'navigate'],
   );
   for (const directive of directives) {
     assert.equal(allowedDirectives.has(directive.type), true, directive.type);
@@ -885,7 +1010,7 @@ test('all narrated entries expose one pre-audio subject setup and explicit led s
     'article.complexscan.bottle-catalog-link',
   ]);
 
-  assert.equal(entries.length, 30);
+  assert.equal(entries.length, EXPECTED_SHORT_SEQUENCE.length + EXPECTED_DETAIL_BRANCHES.length);
   assert.equal(Object.keys(TOUR_ATTENTION_TIMELINES).length, entries.length);
   for (let entry of entries) {
     let timeline = TOUR_ATTENTION_TIMELINES[entry.id];
@@ -1113,7 +1238,7 @@ test('pending routed Show transport stops and restarts without stale lifecycle r
   const stoppedStartEvents = [];
   stopped.dock.addEventListener('portfolio-show-stop', (event) => stopEvents.push(event.detail));
   stopped.dock.addEventListener('portfolio-show-start', (event) => stoppedStartEvents.push(event.detail));
-  const supersededStopStart = stopped.player.applyShowRoute(globalRoute("positioning", 2345, true));
+  const supersededStopStart = stopped.player.applyShowRoute(globalRoute("overview", 2345, true));
   assert.equal(stopped.mounts, 1, 'the shared player mounts before narration preparation settles');
   stopped.config.controller.stop();
   assert.equal(await supersededStopStart, false);
@@ -1123,9 +1248,9 @@ test('pending routed Show transport stops and restarts without stale lifecycle r
     reason: 'explicit',
     routeState: {
       mode: 'short',
-      entryId: "positioning",
+      entryId: "overview",
       detailId: "",
-      timeMs: globalTimeOf("positioning", 2345),
+      timeMs: globalTimeOf("overview", 2345),
       play: false,
       running: false,
       completed: false,
@@ -1150,7 +1275,7 @@ test('pending routed Show transport stops and restarts without stale lifecycle r
     pausedRouteStartEvents.push(event.detail);
   });
   const pausedRouteSpeechCount = spoken.length;
-  assert.equal(await pausedRoute.player.applyShowRoute(globalRoute("positioning", 0, false)), true);
+  assert.equal(await pausedRoute.player.applyShowRoute(globalRoute("overview", 0, false)), true);
   await Promise.resolve();
   assert.equal(spoken.length, pausedRouteSpeechCount, 'showPlay=0 does not queue browser speech');
   assert.deepEqual(pausedRouteStartEvents, []);
@@ -1160,10 +1285,11 @@ test('pending routed Show transport stops and restarts without stale lifecycle r
   assert.equal(pausedRoute.player.routeSnapshot.play, false);
 
   const pausedScrub = createFixture();
-  const pausedScrubRoute = pausedScrub.player.applyShowRoute(globalRoute("positioning", 1500, false));
+  const workspaceIndex = CV_SHOW_STORY.short.indexOf('symbiote-workspace');
+  const pausedScrubRoute = pausedScrub.player.applyShowRoute(globalRoute("overview", 1500, false));
   assert.equal(await pausedScrubRoute, true);
   await new Promise((resolve) => setImmediate(resolve));
-  pausedScrub.config.controller.seek(1, transportMs(2_200));
+  pausedScrub.config.controller.seek(workspaceIndex, transportMs(2_200));
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(pausedScrub.player.routeSnapshot.entryId, 'symbiote-workspace');
   assert.equal(pausedScrub.player.routeSnapshot.timeMs, globalTimeOf(pausedScrub.player.routeSnapshot.entryId, 2_200));
@@ -1282,7 +1408,7 @@ test('pending routed Show transport stops and restarts without stale lifecycle r
   const blockedResumeEvents = [];
   blocked.dock.addEventListener('portfolio-show-start', (event) => blockedStartEvents.push(event.detail));
   blocked.dock.addEventListener('portfolio-show-resume', (event) => blockedResumeEvents.push(event.detail));
-  assert.equal(await blocked.player.applyShowRoute(globalRoute("positioning", 0, true)), true);
+  assert.equal(await blocked.player.applyShowRoute(globalRoute("overview", 0, true)), true);
   await new Promise((resolve) => setImmediate(resolve));
   const deniedUtterance = spoken.at(-1);
   deniedUtterance.onerror?.({ error: 'not-allowed' });
@@ -1345,9 +1471,9 @@ test('pending routed Show transport stops and restarts without stale lifecycle r
   assert.equal(restarted.config.controller.isPlaying, false, 'requested play is pending physical narration');
   assert.deepEqual(restarted.player.routeSnapshot, {
     mode: 'short',
-    entryId: "positioning",
+    entryId: "overview",
     detailId: "",
-    timeMs: globalTimeOf("positioning", 0),
+    timeMs: globalTimeOf("overview", 0),
     play: true,
     running: true,
     completed: false,
@@ -1381,7 +1507,7 @@ test('pending routed Show transport stops and restarts without stale lifecycle r
   assert.equal(restarted.player.routeSnapshot.entryId, '');
   // The route snapshot reads the composition clock: the display-time seek
   // (scaled timeline) converts back at the controller boundary.
-  assert.equal(restarted.player.routeSnapshot.timeMs, Math.round(finalTimeMs * 1.5));
+  assert.equal(restarted.player.routeSnapshot.timeMs, Math.round(finalTimeMs * 1.3));
   assert.equal(completionEvents.length, 1);
   assert.equal(completionEvents[0].reason, 'natural-end');
   assert.equal(completionEvents[0].routeState.completed, true);
@@ -1389,19 +1515,9 @@ test('pending routed Show transport stops and restarts without stale lifecycle r
 });
 
 test('detail admission rejects stale live media before branch or presentation mutation', async (t) => {
-  const staleSnapshot = structuredClone(createCvShowRuntimeState({ project: CV_SHOW_PRESENTATION_PROJECT }).snapshot);
-  const staleEntry = staleSnapshot.mediaCollection.entries.find(
-    ({ entryId }) => entryId === 'workspace-details',
-  );
-  staleEntry.mediaAncestry.render.status = 'stale';
-  staleEntry.mediaAncestry.playable = false;
-  const staleState = createCvShowRuntimeState(staleSnapshot);
-  const detachRuntimeSource = cvShowRuntimeAuthority.attachSource(Object.freeze({
-    read: () => staleState.snapshot,
-    getView: () => staleState.view,
-    subscribe: () => () => {},
-  }));
-  t.after(() => detachRuntimeSource());
+  const branched = createBranchedTourRuntimeFixture({ staleEntryId: 'workspace-details' });
+  const staleState = branched.runtimeState;
+  branched.attach(t);
   assert.equal(
     staleState.view.mediaRegistry.entries['workspace-details'].playable,
     false,
@@ -1547,7 +1663,7 @@ test('detail admission rejects stale live media before branch or presentation mu
   const firstProgressTurn = progressConfig.timeline.turns[0];
   assert.equal(
     firstProgressTurn.durationMs,
-    CV_SHOW_SCHEDULE_DURATIONS.durations[firstProgressTurn.id] / 1.5,
+    CV_SHOW_SCHEDULE_DURATIONS.durations[firstProgressTurn.id] / 1.3,
     'the shared player advertises the Project schedule durations at the display rate, never raw source-audio duration',
   );
   assert.equal(
@@ -1636,9 +1752,9 @@ test('detail admission rejects stale live media before branch or presentation mu
   );
   assert.deepEqual(player.routeSnapshot, {
     mode: 'short',
-    entryId: "positioning",
+    entryId: "overview",
     detailId: "",
-    timeMs: globalTimeOf("positioning", 0),
+    timeMs: branched.globalTimeOf("overview", 0),
     play: restartWasPlaying,
     running: true,
     completed: false,
@@ -1718,7 +1834,7 @@ test('detail admission rejects stale live media before branch or presentation mu
         mode: 'short',
         entryId: "symbiote-ui",
         detailId: "",
-        timeMs: globalTimeOf("symbiote-ui", 0),
+        timeMs: branched.globalTimeOf("symbiote-ui", 0),
         play: false,
         running: true,
         completed: true,
@@ -1747,9 +1863,10 @@ test('detail admission rejects stale live media before branch or presentation mu
 });
 
 test('historical branch snapshot separates the current return parent from contextual ownership', () => {
-  const returnParentEntry = CV_SHOW_STORY.scenes.find(({ id }) => id === 'symbiote-ui');
-  const historicalOwnerEntry = CV_SHOW_STORY.scenes.find(({ id }) => id === 'symbiote-workspace');
-  const branchEntry = CV_SHOW_STORY.branches['workspace-details'];
+  const branched = createBranchedTourRuntimeFixture();
+  const returnParentEntry = branched.story.scenes.find(({ id }) => id === 'symbiote-ui');
+  const historicalOwnerEntry = branched.story.scenes.find(({ id }) => id === 'symbiote-workspace');
+  const branchEntry = branched.story.branches['workspace-details'];
   const playback = {
     episodeId: 'short',
     cueIndex: 2,
@@ -1758,8 +1875,8 @@ test('historical branch snapshot separates the current return parent from contex
     subjectId: returnParentEntry.id,
   };
   const expected = {
-    masterProjectHash: CV_SHOW_PRESENTATION_PROJECT.hash,
-    masterRevision: CV_SHOW_PRESENTATION_PROJECT.revision,
+    masterProjectHash: branched.project.hash,
+    masterRevision: branched.project.revision,
     returnParentEntry,
     historicalOwnerEntry,
     branchEntry,
@@ -1797,9 +1914,19 @@ test('historical branch snapshot separates the current return parent from contex
 });
 
 test('CV presentation chat uses project context and never republishes narration', () => {
-  let projectScenes = CV_SHOW_STORY.scenes.filter(({ branchId }) => branchId);
+  assert.equal(CV_SHOW_STORY.scenes.length, EXPECTED_SHORT_SEQUENCE.length);
+  for (let scene of CV_SHOW_STORY.scenes) {
+    let context = createCvShowPresentationContext(scene);
+    assert.ok(context.text.length > 0, scene.id);
+    assert.notEqual(context.text, scene.subtitle, scene.id);
+    assert.notEqual(context.text, scene.speech, scene.id);
+    assert.equal(context.text.includes(scene.subtitle), false, scene.id);
+  }
+
+  let branched = createBranchedTourRuntimeFixture().story;
+  let projectScenes = branched.scenes.filter(({ branchId }) => branchId);
   let detailLabels = new Set();
-  assert.equal(projectScenes.length, 14);
+  assert.equal(projectScenes.length, 2);
 
   for (let scene of projectScenes) {
     let context = createCvShowPresentationContext(scene);
@@ -1814,7 +1941,7 @@ test('CV presentation chat uses project context and never republishes narration'
   }
   assert.equal(detailLabels.size, projectScenes.length);
 
-  for (let branch of Object.values(CV_SHOW_STORY.branches)) {
+  for (let branch of Object.values(branched.branches)) {
     let context = createCvShowPresentationContext(branch, {
       inBranch: true,
       returnLabel: 'Вернуться к рассказу',
@@ -1923,18 +2050,20 @@ test('CV chat streams are single-flight and cancelled operations cannot mutate l
   assert.deepEqual(controller.snapshot, { activeCount: 0, activeOperationId: '' });
 });
 
-test('Short and Full modes use the canonical 16-scene and 30-entry narration sets', () => {
+test('Short and Full modes use the canonical 23-scene narration set and interleave branches when present', () => {
   const short = createCvShowPlaybackEntries(CV_SHOW_STORY, 'short');
   const full = createCvShowPlaybackEntries(CV_SHOW_STORY, 'full');
-  assert.equal(short.length, 16);
-  assert.equal(full.length, 30);
+  assert.equal(short.length, EXPECTED_SHORT_SEQUENCE.length);
+  assert.equal(full.length, EXPECTED_SHORT_SEQUENCE.length);
   assert.deepEqual(short.map(({ id }) => id), EXPECTED_SHORT_SEQUENCE);
-  assert.deepEqual(full.slice(0, 5).map(({ id }) => id), [
-    'positioning',
+  const branched = createBranchedTourRuntimeFixture().story;
+  assert.deepEqual(createCvShowPlaybackEntries(branched, 'full').map(({ id }) => id), [
+    'overview',
     'symbiote-workspace',
     'workspace-details',
     'symbiote-ui',
     'symbiote-ui-details',
+    'symbiote-engine',
   ]);
 });
 
@@ -3857,8 +3986,8 @@ function createInstalledProjectTuple(entryId, directiveId) {
 }
 
 function createInstalledProviderHarness({
-  entryId = 'positioning',
-  directiveId = 'positioning.02',
+  entryId = 'overview',
+  directiveId = 'overview.02',
   focusDurationMs = 220,
   hostless = false,
   reducedMotion = false,
@@ -3902,7 +4031,10 @@ function createInstalledProviderHarness({
     resolveTarget: (target) => uiTargetUnresolved && target === effectTarget ? null : target,
   });
   let runtime = {
-    entries: new Map([[setupCell.cue.targetId, Object.freeze({})]]),
+    entries: new Map([
+      [setupCell.cue.targetId, Object.freeze({})],
+      ...(targetSource.type === 'navigate' ? [[targetSource.target, Object.freeze({})]] : []),
+    ]),
     selectedId: '',
     viewer: setupTarget,
     select(id) {
@@ -4208,7 +4340,7 @@ test('installed UI, CV and Workspace preserve the provider-v2 execution contract
     run: async () => {
       let harness = createInstalledProviderHarness({
         entryId: 'symbiote-workspace',
-        directiveId: 'symbiote-workspace.05',
+        directiveId: 'symbiote-workspace.04',
       });
       await harness.completePrerequisites();
       harness.events.length = 0;
@@ -4217,7 +4349,7 @@ test('installed UI, CV and Workspace preserve the provider-v2 execution contract
       let providerAdmission = await harness.admissionGate.promise;
       let record = harness.recordFor(harness.targetCellId);
       assert.equal(providerAdmission.effect.mode, 'native-selection');
-      assert.equal(providerAdmission.budget.limitMs, 650);
+      assert.equal(providerAdmission.budget.limitMs, 1000);
       assert.equal(harness.effectTarget.focusCalls, 0);
       assert.deepEqual(harness.effectTarget.selectionCalls, []);
 
@@ -4332,8 +4464,8 @@ test('installed UI, CV and Workspace preserve the provider-v2 execution contract
     name: 'native navigate, scroll and reveal stay admission-free with actual receipts',
     run: async () => {
       let harness = createInstalledProviderHarness({
-        entryId: 'symbiote-video-studio',
-        directiveId: 'symbiote-video-studio.04',
+        entryId: 'overview',
+        directiveId: 'overview.03',
       });
       harness.execution.sample({
         mediaTimeMs: harness.schedule.cells.find(({ cellId }) => (
@@ -4377,10 +4509,10 @@ test('installed UI, CV and Workspace preserve the provider-v2 execution contract
         }
       }
       assert.equal(harness.attention.lastAdmission, null);
-      assert.equal(harness.runtime.selectedId, 'projects/symbiote-video-studio');
-      assert.ok(harness.events.includes('action:reveal:symbiote-video-studio.01'));
-      assert.ok(harness.events.includes('action:reveal:symbiote-video-studio.04'));
-      assert.ok(harness.events.includes(`dom:dispatch:${harness.effectTarget.id}`));
+      assert.equal(harness.runtime.selectedId, 'directions/applied-ai');
+      assert.ok(harness.events.includes('action:reveal:overview.01'));
+      assert.ok(harness.events.includes('action:reveal:overview.03'));
+      assert.ok(harness.events.includes('runtime:select:directions/applied-ai'));
       assert.equal(harness.execution.snapshot.activeCount, 0);
       assert.equal(harness.execution.snapshot.pendingCount, 0);
       // The narration transport is an effect of its own, so the execution owns
@@ -4695,7 +4827,7 @@ test('finale contact is presented without native activation and navigates only f
   const contact = fakeAnchor('https://www.linkedin.com/in/example');
   const finaleContact = TOUR_SCENES
     .find(({ id }) => id === 'finale')
-    .directives.find(({ id }) => id === 'finale.07');
+    .directives.find(({ id }) => id === 'finale.06');
   assert.equal(finaleContact.safePath, undefined);
 
   const result = activateCvShowTarget(contact, finaleContact, {
@@ -4908,14 +5040,14 @@ test('web audio selector resolves one immutable same-origin public release', () 
   }), /release is invalid: selector/u);
 });
 
-test('web audio release maps all 30 Opus clips and aligned sequences to current speech', async () => {
+test('web audio release maps all 23 clips and aligned sequences to current speech', async () => {
   let { config, manifest } = createWebAudioHarness();
   let release = await validateCvShowWebAudioRelease(manifest, CV_SHOW_STORY, config);
   assert.equal(release.schemaVersion, 'cv-show-web-audio-release-v1');
   assert.equal(release.locale, 'ru');
-  assert.equal(release.clips.length, 30);
-  assert.equal(release.clips.filter(({ kind }) => kind === 'short').length, 16);
-  assert.equal(release.clips.filter(({ kind }) => kind === 'detail').length, 14);
+  assert.equal(release.clips.length, EXPECTED_SHORT_SEQUENCE.length);
+  assert.equal(release.clips.filter(({ kind }) => kind === 'short').length, EXPECTED_SHORT_SEQUENCE.length);
+  assert.equal(release.clips.filter(({ kind }) => kind === 'detail').length, 0);
   assert.equal(release.profile.mimeType, 'audio/ogg');
   assert.equal(release.profile.codecType, 'audio/ogg; codecs=opus');
   assert.equal(release.profile.durationToleranceMs, 10);
@@ -4924,10 +5056,10 @@ test('web audio release maps all 30 Opus clips and aligned sequences to current 
     assert.match(clip.sequenceUrl, /\/aligned\/[^/]+\.json$/u);
     assert.notEqual(clip.deliverySha256, clip.masterWavSha256);
   }
-  assert.equal(release.byId.get('positioning').speech, CV_SHOW_STORY.scenes[0].speech);
+  assert.equal(release.byId.get('overview').speech, CV_SHOW_STORY.scenes[0].speech);
   assert.equal(
-    release.byId.get('photopizza-details').speech,
-    CV_SHOW_STORY.branches['photopizza-details'].speech,
+    release.byId.get('finale').speech,
+    CV_SHOW_STORY.scenes.at(-1).speech,
   );
 });
 
@@ -4949,26 +5081,25 @@ test('selected public web audio loads from its artifact-equivalent historical Pr
     fetchImpl: async () => new Response(manifestBytes),
   });
 
-  assert.equal(release.clips.length, 30);
+  assert.equal(release.clips.length, EXPECTED_SHORT_SEQUENCE.length);
   assert.equal(release.source.masterReleaseId, CV_SHOW_WEB_AUDIO_RELEASE.sourceMasterReleaseId);
-  assert.equal(release.source.masterArtifactTreeHash, CV_SHOW_AUDIO_RELEASE.artifactTreeHash);
-  assert.equal(release.source.audioManifestSha256, CV_SHOW_AUDIO_RELEASE.manifests.audio.sha256);
-  assert.equal(release.source.alignmentManifestSha256, CV_SHOW_AUDIO_RELEASE.manifests.alignment.sha256);
+  assert.equal(release.source.generator, 'robla');
+  assert.equal(release.profile.mimeType, 'audio/mpeg');
 });
 
 test('web audio release rejects tampering while retaining immutable historical speech', async () => {
   let { config, manifest } = createWebAudioHarness();
   let cases = [
-    ['source masterArtifactTreeHash', (value) => {
-      value.source.masterArtifactTreeHash = `${value.source.masterArtifactTreeHash}x`;
+    ['source', (value) => {
+      value.source.generator = 'tampered';
     }],
     ['story contractRevision', (value) => { value.story.contractRevision = 'stale'; }],
     ['profile', (value) => { value.profile.durationToleranceMs = 11; }],
     ['profile', (value) => { value.profile.toolchainIdentity = ''; }],
     ['clip 1', (value) => { value.clips[0].order = 2; }],
-    ['clip 17', (value) => { value.clips[16].order = 17; }],
+    ['clip 17', (value) => { value.clips[16].order = 1; }],
     ['clip 1', (value) => { value.clips[0].deliveryFile = '../private.wav'; }],
-    ['clip speech hash positioning', (value) => {
+    ['clip speech hash overview', (value) => {
       let hash = value.clips[0].speechSha256;
       value.clips[0].speechSha256 = `${hash[0] === '0' ? '1' : '0'}${hash.slice(1)}`;
     }],
@@ -5001,16 +5132,16 @@ test('web audio release rejects tampering while retaining immutable historical s
   evolvedStory.scenes[0].speech = `${evolvedStory.scenes[0].speech} Изменено.`;
   const historicalRelease = await validateCvShowWebAudioRelease(manifest, evolvedStory, config);
   assert.notEqual(
-    historicalRelease.byId.get('positioning').speech,
+    historicalRelease.byId.get('overview').speech,
     evolvedStory.scenes[0].speech,
     'an accepted immutable audio release may preserve its historical spoken text',
   );
   assert.equal(
-    historicalRelease.byId.get('positioning').speech,
+    historicalRelease.byId.get('overview').speech,
     manifest.clips[0].speech,
   );
   assert.equal(
-    historicalRelease.byId.get('positioning').audioUrl,
+    historicalRelease.byId.get('overview').audioUrl,
     new URL(manifest.clips[0].deliveryFile, new URL('.', config.manifestUrl)).href,
     'runtime still binds the accepted delivery asset instead of regenerating it from display text',
   );
@@ -5392,7 +5523,7 @@ test('deferred aligned startup loads paused media without presentation admission
         audio: {
           assetId: 'cv-show:audio:symbiote-workspace',
           sourceInMs: 0,
-          sourceOutMs: 141_260,
+          sourceOutMs: CV_SHOW_STRUCTURAL_MEDIA_FIXTURE.mediaBindings['symbiote-workspace'].durationMilliseconds,
         },
         dependsOn: [{ cellId: 'cv-show:cue:symbiote-workspace.01', barrier: 'settled' }],
       },
@@ -5495,6 +5626,29 @@ test('Project playback keeps narration active while speech-timed actions settle'
         timeOriginMs: performance.timeOrigin,
         monotonicTimeMs: performance.now(),
       });
+      if (operation.kind === 'attention') {
+        operation.reportAdmission({
+          providerAdmission: providerAdmissionFixture({
+            mode: operation.source.type,
+            gestureId: operation.source.id,
+            targetId: operation.scheduleCell.targetId,
+            limitMs: operation.scheduleCell.gesture.endMs - operation.scheduleCell.gesture.startMs,
+            plannedDurationMs: 100,
+          }),
+        });
+        operation.reportReceipt({
+          status: 'first-frame',
+          observedAt,
+          providerReceipt: { status: 'presenting' },
+        });
+        operation.reportReceipt({
+          status: 'settled',
+          observedAt,
+          providerReceipt: { status: 'settled' },
+        });
+        events.push(`action:return:${operation.projectCell.id}`);
+        return;
+      }
       if (operation.projectCell.cue.interaction?.type === 'select') {
         operation.reportAdmission({
           providerAdmission: providerAdmissionFixture({
@@ -5683,7 +5837,7 @@ test('Project playback keeps speech running through a framed media focus and ret
         mediaPaused: media.paused,
         mediaTimeMs: Math.round(media.currentTime * 1_000),
       }));
-      if (operation.projectCell.id === 'cv-show:cue:photopizza.08') {
+      if (operation.projectCell.id === 'cv-show:cue:photopizza.05') {
         reportAttentionStarted();
         await attentionReadiness;
       }
@@ -5748,10 +5902,10 @@ test('Project playback keeps speech running through a framed media focus and ret
   assert.equal(aligned.playbackPlan.clips.length, 1);
   const [speechClip] = aligned.playbackPlan.clips;
   const videoScroll = aligned.playbackPlan.events.find(({ id }) => (
-    id === 'cv-show:cue:photopizza.08:scroll'
+    id === 'cv-show:cue:photopizza.05:scroll'
   ));
   const videoFocus = aligned.playbackPlan.events.find(({ id }) => (
-    id === 'cv-show:cue:photopizza.08'
+    id === 'cv-show:cue:photopizza.05'
   ));
   aligned.runtime.resume();
   await waitForCvShowPlayback(() => media.playCount === 1, 'narration did not start');
@@ -5776,7 +5930,7 @@ test('Project playback keeps speech running through a framed media focus and ret
 
   releaseAttentionReadiness();
   await waitForCvShowPlayback(
-    () => events.includes('receipt:cv-show:cue:photopizza.08:settled'),
+    () => events.includes('receipt:cv-show:cue:photopizza.05:settled'),
     'the required media-block focus must settle on its own visual layer',
   );
   assert.equal(media.playCount, 1, 'focus settlement does not create an audio boundary');
@@ -5878,7 +6032,7 @@ test('local audio controller plays, pauses, resumes and cancels the exact manife
   let ended = 0;
   const speech = createLocalAudioSpeechController({ manifest, createAudio });
   assert.equal(speech.speak(CV_SHOW_STORY.scenes[0].speech, {
-    id: 'positioning',
+    id: 'overview',
     lang: 'ru',
     onMedia: () => Object.freeze({
       status: 'completed',
@@ -5903,7 +6057,7 @@ test('local audio controller plays, pauses, resumes and cancels the exact manife
   assert.equal(ended, 1);
   assert.equal(speech.snapshot.activeId, '');
 
-  speech.speak(CV_SHOW_STORY.scenes[1].speech, {
+  speech.speak(CV_SHOW_STORY.scenes.find(({ id }) => id === 'symbiote-workspace').speech, {
     id: 'symbiote-workspace',
     lang: 'ru',
     onMedia: () => Object.freeze({ status: 'completed', reason: 'alignment-ready' }),
@@ -5911,7 +6065,7 @@ test('local audio controller plays, pauses, resumes and cancels the exact manife
   speech.cancel();
   assert.equal(audios[1].currentTimeAssignments, 0);
   assert.equal(speech.snapshot.activeId, '');
-  assert.equal(speech.speak(CV_SHOW_STORY.scenes[0].speech, { id: 'positioning', lang: 'en' }), false);
+  assert.equal(speech.speak(CV_SHOW_STORY.scenes[0].speech, { id: 'overview', lang: 'en' }), false);
 });
 
 test('local audio waits for the aligned presentation layer before completing a scene', async () => {
@@ -5930,7 +6084,7 @@ test('local audio waits for the aligned presentation layer before completing a s
   const order = [];
   const speech = createLocalAudioSpeechController({ manifest, createAudio: () => audio });
   assert.equal(speech.speak(CV_SHOW_STORY.scenes[0].speech, {
-    id: 'positioning',
+    id: 'overview',
     lang: 'ru',
     onMedia: () => {
       audio.addEventListener('ended', () => {
@@ -5966,7 +6120,7 @@ test('local audio completes an exact end checkpoint without replaying the media 
 
   let ended = 0;
   const speech = createLocalAudioSpeechController({ manifest, createAudio: () => audio });
-  assert.equal(speech.speak(CV_SHOW_STORY.scenes[10].speech, {
+  assert.equal(speech.speak(CV_SHOW_STORY.scenes.find(({ id }) => id === 'mobile-smm-platform').speech, {
     id: 'mobile-smm-platform',
     lang: 'ru',
     startPaused: true,
@@ -6003,10 +6157,10 @@ test('local audio selects the Project-bound clip by id while captions retain aut
   };
   const speech = createLocalAudioSpeechController({ manifest, createAudio: () => audio });
   const authoredCaption = `${CV_SHOW_STORY.scenes[0].speech} `;
-  assert.notEqual(authoredCaption, manifest.byId.get('positioning').speech);
+  assert.notEqual(authoredCaption, manifest.byId.get('overview').speech);
   let admittedClip = null;
   assert.equal(speech.speak(authoredCaption, {
-    id: 'positioning',
+    id: 'overview',
     lang: 'ru',
     startPaused: true,
     onMedia: (_media, clip) => {
@@ -6015,7 +6169,7 @@ test('local audio selects the Project-bound clip by id while captions retain aut
     },
   }), true);
   await Promise.resolve();
-  assert.equal(admittedClip?.id, 'positioning');
+  assert.equal(admittedClip?.id, 'overview');
 });
 
 test('local audio waits for the shared alignment handoff before playback', async () => {
@@ -6033,7 +6187,7 @@ test('local audio waits for the shared alignment handoff before playback', async
   const alignmentReady = new Promise((resolve) => { releaseAlignment = resolve; });
   const speech = createLocalAudioSpeechController({ manifest, createAudio: () => audio });
   assert.equal(speech.speak(CV_SHOW_STORY.scenes[0].speech, {
-    id: 'positioning',
+    id: 'overview',
     lang: 'ru',
     startPaused: true,
     onMedia: () => alignmentReady,
@@ -6077,7 +6231,7 @@ test('local audio can arm an aligned Resume without playing media outside its ga
   };
   const speech = createLocalAudioSpeechController({ manifest, createAudio: () => audio });
   assert.equal(speech.speak(CV_SHOW_STORY.scenes[0].speech, {
-    id: 'positioning',
+    id: 'overview',
     lang: 'ru',
     startPaused: true,
     onMedia: () => Object.freeze({ status: 'completed', reason: 'alignment-ready' }),
@@ -6107,7 +6261,7 @@ test('local audio pause revokes a delayed play while aligned preparation is pend
   const alignmentReady = new Promise((resolve) => { releaseAlignment = resolve; });
   const speech = createLocalAudioSpeechController({ manifest, createAudio: () => audio });
   assert.equal(speech.speak(CV_SHOW_STORY.scenes[0].speech, {
-    id: 'positioning',
+    id: 'overview',
     lang: 'ru',
     onMedia: () => alignmentReady,
   }), true);
@@ -6138,7 +6292,7 @@ test('local audio publishes physical start only after play settles', async () =>
   };
   const speech = createLocalAudioSpeechController({ manifest, createAudio: () => audio });
   assert.equal(speech.speak(CV_SHOW_STORY.scenes[0].speech, {
-    id: 'positioning',
+    id: 'overview',
     lang: 'ru',
     onMedia: () => Object.freeze({ status: 'completed', reason: 'alignment-ready' }),
     onStart: () => started.push('playing'),
@@ -6173,7 +6327,7 @@ test('local audio retains aligned media when autoplay is blocked and resumes aft
   };
   const speech = createLocalAudioSpeechController({ manifest, createAudio: () => audio });
   assert.equal(speech.speak(CV_SHOW_STORY.scenes[0].speech, {
-    id: 'positioning',
+    id: 'overview',
     lang: 'ru',
     onMedia: () => Object.freeze({ status: 'completed', reason: 'alignment-ready' }),
     onBlocked: (reason) => blocked.push(reason),
@@ -6184,7 +6338,7 @@ test('local audio retains aligned media when autoplay is blocked and resumes aft
   await Promise.resolve();
   assert.deepEqual(blocked, ['autoplay-blocked']);
   assert.deepEqual(started, [], 'a rejected play attempt cannot publish a physical start');
-  assert.equal(speech.snapshot.activeId, 'positioning');
+  assert.equal(speech.snapshot.activeId, 'overview');
   assert.equal(speech.snapshot.playBlocked, true);
   assert.equal(sourceReleased, false, 'policy blocking must retain the prepared media source');
   assert.equal(speech.resume(), true);
@@ -6211,7 +6365,7 @@ test('local audio rejects failed or cancelled media generations without playing'
     const receipt = Object.freeze({ status, reason: `test-${status}`, generation: 4 });
     const speech = createLocalAudioSpeechController({ manifest, createAudio: () => audio });
     assert.equal(speech.speak(CV_SHOW_STORY.scenes[0].speech, {
-      id: 'positioning',
+      id: 'overview',
       lang: 'ru',
       onMedia: () => receipt,
       onError: (message, terminalReceipt) => errors.push({ message, terminalReceipt }),
@@ -6252,7 +6406,7 @@ test('local audio keeps only one next clip without preloading media and cancels 
   assert.equal(speech.snapshot.prefetchedId, 'symbiote-ui');
   speech.transition('symbiote-ui');
   assert.equal(speech.snapshot.prefetchedId, 'symbiote-ui');
-  assert.equal(speech.speak(CV_SHOW_STORY.scenes[2].speech, {
+  assert.equal(speech.speak(CV_SHOW_STORY.scenes.find(({ id }) => id === 'symbiote-ui').speech, {
     id: 'symbiote-ui',
     lang: 'ru',
     onMedia: (audio, clip) => {
@@ -6339,7 +6493,7 @@ test('narration controller uses local RU files and falls back to browser speech 
   });
   assert.equal((await narration.prepare(CV_SHOW_STORY)).source, 'local');
   assert.equal(narration.speak(CV_SHOW_STORY.scenes[0].speech, {
-    id: 'positioning',
+    id: 'overview',
     lang: 'ru',
     onMedia: (audio, clip) => {
       audio.src = clip.audioUrl;
@@ -6347,9 +6501,9 @@ test('narration controller uses local RU files and falls back to browser speech 
     },
   }), true);
   await Promise.resolve();
-  assert.match(localAudio.src, /01-short-positioning-[a-f0-9]{12}\.opus$/u);
+  assert.match(localAudio.src, /01-short-overview-[a-f0-9]{12}\.opus$/u);
   assert.deepEqual(browserCalls, []);
-  assert.equal(narration.speak(CV_SHOW_STORY.scenes[0].speech, { id: 'positioning', lang: 'en' }), true);
+  assert.equal(narration.speak(CV_SHOW_STORY.scenes[0].speech, { id: 'overview', lang: 'en' }), true);
   assert.deepEqual(browserCalls, [[CV_SHOW_STORY.scenes[0].speech, 'en']]);
 
   let nonRuFetches = 0;
@@ -6396,13 +6550,13 @@ test('Show integration is lazy, semantic, provider-backed, and chat-owned', asyn
   );
   assert.match(
     logic,
-    /CV_SHOW_DEFAULT_PLAYBACK_RATE = CV_SHOW_PLAYBACK_RATE_MEDIUM/u,
-    'the Show starts at 1.5× playback',
+    /CV_SHOW_DEFAULT_PLAYBACK_RATE = CV_SHOW_PLAYBACK_RATE_BRISK/u,
+    'the Show starts at 1.3× playback across all languages',
   );
   assert.match(
     logic,
-    /CV_SHOW_PLAYBACK_RATE_CYCLE = Object\.freeze\(\[[\s\S]{0,80}CV_SHOW_PLAYBACK_RATE_FAST,?\s*\]\)/u,
-    'the speed toggle cycles through 1x, 1.5x and 2x',
+    /CV_SHOW_PLAYBACK_RATE_CYCLE = Object\.freeze\(\[\s*CV_SHOW_PLAYBACK_RATE_NORMAL,\s*CV_SHOW_PLAYBACK_RATE_BRISK,\s*CV_SHOW_PLAYBACK_RATE_MEDIUM,\s*CV_SHOW_PLAYBACK_RATE_FAST,?\s*\]\)/u,
+    'the speed toggle cycles through 1x, 1.3x, 1.5x and 2x',
   );
   assert.match(
     logic,
@@ -6930,6 +7084,8 @@ test('hiding the page does not pause the browser voice, which has no cell deadli
 });
 
 test('a replaced Short segment stays the selected detail on manual Next, natural end, and seek', async (t) => {
+  const branched = createBranchedTourRuntimeFixture();
+  branched.attach(t);
   const { parseHTML } = await import('linkedom');
   const { window } = parseHTML('<!doctype html><html lang="en"><body></body></html>');
   const globalKeys = [
@@ -7023,7 +7179,7 @@ test('a replaced Short segment stays the selected detail on manual Next, natural
     }));
   };
 
-  assert.equal(await player.applyShowRoute(globalRoute("symbiote-workspace", 0, true)), true);
+  assert.equal(await player.applyShowRoute(branched.globalRoute("symbiote-workspace", 0, true)), true);
   await wait(10);
   spoken.at(-1)?.onstart?.();
   await wait(10);
@@ -7037,13 +7193,13 @@ test('a replaced Short segment stays the selected detail on manual Next, natural
     mode: 'short',
     entryId: "symbiote-workspace",
     detailId: "workspace-details",
-    timeMs: globalTimeOf("workspace-details", 0),
+    timeMs: branched.globalTimeOf("workspace-details", 0),
     play: true,
     running: true,
     completed: false,
   });
   const detailSpeech = String(spoken.at(-1)?.text || '');
-  assert.equal(detailSpeech, CV_SHOW_STORY.branches['workspace-details'].speech);
+  assert.equal(detailSpeech, branched.story.branches['workspace-details'].speech);
 
   spoken.at(-1)?.onend?.();
   await wait(50);
@@ -7056,7 +7212,7 @@ test('a replaced Short segment stays the selected detail on manual Next, natural
   assert.equal(player.$.inBranch, true, 'seek into the replaced segment reopens the selected detail');
   assert.equal(player.routeSnapshot.detailId, 'workspace-details');
   assert.equal(player.routeSnapshot.entryId, 'symbiote-workspace');
-  assert.equal(player.routeSnapshot.timeMs, globalTimeOf('workspace-details', 2_000), 'the seek position belongs to the detail recording');
+  assert.equal(player.routeSnapshot.timeMs, branched.globalTimeOf('workspace-details', 2_000), 'the seek position belongs to the detail recording');
   assert.equal(String(spoken.at(-1)?.text || ''), detailSpeech, 'seek plays the detail, not the Short clip');
 
   currentConfig().controller.pause();
@@ -7101,7 +7257,7 @@ test('a replaced Short segment stays the selected detail on manual Next, natural
   assert.equal(player.$.inBranch, true, 'seek inside the active replacement detail stays in the detail');
   assert.equal(player.routeSnapshot.detailId, 'workspace-details');
   assert.equal(player.routeSnapshot.entryId, 'symbiote-workspace');
-  assert.equal(player.routeSnapshot.timeMs, globalTimeOf('workspace-details', 4_000), 'the rewound position belongs to the detail recording');
+  assert.equal(player.routeSnapshot.timeMs, branched.globalTimeOf('workspace-details', 4_000), 'the rewound position belongs to the detail recording');
   assert.equal(player.$.isPaused, false, 'rewinding a playing detail keeps it playing');
   assert.ok(spoken.length > rewoundDetailSpeechIndex, 'the rewind restarts the detail narration');
   assert.equal(String(spoken.at(-1)?.text || ''), detailSpeech, 'the rewind plays the detail, not the Short clip');
@@ -7113,13 +7269,15 @@ test('a replaced Short segment stays the selected detail on manual Next, natural
   assert.equal(player.$.inBranch, false, 'the natural end after the in-detail rewind continues Short');
   assert.equal(currentConfig().state.index, 2, 'the natural end after the rewind advances to the following Short');
   assert.equal(player.routeSnapshot.entryId, 'symbiote-ui');
-  assert.equal(player.routeSnapshot.timeMs, globalTimeOf('symbiote-ui', 0));
+  assert.equal(player.routeSnapshot.timeMs, branched.globalTimeOf('symbiote-ui', 0));
   assert.equal(player.$.isPaused, false, 'the following Short keeps playing after the natural end');
 
   player.stopShow();
 });
 
 test('historical and terminal detail exits restore the interrupted Short checkpoint', async (t) => {
+  const branched = createBranchedTourRuntimeFixture();
+  branched.attach(t);
   const { parseHTML } = await import('linkedom');
   const { window } = parseHTML('<!doctype html><html lang="en"><body></body></html>');
   const globalKeys = [
@@ -7213,7 +7371,7 @@ test('historical and terminal detail exits restore the interrupted Short checkpo
     }));
   };
 
-  assert.equal(await player.applyShowRoute(globalRoute("symbiote-workspace", 3000, false)), true);
+  assert.equal(await player.applyShowRoute(branched.globalRoute("symbiote-workspace", 3000, false)), true);
   await wait(10);
   assert.equal(player.$.isRunning, true);
   assert.equal(player.$.isPaused, true);
@@ -7227,7 +7385,7 @@ test('historical and terminal detail exits restore the interrupted Short checkpo
     mode: 'short',
     entryId: "symbiote-ui",
     detailId: "symbiote-ui-details",
-    timeMs: globalTimeOf("symbiote-ui-details", 0),
+    timeMs: branched.globalTimeOf("symbiote-ui-details", 0),
     play: true,
     running: true,
     completed: false,
@@ -7281,6 +7439,8 @@ test('historical and terminal detail exits restore the interrupted Short checkpo
 });
 
 test('a seek back into a replaced segment runs the owner scene setup before the detail plays again', async (t) => {
+  const branched = createBranchedTourRuntimeFixture();
+  branched.attach(t);
   const { parseHTML } = await import('linkedom');
   const { window } = parseHTML('<!doctype html><html lang="en"><body></body></html>');
   const globalKeys = [
@@ -7380,7 +7540,7 @@ test('a seek back into a replaced segment runs the owner scene setup before the 
     }));
   };
 
-  assert.equal(await player.applyShowRoute(globalRoute("symbiote-workspace", 0, true)), true);
+  assert.equal(await player.applyShowRoute(branched.globalRoute("symbiote-workspace", 0, true)), true);
   await wait(10);
   spoken.at(-1)?.onstart?.();
   await wait(10);
@@ -7417,7 +7577,7 @@ test('a seek back into a replaced segment runs the owner scene setup before the 
   assert.equal(player.routeSnapshot.detailId, 'symbiote-ui-details');
   spoken.at(-1)?.onstart?.();
   await wait(30);
-  assert.equal(String(spoken.at(-1)?.text || ''), CV_SHOW_STORY.branches['symbiote-ui-details'].speech);
+  assert.equal(String(spoken.at(-1)?.text || ''), branched.story.branches['symbiote-ui-details'].speech);
 
   const ownerSceneSetupRan = sceneSetupPhases.some((phase) => (
     phase.directives.some((directive) => (
@@ -7435,6 +7595,8 @@ test('a seek back into a replaced segment runs the owner scene setup before the 
 });
 
 test('an interrupted owner scene setup is re-run when the same replaced segment is sought again', async (t) => {
+  const branched = createBranchedTourRuntimeFixture();
+  branched.attach(t);
   const { parseHTML } = await import('linkedom');
   const { window } = parseHTML('<!doctype html><html lang="en"><body></body></html>');
   const globalKeys = [
@@ -7548,7 +7710,7 @@ test('an interrupted owner scene setup is re-run when the same replaced segment 
     }));
   };
 
-  assert.equal(await player.applyShowRoute(globalRoute("symbiote-workspace", 0, true)), true);
+  assert.equal(await player.applyShowRoute(branched.globalRoute("symbiote-workspace", 0, true)), true);
   await wait(10);
   spoken.at(-1)?.onstart?.();
   await wait(10);
@@ -7618,7 +7780,7 @@ test('an interrupted owner scene setup is re-run when the same replaced segment 
   );
   assert.equal(
     String(spoken.at(-1)?.text || ''),
-    CV_SHOW_STORY.branches['symbiote-ui-details'].speech,
+    branched.story.branches['symbiote-ui-details'].speech,
     'the detail narration starts after the re-run owner setup',
   );
   assert.equal(player.$.isError, false);
@@ -7682,7 +7844,7 @@ test('CV adapter preserves an authored marker label instead of defaulting digits
 
 
 
-test('the Show transport starts a three-rate speed toggle that narration and the clock follow', async (t) => {
+test('the Show transport starts a four-rate speed toggle that narration and the clock follow', async (t) => {
   const { parseHTML } = await import('linkedom');
   const { window } = parseHTML('<!doctype html><html lang="en"><body></body></html>');
   const globalKeys = [
@@ -7763,42 +7925,50 @@ test('the Show transport starts a three-rate speed toggle that narration and the
     }
   });
 
-  assert.equal(await player.applyShowRoute(globalRoute('positioning', 0, true)), true);
+  assert.equal(await player.applyShowRoute(globalRoute('overview', 0, true)), true);
   await new Promise((resolve) => setImmediate(resolve));
 
   const controls = showPlayer.querySelector('.chat-show-controls');
   const speedButton = controls.querySelector('[data-cv-show-action="speed"]');
   assert.ok(speedButton, 'the transport row carries the speed toggle');
-  assert.equal(speedButton.textContent, '1.5x', 'the Show opens at the default 1.5x');
-  assert.equal(spoken.at(-1)?.rate, 1.5, 'narration starts at 1.5x');
+  assert.equal(speedButton.textContent, '1.3x', 'the Show opens at the default 1.3x');
+  assert.equal(spoken.at(-1)?.rate, 1.3, 'narration starts at 1.3x');
   assert.equal(
     speedButton.getAttribute('aria-label'),
-    'Скорость воспроизведения 1,5×',
+    'Скорость воспроизведения 1,3×',
     'the toggle announces the speed it plays at',
   );
   assert.equal(
     speedButton.hasAttribute('aria-pressed'),
     false,
-    'three rates cannot be a pressed flag',
+    'four rates cannot be a pressed flag',
   );
   const defaultConfig = showPlayer.configs.at(-1);
   assert.ok(defaultConfig?.timeline?.totalMs > 0, 'the bound config carries the display timeline');
 
-  // 1.5x -> 2x: the utterance in flight keeps its rate until the next speak
+  // 1.3x -> 1.5x: the utterance in flight keeps its rate until the next speak
   // (browser TTS cannot change mid-utterance), and the displayed clock
   // rescales immediately so the total shown time shrinks with the speed.
+  speedButton.dispatchEvent(new window.Event('click'));
+  assert.equal(speedButton.textContent, '1.5x');
+  assert.equal(speedButton.getAttribute('aria-label'), 'Скорость воспроизведения 1,5×');
+  let mediumConfig = showPlayer.configs.at(-1);
+  assert.ok(
+    Math.abs(mediumConfig.timeline.totalMs - (defaultConfig.timeline.totalMs * (1.3 / 1.5))) < 1e-6,
+    'the displayed total rescales cleanly to 1.5x',
+  );
+
+  // 1.5x -> 2x
   speedButton.dispatchEvent(new window.Event('click'));
   assert.equal(speedButton.textContent, '2x');
   assert.equal(speedButton.getAttribute('aria-label'), 'Скорость воспроизведения 2×');
   const fastConfig = showPlayer.configs.at(-1);
-  assert.equal(
-    fastConfig.timeline.totalMs,
-    defaultConfig.timeline.totalMs * (1.5 / 2),
+  assert.ok(
+    Math.abs(fastConfig.timeline.totalMs - (defaultConfig.timeline.totalMs * (1.3 / 2))) < 1e-6,
     'the displayed total is the composition total divided by the rate',
   );
-  assert.equal(
-    fastConfig.timeline.turns[0].durationMs,
-    defaultConfig.timeline.turns[0].durationMs * (1.5 / 2),
+  assert.ok(
+    Math.abs(fastConfig.timeline.turns[0].durationMs - (defaultConfig.timeline.turns[0].durationMs * (1.3 / 2))) < 1e-6,
     'turn spans rescale with the rate',
   );
 
@@ -7811,15 +7981,15 @@ test('the Show transport starts a three-rate speed toggle that narration and the
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(spoken.at(-1)?.rate, 1, 'narration after the toggle plays at 1x');
   const normalConfig = showPlayer.configs.at(-1);
-  assert.equal(
-    normalConfig.timeline.totalMs,
-    defaultConfig.timeline.totalMs * 1.5,
+  assert.ok(
+    Math.abs(normalConfig.timeline.totalMs - (defaultConfig.timeline.totalMs * 1.3)) < 1e-6,
     '1x shows the composition total as-is',
   );
 
-  // 1x -> 1.5x: the cycle closes, and the transport row keeps a single toggle.
+  // 1x -> 1.3x: the cycle closes, and the transport row keeps a single toggle.
   speedButton.dispatchEvent(new window.Event('click'));
-  assert.equal(speedButton.textContent, '1.5x');
+  assert.equal(speedButton.textContent, '1.3x');
+  assert.equal(speedButton.getAttribute('aria-label'), 'Скорость воспроизведения 1,3×');
   assert.equal(
     controls.querySelectorAll('[data-cv-show-action="speed"]').length,
     1,
@@ -7831,9 +8001,42 @@ test('the Show transport starts a three-rate speed toggle that narration and the
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(
     player.routeSnapshot.timeMs,
-    globalTimeOf(player.routeSnapshot.entryId, 1_500),
-    'the 1.5x display seek lands on the same composition position',
+    globalTimeOf(player.routeSnapshot.entryId, 1_300),
+    'the 1.3x display seek lands on the same composition position',
   );
+
+  // Recorded local audio applies options.rate directly to the acquired media element.
+  let manifest = await validatedWebAudioManifest();
+  for (let rate of [1, 1.3, 1.5, 2]) {
+    let created = [];
+    let localSpeech = createLocalAudioSpeechController({
+      manifest,
+      createAudio: () => {
+        let audio = {
+          paused: true,
+          currentTime: 0,
+          playbackRate: 1.5,
+          defaultPlaybackRate: 1.5,
+          addEventListener() {},
+          removeEventListener() {},
+          play() { this.paused = false; return Promise.resolve(); },
+          pause() { this.paused = true; },
+          removeAttribute() {},
+        };
+        created.push(audio);
+        return audio;
+      },
+    });
+    assert.equal(localSpeech.speak(CV_SHOW_STORY.scenes[0].speech, {
+      id: 'overview',
+      lang: 'ru',
+      rate,
+      startPaused: true,
+      onMedia: () => Object.freeze({ status: 'completed', reason: 'alignment-ready' }),
+    }), true);
+    assert.equal(created[0].playbackRate, rate, `local audio applies ${rate}x playbackRate`);
+    assert.equal(created[0].defaultPlaybackRate, rate, `local audio applies ${rate}x defaultPlaybackRate`);
+  }
 });
 
 test('TTS normalization resolves brand names to pronounceable Russian', async () => {
@@ -7855,4 +8058,92 @@ test('show narration contains no Argentina-relocation wording', async () => {
   );
   assert.equal(src.includes('аргентин'), false, 'show narration must not name Argentina');
   assert.equal(src.includes('Argentina'), false, 'show narration must not mention Argentina in Latin');
+});
+
+test('collapsed panel reveal aborts stalled claw click immediately without waiting 700ms', async (t) => {
+  let { parseHTML } = await import('linkedom');
+  let { window } = parseHTML('<!doctype html><html lang="en"><body></body></html>');
+  let globalKeys = [
+    'window',
+    'document',
+    'customElements',
+    'HTMLElement',
+    'CustomEvent',
+    'Event',
+    'Node',
+    'Element',
+    'DOMParser',
+    'MutationObserver',
+    'DocumentFragment',
+    'CSSStyleSheet',
+    'location',
+  ];
+  let previousGlobals = new Map(globalKeys.map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  for (let key of globalKeys.slice(0, -2)) globalThis[key] = window[key];
+  globalThis.CSSStyleSheet = class CSSStyleSheet {
+    replaceSync() {}
+  };
+  globalThis.location = new URL('https://portfolio.example/cv/');
+  t.after(() => {
+    for (let [key, descriptor] of previousGlobals) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+      else delete globalThis[key];
+    }
+  });
+  let { createPanelActionAdapter } = await import(
+    '../../src/static-pages/js/tour-player/index.js?panel-expand-abort-test'
+  );
+  let visibleRect = Object.freeze({ left: 10, top: 20, right: 90, bottom: 60, width: 80, height: 40 });
+  let workspace = document.createElement('main');
+  let layout = document.createElement('div');
+  layout.className = 'portfolio-layout';
+  let panelNode = document.createElement('layout-node');
+  panelNode.dataset.panelId = 'tree-panel';
+  panelNode.setAttribute('collapsed', '');
+  let collapseBtn = document.createElement('button');
+  collapseBtn.className = 'collapse-btn';
+  collapseBtn.getBoundingClientRect = () => visibleRect;
+  let treeComp = document.createElement('portfolio-tree-panel');
+  treeComp.dataset.panelId = 'tree-panel';
+  panelNode.append(collapseBtn, treeComp);
+  layout.append(panelNode);
+  layout.$ = {
+    layoutTree: { id: 'tree-panel', type: 'portfolio-tree', collapsed: true },
+  };
+  let programmaticExpandCalls = 0;
+  panelNode._setCollapsed = (collapsed) => {
+    if (!collapsed) {
+      programmaticExpandCalls += 1;
+      panelNode.removeAttribute('collapsed');
+    }
+  };
+  workspace.append(layout);
+  document.body.append(workspace);
+
+  let clearCalls = [];
+  let cursor = {
+    clickElement: () => new Promise(() => {}),
+    clear: (opts) => clearCalls.push(opts?.reason || ''),
+  };
+  let runtime = { entries: new Map([['profile/photo', {}]]) };
+  let adapter = createPanelActionAdapter(workspace, runtime, { getCursor: () => cursor });
+  let action = { id: 'overview.01', target: 'profile/photo', type: 'navigate' };
+  let inspected = adapter.inspect({ action });
+  let controller = new AbortController();
+  let startedAt = Date.now();
+  let revealPromise = adapter.reveal({ action, inspected, signal: controller.signal });
+  setTimeout(() => controller.abort(new DOMException('deadline', 'AbortError')), 25);
+  await assert.rejects(revealPromise, { name: 'AbortError' });
+  let elapsedMs = Date.now() - startedAt;
+  assert.ok(elapsedMs < 350, `abort must not hang behind clickElement or 700ms poll (took ${elapsedMs}ms)`);
+  assert.deepEqual(clearCalls, ['expand-panel-aborted']);
+
+  // A click that resolves without firing falls back to programmatic expand immediately (no 700ms poll).
+  let unfiredStart = Date.now();
+  let unfiredCursor = { clickElement: async () => ({ fired: false }) };
+  let unfiredAdapter = createPanelActionAdapter(workspace, runtime, { getCursor: () => unfiredCursor });
+  await unfiredAdapter.reveal({ action, inspected });
+  assert.ok(Date.now() - unfiredStart < 300, 'unfired clickElement must skip the 700ms collapse poll');
+  assert.equal(programmaticExpandCalls, 1, 'unfired click falls back to programmatic panel expand');
+  workspace.remove();
 });

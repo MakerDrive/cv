@@ -370,7 +370,8 @@ test('a localized story carries estimated durations for the composition clock', 
   const { createCvShowCompositionTimeline } = await import('../../src/static-pages/js/tour-player/compositionTime.js');
   const story = localizeShowStory(CV_SHOW_STORY, 'en', CV_SHOW_LOCALE_EN);
   const timeline = createCvShowCompositionTimeline(story);
-  assert.equal(timeline.segments.length, 30);
+  let expectedSegments = CV_SHOW_STORY.scenes.length + Object.keys(CV_SHOW_STORY.branches || {}).length;
+  assert.equal(timeline.segments.length, expectedSegments);
   assert.ok(timeline.totalMs > 600_000 && timeline.totalMs < 4_000_000);
 });
 

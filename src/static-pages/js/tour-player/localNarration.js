@@ -8,6 +8,13 @@ function primaryLocale(value) {
   return String(value || '').trim().toLowerCase().split(/[-_]/u)[0];
 }
 
+function applyAudioPlaybackRate(audio, rate) {
+  let numeric = Number(rate);
+  if (!audio || !Number.isFinite(numeric) || numeric <= 0) return;
+  if (typeof audio.playbackRate === 'number') audio.playbackRate = numeric;
+  if ('defaultPlaybackRate' in audio) audio.defaultPlaybackRate = numeric;
+}
+
 /**
  * Touch-first browsers (mobile Safari, Android WebView, in-app browsers such as
  * Threads or Instagram) unlock a media element only for a play() started by a
@@ -100,7 +107,8 @@ export function createLocalAudioSpeechController({
       if (primaryLocale(options.lang) !== manifest.locale) return false;
       generation += 1;
       clear({ releaseSource: true });
-      const audio = acquireAudio();
+      let audio = acquireAudio();
+      applyAudioPlaybackRate(audio, options.rate);
       clearPrefetch();
       lastError = '';
       let token = generation;

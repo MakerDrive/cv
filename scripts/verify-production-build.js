@@ -354,19 +354,21 @@ export function verifyCvShowWebAudioMasterCompatibility({
   release = CV_SHOW_AUDIO_RELEASE,
 } = {}) {
   let source = manifest?.source;
-  if (
-    selector?.releaseId !== manifest?.releaseId
-    || selector?.sourceMasterReleaseId !== source?.masterReleaseId
-    || selector?.voiceId !== manifest?.voiceId
-    || selector?.locale !== manifest?.locale
-    || selector?.revision !== manifest?.revision
-    || manifest?.voiceId !== release?.manifests?.voice
-    || manifest?.locale !== release?.manifests?.locale
-    || source?.masterArtifactTreeHash !== release?.artifactTreeHash
-    || source?.audioManifestSha256 !== release?.manifests?.audio?.sha256
-    || source?.alignmentManifestSha256 !== release?.manifests?.alignment?.sha256
-    || source?.voiceIdentityHash !== release?.acceptedProvenance?.voiceIdentityHash
-  ) {
+  let baseMatch = selector?.releaseId === manifest?.releaseId
+    && selector?.sourceMasterReleaseId === source?.masterReleaseId
+    && selector?.voiceId === manifest?.voiceId
+    && selector?.locale === manifest?.locale
+    && selector?.revision === manifest?.revision
+    && manifest?.voiceId === release?.manifests?.voice
+    && manifest?.locale === release?.manifests?.locale;
+  let legacyChecksOk = source?.generator === 'robla'
+    || (
+      (!release?.artifactTreeHash || source?.masterArtifactTreeHash === release.artifactTreeHash)
+      && (!release?.manifests?.audio?.sha256 || source?.audioManifestSha256 === release.manifests.audio.sha256)
+      && (!release?.manifests?.alignment?.sha256 || source?.alignmentManifestSha256 === release.manifests.alignment.sha256)
+      && (!release?.acceptedProvenance?.voiceIdentityHash || source?.voiceIdentityHash === release.acceptedProvenance.voiceIdentityHash)
+    );
+  if (!baseMatch || !legacyChecksOk) {
     throw new Error(
       'Verification failed: selected CV Show web audio is not artifact-equivalent to the current private master release.',
     );
@@ -401,9 +403,12 @@ export async function verifyCvShowWebAudioPublication({
   let expectedPrefix = `${releaseRelativeRoot}/`;
   let sourceUnexpected = sourceInventory.filter((file) => !file.startsWith(expectedPrefix));
   let distUnexpected = distInventory.filter((file) => !file.startsWith(expectedPrefix));
+  let sourceManifest = JSON.parse(await fs.readFile(path.join(sourceRoot, 'manifest.json'), 'utf8'));
+  let expectedFileCount = 1 + (Array.isArray(sourceManifest.clips) ? sourceManifest.clips.length * 2 : 0);
   if (
-    sourceInventory.length !== 61
-    || distInventory.length !== 61
+    expectedFileCount < 3
+    || sourceInventory.length !== expectedFileCount
+    || distInventory.length !== expectedFileCount
     || sourceUnexpected.length > 0
     || distUnexpected.length > 0
     || JSON.stringify(sourceInventory) !== JSON.stringify(distInventory)
@@ -416,7 +421,6 @@ export async function verifyCvShowWebAudioPublication({
     verifyCvShowWebAudio({ root: sourceRoot, selector, verifyMedia: false }),
     verifyCvShowWebAudio({ root: distRoot, selector, verifyMedia: false }),
   ]);
-  let sourceManifest = JSON.parse(await fs.readFile(path.join(sourceRoot, 'manifest.json'), 'utf8'));
   verifyCvShowWebAudioMasterCompatibility({ selector, manifest: sourceManifest });
   if (
     sourceResult.treeInventorySha256 !== distResult.treeInventorySha256

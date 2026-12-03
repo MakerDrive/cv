@@ -585,6 +585,7 @@ export function createCvShowAlignmentController({
           kind,
           source,
           activatedAt: startedAt,
+          playbackRate: Math.max(0.25, Number(media?.playbackRate) || 1),
           providerState: { admissionReported: false },
         });
         let log = getShowLog();

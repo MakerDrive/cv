@@ -524,20 +524,49 @@ async function presentNavigationGesture(workspace, runtime, entryId, {
  * @param {AbortSignal} [signal]
  */
 async function expandPanelWithClaw(layout, panelId, panelType, cursor, signal) {
+  let abortError = () => {
+    let reason = signal?.reason;
+    if (reason instanceof Error && reason.name === 'AbortError') return reason;
+    let message = reason instanceof Error ? reason.message : String(reason || 'CV Show panel expand was aborted');
+    return new DOMException(message, 'AbortError');
+  };
+  if (signal?.aborted) throw abortError();
   if (typeof cursor?.clickElement !== 'function' || isCvShowQuietRestoreActive()) return false;
   const node = findPanelElement(layout, panelId, panelType);
   const button = visibleElement(node?.querySelector?.('.collapse-btn'));
   if (!node || !button || !node.hasAttribute('collapsed')) return false;
+  let onAbort;
+  let abortPromise = signal
+    ? new Promise((_, reject) => {
+      onAbort = () => {
+        try { cursor.clear?.({ reason: 'expand-panel-aborted' }); } catch {}
+        reject(abortError());
+      };
+      signal.addEventListener?.('abort', onAbort, { once: true });
+    })
+    : null;
+  let receipt = null;
   try {
-    await cursor.clickElement(button, { gestureId: `cv-show-expand:${panelId}` });
+    let clickPromise = Promise.resolve(
+      cursor.clickElement(button, { gestureId: `cv-show-expand:${panelId}` }),
+    );
+    receipt = abortPromise
+      ? await Promise.race([clickPromise, abortPromise])
+      : await clickPromise;
   } catch (error) {
     if (signal?.aborted || error?.name === 'AbortError') throw error;
     return false;
+  } finally {
+    if (onAbort) signal?.removeEventListener?.('abort', onAbort);
   }
+  if (signal?.aborted) throw abortError();
+  if (receipt?.fired !== true) return false;
   const deadline = Date.now() + 700;
   while (node.hasAttribute('collapsed') && Date.now() < deadline) {
+    if (signal?.aborted) throw abortError();
     await new Promise((resolve) => setTimeout(resolve, 40));
   }
+  if (signal?.aborted) throw abortError();
   return !node.hasAttribute('collapsed');
 }
 
@@ -820,15 +849,25 @@ export function createPanelActionAdapter(workspace, runtime, { prepareMedia = nu
     // The hand pushes the page when the cell has room for it (the browser voice has no hard deadline, and
     // a bare gesture is unbounded); a short recorded cell keeps the plain animated scroll.
     const handBudgetMs = Number(context?.presentationBudgetMs) > 0 ? Number(context.presentationBudgetMs) : 2_200;
+    let scrollController = new AbortController();
+    let onParentScrollAbort = () => scrollController.abort(signal?.reason);
+    signal?.addEventListener?.('abort', onParentScrollAbort, { once: true });
+    if (signal?.aborted) onParentScrollAbort();
+    let scrollRate = Math.max(1, Number(context?.presentationPlaybackRate) || 1);
+    let scrollOverrunMs = Number(context?.presentationBudgetMs) > 0 && scrollRate <= 1
+      ? Math.min(CV_SHOW_SCROLL_GRACE_SHARE_MS, 150)
+      : 0;
     const scrollMotion = (durationMs) => scrollCvShowSpaceIntoView(ready.target, {
       document,
-      signal,
+      signal: scrollController.signal,
       cursor: bypassScrollSettlement ? null : getCursor(),
       budgetMs: handBudgetMs,
       durationMs,
-      overrunMs: Number(context?.presentationBudgetMs) > 0 ? CV_SHOW_SCROLL_GRACE_SHARE_MS : 0,
+      overrunMs: scrollOverrunMs,
+      playbackRate: scrollRate,
     });
     if (bypassScrollSettlement) {
+      signal?.removeEventListener?.('abort', onParentScrollAbort);
       await animateCvShowScrollIntoView(ready.target, {
         document,
         signal,
@@ -845,11 +884,15 @@ export function createPanelActionAdapter(workspace, runtime, { prepareMedia = nu
     }
     // The authored scroll animation is bounded (`animateCvShowScrollIntoView`
     // caps its own duration), so late platform evidence must not eat the
-    // authored hard deadline. Cap the stability wait by the remaining budget
-    // and settle truthfully when only the evidence is late.
-    const scrollBudgetMs = Number(context?.presentationBudgetMs) || 0;
-    const settleInactivityMs = Number.isFinite(scrollBudgetMs) && scrollBudgetMs > 0
-      ? Math.max(150, Math.min(2_500, scrollBudgetMs - 1_000))
+    // authored hard deadline. Keep inactivity wait above the hand's approach
+    // phase so real scroll motion settles, and always cancel the scroll loop
+    // when settlement exits so no orphan cursor frames leak into later cues.
+    let rawScrollBudgetMs = Number(context?.presentationBudgetMs) || 0;
+    let scrollBudgetMs = rawScrollBudgetMs > 0
+      ? Math.round(rawScrollBudgetMs / scrollRate)
+      : 0;
+    let settleInactivityMs = Number.isFinite(scrollBudgetMs) && scrollBudgetMs > 0
+      ? Math.max(450, Math.min(2_500, scrollBudgetMs - 100))
       : 2_500;
     let visualSettlement;
     try {
@@ -866,6 +909,11 @@ export function createPanelActionAdapter(workspace, runtime, { prepareMedia = nu
         reason: 'budget-bound-evidence',
         evidenceError: String(evidenceError?.code || evidenceError?.message || evidenceError),
       });
+    } finally {
+      signal?.removeEventListener?.('abort', onParentScrollAbort);
+      if (!scrollController.signal.aborted) {
+        scrollController.abort(new DOMException('CV Show scroll finished', 'AbortError'));
+      }
     }
     return Object.freeze({ ...ready, visualSettlement });
   };
@@ -1885,8 +1933,13 @@ export function installPortfolioTour({ workspace, runtime, title }) {
     const operation = event.detail?.operation;
     if (typeof complete !== 'function' || !operation) return;
     event.detail.handled = true;
+    let lifecycle = ensurePresenterLifecycle();
+    if (event.detail?.restorePausedCheckpoint !== true && getChat()?.$.isPaused !== true) {
+      lifecycle.runner.resume();
+      showPauseGate.resume();
+    }
     const pending = runCvShowPresentationOperation(
-      ensurePresenterLifecycle().runner,
+      lifecycle.runner,
       operation,
     );
     activePresentationOperations.add(pending);

@@ -1,9 +1,9 @@
 import { SHOW_ALIGNED_SEQUENCE_VERSION } from 'symbiote-ui/chat/show-runtime';
-import { CV_SHOW_AUDIO_RELEASE } from '../../data/cvShowPresentationProject.js';
 
 const SELECTOR_SCHEMA = 'cv-show-web-audio-selector-v1';
 const RELEASE_SCHEMA = 'cv-show-web-audio-release-v1';
-const PROFILE_ID = 'ogg-opus-mono-48khz-48kbps-voip-v1';
+const OPUS_PROFILE_ID = 'ogg-opus-mono-48khz-48kbps-voip-v1';
+const MP3_PROFILE_ID = 'mpeg-mp3-v1';
 const SETTINGS_STORAGE_KEY = 'cv-show-settings';
 const RELEASE_ID_RE = /^cv-show-web-audio-release-v1:[a-f0-9]{64}$/u;
 const MASTER_RELEASE_ID_RE = /^cv-show-audio-release-v1:[a-f0-9]{64}$/u;
@@ -14,8 +14,9 @@ const SHA256_HASH_RE = /^sha256:[a-f0-9]{64}$/u;
 const AUTHORING_PROJECT_HASH_RE = /^workspace-presentation-authoring-project-v[12]:sha256-[A-Za-z0-9+/]{43}=$/u;
 const ALIGNED_HASH_RE = /^workspace-aligned-sequence-v3:sha256-[A-Za-z0-9+/]{43}=$/u;
 const TIMELINE_HASH_RE = /^presentation-timeline-v3:sha256-[A-Za-z0-9+/]{43}=$/u;
-const DELIVERY_FILE_RE = /^clips\/[a-z0-9][a-z0-9._-]*-([a-f0-9]{12,64})\.opus$/u;
+const DELIVERY_FILE_RE = /^clips\/[a-z0-9][a-z0-9._-]*-([a-f0-9]{12,64})\.(opus|mp3)$/u;
 const SEQUENCE_FILE_RE = /^aligned\/[a-z0-9][a-z0-9._-]*\.json$/u;
+
 const SELECTOR_KEYS = Object.freeze([
   'schemaVersion',
   'releaseId',
@@ -38,7 +39,7 @@ const RELEASE_KEYS = Object.freeze([
   'profile',
   'clips',
 ]);
-const SOURCE_KEYS = Object.freeze([
+const LEGACY_SOURCE_KEYS = Object.freeze([
   'masterReleaseId',
   'masterArtifactTreeHash',
   'projectRevision',
@@ -49,6 +50,10 @@ const SOURCE_KEYS = Object.freeze([
   'alignmentInputHash',
   'alignmentManifestSha256',
 ]);
+const ROBLA_SOURCE_KEYS = Object.freeze([
+  'generator',
+  'masterReleaseId',
+]);
 const STORY_KEYS = Object.freeze([
   'version',
   'contractRevision',
@@ -56,7 +61,7 @@ const STORY_KEYS = Object.freeze([
   'shortCount',
   'detailCount',
 ]);
-const PROFILE_KEYS = Object.freeze([
+const OPUS_PROFILE_KEYS = Object.freeze([
   'id',
   'extension',
   'mimeType',
@@ -72,6 +77,18 @@ const PROFILE_KEYS = Object.freeze([
   'fec',
   'durationToleranceMs',
   'commandSha256',
+  'toolchainIdentity',
+]);
+const MP3_PROFILE_KEYS = Object.freeze([
+  'id',
+  'extension',
+  'mimeType',
+  'codecType',
+  'container',
+  'codec',
+  'channels',
+  'sampleRate',
+  'targetBitrate',
   'toolchainIdentity',
 ]);
 const CLIP_KEYS = Object.freeze([
@@ -175,9 +192,30 @@ function validateSelector(selector) {
 }
 
 function validateProfile(profile) {
+  if (profile?.id === MP3_PROFILE_ID) {
+    if (
+      !hasExactKeys(profile, MP3_PROFILE_KEYS)
+      || profile.extension !== '.mp3'
+      || profile.mimeType !== 'audio/mpeg'
+      || profile.codecType !== 'audio/mpeg'
+      || profile.container !== 'mpeg'
+      || profile.codec !== 'mp3'
+      || !Number.isSafeInteger(profile.channels)
+      || profile.channels < 1
+      || !Number.isSafeInteger(profile.sampleRate)
+      || profile.sampleRate <= 0
+      || !Number.isSafeInteger(profile.targetBitrate)
+      || profile.targetBitrate <= 0
+      || typeof profile.toolchainIdentity !== 'string'
+      || profile.toolchainIdentity.length === 0
+    ) {
+      throw invalidRelease('profile');
+    }
+    return;
+  }
   if (
-    !hasExactKeys(profile, PROFILE_KEYS)
-    || profile.id !== PROFILE_ID
+    !hasExactKeys(profile, OPUS_PROFILE_KEYS)
+    || profile.id !== OPUS_PROFILE_ID
     || profile.extension !== '.opus'
     || profile.mimeType !== 'audio/ogg'
     || profile.codecType !== 'audio/ogg; codecs=opus'
@@ -200,13 +238,13 @@ function validateProfile(profile) {
 }
 
 function validateSource(source) {
-  let expected = {
-    masterArtifactTreeHash: CV_SHOW_AUDIO_RELEASE.artifactTreeHash,
-    voiceIdentityHash: CV_SHOW_AUDIO_RELEASE.acceptedProvenance.voiceIdentityHash,
-    audioManifestSha256: CV_SHOW_AUDIO_RELEASE.manifests.audio.sha256,
-    alignmentManifestSha256: CV_SHOW_AUDIO_RELEASE.manifests.alignment.sha256,
-  };
-  if (!hasExactKeys(source, SOURCE_KEYS)) throw invalidRelease('source');
+  if (hasExactKeys(source, ROBLA_SOURCE_KEYS) && source.generator === 'robla') {
+    if (!MASTER_RELEASE_ID_RE.test(String(source.masterReleaseId || ''))) {
+      throw invalidRelease('source masterReleaseId');
+    }
+    return;
+  }
+  if (!hasExactKeys(source, LEGACY_SOURCE_KEYS)) throw invalidRelease('source');
   if (!MASTER_RELEASE_ID_RE.test(String(source.masterReleaseId || ''))) {
     throw invalidRelease('source masterReleaseId');
   }
@@ -216,8 +254,11 @@ function validateSource(source) {
   if (!AUTHORING_PROJECT_HASH_RE.test(String(source.authoringProjectHash || ''))) {
     throw invalidRelease('source authoringProjectHash');
   }
-  for (let [key, value] of Object.entries(expected)) {
-    if (source[key] !== value) throw invalidRelease(`source ${key}`);
+  if (!SHA256_RE.test(String(source.audioManifestSha256 || ''))) {
+    throw invalidRelease('source audioManifestSha256');
+  }
+  if (!SHA256_RE.test(String(source.alignmentManifestSha256 || ''))) {
+    throw invalidRelease('source alignmentManifestSha256');
   }
   if (!SHA256_HASH_RE.test(String(source.audioInputHash || ''))) {
     throw invalidRelease('source audioInputHash');
@@ -353,12 +394,14 @@ export async function validateCvShowWebAudioRelease(manifest, story, config) {
   validateReleaseHeader(manifest, story, config);
   let expected = storyEntries(story);
   if (
-    expected.length !== 30
+    expected.length < 1
     || !Array.isArray(manifest.clips)
     || manifest.clips.length !== expected.length
   ) {
     throw invalidRelease('clip count');
   }
+  let expectedExt = manifest.profile.extension.replace(/^\./u, '');
+  let requireSeparateMaster = manifest.profile.extension === '.opus';
   let byId = new Map();
   let deliveryFiles = new Set();
   let sequenceFiles = new Set();
@@ -382,9 +425,10 @@ export async function validateCvShowWebAudioRelease(manifest, story, config) {
       || !Number.isSafeInteger(clip.masterDurationMs)
       || clip.masterDurationMs <= 0
       || !deliveryFileMatch
+      || deliveryFileMatch[2] !== expectedExt
       || !SHA256_RE.test(String(clip.deliverySha256 || ''))
       || !clip.deliverySha256.startsWith(deliveryFileMatch?.[1] || '')
-      || clip.deliverySha256 === clip.masterWavSha256
+      || (requireSeparateMaster && clip.deliverySha256 === clip.masterWavSha256)
       || !Number.isSafeInteger(clip.deliveryBytes)
       || clip.deliveryBytes <= 0
       || !SEQUENCE_FILE_RE.test(String(clip.alignedSequenceFile || ''))

@@ -19,7 +19,7 @@ test('schedule durations match the current audio release identity', () => {
   const expectedIds = new Set(CV_SHOW_WEB_AUDIO_RELEASE.manifest
     ? [...storyEntryIds()]
     : []);
-  assert.equal(new Set(Object.keys(CV_SHOW_SCHEDULE_DURATIONS.durations)).size, 30);
+  assert.equal(new Set(Object.keys(CV_SHOW_SCHEDULE_DURATIONS.durations)).size, expectedIds.size);
   for (const id of expectedIds) {
     const durationMs = CV_SHOW_SCHEDULE_DURATIONS.durations[id];
     assert.ok(Number.isSafeInteger(durationMs) && durationMs > 0, `${id}: duration`);

@@ -360,6 +360,7 @@ export function createImsShowMediaTarget(root, {
   // Activation time of the cue (performance.now domain). The budget runs from here, not from the montage start:
   // the player load, the readiness wait and the resume wait all come out of the same cell deadline.
   let montageActivatedAt = null;
+  let montagePlaybackRate = 1;
   const activateHost = () => {
     if (hostActivationRequested || typeof root.activate !== 'function') return;
     hostActivationRequested = true;
@@ -445,12 +446,16 @@ export function createImsShowMediaTarget(root, {
      * Publishes the authored cell budget of the montage cue and when the cue was activated. The montage uses it to
      * decide whether the next slideshow click still fits; without it a slow host would overrun the cell deadline and
      * stop the show. Each call replaces the previous cue's budget, so an unbounded cue never inherits a limit.
-     * @param {{ budgetMs?: number, activatedAt?: number } | number} [budget]
+     * @param {{ budgetMs?: number, activatedAt?: number, playbackRate?: number } | number} [budget]
      */
     setShowMediaBudget(budget) {
-      const value = typeof budget === 'number' ? budget : Number(budget?.budgetMs) || 0;
-      const activatedAt = typeof budget === 'number' ? null : Number(budget?.activatedAt);
-      montageBudgetMs = Number.isFinite(value) && value > 0 ? value : 0;
+      let value = typeof budget === 'number' ? budget : Number(budget?.budgetMs) || 0;
+      let activatedAt = typeof budget === 'number' ? null : Number(budget?.activatedAt);
+      let rate = typeof budget === 'number' ? 1 : Number(budget?.playbackRate);
+      montagePlaybackRate = Number.isFinite(rate) && rate > 0 ? rate : 1;
+      montageBudgetMs = Number.isFinite(value) && value > 0
+        ? Math.round(value / Math.max(1, montagePlaybackRate))
+        : 0;
       montageActivatedAt = montageBudgetMs > 0 && Number.isFinite(activatedAt) ? activatedAt : null;
       return montageBudgetMs;
     },
@@ -527,9 +532,13 @@ export function createImsShowMediaTarget(root, {
         const total = galleryImageCount(player);
         frames = Array.from({ length: total }, (_, index) => index + 1);
       }
+      let rawFrameHoldMs = Number(options.frameHoldMs) || 0;
+      let scaledFrameHoldMs = rawFrameHoldMs > 0
+        ? Math.round(rawFrameHoldMs / Math.max(1, montagePlaybackRate))
+        : 0;
       const frameHoldMs = Math.max(
         MIN_GALLERY_FRAME_HOLD_MS,
-        Number(options.frameHoldMs) || 0,
+        scaledFrameHoldMs,
       );
       const finalFrame = Number.isInteger(Number(options.finalFrame))
         && Number(options.finalFrame) >= 1

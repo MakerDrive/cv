@@ -714,6 +714,7 @@ function createPresentationReporter(operation) {
     kind: operation.kind,
     budgetMs: Number(operation.projectCell.timing?.gestureDurationMs) || 0,
     activatedAt: Number(operation.activatedAt),
+    playbackRate: Number(operation.playbackRate) > 0 ? Number(operation.playbackRate) : 1,
     requiresProviderAdmission: admissionRequired,
     decorative: isDecorativeCvShowOperation(operation),
     reportAdmission,
@@ -1486,6 +1487,7 @@ export function createCvShowDirectiveRunner(options = {}) {
             mediaTarget.setShowMediaBudget?.({
               budgetMs: presentation?.budgetMs ?? 0,
               activatedAt: presentation?.activatedAt,
+              playbackRate: presentation?.playbackRate ?? 1,
             });
             let result = await media.play(mediaTarget, adapted.directive);
             if (result?.completion) await result.completion;
@@ -1538,6 +1540,7 @@ export function createCvShowDirectiveRunner(options = {}) {
       retainRevealedPanel: false,
       scrollOperation: true,
       presentationBudgetMs: presentation?.budgetMs,
+      presentationPlaybackRate: presentation?.playbackRate ?? 1,
       act: async () => {
         await waitUntilResumed(signal);
         throwIfAborted(signal);

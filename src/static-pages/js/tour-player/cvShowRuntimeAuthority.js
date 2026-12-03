@@ -270,8 +270,12 @@ function normalizeSnapshot(value) {
   }
   let project = validateCvShowMasterProject(value.project);
   let mediaRegistry = createCvShowMediaBindingRegistry(project);
-  if (Object.keys(mediaRegistry.entries).length !== 30) {
-    fail('CV_SHOW_AUTHORING_SNAPSHOT_INVALID', 'CV Show authority requires all 30 media entries');
+  let expectedEntries = Object.keys(project.script.metadata.cvShow.entries).length;
+  if (Object.keys(mediaRegistry.entries).length !== expectedEntries) {
+    fail(
+      'CV_SHOW_AUTHORING_SNAPSHOT_INVALID',
+      `CV Show authority requires all ${expectedEntries} media entries`,
+    );
   }
   let mediaCollection = value.mediaCollection === undefined
     ? createMediaCollection(project, mediaRegistry)

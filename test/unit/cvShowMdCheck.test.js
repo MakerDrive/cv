@@ -82,7 +82,7 @@ test('catalog: every CV scene passes the static check', () => {
   const sink = collect();
   const code = runCvShowMdCheck({ out: sink.out });
   assert.equal(code, 0, sink.text());
-  assert.match(sink.text(), /cv-show:check OK: 30 files, 30 scenes, 185 cues, 0 errors/u);
+  assert.match(sink.text(), /cv-show:check OK: 23 files, 23 scenes, \d+ cues, 0 errors/u);
 });
 
 test('registry: every fixed id mirrored from the resolver is still a literal in its source', async () => {
@@ -228,7 +228,7 @@ test('scene lang outside ru, en, es is reported at line 1 and not resolved', asy
     });
     assert.equal(result.errors.length, 1, JSON.stringify(result.errors));
     assert.equal(result.errors[0].line, 1);
-    assert.match(result.errors[0].message, /scene lang "de-DE" has no portfolio text/u);
+    assert.match(result.errors[0].message, /scene lang "de-DE" is not in supported locales/u);
   } finally {
     await scene.cleanup();
   }

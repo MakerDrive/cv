@@ -69,6 +69,7 @@ function invalidPump(reason) {
 }
 
 const BLOCKED_POLL_INTERVAL_MS = 100;
+const MEDIA_CLOCK_SAMPLE_INTERVAL_MS = 40;
 
 function terminalById(snapshot) {
   return new Map((snapshot?.terminal || []).map((item) => [item.cellId, item.status]));
@@ -148,7 +149,26 @@ export function createPresentationPlaybackPump({
   let completeResolve;
   const completedPromise = new Promise((resolve) => { completeResolve = resolve; });
   let completedSignalled = false;
+  let mediaClockTimer = null;
+  let stopMediaClock = () => {
+    if (mediaClockTimer === null) return;
+    clearInterval(mediaClockTimer);
+    mediaClockTimer = null;
+  };
+  let startMediaClock = () => {
+    if (mediaClockTimer !== null || disposed || typeof media.addEventListener !== 'function') return;
+    mediaClockTimer = setInterval(() => {
+      if (!requested || disposed || media.seeking === true) return;
+      if (/** @type {any} */ (media).paused !== false) return;
+      let mediaTimeMs = presentationPositionMs();
+      let previousMs = Number(execution.snapshot.mediaTimeMs);
+      if (Number.isFinite(previousMs) && mediaTimeMs <= previousMs) return;
+      sampleMediaClock('project-playback:media-clock');
+    }, MEDIA_CLOCK_SAMPLE_INTERVAL_MS);
+    /** @type {any} */ (mediaClockTimer)?.unref?.();
+  };
   const signalComplete = (snapshot) => {
+    stopMediaClock();
     if (completedSignalled) return;
     completedSignalled = true;
     completeResolve(snapshot);
@@ -185,6 +205,7 @@ export function createPresentationPlaybackPump({
   const log = getShowLog();
   const reportFailure = (error) => {
     requested = false;
+    stopMediaClock();
     log.error('pump', 'failure', { code: error?.code, message: error?.message, details: error?.details });
     onFailure?.(error);
     return error;
@@ -405,6 +426,7 @@ export function createPresentationPlaybackPump({
       if (disposed) return false;
       log.info('pump', 'resume', { reason });
       requested = true;
+      startMediaClock();
       if (execution.snapshot.state === 'paused') execution.resume();
       return launch(reason);
     },
@@ -412,6 +434,7 @@ export function createPresentationPlaybackPump({
       log.info('pump', 'pause', { reason });
       requested = false;
       queuedResume = false;
+      stopMediaClock();
       media.pause?.();
       return execution.pause(reason);
     },
@@ -419,6 +442,7 @@ export function createPresentationPlaybackPump({
       log.info('pump', 'stop', { reason });
       requested = false;
       queuedResume = false;
+      stopMediaClock();
       media.pause?.();
       return execution.stop(reason);
     },
@@ -427,6 +451,7 @@ export function createPresentationPlaybackPump({
       disposed = true;
       requested = false;
       queuedResume = false;
+      stopMediaClock();
       media.removeEventListener?.('timeupdate', onMediaTimeUpdate);
       media.removeEventListener?.('ended', onMediaEnded);
       media.pause?.();

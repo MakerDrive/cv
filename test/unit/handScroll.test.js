@@ -129,3 +129,33 @@ test('a short recorded slot plays the same gesture, only faster', async () => {
   assert.deepEqual(short.calls.filter((c) => c[0] === 'grip').map((c) => c[1]), [true, false], 'the claw gripped and let go');
   assert.ok(steps * 16 <= 800, `the gesture fits its 800 ms slot (took ${steps * 16} ms)`);
 });
+
+test('hand scroll scales down with playbackRate so media-time slots do not overrun', async () => {
+  const { scrollCvShowSpaceIntoView } = await import('../../src/static-pages/js/tour-player/targetResolution.js');
+  for (let rate of [1.3, 1.5, 2.0]) {
+    let run = fixture({ distance: 300 });
+    let frames = [];
+    run.document.defaultView.requestAnimationFrame = (fn) => { frames.push(fn); return frames.length; };
+    let steps = 0;
+    let motion = scrollCvShowSpaceIntoView(run.target, {
+      document: run.document,
+      cursor: run.cursor,
+      budgetMs: 1000,
+      overrunMs: 400,
+      playbackRate: rate,
+    });
+    for (let now = 0; frames.length && steps < 4000; steps += 1) {
+      now += 16;
+      frames.shift()(now);
+      await Promise.resolve();
+    }
+    await motion;
+    let wallMs = steps * 16;
+    let mediaMs = Math.round(wallMs * rate);
+    assert.equal(run.panel.scrollTop, 300);
+    assert.ok(
+      mediaMs < 900,
+      `at ${rate}x, scroll must finish inside its 1000 ms media slot (wall=${wallMs}ms, media=${mediaMs}ms)`,
+    );
+  }
+});

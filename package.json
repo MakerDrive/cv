@@ -55,6 +55,7 @@
     "@symbiotejs/symbiote": "3.8.0-webmcp.2",
     "immersive-media-spots": "^1.3.7",
     "jsda-kit": "1.6.0",
+    "robla": "https://codeload.github.com/rnd-pro/robla/tar.gz/0002c641356316c04938e47c1b325100614b5747",
     "symbiote-ui": "https://codeload.github.com/rnd-pro/symbiote-ui/tar.gz/85ca27be679a50988d90cb761f92d804aefbabc5",
     "symbiote-workspace": "https://codeload.github.com/rnd-pro/symbiote-workspace/tar.gz/dbd7ee24e823d304503169b1bbce81726ba8b09b"
   },

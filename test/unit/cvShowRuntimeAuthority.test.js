@@ -50,7 +50,7 @@ test('runtime authority forwards one exact source and restores its seed after bo
   });
   let nextSnapshot = structuredClone(seedSnapshot);
   let changedEntry = nextSnapshot.mediaCollection.entries.find(
-    ({ entryId }) => entryId === 'workspace-details',
+    ({ entryId }) => entryId === 'robla',
   );
   changedEntry.mediaAncestry.render.status = 'stale';
   changedEntry.mediaAncestry.playable = false;
@@ -72,13 +72,13 @@ test('runtime authority forwards one exact source and restores its seed after bo
   source.publish(nextSnapshot);
   let changedView = source.getView();
   assert.equal(authority.getView(), changedView);
-  assert.equal(changedView.mediaRegistry.entries['workspace-details'].playable, false);
+  assert.equal(changedView.mediaRegistry.entries.robla.playable, false);
   assert.equal(observed.at(-1), changedView.identity.snapshot);
 
   detach();
   assert.equal(source.listenerCount(), 0);
   assert.equal(authority.getView().project.hash, CV_SHOW_PRESENTATION_PROJECT.hash);
-  assert.equal(authority.getView().mediaRegistry.entries['workspace-details'].playable, true);
+  assert.equal(authority.getView().mediaRegistry.entries.robla.playable, true);
   let observedAfterDetach = observed.length;
   source.publish(seedSnapshot);
   assert.equal(observed.length, observedAfterDetach);

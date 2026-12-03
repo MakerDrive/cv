@@ -223,20 +223,49 @@ export function createCvShowRouteRequestCoordinator() {
   });
 }
 
+function cleanRouteTarget(value) {
+  return String(value || '').replace(/^\/+|\/+$/gu, '');
+}
+
+function scenePrimaryPageId(scene) {
+  let entryId = String(scene?.id || '').trim();
+  let directives = Array.isArray(scene?.directives) ? scene.directives : [];
+  let setupNav = directives.find((directive) => (
+    directive?.type === 'navigate' && directive?.timing?.phase === 'setup' && cleanRouteTarget(directive.target)
+  ));
+  if (setupNav) return cleanRouteTarget(setupNav.target);
+  let projectId = cleanRouteTarget(scene?.projectId);
+  if (projectId) return projectId;
+  let navTargets = directives
+    .filter((directive) => directive?.type === 'navigate')
+    .map((directive) => cleanRouteTarget(directive.target))
+    .filter(Boolean);
+  let named = entryId
+    ? navTargets.find((target) => target.split('/').at(-1) === entryId)
+    : '';
+  return named || navTargets[0] || '';
+}
+
 /** Build the durable portfolio-target -> scene-id map from semantic navigation directives. */
 export function createCvShowSceneRouteMap(story) {
-  const routes = new Map();
-  for (const scene of story?.scenes || []) {
-    const entryId = String(scene?.id || '').trim();
+  let routes = new Map();
+  let setupOwners = new Set();
+  for (let scene of story?.scenes || []) {
+    let entryId = String(scene?.id || '').trim();
     if (!entryId) continue;
-    for (const directive of scene?.directives || []) {
+    let primaryTarget = scenePrimaryPageId(scene);
+    if (primaryTarget && (!routes.has(primaryTarget) || primaryTarget.split('/').at(-1) === entryId)) {
+      routes.set(primaryTarget, entryId);
+      setupOwners.add(primaryTarget);
+    }
+  }
+  for (let scene of story?.scenes || []) {
+    let entryId = String(scene?.id || '').trim();
+    if (!entryId) continue;
+    for (let directive of scene?.directives || []) {
       if (directive?.type !== 'navigate') continue;
-      const targetId = String(directive.target || '').replace(/^\/+|\/+$/gu, '');
-      if (!targetId) continue;
-      const previous = routes.get(targetId);
-      if (previous && previous !== entryId) {
-        throw new TypeError(`Ambiguous CV Show route target: ${targetId}`);
-      }
+      let targetId = cleanRouteTarget(directive.target);
+      if (!targetId || setupOwners.has(targetId) || routes.has(targetId)) continue;
       routes.set(targetId, entryId);
     }
   }
@@ -245,27 +274,28 @@ export function createCvShowSceneRouteMap(story) {
 
 /** Resolve a page or its explicit owning project to a semantic Show scene. */
 export function resolveCvShowEntryForPortfolioRoute(story, routeId, { ownerProjectId = '' } = {}) {
-  const routes = createCvShowSceneRouteMap(story);
-  const candidates = [routeId, ownerProjectId]
-    .map((value) => String(value || '').replace(/^\/+|\/+$/gu, ''))
+  let routes = createCvShowSceneRouteMap(story);
+  let candidates = [routeId, ownerProjectId]
+    .map(cleanRouteTarget)
     .filter(Boolean);
-  for (const candidate of candidates) {
-    const entryId = routes.get(candidate);
+  for (let candidate of candidates) {
+    let entryId = routes.get(candidate);
     if (entryId) return entryId;
   }
   return '';
 }
 
 /**
- * Invert the navigation map into scene id -> portfolio page id. A scene may
- * navigate through several pages; the page named after the scene owns its
- * preview, so it wins over any other target.
+ * Map each scene id to the portfolio page that owns its social preview.
+ * A scene's setup navigation (or explicit projectId) wins over mid-speech flyover targets.
  */
 export function createCvShowSectionPageMap(story) {
-  const byScene = new Map();
-  for (const [targetId, sceneId] of createCvShowSceneRouteMap(story)) {
-    const current = byScene.get(sceneId);
-    if (!current || targetId.split('/').at(-1) === sceneId) byScene.set(sceneId, targetId);
+  let byScene = new Map();
+  for (let scene of story?.scenes || []) {
+    let entryId = String(scene?.id || '').trim();
+    if (!entryId) continue;
+    let primary = scenePrimaryPageId(scene);
+    if (primary) byScene.set(entryId, primary);
   }
   return byScene;
 }

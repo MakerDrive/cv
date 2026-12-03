@@ -1,11 +1,13 @@
 # CV Show authoring
 
-CV Show has one authored source and one acceptance path. The generic timeline,
-layer, cell, dependency, timing, hash, and transaction contracts come from the
-`symbiote-workspace` Presentation Authoring library. CV fixes the product shape
-to 16 Short entries plus 14 detail entries and adds the required setup,
-scroll-to-attention ordering, semantic targets, audio ancestry, and runtime
-validation.
+CV Show has one authored source and one acceptance path. The ShowMD v1 parser,
+catalog reader, OpenRouter word aligner, audio manifest builder, compiler, and
+rhythm analyzer live in the standalone open-source package
+[`robla`](https://github.com/rnd-pro/robla). The generic timeline, layer, cell,
+dependency, timing, hash, and transaction contracts come from the
+`symbiote-workspace` Presentation Authoring library. CV connects its project
+and direction target registries, semantic `article-block` slots, `.mp3`/`.opus`
+web-audio verification, and runtime validation without hardcoding scene counts.
 
 ## Sources and projections
 
