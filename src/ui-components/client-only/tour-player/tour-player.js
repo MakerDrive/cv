@@ -319,6 +319,9 @@ export class PortfolioShowChat extends HTMLElement {
   #restoringPositionMs = 0;
   #pendingTrustedPlay = false;
   #messages = [];
+  #statusSequence = 0;
+  // The pause notice with its resume button; it is retired as soon as playback resumes.
+  #pausedMessageId = '';
   #currentMessageId = '';
   #dock = null;
   #agent = null;
@@ -866,6 +869,7 @@ export class PortfolioShowChat extends HTMLElement {
       this.#appendSystemMessage(this.$.statusText, {
         actions: [{ id: 'resume', label: this.$.lblResume, icon: 'play_arrow' }],
         actionId: 'show-resume',
+        paused: true,
       });
     }
     this.#syncPlayer();
@@ -890,6 +894,7 @@ export class PortfolioShowChat extends HTMLElement {
       this.#appendSystemMessage(this.#message('tour.status.paused'), {
         actions: [{ id: 'resume', label: this.$.lblResume, icon: 'play_arrow' }],
         actionId: 'show-resume-after-media',
+        paused: true,
       });
     }
     this.#syncPlayer();
@@ -919,6 +924,7 @@ export class PortfolioShowChat extends HTMLElement {
     this.$.hasSkippableMedia = false;
     this.$.mediaBlocksResume = false;
     this.$.statusText = '';
+    this.#retirePausedMessage();
     this.$.errorText = '';
     this.#branchReturnPlayback = null;
     this.#completedDetailReview = false;
@@ -1847,6 +1853,7 @@ export class PortfolioShowChat extends HTMLElement {
     this.$.isPaused = false;
     this.$.resumeRequired = false;
     this.$.statusText = '';
+    this.#retirePausedMessage();
     if (wasPaused) this.#session.resume();
     this.#session.setPlayback({
       ...this.#session.snapshot.playback,
@@ -2127,6 +2134,7 @@ export class PortfolioShowChat extends HTMLElement {
       if (!wasPaused) return;
       this.$.isPaused = false;
       this.$.resumeRequired = false;
+      this.#retirePausedMessage();
       this.#session.resume();
       if (this.#presentationAdmitted) {
         this.dispatchEvent(new CustomEvent('portfolio-show-resume', {
@@ -2994,6 +3002,7 @@ export class PortfolioShowChat extends HTMLElement {
         this.$.isPaused = false;
         this.$.resumeRequired = false;
         this.$.statusText = '';
+        this.#retirePausedMessage();
         if (wasPaused) this.#session.resume();
         this.#session.setPlayback({
           ...this.#session.snapshot.playback,
@@ -3082,12 +3091,24 @@ export class PortfolioShowChat extends HTMLElement {
     this.#messageStream.cancel('stop');
   }
 
-  #appendSystemMessage(text, { error = false, actions = [], actionId = '' } = {}) {
+  #appendSystemMessage(text, { error = false, actions = [], actionId = '', paused = false } = {}) {
     if (!text) return;
     /** @type {any[]} */
     const parts = [{ type: error ? 'error' : 'status', text, status: error ? 'error' : 'idle' }];
     if (actions.length) parts.push(actionPart(actionId || `show-actions-${this.#messages.length}`, actions));
-    this.#messages.push({ id: `show.status.${this.#messages.length}`, role: 'system', parts });
+    this.#statusSequence += 1;
+    const id = `show.status.${this.#statusSequence}`;
+    if (paused) this.#pausedMessageId = id;
+    this.#messages.push({ id, role: 'system', parts });
+    this.#syncMessages();
+  }
+
+  /** Playback resumed: the pause notice and its resume button are history, not a choice anymore. */
+  #retirePausedMessage() {
+    if (!this.#pausedMessageId) return;
+    const id = this.#pausedMessageId;
+    this.#pausedMessageId = '';
+    this.#messages = this.#messages.filter((message) => message.id !== id);
     this.#syncMessages();
   }
 
