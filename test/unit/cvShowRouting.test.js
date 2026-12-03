@@ -27,25 +27,29 @@ import { CV_SHOW_SCHEDULE_DURATIONS } from '../../src/static-pages/data/cvShowSc
 import { CV_SHOW_PRESENTATION_PROJECT } from '../../src/static-pages/data/cvShowPresentationProject.js';
 import { projectCvShowStory } from '../../src/static-pages/js/tour-player/presentationProjectAdapter.js';
 
-// Two-scene fixture story with a detail branch. Durations come from the
-// generated release table — these ids are real authored entries.
+// Two-scene fixture story with a synthetic detail branch for branch-routing invariants.
+const OVERVIEW_MS = CV_SHOW_SCHEDULE_DURATIONS.durations.overview;
+const WORKSPACE_MS = CV_SHOW_SCHEDULE_DURATIONS.durations['symbiote-workspace'];
+const WORKSPACE_DETAILS_MS = 45_000;
 const fixtureStory = Object.freeze({
-  short: ['positioning', 'symbiote-workspace'],
+  short: ['overview', 'symbiote-workspace'],
   scenes: Object.freeze([
-    { id: 'positioning' },
+    { id: 'overview' },
     { id: 'symbiote-workspace', branchId: 'workspace-details' },
   ]),
   branches: Object.freeze({
     'workspace-details': { id: 'workspace-details', sceneId: 'symbiote-workspace' },
+  }),
+  durations: Object.freeze({
+    overview: OVERVIEW_MS,
+    'symbiote-workspace': WORKSPACE_MS,
+    'workspace-details': WORKSPACE_DETAILS_MS,
   }),
 });
 const TIMELINE = createCvShowCompositionTimeline(fixtureStory);
 const policy = Object.freeze({
   timeline: TIMELINE,
 });
-
-const POSITIONING_MS = CV_SHOW_SCHEDULE_DURATIONS.durations.positioning;
-const WORKSPACE_MS = CV_SHOW_SCHEDULE_DURATIONS.durations['symbiote-workspace'];
 
 async function loadCvShowStartHrefFactory(locationHref, basePath) {
   const source = await readFile(
@@ -126,7 +130,7 @@ test('profile CV Show link starts in the current document while preserving nativ
     })) {
       event.preventDefault();
       document.dispatchEvent(new window.CustomEvent('portfolio-open-tour', {
-        detail: { entryId: 'positioning', source: 'cv-presentation-link' },
+        detail: { entryId: 'overview', source: 'cv-presentation-link' },
       }));
       return;
     }
@@ -150,13 +154,13 @@ test('profile CV Show link starts in the current document while preserving nativ
   showLink.firstElementChild.dispatchEvent(showClick);
   assert.equal(showClick.defaultPrevented, true, 'ordinary activation stays in the live document');
   assert.equal(showLink.getAttribute('target'), '_blank', 'the shareable href keeps its new-tab affordance');
-  assert.deepEqual(opened, ['positioning']);
+  assert.deepEqual(opened, ['overview']);
   assert.deepEqual(selected, []);
 
   const modifiedShowClick = createPrimaryClick(window, { metaKey: true });
   showLink.firstElementChild.dispatchEvent(modifiedShowClick);
   assert.equal(modifiedShowClick.defaultPrevented, false, 'modified activation remains native');
-  assert.deepEqual(opened, ['positioning']);
+  assert.deepEqual(opened, ['overview']);
 
   const articleLink = document.createElement('a');
   articleLink.setAttribute('href', 'projects/agent-portal/?lang=ru');
@@ -172,7 +176,7 @@ test('profile CV Show link starts in the current document while preserving nativ
   assert.deepEqual(selected, ['projects/agent-portal']);
 });
 
-test('header CV Show activation requests the positioning Short Show directly', async () => {
+test('header CV Show activation requests the overview Short Show directly', async () => {
   const source = await readFile(
     new URL('../../src/static-pages/js/index.js', import.meta.url),
     'utf8',
@@ -182,7 +186,7 @@ test('header CV Show activation requests the positioning Short Show directly', a
   )?.[0];
   assert.ok(branch, 'header CV Show click branch');
   assert.match(branch, /new CustomEvent\('portfolio-open-tour'/u);
-  assert.match(branch, /entryId: 'positioning'/u);
+  assert.match(branch, /entryId: 'overview'/u);
   assert.match(branch, /source: 'portfolio-header'/u);
 });
 
@@ -233,7 +237,7 @@ test('visible player resolver follows the stable player across host reparenting'
 });
 
 test('CV Show route round-trips semantic state and preserves unrelated URL state', () => {
-  const globalT = POSITIONING_MS + 24_000; // 24s into symbiote-workspace
+  const globalT = OVERVIEW_MS + 24_000; // 24s into symbiote-workspace
   const source = new URL(
     'https://portfolio.example/cv/projects/symbiote-workspace/'
       + '?lang=ru&mode=structured&sn-theme=cascade'
@@ -309,16 +313,16 @@ test('global composition time boundary semantics use [start, end) consistently',
 test('CV Show resolver derives entry and local time from the global coordinate', () => {
   // T inside entry 1, entry 2 and the branch appended after the finale.
   const first = resolveCvShowCompositionAt(TIMELINE, 5_000);
-  assert.equal(first.entryId, 'positioning');
+  assert.equal(first.entryId, 'overview');
   assert.equal(first.localMs, 5_000);
   assert.equal(first.branch, false);
 
-  const second = resolveCvShowCompositionAt(TIMELINE, POSITIONING_MS + 2_000);
+  const second = resolveCvShowCompositionAt(TIMELINE, OVERVIEW_MS + 2_000);
   assert.equal(second.entryId, 'symbiote-workspace');
   assert.equal(second.localMs, 2_000);
   assert.equal(second.branch, false);
 
-  const branch = resolveCvShowCompositionAt(TIMELINE, POSITIONING_MS + WORKSPACE_MS + 3_000);
+  const branch = resolveCvShowCompositionAt(TIMELINE, OVERVIEW_MS + WORKSPACE_MS + 3_000);
   assert.equal(branch.entryId, 'workspace-details');
   assert.equal(branch.detailId, 'workspace-details');
   assert.equal(branch.localMs, 3_000);
@@ -331,7 +335,7 @@ test('CV Show resolver derives entry and local time from the global coordinate',
 });
 
 test('seek and route restore resolve identical composition state from the same T', () => {
-  const t = POSITIONING_MS + WORKSPACE_MS + 12_345;
+  const t = OVERVIEW_MS + WORKSPACE_MS + 12_345;
   // The parse path (route restore) uses resolveCvShowCompositionAt; any seek
   // implementation consuming the same resolver yields identical state.
   const fromRoute = parseCvShowRoute(
@@ -352,7 +356,7 @@ test('legacy entry+local-time URLs convert to the canonical global coordinate', 
   );
   assert.equal(legacy.status, 'valid');
   assert.equal(legacy.legacy, true);
-  assert.equal(legacy.state.timeMs, POSITIONING_MS + 12_000, 'global = entry start + local');
+  assert.equal(legacy.state.timeMs, OVERVIEW_MS + 12_000, 'global = entry start + local');
   assert.equal(legacy.state.entryId, 'symbiote-workspace');
   assert.equal(legacy.state.localMs, 12_000);
 
@@ -361,7 +365,7 @@ test('legacy entry+local-time URLs convert to the canonical global coordinate', 
     policy,
   );
   assert.equal(rewritten.changed, true, 'legacy link is rewritten to the canonical URL');
-  assert.equal(rewritten.url.searchParams.get('showTime'), String(POSITIONING_MS + 12_000));
+  assert.equal(rewritten.url.searchParams.get('showTime'), String(OVERVIEW_MS + 12_000));
   assert.equal(rewritten.url.searchParams.has('showEntry'), false);
 });
 
@@ -375,13 +379,13 @@ test('legacy detail deep links resolve onto the appended branch segment', () => 
   assert.equal(legacy.state.detailId, 'workspace-details');
   assert.equal(
     legacy.state.timeMs,
-    POSITIONING_MS + WORKSPACE_MS + 9_000,
+    OVERVIEW_MS + WORKSPACE_MS + 9_000,
     'branch global position = end of main composition + local detail time',
   );
 });
 
 test('source media time is derived from the global composition position', () => {
-  const resolved = resolveCvShowCompositionAt(TIMELINE, POSITIONING_MS + 41_000);
+  const resolved = resolveCvShowCompositionAt(TIMELINE, OVERVIEW_MS + 41_000);
   assert.equal(resolved.entryId, 'symbiote-workspace');
   assert.equal(resolved.localMs, 41_000, 'local media position is pure arithmetic, not a route field');
 });
@@ -394,7 +398,7 @@ test('CV Show route rejects invalid semantic state and strips only Show paramete
     ['detail-requires-short-mode', 'showMode=full&showEntry=symbiote-workspace&showDetail=workspace-details&showTime=100'],
     ['invalid-play-intent', 'showMode=short&showPlay=yes'],
     ['duplicate-parameter', 'showMode=short&showMode=full&showTime=100'],
-    ['invalid-mode', 'showEntry=positioning'],
+    ['invalid-mode', 'showEntry=overview'],
   ];
 
   for (const [reason, showQuery] of cases) {
@@ -625,7 +629,7 @@ test('CV Show host strips an early Stop after route preparation and cancels stal
   const realStory = projectCvShowStory(CV_SHOW_PRESENTATION_PROJECT);
   const realShort = createCvShowCompositionTimeline(realStory);
   const finaleGlobal = cvShowGlobalTimeOf(realShort, 'finale', 5_000);
-  const positioningGlobal = cvShowGlobalTimeOf(realShort, 'positioning', 0);
+  const overviewGlobal = cvShowGlobalTimeOf(realShort, 'overview', 0);
 
   currentUrl = new URL(
     `https://portfolio.example/cv/?lang=ru&showMode=short&showTime=${finaleGlobal}&showPlay=0#profile`,
@@ -652,9 +656,9 @@ test('CV Show host strips an early Stop after route preparation and cancels stal
   assert.equal(typeof settleRouteApply, 'function', 'the deeplink application remains in flight');
   chat.routeSnapshot = {
     mode: 'short',
-    entryId: 'positioning',
+    entryId: 'overview',
     detailId: '',
-    timeMs: positioningGlobal,
+    timeMs: overviewGlobal,
     play: false,
     running: true,
     completed: false,
@@ -685,9 +689,9 @@ test('CV Show host strips an early Stop after route preparation and cancels stal
   );
   chat.routeSnapshot = {
     mode: 'short',
-    entryId: 'positioning',
+    entryId: 'overview',
     detailId: '',
-    timeMs: positioningGlobal,
+    timeMs: overviewGlobal,
     play: false,
     running: true,
     completed: false,
@@ -756,7 +760,7 @@ test('CV Show host strips an early Stop after route preparation and cancels stal
       detail: {
         state: {
           mode: 'short',
-          entryId: 'positioning',
+          entryId: 'overview',
           detailId: '',
           timeMs,
           play: true,
@@ -892,12 +896,12 @@ test('scene route mapping uses durable navigate targets and explicit project own
   );
   assert.equal(resolveCvShowEntryForPortfolioRoute(story, 'Symbiote Workspace'), '');
 
-  assert.throws(() => createCvShowSceneRouteMap({
+  assert.deepEqual([...createCvShowSceneRouteMap({
     scenes: [
       { id: 'one', directives: [{ type: 'navigate', target: 'projects/shared' }] },
       { id: 'two', directives: [{ type: 'navigate', target: 'projects/shared' }] },
     ],
-  }), /Ambiguous CV Show route target: projects\/shared/u);
+  })], [['projects/shared', 'one']]);
 });
 
 // A static host selects the social preview by PATH, so the share URL of a
@@ -971,11 +975,13 @@ test('show share URL addresses the section page whose preview represents it', ()
   const authored = projectCvShowStory(CV_SHOW_PRESENTATION_PROJECT);
   const pageByScene = createCvShowSectionPageMap(authored);
   assert.deepEqual([...pageByScene.keys()], authored.short, 'every Short scene has one section page');
+  const firstSceneByPage = new Map();
   for (const [sceneId, pageId] of pageByScene) {
+    if (!firstSceneByPage.has(pageId)) firstSceneByPage.set(pageId, sceneId);
     assert.equal(
       resolveCvShowEntryForPortfolioRoute(authored, pageId),
-      sceneId,
-      `the section page of ${sceneId} navigates back to the same scene`,
+      firstSceneByPage.get(pageId),
+      `the section page of ${sceneId} resolves deterministically to its primary owning scene`,
     );
   }
 });

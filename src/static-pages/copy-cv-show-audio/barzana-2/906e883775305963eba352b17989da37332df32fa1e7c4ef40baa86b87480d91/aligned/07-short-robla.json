@@ -1,0 +1,512 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 41091,
+    "hash": "sha256:d9e40aa7dd90e0c35e7ef9ceba02248e400798b0f731d6821ac2290371966849",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-NwUu4YJcVZVuZeQgDbrqEDvdbtZT3sxqVHxILo2D1ZM=",
+  "turns": [
+    {
+      "endMs": 41091,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Обычное видео или слайды — это всегда показ в одну сторону. Зритель просто смотрит и не может взаимодействовать с тем, что на экране. Для другого формата я развиваю Roblo — платформу для создания и показа интерактивного контента как по сценарию, так и в реальном времени. На ней можно рассказывать и показывать что угодно: презентации, продуктовые гайды, технические демонстрации или обучающие симуляции. В едином текстовом сценарии синхронизируются голос, движение курсора, подсветка элементов и действия зрителя. На этих примерах видны разные форматы, в том числе интерактивные сцены с живыми персонажами. И прямо сейчас эта презентация работает на том же подходе",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 880,
+          "startMs": 440,
+          "text": "Обычное"
+        },
+        {
+          "endMs": 1160,
+          "startMs": 920,
+          "text": "видео"
+        },
+        {
+          "endMs": 1360,
+          "startMs": 1200,
+          "text": "или"
+        },
+        {
+          "endMs": 1740,
+          "startMs": 1400,
+          "text": "слайды"
+        },
+        {
+          "endMs": 1781,
+          "startMs": 1780,
+          "text": "—"
+        },
+        {
+          "endMs": 2000,
+          "startMs": 1840,
+          "text": "это"
+        },
+        {
+          "endMs": 2340,
+          "startMs": 2040,
+          "text": "всегда"
+        },
+        {
+          "endMs": 2700,
+          "startMs": 2420,
+          "text": "показ"
+        },
+        {
+          "endMs": 2760,
+          "startMs": 2740,
+          "text": "в"
+        },
+        {
+          "endMs": 2980,
+          "startMs": 2780,
+          "text": "одну"
+        },
+        {
+          "endMs": 3480,
+          "startMs": 3060,
+          "text": "сторону."
+        },
+        {
+          "endMs": 4140,
+          "startMs": 3820,
+          "text": "Зритель"
+        },
+        {
+          "endMs": 4460,
+          "startMs": 4200,
+          "text": "просто"
+        },
+        {
+          "endMs": 4920,
+          "startMs": 4520,
+          "text": "смотрит"
+        },
+        {
+          "endMs": 5020,
+          "startMs": 4960,
+          "text": "и"
+        },
+        {
+          "endMs": 5140,
+          "startMs": 5060,
+          "text": "не"
+        },
+        {
+          "endMs": 5400,
+          "startMs": 5180,
+          "text": "может"
+        },
+        {
+          "endMs": 6120,
+          "startMs": 5460,
+          "text": "взаимодействовать"
+        },
+        {
+          "endMs": 6200,
+          "startMs": 6140,
+          "text": "с"
+        },
+        {
+          "endMs": 6380,
+          "startMs": 6240,
+          "text": "тем,"
+        },
+        {
+          "endMs": 6580,
+          "startMs": 6460,
+          "text": "что"
+        },
+        {
+          "endMs": 6680,
+          "startMs": 6620,
+          "text": "на"
+        },
+        {
+          "endMs": 7200,
+          "startMs": 6740,
+          "text": "экране."
+        },
+        {
+          "endMs": 7680,
+          "startMs": 7580,
+          "text": "Для"
+        },
+        {
+          "endMs": 8039,
+          "startMs": 7720,
+          "text": "другого"
+        },
+        {
+          "endMs": 8520,
+          "startMs": 8100,
+          "text": "формата"
+        },
+        {
+          "endMs": 8640,
+          "startMs": 8580,
+          "text": "я"
+        },
+        {
+          "endMs": 9160,
+          "startMs": 8680,
+          "text": "развиваю"
+        },
+        {
+          "endMs": 9580,
+          "startMs": 9220,
+          "text": "Roblo"
+        },
+        {
+          "endMs": 9601,
+          "startMs": 9600,
+          "text": "—"
+        },
+        {
+          "endMs": 10480,
+          "startMs": 9980,
+          "text": "платформу"
+        },
+        {
+          "endMs": 10640,
+          "startMs": 10540,
+          "text": "для"
+        },
+        {
+          "endMs": 11160,
+          "startMs": 10700,
+          "text": "создания"
+        },
+        {
+          "endMs": 11300,
+          "startMs": 11260,
+          "text": "и"
+        },
+        {
+          "endMs": 11780,
+          "startMs": 11380,
+          "text": "показа"
+        },
+        {
+          "endMs": 12440,
+          "startMs": 11840,
+          "text": "интерактивного"
+        },
+        {
+          "endMs": 13040,
+          "startMs": 12520,
+          "text": "контента"
+        },
+        {
+          "endMs": 13380,
+          "startMs": 13220,
+          "text": "как"
+        },
+        {
+          "endMs": 13480,
+          "startMs": 13420,
+          "text": "по"
+        },
+        {
+          "endMs": 14060,
+          "startMs": 13520,
+          "text": "сценарию,"
+        },
+        {
+          "endMs": 14540,
+          "startMs": 14400,
+          "text": "так"
+        },
+        {
+          "endMs": 14600,
+          "startMs": 14560,
+          "text": "и"
+        },
+        {
+          "endMs": 14660,
+          "startMs": 14640,
+          "text": "в"
+        },
+        {
+          "endMs": 15100,
+          "startMs": 14700,
+          "text": "реальном"
+        },
+        {
+          "endMs": 15640,
+          "startMs": 15160,
+          "text": "времени."
+        },
+        {
+          "endMs": 16400,
+          "startMs": 16340,
+          "text": "На"
+        },
+        {
+          "endMs": 16580,
+          "startMs": 16460,
+          "text": "ней"
+        },
+        {
+          "endMs": 16840,
+          "startMs": 16640,
+          "text": "можно"
+        },
+        {
+          "endMs": 17320,
+          "startMs": 16880,
+          "text": "рассказывать"
+        },
+        {
+          "endMs": 17420,
+          "startMs": 17360,
+          "text": "и"
+        },
+        {
+          "endMs": 17840,
+          "startMs": 17460,
+          "text": "показывать"
+        },
+        {
+          "endMs": 18020,
+          "startMs": 17880,
+          "text": "что"
+        },
+        {
+          "endMs": 18480,
+          "startMs": 18060,
+          "text": "угодно:"
+        },
+        {
+          "endMs": 19520,
+          "startMs": 18760,
+          "text": "презентации,"
+        },
+        {
+          "endMs": 20400,
+          "startMs": 19800,
+          "text": "продуктовые"
+        },
+        {
+          "endMs": 20820,
+          "startMs": 20480,
+          "text": "гайды,"
+        },
+        {
+          "endMs": 21680,
+          "startMs": 21120,
+          "text": "технические"
+        },
+        {
+          "endMs": 22440,
+          "startMs": 21720,
+          "text": "демонстрации"
+        },
+        {
+          "endMs": 23020,
+          "startMs": 22780,
+          "text": "или"
+        },
+        {
+          "endMs": 23820,
+          "startMs": 23120,
+          "text": "обучающие"
+        },
+        {
+          "endMs": 24500,
+          "startMs": 23880,
+          "text": "симуляции."
+        },
+        {
+          "endMs": 24920,
+          "startMs": 24900,
+          "text": "В"
+        },
+        {
+          "endMs": 25280,
+          "startMs": 24980,
+          "text": "едином"
+        },
+        {
+          "endMs": 25720,
+          "startMs": 25340,
+          "text": "текстовом"
+        },
+        {
+          "endMs": 26260,
+          "startMs": 25780,
+          "text": "сценарии"
+        },
+        {
+          "endMs": 27160,
+          "startMs": 26320,
+          "text": "синхронизируются"
+        },
+        {
+          "endMs": 27560,
+          "startMs": 27260,
+          "text": "голос,"
+        },
+        {
+          "endMs": 28100,
+          "startMs": 27640,
+          "text": "движение"
+        },
+        {
+          "endMs": 28580,
+          "startMs": 28140,
+          "text": "курсора,"
+        },
+        {
+          "endMs": 29120,
+          "startMs": 28660,
+          "text": "подсветка"
+        },
+        {
+          "endMs": 29640,
+          "startMs": 29160,
+          "text": "элементов"
+        },
+        {
+          "endMs": 29720,
+          "startMs": 29680,
+          "text": "и"
+        },
+        {
+          "endMs": 30100,
+          "startMs": 29780,
+          "text": "действия"
+        },
+        {
+          "endMs": 30600,
+          "startMs": 30140,
+          "text": "зрителя."
+        },
+        {
+          "endMs": 31320,
+          "startMs": 31260,
+          "text": "На"
+        },
+        {
+          "endMs": 31580,
+          "startMs": 31360,
+          "text": "этих"
+        },
+        {
+          "endMs": 32080,
+          "startMs": 31620,
+          "text": "примерах"
+        },
+        {
+          "endMs": 32479,
+          "startMs": 32159,
+          "text": "видны"
+        },
+        {
+          "endMs": 32880,
+          "startMs": 32520,
+          "text": "разные"
+        },
+        {
+          "endMs": 33400,
+          "startMs": 32920,
+          "text": "форматы,"
+        },
+        {
+          "endMs": 33700,
+          "startMs": 33680,
+          "text": "в"
+        },
+        {
+          "endMs": 33900,
+          "startMs": 33760,
+          "text": "том"
+        },
+        {
+          "endMs": 34280,
+          "startMs": 33980,
+          "text": "числе"
+        },
+        {
+          "endMs": 35000,
+          "startMs": 34320,
+          "text": "интерактивные"
+        },
+        {
+          "endMs": 35420,
+          "startMs": 35020,
+          "text": "сцены"
+        },
+        {
+          "endMs": 35520,
+          "startMs": 35480,
+          "text": "с"
+        },
+        {
+          "endMs": 35940,
+          "startMs": 35580,
+          "text": "живыми"
+        },
+        {
+          "endMs": 36740,
+          "startMs": 36020,
+          "text": "персонажами."
+        },
+        {
+          "endMs": 37460,
+          "startMs": 37360,
+          "text": "И"
+        },
+        {
+          "endMs": 37780,
+          "startMs": 37500,
+          "text": "прямо"
+        },
+        {
+          "endMs": 38260,
+          "startMs": 37820,
+          "text": "сейчас"
+        },
+        {
+          "endMs": 38600,
+          "startMs": 38420,
+          "text": "эта"
+        },
+        {
+          "endMs": 39180,
+          "startMs": 38640,
+          "text": "презентация"
+        },
+        {
+          "endMs": 39640,
+          "startMs": 39220,
+          "text": "работает"
+        },
+        {
+          "endMs": 39760,
+          "startMs": 39680,
+          "text": "на"
+        },
+        {
+          "endMs": 40020,
+          "startMs": 39860,
+          "text": "том"
+        },
+        {
+          "endMs": 40180,
+          "startMs": 40080,
+          "text": "же"
+        },
+        {
+          "endMs": 40700,
+          "startMs": 40220,
+          "text": "подходе"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-2awDOHtq714gQIHcPLfRehs4GRDBRS4rrr1hj5v44dA="
+}

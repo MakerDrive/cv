@@ -1,0 +1,417 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 38975,
+    "hash": "sha256:91b0ca029f9879f75b954ba33e72d592c16e7835f4d9f81c733ac89d7c2a4ae3",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-Qxsf+YtOA2nXfjuXrQVECxb0Dyrd49eaYgCSnYLx8zw=",
+  "turns": [
+    {
+      "endMs": 38975,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Когда в работе участвует сразу несколько разных моделей подписок, управлять ими вручную быстро становится невозможно. Agent Pool MCP - это самостоятельный исполнительный слой, который распределяет задачи между агентами с учетом доступных моделей, аккаунтов и лимитов. Здесь на схеме видна логика пула. Система запускает фоновых воркеров, отслеживает состояние процессов и позволяет разделять исполнение и независимую кросс-модельную проверку. В итоге сильные модели фокусируются на решениях, а быстрые берут на себя рутину. И этот же пул становится исполнительным фундаментом для Agent Portal",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 520,
+          "startMs": 180,
+          "text": "Когда"
+        },
+        {
+          "endMs": 600,
+          "startMs": 560,
+          "text": "в"
+        },
+        {
+          "endMs": 1100,
+          "startMs": 640,
+          "text": "работе"
+        },
+        {
+          "endMs": 1620,
+          "startMs": 1140,
+          "text": "участвует"
+        },
+        {
+          "endMs": 2000,
+          "startMs": 1680,
+          "text": "сразу"
+        },
+        {
+          "endMs": 2420,
+          "startMs": 2040,
+          "text": "несколько"
+        },
+        {
+          "endMs": 2780,
+          "startMs": 2460,
+          "text": "разных"
+        },
+        {
+          "endMs": 3340,
+          "startMs": 2840,
+          "text": "моделей"
+        },
+        {
+          "endMs": 3940,
+          "startMs": 3380,
+          "text": "подписок,"
+        },
+        {
+          "endMs": 4700,
+          "startMs": 4260,
+          "text": "управлять"
+        },
+        {
+          "endMs": 4880,
+          "startMs": 4740,
+          "text": "ими"
+        },
+        {
+          "endMs": 5460,
+          "startMs": 4900,
+          "text": "вручную"
+        },
+        {
+          "endMs": 5920,
+          "startMs": 5640,
+          "text": "быстро"
+        },
+        {
+          "endMs": 6480,
+          "startMs": 5980,
+          "text": "становится"
+        },
+        {
+          "endMs": 7480,
+          "startMs": 6620,
+          "text": "невозможно."
+        },
+        {
+          "endMs": 8100,
+          "startMs": 7840,
+          "text": "Agent"
+        },
+        {
+          "endMs": 8360,
+          "startMs": 8180,
+          "text": "Pool"
+        },
+        {
+          "endMs": 8960,
+          "startMs": 8480,
+          "text": "MCP"
+        },
+        {
+          "endMs": 9061,
+          "startMs": 9060,
+          "text": "-"
+        },
+        {
+          "endMs": 9280,
+          "startMs": 9100,
+          "text": "это"
+        },
+        {
+          "endMs": 10220,
+          "startMs": 9360,
+          "text": "самостоятельный"
+        },
+        {
+          "endMs": 10920,
+          "startMs": 10320,
+          "text": "исполнительный"
+        },
+        {
+          "endMs": 11320,
+          "startMs": 11000,
+          "text": "слой,"
+        },
+        {
+          "endMs": 11800,
+          "startMs": 11480,
+          "text": "который"
+        },
+        {
+          "endMs": 12440,
+          "startMs": 11860,
+          "text": "распределяет"
+        },
+        {
+          "endMs": 12900,
+          "startMs": 12480,
+          "text": "задачи"
+        },
+        {
+          "endMs": 13280,
+          "startMs": 12980,
+          "text": "между"
+        },
+        {
+          "endMs": 13920,
+          "startMs": 13360,
+          "text": "агентами"
+        },
+        {
+          "endMs": 13980,
+          "startMs": 13960,
+          "text": "с"
+        },
+        {
+          "endMs": 14400,
+          "startMs": 14040,
+          "text": "учетом"
+        },
+        {
+          "endMs": 15000,
+          "startMs": 14540,
+          "text": "доступных"
+        },
+        {
+          "endMs": 15520,
+          "startMs": 15060,
+          "text": "моделей,"
+        },
+        {
+          "endMs": 16400,
+          "startMs": 15860,
+          "text": "аккаунтов"
+        },
+        {
+          "endMs": 16540,
+          "startMs": 16480,
+          "text": "и"
+        },
+        {
+          "endMs": 17100,
+          "startMs": 16580,
+          "text": "лимитов."
+        },
+        {
+          "endMs": 18080,
+          "startMs": 17780,
+          "text": "Здесь"
+        },
+        {
+          "endMs": 18200,
+          "startMs": 18120,
+          "text": "на"
+        },
+        {
+          "endMs": 18700,
+          "startMs": 18260,
+          "text": "схеме"
+        },
+        {
+          "endMs": 19100,
+          "startMs": 18740,
+          "text": "видна"
+        },
+        {
+          "endMs": 19560,
+          "startMs": 19220,
+          "text": "логика"
+        },
+        {
+          "endMs": 20040,
+          "startMs": 19680,
+          "text": "пула."
+        },
+        {
+          "endMs": 20960,
+          "startMs": 20520,
+          "text": "Система"
+        },
+        {
+          "endMs": 21600,
+          "startMs": 21000,
+          "text": "запускает"
+        },
+        {
+          "endMs": 22020,
+          "startMs": 21680,
+          "text": "фоновых"
+        },
+        {
+          "endMs": 22580,
+          "startMs": 22100,
+          "text": "воркеров,"
+        },
+        {
+          "endMs": 23460,
+          "startMs": 22920,
+          "text": "отслеживает"
+        },
+        {
+          "endMs": 24040,
+          "startMs": 23520,
+          "text": "состояние"
+        },
+        {
+          "endMs": 24600,
+          "startMs": 24080,
+          "text": "процессов"
+        },
+        {
+          "endMs": 24800,
+          "startMs": 24740,
+          "text": "и"
+        },
+        {
+          "endMs": 25360,
+          "startMs": 24840,
+          "text": "позволяет"
+        },
+        {
+          "endMs": 25840,
+          "startMs": 25420,
+          "text": "разделять"
+        },
+        {
+          "endMs": 26520,
+          "startMs": 25880,
+          "text": "исполнение"
+        },
+        {
+          "endMs": 26820,
+          "startMs": 26780,
+          "text": "и"
+        },
+        {
+          "endMs": 27580,
+          "startMs": 26860,
+          "text": "независимую"
+        },
+        {
+          "endMs": 28400,
+          "startMs": 27640,
+          "text": "кросс-модельную"
+        },
+        {
+          "endMs": 29100,
+          "startMs": 28500,
+          "text": "проверку."
+        },
+        {
+          "endMs": 29940,
+          "startMs": 29920,
+          "text": "В"
+        },
+        {
+          "endMs": 30300,
+          "startMs": 29980,
+          "text": "итоге"
+        },
+        {
+          "endMs": 30680,
+          "startMs": 30360,
+          "text": "сильные"
+        },
+        {
+          "endMs": 31040,
+          "startMs": 30720,
+          "text": "модели"
+        },
+        {
+          "endMs": 31760,
+          "startMs": 31100,
+          "text": "фокусируются"
+        },
+        {
+          "endMs": 31880,
+          "startMs": 31800,
+          "text": "на"
+        },
+        {
+          "endMs": 32479,
+          "startMs": 31920,
+          "text": "решениях,"
+        },
+        {
+          "endMs": 32920,
+          "startMs": 32880,
+          "text": "а"
+        },
+        {
+          "endMs": 33340,
+          "startMs": 32980,
+          "text": "быстрые"
+        },
+        {
+          "endMs": 33600,
+          "startMs": 33380,
+          "text": "берут"
+        },
+        {
+          "endMs": 33740,
+          "startMs": 33660,
+          "text": "на"
+        },
+        {
+          "endMs": 34020,
+          "startMs": 33780,
+          "text": "себя"
+        },
+        {
+          "endMs": 34560,
+          "startMs": 34080,
+          "text": "рутину."
+        },
+        {
+          "endMs": 35020,
+          "startMs": 34960,
+          "text": "И"
+        },
+        {
+          "endMs": 35280,
+          "startMs": 35080,
+          "text": "этот"
+        },
+        {
+          "endMs": 35440,
+          "startMs": 35300,
+          "text": "же"
+        },
+        {
+          "endMs": 35640,
+          "startMs": 35480,
+          "text": "пул"
+        },
+        {
+          "endMs": 36280,
+          "startMs": 35700,
+          "text": "становится"
+        },
+        {
+          "endMs": 37040,
+          "startMs": 36320,
+          "text": "исполнительным"
+        },
+        {
+          "endMs": 37860,
+          "startMs": 37120,
+          "text": "фундаментом"
+        },
+        {
+          "endMs": 38260,
+          "startMs": 38140,
+          "text": "для"
+        },
+        {
+          "endMs": 38540,
+          "startMs": 38300,
+          "text": "Agent"
+        },
+        {
+          "endMs": 38940,
+          "startMs": 38640,
+          "text": "Portal"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-g6qt4zUvozqu1EhMPL2de+CvfXdlQvI4mRmyyYtb2UU="
+}

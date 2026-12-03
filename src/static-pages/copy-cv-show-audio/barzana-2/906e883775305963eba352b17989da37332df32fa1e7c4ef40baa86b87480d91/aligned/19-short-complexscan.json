@@ -1,0 +1,542 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 47438,
+    "hash": "sha256:69ef2c3f231721866f3f68d4f4b3986268adc45bee0a243ac596e5721cff5808",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-B4UREpuc5m19SUTnRgNyF+VS/L27wLoU3ljsiU6A578=",
+  "turns": [
+    {
+      "endMs": 47438,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Когда от любительских и выездных задач мы перешли к студийному потоку, требования к точности, ресурсу и качеству исходников выросли в разы. Так, после открытой Photo Pizza появилась коммерческая линейка оборудования Complex Scan. В ее основе профессиональные поворотные платформы с прозрачным диском из закаленного стекла и управляемым светом снизу и вокруг объекта. На иллюстрации и в видео видно, как механика и световая схема работают вместе в пошаговом и непрерывном режимах, давая чистые маски и стабильную геометрию уже на этапе съемки. Я прошел с этим продуктом полный цикл: от R&D, прототипов и координации подрядчиков до финальной сборки, защитной упаковки и международных поставок клиентам в разные страны",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 460,
+          "startMs": 180,
+          "text": "Когда"
+        },
+        {
+          "endMs": 580,
+          "startMs": 500,
+          "text": "от"
+        },
+        {
+          "endMs": 1260,
+          "startMs": 620,
+          "text": "любительских"
+        },
+        {
+          "endMs": 1680,
+          "startMs": 1580,
+          "text": "и"
+        },
+        {
+          "endMs": 2060,
+          "startMs": 1720,
+          "text": "выездных"
+        },
+        {
+          "endMs": 2460,
+          "startMs": 2100,
+          "text": "задач"
+        },
+        {
+          "endMs": 2580,
+          "startMs": 2500,
+          "text": "мы"
+        },
+        {
+          "endMs": 2960,
+          "startMs": 2640,
+          "text": "перешли"
+        },
+        {
+          "endMs": 3020,
+          "startMs": 2980,
+          "text": "к"
+        },
+        {
+          "endMs": 3560,
+          "startMs": 3080,
+          "text": "студийному"
+        },
+        {
+          "endMs": 4040,
+          "startMs": 3600,
+          "text": "потоку,"
+        },
+        {
+          "endMs": 4860,
+          "startMs": 4340,
+          "text": "требования"
+        },
+        {
+          "endMs": 4920,
+          "startMs": 4880,
+          "text": "к"
+        },
+        {
+          "endMs": 5580,
+          "startMs": 4960,
+          "text": "точности,"
+        },
+        {
+          "endMs": 6240,
+          "startMs": 5780,
+          "text": "ресурсу"
+        },
+        {
+          "endMs": 6340,
+          "startMs": 6280,
+          "text": "и"
+        },
+        {
+          "endMs": 6840,
+          "startMs": 6420,
+          "text": "качеству"
+        },
+        {
+          "endMs": 7420,
+          "startMs": 6880,
+          "text": "исходников"
+        },
+        {
+          "endMs": 8220,
+          "startMs": 7820,
+          "text": "выросли"
+        },
+        {
+          "endMs": 8300,
+          "startMs": 8260,
+          "text": "в"
+        },
+        {
+          "endMs": 8660,
+          "startMs": 8340,
+          "text": "разы."
+        },
+        {
+          "endMs": 9260,
+          "startMs": 9100,
+          "text": "Так,"
+        },
+        {
+          "endMs": 9560,
+          "startMs": 9340,
+          "text": "после"
+        },
+        {
+          "endMs": 9980,
+          "startMs": 9600,
+          "text": "открытой"
+        },
+        {
+          "endMs": 10240,
+          "startMs": 10020,
+          "text": "Photo"
+        },
+        {
+          "endMs": 10560,
+          "startMs": 10340,
+          "text": "Pizza"
+        },
+        {
+          "endMs": 11040,
+          "startMs": 10640,
+          "text": "появилась"
+        },
+        {
+          "endMs": 11620,
+          "startMs": 11080,
+          "text": "коммерческая"
+        },
+        {
+          "endMs": 12000,
+          "startMs": 11660,
+          "text": "линейка"
+        },
+        {
+          "endMs": 12700,
+          "startMs": 12040,
+          "text": "оборудования"
+        },
+        {
+          "endMs": 13240,
+          "startMs": 12800,
+          "text": "Complex"
+        },
+        {
+          "endMs": 13780,
+          "startMs": 13460,
+          "text": "Scan."
+        },
+        {
+          "endMs": 14300,
+          "startMs": 14280,
+          "text": "В"
+        },
+        {
+          "endMs": 14480,
+          "startMs": 14380,
+          "text": "ее"
+        },
+        {
+          "endMs": 14960,
+          "startMs": 14560,
+          "text": "основе"
+        },
+        {
+          "endMs": 15640,
+          "startMs": 15000,
+          "text": "профессиональные"
+        },
+        {
+          "endMs": 16160,
+          "startMs": 15700,
+          "text": "поворотные"
+        },
+        {
+          "endMs": 16700,
+          "startMs": 16219,
+          "text": "платформы"
+        },
+        {
+          "endMs": 16760,
+          "startMs": 16740,
+          "text": "с"
+        },
+        {
+          "endMs": 17300,
+          "startMs": 16820,
+          "text": "прозрачным"
+        },
+        {
+          "endMs": 17760,
+          "startMs": 17360,
+          "text": "диском"
+        },
+        {
+          "endMs": 17940,
+          "startMs": 17820,
+          "text": "из"
+        },
+        {
+          "endMs": 18520,
+          "startMs": 17980,
+          "text": "закаленного"
+        },
+        {
+          "endMs": 18940,
+          "startMs": 18580,
+          "text": "стекла"
+        },
+        {
+          "endMs": 19380,
+          "startMs": 19320,
+          "text": "и"
+        },
+        {
+          "endMs": 20040,
+          "startMs": 19420,
+          "text": "управляемым"
+        },
+        {
+          "endMs": 20480,
+          "startMs": 20160,
+          "text": "светом"
+        },
+        {
+          "endMs": 20920,
+          "startMs": 20580,
+          "text": "снизу"
+        },
+        {
+          "endMs": 21120,
+          "startMs": 21060,
+          "text": "и"
+        },
+        {
+          "endMs": 21480,
+          "startMs": 21160,
+          "text": "вокруг"
+        },
+        {
+          "endMs": 22040,
+          "startMs": 21540,
+          "text": "объекта."
+        },
+        {
+          "endMs": 22620,
+          "startMs": 22560,
+          "text": "На"
+        },
+        {
+          "endMs": 23440,
+          "startMs": 22660,
+          "text": "иллюстрации"
+        },
+        {
+          "endMs": 23560,
+          "startMs": 23500,
+          "text": "и"
+        },
+        {
+          "endMs": 23640,
+          "startMs": 23600,
+          "text": "в"
+        },
+        {
+          "endMs": 24060,
+          "startMs": 23700,
+          "text": "видео"
+        },
+        {
+          "endMs": 24420,
+          "startMs": 24100,
+          "text": "видно,"
+        },
+        {
+          "endMs": 24880,
+          "startMs": 24740,
+          "text": "как"
+        },
+        {
+          "endMs": 25440,
+          "startMs": 24940,
+          "text": "механика"
+        },
+        {
+          "endMs": 25500,
+          "startMs": 25460,
+          "text": "и"
+        },
+        {
+          "endMs": 26000,
+          "startMs": 25560,
+          "text": "световая"
+        },
+        {
+          "endMs": 26360,
+          "startMs": 26040,
+          "text": "схема"
+        },
+        {
+          "endMs": 26800,
+          "startMs": 26400,
+          "text": "работают"
+        },
+        {
+          "endMs": 27300,
+          "startMs": 26860,
+          "text": "вместе"
+        },
+        {
+          "endMs": 27640,
+          "startMs": 27600,
+          "text": "в"
+        },
+        {
+          "endMs": 28260,
+          "startMs": 27680,
+          "text": "пошаговом"
+        },
+        {
+          "endMs": 28620,
+          "startMs": 28520,
+          "text": "и"
+        },
+        {
+          "endMs": 29280,
+          "startMs": 28660,
+          "text": "непрерывном"
+        },
+        {
+          "endMs": 29780,
+          "startMs": 29320,
+          "text": "режимах,"
+        },
+        {
+          "endMs": 30380,
+          "startMs": 30080,
+          "text": "давая"
+        },
+        {
+          "endMs": 30740,
+          "startMs": 30420,
+          "text": "чистые"
+        },
+        {
+          "endMs": 31080,
+          "startMs": 30800,
+          "text": "маски"
+        },
+        {
+          "endMs": 31160,
+          "startMs": 31120,
+          "text": "и"
+        },
+        {
+          "endMs": 31680,
+          "startMs": 31220,
+          "text": "стабильную"
+        },
+        {
+          "endMs": 32340,
+          "startMs": 31720,
+          "text": "геометрию"
+        },
+        {
+          "endMs": 32880,
+          "startMs": 32700,
+          "text": "уже"
+        },
+        {
+          "endMs": 33000,
+          "startMs": 32940,
+          "text": "на"
+        },
+        {
+          "endMs": 33400,
+          "startMs": 33040,
+          "text": "этапе"
+        },
+        {
+          "endMs": 34000,
+          "startMs": 33460,
+          "text": "съемки."
+        },
+        {
+          "endMs": 35360,
+          "startMs": 35240,
+          "text": "Я"
+        },
+        {
+          "endMs": 35720,
+          "startMs": 35400,
+          "text": "прошел"
+        },
+        {
+          "endMs": 35800,
+          "startMs": 35760,
+          "text": "с"
+        },
+        {
+          "endMs": 36000,
+          "startMs": 35840,
+          "text": "этим"
+        },
+        {
+          "endMs": 36520,
+          "startMs": 36040,
+          "text": "продуктом"
+        },
+        {
+          "endMs": 36960,
+          "startMs": 36660,
+          "text": "полный"
+        },
+        {
+          "endMs": 37360,
+          "startMs": 37020,
+          "text": "цикл:"
+        },
+        {
+          "endMs": 38000,
+          "startMs": 37880,
+          "text": "от"
+        },
+        {
+          "endMs": 38760,
+          "startMs": 38180,
+          "text": "R&D,"
+        },
+        {
+          "endMs": 39700,
+          "startMs": 39020,
+          "text": "прототипов"
+        },
+        {
+          "endMs": 39840,
+          "startMs": 39760,
+          "text": "и"
+        },
+        {
+          "endMs": 40560,
+          "startMs": 39880,
+          "text": "координации"
+        },
+        {
+          "endMs": 41320,
+          "startMs": 40600,
+          "text": "подрядчиков"
+        },
+        {
+          "endMs": 41540,
+          "startMs": 41380,
+          "text": "до"
+        },
+        {
+          "endMs": 42060,
+          "startMs": 41680,
+          "text": "финальной"
+        },
+        {
+          "endMs": 42540,
+          "startMs": 42100,
+          "text": "сборки,"
+        },
+        {
+          "endMs": 43260,
+          "startMs": 42880,
+          "text": "защитной"
+        },
+        {
+          "endMs": 43900,
+          "startMs": 43300,
+          "text": "упаковки"
+        },
+        {
+          "endMs": 44420,
+          "startMs": 44280,
+          "text": "и"
+        },
+        {
+          "endMs": 45140,
+          "startMs": 44520,
+          "text": "международных"
+        },
+        {
+          "endMs": 45640,
+          "startMs": 45180,
+          "text": "поставок"
+        },
+        {
+          "endMs": 46160,
+          "startMs": 45680,
+          "text": "клиентам"
+        },
+        {
+          "endMs": 46520,
+          "startMs": 46480,
+          "text": "в"
+        },
+        {
+          "endMs": 46960,
+          "startMs": 46560,
+          "text": "разные"
+        },
+        {
+          "endMs": 47400,
+          "startMs": 47040,
+          "text": "страны"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-ZVU4tsLXO9FbI7XmQzKE3tRG/jPBqifEYhijZC3HBtE="
+}

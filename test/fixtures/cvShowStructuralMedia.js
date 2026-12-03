@@ -199,12 +199,13 @@ function createFixture() {
   let webRevision = sha256(`${FIXTURE_SCHEMA}:web-release`);
   let webReleaseId = `cv-show-web-audio-release-v1:${webRevision}`;
   let story = Object.freeze({
-    version: 1,
+    version: CV_SHOW_STORY.version,
     contractRevision: CV_SHOW_STORY.contractRevision,
     narrationLocale: CV_SHOW_STORY.narrationLocale,
     shortCount: CV_SHOW_STORY.scenes.length,
     detailCount: Object.keys(CV_SHOW_STORY.branches).length,
   });
+  let totalCount = story.shortCount + story.detailCount;
   let fixture = Object.freeze({
     schemaVersion: FIXTURE_SCHEMA,
     purpose: 'structural-unit-only',
@@ -223,7 +224,7 @@ function createFixture() {
       audioRevision: revision,
       story,
       voiceSelection: Object.freeze({ id: FIXTURE_VOICE }),
-      counts: Object.freeze({ total: 30, short: 16, detail: 14, failures: 0 }),
+      counts: Object.freeze({ total: totalCount, short: story.shortCount, detail: story.detailCount, failures: 0 }),
       clips: Object.freeze(audioClips),
       fixture,
     }),
@@ -233,7 +234,7 @@ function createFixture() {
       model: ALIGNMENT_MODEL,
       alignedSequenceVersion: ALIGNED_SEQUENCE_VERSION,
       story,
-      counts: Object.freeze({ total: 30, short: 16, detail: 14, failures: 0 }),
+      counts: Object.freeze({ total: totalCount, short: story.shortCount, detail: story.detailCount, failures: 0 }),
       aggregate: Object.freeze({ timingCoverage: 1 }),
       clips: Object.freeze(alignmentClips),
       fixture,
@@ -243,15 +244,8 @@ function createFixture() {
       releaseId: webReleaseId,
       revision: webRevision,
       source: Object.freeze({
+        generator: 'robla',
         masterReleaseId: CV_SHOW_AUDIO_RELEASE.releaseId,
-        masterArtifactTreeHash: CV_SHOW_AUDIO_RELEASE.artifactTreeHash,
-        projectRevision: CV_SHOW_PRESENTATION_PROJECT.revision,
-        authoringProjectHash: CV_SHOW_PRESENTATION_PROJECT.hash,
-        voiceIdentityHash: CV_SHOW_AUDIO_RELEASE.acceptedProvenance.voiceIdentityHash,
-        audioInputHash: `sha256:${sha256(`${FIXTURE_SCHEMA}:audio-input`)}`,
-        audioManifestSha256: CV_SHOW_AUDIO_RELEASE.manifests.audio.sha256,
-        alignmentInputHash: `sha256:${sha256(`${FIXTURE_SCHEMA}:alignment-input`)}`,
-        alignmentManifestSha256: CV_SHOW_AUDIO_RELEASE.manifests.alignment.sha256,
       }),
       story,
       locale: FIXTURE_LOCALE,

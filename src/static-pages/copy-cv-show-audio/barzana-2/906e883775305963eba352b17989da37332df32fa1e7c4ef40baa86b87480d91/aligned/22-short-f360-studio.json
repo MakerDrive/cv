@@ -1,0 +1,367 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 34612,
+    "hash": "sha256:fda5b9273b1d0637931ba89c85aef306c9bc20eb645eae793442bf22f8337098",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-fUuOBFmcrr7DWGtASi+jqaaRudNGNmVBDQO/OKlQ//4=",
+  "turns": [
+    {
+      "endMs": 34612,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "F 360 Studio - это высокодетализированные цифровые копии реальных предметов, которые можно рассматривать со всех сторон. Я основал эту студию и перенес дисциплину музейного 3D сканирования в коммерческую съемку. На этой схеме показан полный производственный путь: от съемочной установки управляемого света и контроля исходников до восстановления геометрии, текстур и финальной публикации. В ролике виден готовый результат такой детализации. Так технологии, которые я раньше исследовал, превратились в полноценный коммерческий сервис",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 400,
+          "startMs": 340,
+          "text": "F"
+        },
+        {
+          "endMs": 1140,
+          "startMs": 460,
+          "text": "360"
+        },
+        {
+          "endMs": 1600,
+          "startMs": 1220,
+          "text": "Studio"
+        },
+        {
+          "endMs": 1721,
+          "startMs": 1720,
+          "text": "-"
+        },
+        {
+          "endMs": 2000,
+          "startMs": 1780,
+          "text": "это"
+        },
+        {
+          "endMs": 3460,
+          "startMs": 2260,
+          "text": "высокодетализированные"
+        },
+        {
+          "endMs": 3940,
+          "startMs": 3520,
+          "text": "цифровые"
+        },
+        {
+          "endMs": 4340,
+          "startMs": 4019,
+          "text": "копии"
+        },
+        {
+          "endMs": 4720,
+          "startMs": 4380,
+          "text": "реальных"
+        },
+        {
+          "endMs": 5220,
+          "startMs": 4760,
+          "text": "предметов,"
+        },
+        {
+          "endMs": 5580,
+          "startMs": 5280,
+          "text": "которые"
+        },
+        {
+          "endMs": 5900,
+          "startMs": 5660,
+          "text": "можно"
+        },
+        {
+          "endMs": 6500,
+          "startMs": 5940,
+          "text": "рассматривать"
+        },
+        {
+          "endMs": 6640,
+          "startMs": 6560,
+          "text": "со"
+        },
+        {
+          "endMs": 7000,
+          "startMs": 6700,
+          "text": "всех"
+        },
+        {
+          "endMs": 7520,
+          "startMs": 7100,
+          "text": "сторон."
+        },
+        {
+          "endMs": 8300,
+          "startMs": 8100,
+          "text": "Я"
+        },
+        {
+          "endMs": 8880,
+          "startMs": 8460,
+          "text": "основал"
+        },
+        {
+          "endMs": 9100,
+          "startMs": 8940,
+          "text": "эту"
+        },
+        {
+          "endMs": 9540,
+          "startMs": 9180,
+          "text": "студию"
+        },
+        {
+          "endMs": 9720,
+          "startMs": 9680,
+          "text": "и"
+        },
+        {
+          "endMs": 10180,
+          "startMs": 9800,
+          "text": "перенес"
+        },
+        {
+          "endMs": 10840,
+          "startMs": 10260,
+          "text": "дисциплину"
+        },
+        {
+          "endMs": 11380,
+          "startMs": 10900,
+          "text": "музейного"
+        },
+        {
+          "endMs": 11840,
+          "startMs": 11480,
+          "text": "3D"
+        },
+        {
+          "endMs": 12500,
+          "startMs": 11900,
+          "text": "сканирования"
+        },
+        {
+          "endMs": 12600,
+          "startMs": 12560,
+          "text": "в"
+        },
+        {
+          "endMs": 13300,
+          "startMs": 12660,
+          "text": "коммерческую"
+        },
+        {
+          "endMs": 13760,
+          "startMs": 13380,
+          "text": "съемку."
+        },
+        {
+          "endMs": 14300,
+          "startMs": 14220,
+          "text": "На"
+        },
+        {
+          "endMs": 14540,
+          "startMs": 14360,
+          "text": "этой"
+        },
+        {
+          "endMs": 14900,
+          "startMs": 14580,
+          "text": "схеме"
+        },
+        {
+          "endMs": 15400,
+          "startMs": 14960,
+          "text": "показан"
+        },
+        {
+          "endMs": 15820,
+          "startMs": 15540,
+          "text": "полный"
+        },
+        {
+          "endMs": 16460,
+          "startMs": 15900,
+          "text": "производственный"
+        },
+        {
+          "endMs": 16800,
+          "startMs": 16600,
+          "text": "путь:"
+        },
+        {
+          "endMs": 17240,
+          "startMs": 17140,
+          "text": "от"
+        },
+        {
+          "endMs": 17740,
+          "startMs": 17280,
+          "text": "съемочной"
+        },
+        {
+          "endMs": 18400,
+          "startMs": 17780,
+          "text": "установки"
+        },
+        {
+          "endMs": 19180,
+          "startMs": 18520,
+          "text": "управляемого"
+        },
+        {
+          "endMs": 19620,
+          "startMs": 19260,
+          "text": "света"
+        },
+        {
+          "endMs": 19800,
+          "startMs": 19740,
+          "text": "и"
+        },
+        {
+          "endMs": 20300,
+          "startMs": 19860,
+          "text": "контроля"
+        },
+        {
+          "endMs": 20940,
+          "startMs": 20340,
+          "text": "исходников"
+        },
+        {
+          "endMs": 21200,
+          "startMs": 21020,
+          "text": "до"
+        },
+        {
+          "endMs": 21980,
+          "startMs": 21300,
+          "text": "восстановления"
+        },
+        {
+          "endMs": 22680,
+          "startMs": 22060,
+          "text": "геометрии,"
+        },
+        {
+          "endMs": 23580,
+          "startMs": 23100,
+          "text": "текстур"
+        },
+        {
+          "endMs": 23760,
+          "startMs": 23660,
+          "text": "и"
+        },
+        {
+          "endMs": 24340,
+          "startMs": 23840,
+          "text": "финальной"
+        },
+        {
+          "endMs": 25200,
+          "startMs": 24440,
+          "text": "публикации."
+        },
+        {
+          "endMs": 26060,
+          "startMs": 26020,
+          "text": "В"
+        },
+        {
+          "endMs": 26460,
+          "startMs": 26100,
+          "text": "ролике"
+        },
+        {
+          "endMs": 26740,
+          "startMs": 26500,
+          "text": "виден"
+        },
+        {
+          "endMs": 27120,
+          "startMs": 26800,
+          "text": "готовый"
+        },
+        {
+          "endMs": 27640,
+          "startMs": 27160,
+          "text": "результат"
+        },
+        {
+          "endMs": 28020,
+          "startMs": 27680,
+          "text": "такой"
+        },
+        {
+          "endMs": 28860,
+          "startMs": 28060,
+          "text": "детализации."
+        },
+        {
+          "endMs": 29540,
+          "startMs": 29260,
+          "text": "Так"
+        },
+        {
+          "endMs": 30120,
+          "startMs": 29620,
+          "text": "технологии,"
+        },
+        {
+          "endMs": 30500,
+          "startMs": 30180,
+          "text": "которые"
+        },
+        {
+          "endMs": 30620,
+          "startMs": 30560,
+          "text": "я"
+        },
+        {
+          "endMs": 30920,
+          "startMs": 30660,
+          "text": "раньше"
+        },
+        {
+          "endMs": 31500,
+          "startMs": 30960,
+          "text": "исследовал,"
+        },
+        {
+          "endMs": 32400,
+          "startMs": 31820,
+          "text": "превратились"
+        },
+        {
+          "endMs": 32479,
+          "startMs": 32439,
+          "text": "в"
+        },
+        {
+          "endMs": 33200,
+          "startMs": 32560,
+          "text": "полноценный"
+        },
+        {
+          "endMs": 33920,
+          "startMs": 33300,
+          "text": "коммерческий"
+        },
+        {
+          "endMs": 34380,
+          "startMs": 34000,
+          "text": "сервис"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-k5DTpJ+ABIFKHOqS9r6F9bxzLwGYE+1fRqYlCCg54MY="
+}

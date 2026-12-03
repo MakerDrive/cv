@@ -1,0 +1,477 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 41613,
+    "hash": "sha256:92cd73cdc573739a762e8f556bb64499432e2ca591507be23d910082272bd0b3",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-I/Dfy2WI89ZeFqJOFTg4217Iu9lMJ2zAE31VfIy2QkQ=",
+  "turns": [
+    {
+      "endMs": 41613,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Как этот подход работает на реальной сложной задаче, показывает экспериментальный проект Adaptive Maximo Workbench - конфигурация Workspace для обслуживания оборудования. В больших корпоративных системах заявки, активы, локации и бригады разбросаны по десяткам экранов. На этой схеме видно, как все нужное собирается вокруг одной конкретной задачи. В первом демо видео агент разворачивает рабочее пространство под заявку и сразу проводит по нему человека. А во втором ролике та же идея переносится в XR. Интерфейс окружает пользователя, а трехмерный редуктор можно буквально взять в руки, повернуть и рассмотреть деталь, сохраняя связь с рабочей задачей",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 380,
+          "startMs": 180,
+          "text": "Как"
+        },
+        {
+          "endMs": 640,
+          "startMs": 420,
+          "text": "этот"
+        },
+        {
+          "endMs": 980,
+          "startMs": 680,
+          "text": "подход"
+        },
+        {
+          "endMs": 1500,
+          "startMs": 1040,
+          "text": "работает"
+        },
+        {
+          "endMs": 1640,
+          "startMs": 1560,
+          "text": "на"
+        },
+        {
+          "endMs": 2080,
+          "startMs": 1700,
+          "text": "реальной"
+        },
+        {
+          "endMs": 2480,
+          "startMs": 2140,
+          "text": "сложной"
+        },
+        {
+          "endMs": 2960,
+          "startMs": 2520,
+          "text": "задаче,"
+        },
+        {
+          "endMs": 3580,
+          "startMs": 3120,
+          "text": "показывает"
+        },
+        {
+          "endMs": 4400,
+          "startMs": 3620,
+          "text": "экспериментальный"
+        },
+        {
+          "endMs": 4880,
+          "startMs": 4480,
+          "text": "проект"
+        },
+        {
+          "endMs": 5640,
+          "startMs": 5180,
+          "text": "Adaptive"
+        },
+        {
+          "endMs": 6120,
+          "startMs": 5740,
+          "text": "Maximo"
+        },
+        {
+          "endMs": 6680,
+          "startMs": 6180,
+          "text": "Workbench"
+        },
+        {
+          "endMs": 6941,
+          "startMs": 6940,
+          "text": "-"
+        },
+        {
+          "endMs": 7720,
+          "startMs": 6980,
+          "text": "конфигурация"
+        },
+        {
+          "endMs": 8280,
+          "startMs": 7760,
+          "text": "Workspace"
+        },
+        {
+          "endMs": 8440,
+          "startMs": 8320,
+          "text": "для"
+        },
+        {
+          "endMs": 9100,
+          "startMs": 8480,
+          "text": "обслуживания"
+        },
+        {
+          "endMs": 9900,
+          "startMs": 9180,
+          "text": "оборудования."
+        },
+        {
+          "endMs": 10860,
+          "startMs": 10820,
+          "text": "В"
+        },
+        {
+          "endMs": 11300,
+          "startMs": 10920,
+          "text": "больших"
+        },
+        {
+          "endMs": 12120,
+          "startMs": 11420,
+          "text": "корпоративных"
+        },
+        {
+          "endMs": 12640,
+          "startMs": 12180,
+          "text": "системах"
+        },
+        {
+          "endMs": 13120,
+          "startMs": 12680,
+          "text": "заявки,"
+        },
+        {
+          "endMs": 13560,
+          "startMs": 13180,
+          "text": "активы,"
+        },
+        {
+          "endMs": 14100,
+          "startMs": 13640,
+          "text": "локации"
+        },
+        {
+          "endMs": 14200,
+          "startMs": 14160,
+          "text": "и"
+        },
+        {
+          "endMs": 14680,
+          "startMs": 14260,
+          "text": "бригады"
+        },
+        {
+          "endMs": 15240,
+          "startMs": 14720,
+          "text": "разбросаны"
+        },
+        {
+          "endMs": 15340,
+          "startMs": 15280,
+          "text": "по"
+        },
+        {
+          "endMs": 15840,
+          "startMs": 15400,
+          "text": "десяткам"
+        },
+        {
+          "endMs": 16360,
+          "startMs": 15880,
+          "text": "экранов."
+        },
+        {
+          "endMs": 17100,
+          "startMs": 17020,
+          "text": "На"
+        },
+        {
+          "endMs": 17340,
+          "startMs": 17160,
+          "text": "этой"
+        },
+        {
+          "endMs": 17760,
+          "startMs": 17380,
+          "text": "схеме"
+        },
+        {
+          "endMs": 18080,
+          "startMs": 17800,
+          "text": "видно,"
+        },
+        {
+          "endMs": 18380,
+          "startMs": 18200,
+          "text": "как"
+        },
+        {
+          "endMs": 18580,
+          "startMs": 18420,
+          "text": "все"
+        },
+        {
+          "endMs": 18960,
+          "startMs": 18640,
+          "text": "нужное"
+        },
+        {
+          "endMs": 19520,
+          "startMs": 19020,
+          "text": "собирается"
+        },
+        {
+          "endMs": 19860,
+          "startMs": 19560,
+          "text": "вокруг"
+        },
+        {
+          "endMs": 20200,
+          "startMs": 19920,
+          "text": "одной"
+        },
+        {
+          "endMs": 20720,
+          "startMs": 20240,
+          "text": "конкретной"
+        },
+        {
+          "endMs": 21240,
+          "startMs": 20780,
+          "text": "задачи."
+        },
+        {
+          "endMs": 21700,
+          "startMs": 21680,
+          "text": "В"
+        },
+        {
+          "endMs": 22080,
+          "startMs": 21780,
+          "text": "первом"
+        },
+        {
+          "endMs": 22380,
+          "startMs": 22140,
+          "text": "демо"
+        },
+        {
+          "endMs": 22800,
+          "startMs": 22440,
+          "text": "видео"
+        },
+        {
+          "endMs": 23240,
+          "startMs": 22960,
+          "text": "агент"
+        },
+        {
+          "endMs": 24040,
+          "startMs": 23280,
+          "text": "разворачивает"
+        },
+        {
+          "endMs": 24740,
+          "startMs": 24380,
+          "text": "рабочее"
+        },
+        {
+          "endMs": 25340,
+          "startMs": 24780,
+          "text": "пространство"
+        },
+        {
+          "endMs": 25560,
+          "startMs": 25440,
+          "text": "под"
+        },
+        {
+          "endMs": 26120,
+          "startMs": 25600,
+          "text": "заявку"
+        },
+        {
+          "endMs": 26280,
+          "startMs": 26240,
+          "text": "и"
+        },
+        {
+          "endMs": 26680,
+          "startMs": 26360,
+          "text": "сразу"
+        },
+        {
+          "endMs": 27120,
+          "startMs": 26720,
+          "text": "проводит"
+        },
+        {
+          "endMs": 27240,
+          "startMs": 27180,
+          "text": "по"
+        },
+        {
+          "endMs": 27500,
+          "startMs": 27280,
+          "text": "нему"
+        },
+        {
+          "endMs": 28180,
+          "startMs": 27580,
+          "text": "человека."
+        },
+        {
+          "endMs": 29220,
+          "startMs": 29160,
+          "text": "А"
+        },
+        {
+          "endMs": 29440,
+          "startMs": 29280,
+          "text": "во"
+        },
+        {
+          "endMs": 29820,
+          "startMs": 29520,
+          "text": "втором"
+        },
+        {
+          "endMs": 30240,
+          "startMs": 29880,
+          "text": "ролике"
+        },
+        {
+          "endMs": 30460,
+          "startMs": 30340,
+          "text": "та"
+        },
+        {
+          "endMs": 30600,
+          "startMs": 30520,
+          "text": "же"
+        },
+        {
+          "endMs": 30960,
+          "startMs": 30640,
+          "text": "идея"
+        },
+        {
+          "endMs": 31800,
+          "startMs": 31280,
+          "text": "переносится"
+        },
+        {
+          "endMs": 31880,
+          "startMs": 31840,
+          "text": "в"
+        },
+        {
+          "endMs": 32460,
+          "startMs": 32080,
+          "text": "XR."
+        },
+        {
+          "endMs": 33120,
+          "startMs": 32619,
+          "text": "Интерфейс"
+        },
+        {
+          "endMs": 33700,
+          "startMs": 33160,
+          "text": "окружает"
+        },
+        {
+          "endMs": 34360,
+          "startMs": 33760,
+          "text": "пользователя,"
+        },
+        {
+          "endMs": 34740,
+          "startMs": 34720,
+          "text": "а"
+        },
+        {
+          "endMs": 35460,
+          "startMs": 34820,
+          "text": "трехмерный"
+        },
+        {
+          "endMs": 36000,
+          "startMs": 35500,
+          "text": "редуктор"
+        },
+        {
+          "endMs": 36320,
+          "startMs": 36060,
+          "text": "можно"
+        },
+        {
+          "endMs": 36780,
+          "startMs": 36340,
+          "text": "буквально"
+        },
+        {
+          "endMs": 37120,
+          "startMs": 36820,
+          "text": "взять"
+        },
+        {
+          "endMs": 37180,
+          "startMs": 37160,
+          "text": "в"
+        },
+        {
+          "endMs": 37500,
+          "startMs": 37220,
+          "text": "руки,"
+        },
+        {
+          "endMs": 38100,
+          "startMs": 37600,
+          "text": "повернуть"
+        },
+        {
+          "endMs": 38420,
+          "startMs": 38380,
+          "text": "и"
+        },
+        {
+          "endMs": 38980,
+          "startMs": 38460,
+          "text": "рассмотреть"
+        },
+        {
+          "endMs": 39400,
+          "startMs": 39020,
+          "text": "деталь,"
+        },
+        {
+          "endMs": 40180,
+          "startMs": 39740,
+          "text": "сохраняя"
+        },
+        {
+          "endMs": 40600,
+          "startMs": 40260,
+          "text": "связь"
+        },
+        {
+          "endMs": 40660,
+          "startMs": 40620,
+          "text": "с"
+        },
+        {
+          "endMs": 41060,
+          "startMs": 40700,
+          "text": "рабочей"
+        },
+        {
+          "endMs": 41560,
+          "startMs": 41120,
+          "text": "задачей"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-nWVlZS8dmbDW1WGIO3wHXamkH4XmeN8gmZqF413/1D0="
+}

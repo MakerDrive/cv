@@ -48,17 +48,17 @@ import { CV_SHOW_STRUCTURAL_MEDIA_FIXTURE } from '../fixtures/cvShowStructuralMe
 const STRUCTURAL_MEDIA = CV_SHOW_STRUCTURAL_MEDIA_FIXTURE;
 const STRUCTURAL_PROJECT = STRUCTURAL_MEDIA.project;
 
-test('Megavisor narration stays on Megavisor until the PhotoPizza transition', async () => {
-  let scene = CV_SHOW_STORY.scenes.find(({ id }) => id === 'photopizza');
-  let opening = scene.directives.find(({ id }) => id === 'photopizza.01');
-  let origin = scene.directives.find(({ id }) => id === 'photopizza.02');
-  let transition = scene.directives.find(({ id }) => id === 'photopizza.07');
+test('Megavisor and PhotoPizza are distinct scenes with matching article quotes', async () => {
+  let megavisor = CV_SHOW_STORY.scenes.find(({ id }) => id === 'megavisor');
+  let photopizza = CV_SHOW_STORY.scenes.find(({ id }) => id === 'photopizza');
+  let opening = megavisor.directives.find(({ id }) => id === 'megavisor.01');
+  let origin = megavisor.directives.find(({ id }) => id === 'megavisor.03');
+  let nextOpening = photopizza.directives.find(({ id }) => id === 'photopizza.01');
   assert.equal(opening.target, 'projects/megavisor');
   assert.equal(origin.target, 'article.megavisor.capture-rnd');
   let content = await loadProjectContent('megavisor', 'ru');
   assert.ok(content.includes(origin.quote), 'selection quote belongs to the displayed article');
-  assert.equal(transition.target, 'projects/photopizza');
-  assert.match(transition.timing.quote, /^PhotoPizza я начал развивать/u);
+  assert.equal(nextOpening.target, 'projects/photopizza');
 });
 
 function base(project) {
@@ -278,54 +278,32 @@ function textForEntry(entryId) {
 }
 
 const EXPECTED_TURNS = Object.freeze([
-  'positioning',
-  'symbiote-workspace',
+  'overview',
+  'digital-employee',
+  'web-automation',
+  'mobile-smm-platform',
+  'ai-infrastructure',
+  'product-ui',
+  'robla',
   'symbiote-ui',
   'symbiote-engine',
-  'agent-portal',
-  'symbiote-video-studio',
+  'symbiote-workspace',
   'adaptive-maximo-workbench',
-  'agent-pool-mcp',
+  'symbiote-video-studio',
   'project-graph-mcp',
+  'agent-pool-mcp',
+  'agent-portal',
   'lifecycle-messaging-platform',
-  'mobile-smm-platform',
-  'f360-studio',
-  'autobox',
-  'complexscan',
+  'megavisor',
   'photopizza',
+  'complexscan',
+  'boothbot',
+  'autobox',
+  'f360-studio',
   'finale',
-  'workspace-details',
-  'symbiote-ui-details',
-  'symbiote-engine-details',
-  'agent-portal-details',
-  'video-studio-details',
-  'maximo-workbench-details',
-  'agent-pool-details',
-  'project-graph-details',
-  'lifecycle-platform-details',
-  'mobile-smm-details',
-  'f360-details',
-  'autobox-details',
-  'complexscan-details',
-  'photopizza-details',
 ]);
 
-const EXPECTED_DETAIL_PARENTS = Object.freeze({
-  'workspace-details': 'symbiote-workspace',
-  'symbiote-ui-details': 'symbiote-ui',
-  'symbiote-engine-details': 'symbiote-engine',
-  'agent-portal-details': 'agent-portal',
-  'video-studio-details': 'symbiote-video-studio',
-  'maximo-workbench-details': 'adaptive-maximo-workbench',
-  'agent-pool-details': 'agent-pool-mcp',
-  'project-graph-details': 'project-graph-mcp',
-  'lifecycle-platform-details': 'lifecycle-messaging-platform',
-  'mobile-smm-details': 'mobile-smm-platform',
-  'f360-details': 'f360-studio',
-  'autobox-details': 'autobox',
-  'complexscan-details': 'complexscan',
-  'photopizza-details': 'photopizza',
-});
+const EXPECTED_DETAIL_PARENTS = Object.freeze({});
 
 test('provider dependencies are portable immutable repository identities', async () => {
   const packageJson = JSON.parse(await readFile(new URL('../../package.json', import.meta.url), 'utf8'));
@@ -335,6 +313,7 @@ test('provider dependencies are portable immutable repository identities', async
   ));
   const rootDependencies = packageLock.packages[''].dependencies;
   for (const [dependency, repository] of [
+    ['robla', 'robla'],
     ['symbiote-ui', 'symbiote-ui'],
     ['symbiote-workspace', 'symbiote-workspace'],
   ]) {
@@ -373,7 +352,7 @@ test('Workspace cue schema rejects policy so CV optionality is stored exactly on
   }
 });
 
-test('CV Show master is one stable 30-turn Authoring Project', async () => {
+test('CV Show master is one stable 23-turn Authoring Project', async () => {
   const project = validatePresentationAuthoringProject(CV_SHOW_PRESENTATION_PROJECT);
   const timeline = createPresentationAuthoringTimelineProjection(project);
   const narrationCells = project.cells.filter(({ kind }) => kind === 'narration');
@@ -389,13 +368,13 @@ test('CV Show master is one stable 30-turn Authoring Project', async () => {
   assert.equal(project.schemaVersion, 'workspace-presentation-authoring-project-v2');
   assert.equal(project.id, 'cv-show');
   assert.deepEqual(narrationCells.map(({ turnId }) => turnId), EXPECTED_TURNS);
-  assert.equal(timeline.turns.length, 30);
-  assert.equal(timeline.turns.filter(({ replyTo }) => !replyTo).length, 16);
+  assert.equal(timeline.turns.length, EXPECTED_TURNS.length);
+  assert.equal(timeline.turns.filter(({ replyTo }) => !replyTo).length, EXPECTED_TURNS.length);
   assert.deepEqual(
     Object.fromEntries(timeline.turns.filter(({ replyTo }) => replyTo).map(({ id, replyTo }) => [id, replyTo])),
     EXPECTED_DETAIL_PARENTS,
   );
-  assert.equal(setupCells.length, 30);
+  assert.equal(setupCells.length, EXPECTED_TURNS.length);
   assert.ok(groups.length > 0, 'the Show contains speech-linked attention');
   assert.equal(cueCells.length, setupCells.length + (groups.length * 2));
   // Speech ranges of one recording per entry: a range ends at each anchor word speech waits for.
@@ -403,8 +382,8 @@ test('CV Show master is one stable 30-turn Authoring Project', async () => {
     cell.id.endsWith(':scroll')
     && cell.dependsOn.some(({ barrier, cellId }) => barrier === 'ended' && cellId.startsWith('cv-show:audio-clip:'))
   ));
-  assert.equal(audioClipCells.length, 30 + waitingScrolls.length);
-  assert.equal(project.assets.length, 30);
+  assert.equal(audioClipCells.length, EXPECTED_TURNS.length + waitingScrolls.length);
+  assert.equal(project.assets.length, EXPECTED_TURNS.length);
   assert.deepEqual(
     new Set(audioClipCells.map(({ turnId }) => turnId)),
     new Set(EXPECTED_TURNS),
@@ -441,13 +420,12 @@ test('CV Show master is one stable 30-turn Authoring Project', async () => {
   );
 });
 
-test('the structural fixture joins all 30 Project entries without media authority', () => {
+test('the structural fixture joins all 23 Project entries without media authority', () => {
   // Compiled timing defaults settle every gesture before its spoken word (docs/showmd-format.md, section 0).
-  // Two gestures overlap speech by design: the BoothBot montage plays its five frames across the narration,
-  // and the finale contact pointer waits for the chat action click in the shared presenter gesture domain.
+  // Gallery montages play their still frames across narration by design.
   const speechOverlappingRuntimeActions = new Map([
-    ['cv-show:cue:complexscan.10', 8_450],
-    ['cv-show:cue:finale.07', 1_715],
+    ['cv-show:cue:agent-portal.06', 4_650],
+    ['cv-show:cue:boothbot.04', 8_450],
   ]);
   const audioManifest = structuralAudioManifest();
   const alignmentManifest = structuralAlignmentManifest();
@@ -460,8 +438,8 @@ test('the structural fixture joins all 30 Project entries without media authorit
   assert.deepEqual(audioManifest.clips.map(({ id }) => id), EXPECTED_TURNS);
   assert.deepEqual(alignmentManifest.clips.map(({ id }) => id), EXPECTED_TURNS);
   assert.deepEqual(webManifest.clips.map(({ id }) => id), EXPECTED_TURNS);
-  assert.equal(Object.keys(CV_SHOW_MEDIA_BINDINGS).length, 30);
-  assert.equal(Object.keys(STRUCTURAL_MEDIA.mediaBindings).length, 30);
+  assert.equal(Object.keys(CV_SHOW_MEDIA_BINDINGS).length, EXPECTED_TURNS.length);
+  assert.equal(Object.keys(STRUCTURAL_MEDIA.mediaBindings).length, EXPECTED_TURNS.length);
   assert.deepEqual(projectCvShowStory(STRUCTURAL_PROJECT), CV_SHOW_STORY);
   const narrationHashes = new Map(createPresentationAuthoringProjectHashes(STRUCTURAL_PROJECT)
     .cellHashes
@@ -610,8 +588,8 @@ test('the structural fixture joins all 30 Project entries without media authorit
     }));
   }
 
-  assert.equal(tupleCoverage.length, 30);
-  assert.equal(new Set(tupleCoverage.map(({ projectHash }) => projectHash)).size, 30);
+  assert.equal(tupleCoverage.length, EXPECTED_TURNS.length);
+  assert.equal(new Set(tupleCoverage.map(({ projectHash }) => projectHash)).size, EXPECTED_TURNS.length);
   assert.equal(
     tupleCoverage.reduce((total, item) => total + item.speechGroupCount, 0),
     STRUCTURAL_PROJECT.cells.filter((cell) => (
@@ -757,11 +735,11 @@ test('runtime admission joins Project master ancestry without treating delivery 
 
 test('tuple admission rejects malformed Project bindings and incomplete supplied CV ancestry', () => {
   const alignmentManifest = structuralAlignmentManifest();
-  const clip = alignmentManifest.clips.find(({ id }) => id === 'positioning');
+  const clip = alignmentManifest.clips.find(({ id }) => id === 'overview');
   const sequence = structuralSequence(clip.id);
   const malformedInput = structuredClone(STRUCTURAL_PROJECT);
   delete malformedInput.hash;
-  delete malformedInput.script.metadata.cvShow.entries.positioning.media.durationMilliseconds;
+  delete malformedInput.script.metadata.cvShow.entries.overview.media.durationMilliseconds;
   const malformedProject = createPresentationAuthoringProject(malformedInput);
   let executionCount = 0;
   const adapter = {
@@ -770,7 +748,7 @@ test('tuple admission rejects malformed Project bindings and incomplete supplied
     waitForState: async () => { executionCount += 1; return undefined; },
   };
   assert.throws(
-    () => createCvShowEntryTuple(malformedProject, 'positioning', sequence, { adapter }),
+    () => createCvShowEntryTuple(malformedProject, 'overview', sequence, { adapter }),
     (error) => error.code === 'CV_SHOW_MEDIA_ANCESTRY_STALE'
       && error.details.executionCreated === false,
   );
@@ -778,9 +756,9 @@ test('tuple admission rejects malformed Project bindings and incomplete supplied
   const incompleteRegistry = structuredClone(
     createCvShowMediaBindingRegistry(STRUCTURAL_PROJECT),
   );
-  delete incompleteRegistry.entries.positioning.audio;
+  delete incompleteRegistry.entries.overview.audio;
   assert.throws(
-    () => createCvShowEntryTuple(STRUCTURAL_PROJECT, 'positioning', sequence, {
+    () => createCvShowEntryTuple(STRUCTURAL_PROJECT, 'overview', sequence, {
       adapter,
       mediaAncestry: incompleteRegistry,
     }),
@@ -904,16 +882,16 @@ test('alignment verifies master hash, duration, internal hash, and timeline inde
       audioClip: clip,
       runPresentationOperation: async () => { operationCount += 1; },
     }), (error) => error.code === 'CV_SHOW_AUDIO_ALIGNMENT_INVALID'
-      && /provenance positioning/u.test(error.message), name);
+      && /provenance overview/u.test(error.message), name);
     assert.equal(operationCount, 0, name);
     controller.cancel();
   }
 });
 
-test('positioning introduces experience once with the authored marker gesture', () => {
-  const positioning = CV_SHOW_STORY.scenes.find(({ id }) => id === 'positioning');
-  const experienceAttention = positioning.directives
-    .filter(({ target }) => String(target || '').startsWith('profile.experience'))
+test('overview introduces experience with the authored marker gesture', () => {
+  const overview = CV_SHOW_STORY.scenes.find(({ id }) => id === 'overview');
+  const experienceAttention = overview.directives
+    .filter(({ type, target }) => type === 'marker' && String(target || '').startsWith('profile.experience'))
     .map(({ id, type, target, timing }) => ({
       id,
       type,
@@ -922,19 +900,19 @@ test('positioning introduces experience once with the authored marker gesture', 
     }));
 
   assert.deepEqual(experienceAttention, [{
-    id: 'positioning.02',
+    id: 'overview.02',
     type: 'marker',
     target: 'profile.experience.15-plus',
-    quote: 'Сейчас, в две тысячи',
+    quote: 'опыт объединяет full-stack разработку',
   }]);
 });
 
-test('Short media choreography frames video and 360 blocks while preserving the BoothBot gallery recipe at its retimed one-second holds', () => {
+test('Short media choreography frames video and 360 blocks while preserving the gallery montage recipes at one-second holds', () => {
   const directives = CV_SHOW_STORY.scenes.flatMap(({ directives: sceneDirectives }) => (
     sceneDirectives
   ));
   const youtube = directives.filter(({ target }) => /\/youtube\//u.test(String(target || '')));
-  assert.equal(youtube.length, 20);
+  assert.equal(youtube.length, 10);
   for (const directive of youtube) {
     assert.equal(directive.type, 'frame', directive.id);
     assert.equal(directive.mode, undefined, directive.id);
@@ -943,9 +921,9 @@ test('Short media choreography frames video and 360 blocks while preserving the 
     assert.equal(directive.segmentDurationMs, undefined, directive.id);
   }
 
-  const gallery = directives.find(({ id }) => id === 'complexscan.10');
+  const gallery = directives.find(({ id }) => id === 'boothbot.04');
   const galleryCell = CV_SHOW_PRESENTATION_PROJECT.cells.find(
-    ({ id }) => id === 'cv-show:cue:complexscan.10',
+    ({ id }) => id === 'cv-show:cue:boothbot.04',
   );
   assert.equal(
     galleryCell.cue.interaction.type,
@@ -962,16 +940,9 @@ test('Short media choreography frames video and 360 blocks while preserving the 
     type: 'media',
     mode: 'short-muted-montage',
     frames: [1, 2, 3, 4, 5],
-    // One calm second per frame: five authored holds plus the presented
-    // next-control clicks fit the 9500ms gesture budget instead of starving
-    // the montage.
     frameHoldMs: 1_000,
     finalFrame: 5,
   });
-  // Deadline evidence (cellId cv-show:cue:complexscan.boothbot-gallery): the
-  // authored montage plays five one-second holds plus the final settle —
-  // exactly the wall time the previous 1800ms budget could not cover, which
-  // starved the provider admission before the montage settled.
   const montageWallMs = gallery.frames.length * gallery.frameHoldMs;
   assert.equal(montageWallMs, 5_000);
   assert.ok(
@@ -985,22 +956,28 @@ test('Short media choreography frames video and 360 blocks while preserving the 
     )),
     false,
   );
-  const boothBotMarker = directives.find(({ id }) => id === 'complexscan.12');
-  assert.deepEqual({
-    type: boothBotMarker.type,
-    target: boothBotMarker.target,
-    shape: boothBotMarker.shape,
-    quote: boothBotMarker.quote,
-    occurrence: boothBotMarker.occurrence,
-  }, {
-    type: 'marker',
-    target: 'article.boothbot.solution',
-    shape: 'oval',
-    quote: 'готовый материал для каталога',
-    occurrence: 1,
-  });
 
-  const spinner = directives.find(({ id }) => id === 'photopizza.16');
+  const portalGallery = directives.find(({ id }) => id === 'agent-portal.06');
+  const portalGalleryCell = CV_SHOW_PRESENTATION_PROJECT.cells.find(
+    ({ id }) => id === 'cv-show:cue:agent-portal.06',
+  );
+  assert.equal(portalGalleryCell.cue.interaction.type, 'click');
+  assert.deepEqual({
+    type: portalGallery.type,
+    mode: portalGallery.mode,
+    frames: portalGallery.frames,
+    frameHoldMs: portalGallery.frameHoldMs,
+    finalFrame: portalGallery.finalFrame,
+  }, {
+    type: 'media',
+    mode: 'short-muted-montage',
+    frames: [1, 2, 3],
+    frameHoldMs: 1_000,
+    finalFrame: 3,
+  });
+  assert.equal(portalGalleryCell.timing.gestureDurationMs, 5_700);
+
+  const spinner = directives.find(({ id }) => id === 'photopizza.05');
   assert.deepEqual({
     type: spinner.type,
     mode: spinner.mode,
@@ -1010,20 +987,6 @@ test('Short media choreography frames video and 360 blocks while preserving the 
     mode: undefined,
     keepPlayingDuringQuote: undefined,
   });
-
-  const detailVideo = CV_SHOW_STORY.branches['autobox-details'].directives.find(
-    ({ id }) => id === 'autobox-details.03',
-  );
-  assert.deepEqual({
-    type: detailVideo.type,
-    mode: detailVideo.mode,
-    action: detailVideo.action,
-  }, {
-    type: 'frame',
-    mode: undefined,
-    action: undefined,
-  });
-
 });
 
 test('canonical Project and hidden Show projection share the exact marker payload', () => {
@@ -1071,7 +1034,7 @@ test('canonical Project and hidden Show projection share the exact marker payloa
   }
 });
 
-test('Short Symbiote UI and Agent Portal expose the required semantic link/action accents', () => {
+test('Short Symbiote UI and Agent Portal expose the required semantic accents', () => {
   const byId = new Map(CV_SHOW_STORY.scenes.flatMap(({ directives }) => (
     directives.map((directive) => [directive.id, directive])
   )));
@@ -1087,24 +1050,115 @@ test('Short Symbiote UI and Agent Portal expose the required semantic link/actio
     assert.ok(phrase.startsWith(quote) || quote.startsWith(phrase), `${id}: speech quote "${quote}"`);
   };
 
+  accent('symbiote-ui.04', {
+    type: 'marker',
+    target: 'article.symbiote-ui.provider-catalog',
+    shape: 'oval',
+    phrase: 'назначение, состояние и доступные',
+  });
   accent('symbiote-ui.06', {
-    type: 'frame', target: 'portfolio.show-stage', shape: undefined, phrase: 'То, что происходит прямо сейчас',
+    type: 'frame',
+    target: 'article.symbiote-ui.workspace-link',
+    shape: undefined,
+    phrase: 'Сама эта страница построена',
   });
-  accent('symbiote-ui.07', {
-    type: 'frame', target: 'project-link.symbiote-ui.github', shape: undefined, phrase: 'Интерфейс переводит внимание',
-  });
-  accent('symbiote-ui.08', {
-    type: 'marker', target: 'chat.action.symbiote-ui.details', shape: 'arrow', phrase: 'выделяет их и буквально объясняет сам себя',
+  accent('agent-portal.05', {
+    type: 'marker',
+    target: 'article.agent-portal.human-decision',
+    shape: 'oval',
+    phrase: 'передача человеку при спорном',
   });
   accent('agent-portal.06', {
-    type: 'frame',
-    target: 'project-link.agent-portal.github',
+    type: 'media',
+    target: 'media/agent-portal/ims/gallery',
     shape: undefined,
-    phrase: 'А внутри Agent Portal есть два важных инструмента',
+    phrase: 'галерее интерфейса видны реальные',
   });
-  accent('agent-portal.07', {
-    type: 'marker', target: 'project-link.agent-portal.demo', shape: 'arrow', phrase: 'Project Graph отвечает за структуру',
+});
+
+test('expiring one speech visual cue does not cascade-block later visual cues in the same scene', async () => {
+  let clip = structuralAlignmentManifest().clips.find(({ id }) => id === 'symbiote-workspace');
+  let sequence = structuralSequence(clip.id);
+  let executed = [];
+  let receipts = [];
+  let tuple = createCvShowEntryTuple(STRUCTURAL_PROJECT, clip.id, sequence, {
+    adapter: {
+      playAudioClip: async () => undefined,
+      runInteraction: async (operation) => {
+        executed.push(operation.projectCell.id);
+        let at = { domain: 'performance', timeOriginMs: performance.timeOrigin, monotonicTimeMs: performance.now() };
+        if (operation.projectCell.cue?.interaction?.type === 'select') {
+          operation.reportAdmission({
+            providerAdmission: {
+              version: 'show-attention-admission-v2',
+              status: 'admitted',
+              provider: { id: 'symbiote-ui/show-attention', version: 'show-attention-provider-v1' },
+              effect: { mode: 'native-selection', gestureId: operation.projectCell.id },
+              target: {
+                id: operation.projectCell.cue.targetId,
+                identity: operation.projectCell.cue.targetId,
+                layoutIdentity: 'layout:1',
+                geometryIdentity: 'geometry:1',
+                geometry: null,
+              },
+              budget: { limitMs: operation.projectCell.timing.gestureDurationMs, plannedDurationMs: 250 },
+              plan: { version: 'p1', identity: 'plan:1', normalizedPathHash: 'h1', motion: null, evidence: null },
+              reason: { code: 'within-budget', message: 'ok', provider: null },
+            },
+          });
+        }
+        operation.reportReceipt({ status: 'acted', observedAt: at, providerReceipt: {} });
+        operation.reportReceipt({ status: 'settled', observedAt: at, providerReceipt: {} });
+      },
+      runAttention: async (operation) => {
+        executed.push(operation.projectCell.id);
+        let at = { domain: 'performance', timeOriginMs: performance.timeOrigin, monotonicTimeMs: performance.now() };
+        operation.reportAdmission({
+          providerAdmission: {
+            version: 'show-attention-admission-v2',
+            status: 'admitted',
+            provider: { id: 'symbiote-ui/show-attention', version: 'show-attention-provider-v1' },
+            effect: { mode: operation.projectCell.cue?.kind === 'annotation' ? 'marker' : 'frame', gestureId: operation.projectCell.id },
+            target: {
+              id: operation.projectCell.cue.targetId,
+              identity: operation.projectCell.cue.targetId,
+              layoutIdentity: 'layout:1',
+              geometryIdentity: 'geometry:1',
+              geometry: null,
+            },
+            budget: { limitMs: operation.projectCell.timing.gestureDurationMs, plannedDurationMs: 250 },
+            plan: { version: 'p1', identity: 'plan:1', normalizedPathHash: 'h1', motion: null, evidence: null },
+            reason: { code: 'within-budget', message: 'ok', provider: null },
+          },
+        });
+        operation.reportReceipt({ status: 'first-frame', observedAt: at, providerReceipt: {} });
+        operation.reportReceipt({ status: 'settled', observedAt: at, providerReceipt: {} });
+      },
+      waitForState: async () => undefined,
+    },
+    onReceipt: (receipt) => receipts.push(receipt),
   });
+
+  // Settle scene setup, then jump straight past cue 04 expiry without running 04.
+  tuple.execution.sample({ mediaTimeMs: 0, reason: 'setup' });
+  await tuple.execution.whenIdle();
+  let cue04 = tuple.schedule.cells.find(({ cellId }) => cellId === 'cv-show:cue:symbiote-workspace.04');
+  let cue06Scroll = tuple.schedule.cells.find(({ cellId }) => cellId === 'cv-show:cue:symbiote-workspace.06:scroll');
+  let cue06 = tuple.schedule.cells.find(({ cellId }) => cellId === 'cv-show:cue:symbiote-workspace.06');
+  tuple.execution.sample({ mediaTimeMs: cue04.gesture.endMs + 100, reason: 'skip-04' });
+  await tuple.execution.whenIdle();
+  tuple.execution.sample({ mediaTimeMs: cue06Scroll.startMs, reason: 'scroll-06' });
+  await tuple.execution.whenIdle();
+  tuple.execution.sample({ mediaTimeMs: cue06.startMs, reason: 'focus-06' });
+  await tuple.execution.whenIdle();
+
+  assert.equal(
+    receipts.some(({ cellId, status }) => cellId === 'cv-show:cue:symbiote-workspace.04' && status === 'skipped'),
+    true,
+    'cue 04 expires when missed',
+  );
+  assert.ok(executed.includes('cv-show:cue:symbiote-workspace.06:scroll'), 'video scroll still executes');
+  assert.ok(executed.includes('cv-show:cue:symbiote-workspace.06'), 'video highlight still executes');
 });
 
 test('Show runtime policy keeps video blocks static in short and detail modes', () => {
@@ -1120,7 +1174,7 @@ test('Show runtime policy keeps video blocks static in short and detail modes', 
   const passiveVideoDirectives = mediaDirectives.filter(({ target }) => (
     target.includes('/youtube/') || target.endsWith('/ims/spinner')
   ));
-  assert.equal(passiveVideoDirectives.length, 22);
+  assert.equal(passiveVideoDirectives.length, 12);
   assert.deepEqual(
     [...new Set(passiveVideoDirectives.map(({ type }) => type))],
     ['frame'],
@@ -1131,19 +1185,25 @@ test('Show runtime policy keeps video blocks static in short and detail modes', 
       target,
       frames,
     })),
-    [{
-      target: 'media/boothbot/ims/gallery',
-      frames: [1, 2, 3, 4, 5],
-    }],
-    'BoothBot remains the only active media sequence and only advances still gallery frames',
+    [
+      {
+        target: 'media/agent-portal/ims/gallery',
+        frames: [1, 2, 3],
+      },
+      {
+        target: 'media/boothbot/ims/gallery',
+        frames: [1, 2, 3, 4, 5],
+      },
+    ],
+    'still gallery montages are the only active media sequences',
   );
 });
 
 test('slice identity binds ordered source cells without master or media state', () => {
-  const entryId = 'positioning';
+  const entryId = 'overview';
   const allSpeechDirectiveIds = [
-    'positioning.02',
-    'positioning.03',
+    'overview.02',
+    'overview.03',
   ];
   const variants = [
     null,
@@ -1160,7 +1220,7 @@ test('slice identity binds ordered source cells without master or media state', 
     const ancestry = slice.script.metadata.cvShow.slice;
     assert.equal(repeated.id, slice.id);
     assert.equal(repeated.hash, slice.hash);
-    assert.match(slice.id, /^cv-show\/slice\/positioning\/[0-9a-f]{64}$/u);
+    assert.match(slice.id, /^cv-show\/slice\/overview\/[0-9a-f]{64}$/u);
     assert.equal(slice.revision, 0);
     assert.equal(ancestry.schemaVersion, 'cv-show-entry-slice-v1');
     assert.equal(Object.hasOwn(ancestry, 'masterProjectHash'), false);
@@ -1219,7 +1279,7 @@ test('entry slices keep narration continuous while speech-timed visuals use an i
 
 test('every exported master consumer rejects reordered canonical narration before admission', () => {
   const release = structuralWebManifest();
-  const entryId = 'positioning';
+  const entryId = 'overview';
   const audioClip = release.clips.find(({ id }) => id === entryId);
   const alignmentClip = release.clips.find(({ id }) => id === entryId);
   const sequence = structuralSequence(alignmentClip.id);
@@ -1350,20 +1410,20 @@ test('checkpoint omits completed one-shot attention and preserves the remaining 
     checkpointMs,
     adapter: immediateAdapter(operations),
   });
-  assert.equal(filtered.includedSpeechDirectiveIds.includes('positioning.02'), false);
+  assert.equal(filtered.includedSpeechDirectiveIds.includes('overview.02'), false);
   assert.equal(
-    filtered.project.cells.some(({ id }) => id === 'cv-show:cue:positioning.02:scroll'),
+    filtered.project.cells.some(({ id }) => id === 'cv-show:cue:overview.02:scroll'),
     false,
     'the already-past scroll must not replay at a direct checkpoint',
   );
   assert.equal(
-    filtered.project.cells.some(({ id }) => id === 'cv-show:cue:positioning.02'),
+    filtered.project.cells.some(({ id }) => id === 'cv-show:cue:overview.02'),
     false,
     'completed one-shot attention must not be projected as held state',
   );
   assert.equal(filtered.project.script.metadata.cvShow.slice.parent, null);
   assert.deepEqual(filtered.project.cells.find(({ id }) => id.endsWith(':scroll')).dependsOn, [{
-    cellId: 'cv-show:cue:positioning.01',
+    cellId: 'cv-show:cue:overview.01',
     barrier: 'settled',
   }], 'the next scroll remains on the visual layer after scene setup');
 
@@ -1374,14 +1434,14 @@ test('checkpoint omits completed one-shot attention and preserves the remaining 
     filtered.execution.sample({ mediaTimeMs: cell.startMs, reason: 'branch-future' });
     await filtered.execution.whenIdle();
   }
-  assert.equal(operations.filter(({ projectCell }) => projectCell.id === 'cv-show:cue:positioning.01').length, 1);
+  assert.equal(operations.filter(({ projectCell }) => projectCell.id === 'cv-show:cue:overview.01').length, 1);
   assert.equal(
-    operations.filter(({ projectCell }) => projectCell.id === 'cv-show:cue:positioning.02').length,
+    operations.filter(({ projectCell }) => projectCell.id === 'cv-show:cue:overview.02').length,
     0,
     'completed one-shot attention cannot replay',
   );
   assert.equal(
-    operations.some(({ projectCell }) => projectCell.id === 'cv-show:cue:positioning.02:scroll'),
+    operations.some(({ projectCell }) => projectCell.id === 'cv-show:cue:overview.02:scroll'),
     false,
     'restoring held attention cannot replay its completed scroll',
   );
@@ -1670,7 +1730,7 @@ test('aligned media waits for physical playback and completes preroll before nar
     }
   }
 
-  const entry = CV_SHOW_STORY.scenes.find(({ id }) => id === 'positioning');
+  const entry = CV_SHOW_STORY.scenes.find(({ id }) => id === 'overview');
   const media = new FakeMedia();
   media.muted = true;
   const operations = [];
@@ -1694,7 +1754,7 @@ test('aligned media waits for physical playback and completes preroll before nar
         mediaMuted: media.muted,
         mediaTimeMs: Math.round(media.currentTime * 1_000),
       }));
-      if (operation.projectCell.id === 'cv-show:cue:positioning.01') {
+      if (operation.projectCell.id === 'cv-show:cue:overview.01') {
         assert.equal(isCvShowQuietRestoreActive(), false, 'fresh preroll navigation is visible');
         if (requiresProviderAdmission(operation)) {
           operation.reportAdmission(Object.freeze({
@@ -1720,7 +1780,7 @@ test('aligned media waits for physical playback and completes preroll before nar
   t.after(() => aligned.runtime.dispose());
 
   const generation = await aligned.runtime.loadAndRestorePlayback({
-    source: 'https://portfolio.example/cv/positioning.opus',
+    source: 'https://portfolio.example/cv/overview.mp3',
     positionMs: 0,
     paused: true,
     preload: 'auto',
@@ -1735,7 +1795,7 @@ test('aligned media waits for physical playback and completes preroll before nar
   await Promise.resolve(aligned.runtime.resume());
   await postPrerollResumed;
 
-  assert.deepEqual(operations, [
+  assert.deepEqual(operations.slice(0, 2), [
     {
       id: 'historical-owner',
       mediaPaused: true,
@@ -1743,19 +1803,23 @@ test('aligned media waits for physical playback and completes preroll before nar
       mediaTimeMs: 0,
     },
     {
-      id: 'cv-show:cue:positioning.01',
+      id: 'cv-show:cue:overview.01',
       mediaPaused: true,
       mediaMuted: true,
       mediaTimeMs: 0,
     },
   ]);
+  assert.ok(
+    operations.slice(2).every(({ mediaMuted }) => mediaMuted === false),
+    'only preroll operations may run while media is muted before narration begins',
+  );
   assert.equal(media.playCount, 2, 'one admitted play is followed by one post-preroll resume');
   assert.equal(media.paused, false);
   assert.equal(media.muted, false);
   assert.equal(media.currentTime, 0);
   assert.equal(
     aligned.execution.snapshot.terminal
-      .filter(({ cellId }) => cellId === 'cv-show:cue:positioning.01')
+      .filter(({ cellId }) => cellId === 'cv-show:cue:overview.01')
       .every(({ status }) => status === 'completed'),
     true,
   );
@@ -1831,7 +1895,7 @@ test('fresh scene setup stays visible while seek restoration remains quiet', asy
 
   // One shared FakeMedia; seek events are avoided by exposing currentTime
   // writes as silent, and the pump samples from explicit timeupdates only.
-  const entry = CV_SHOW_STORY.scenes.find(({ id }) => id === 'positioning');
+  const entry = CV_SHOW_STORY.scenes.find(({ id }) => id === 'overview');
   const media = new FakeMedia();
   const observed = [];
   const aligned = await controller.createEntryRuntime({
@@ -1851,13 +1915,13 @@ test('fresh scene setup stays visible while seek restoration remains quiet', asy
   t.after(() => aligned.runtime.dispose());
 
   const generation = await aligned.runtime.loadAndRestorePlayback({
-    source: 'https://portfolio.example/cv/positioning.opus',
+    source: 'https://portfolio.example/cv/overview.mp3',
     positionMs: 0,
     paused: true,
     preload: 'auto',
   }, { reason: 'alignment-ready' });
   assert.equal(generation.status, 'completed');
-  const setupOps = observed.filter(({ id }) => id === 'cv-show:cue:positioning.01');
+  const setupOps = observed.filter(({ id }) => id === 'cv-show:cue:overview.01');
   assert.ok(setupOps.length >= 1, 'the scene opens as a setup replay');
   assert.ok(
     setupOps.every(({ quiet }) => quiet === false),
@@ -1867,7 +1931,7 @@ test('fresh scene setup stays visible while seek restoration remains quiet', asy
 
   observed.length = 0;
   const restored = await aligned.runtime.loadAndRestorePlayback({
-    source: 'https://portfolio.example/cv/positioning.opus',
+    source: 'https://portfolio.example/cv/overview.mp3',
     positionMs: 20_000,
     paused: true,
     preload: 'auto',

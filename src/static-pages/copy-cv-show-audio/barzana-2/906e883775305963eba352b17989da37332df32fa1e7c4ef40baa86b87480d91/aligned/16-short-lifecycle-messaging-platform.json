@@ -1,0 +1,442 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 44460,
+    "hash": "sha256:e4b6b994bf612f429987a78dc48988ba558f9f1eee842db3bea29cc80c148b6e",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-+67j+yUHW6Re6IVcvh1vrgkLwruueT52ZSwmSHdl6bc=",
+  "turns": [
+    {
+      "endMs": 44460,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "За пределами агентных инструментов большой пласт моей работы — системная инженерия, где веб-интерфейс, бэкенд, очереди и физическое железо работают как единая система. Яркий пример — Lifecycle Messaging Platform, коммерческая платформа для согласованных клиентских коммуникаций, компаний и доставки SMS через пулы GSM-модемов. Здесь на иллюстрации виден весь маршрут: от веб-панели API, Postgres и WebSocket синхронизации до удаленных узлов, управляющих модемами через AT-команды. А чтобы проверять логику доставки без постоянного доступа к физическим устройствам, я сделал локальный digital twin с виртуальными модемами и воспроизводимыми сценариями трафика.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 520,
+          "startMs": 460,
+          "text": "За"
+        },
+        {
+          "endMs": 1140,
+          "startMs": 580,
+          "text": "пределами"
+        },
+        {
+          "endMs": 1740,
+          "startMs": 1260,
+          "text": "агентных"
+        },
+        {
+          "endMs": 2580,
+          "startMs": 1780,
+          "text": "инструментов"
+        },
+        {
+          "endMs": 3060,
+          "startMs": 2740,
+          "text": "большой"
+        },
+        {
+          "endMs": 3400,
+          "startMs": 3160,
+          "text": "пласт"
+        },
+        {
+          "endMs": 3580,
+          "startMs": 3460,
+          "text": "моей"
+        },
+        {
+          "endMs": 4080,
+          "startMs": 3620,
+          "text": "работы"
+        },
+        {
+          "endMs": 4361,
+          "startMs": 4360,
+          "text": "—"
+        },
+        {
+          "endMs": 4880,
+          "startMs": 4400,
+          "text": "системная"
+        },
+        {
+          "endMs": 5620,
+          "startMs": 4940,
+          "text": "инженерия,"
+        },
+        {
+          "endMs": 6200,
+          "startMs": 6000,
+          "text": "где"
+        },
+        {
+          "endMs": 7100,
+          "startMs": 6260,
+          "text": "веб-интерфейс,"
+        },
+        {
+          "endMs": 7740,
+          "startMs": 7220,
+          "text": "бэкенд,"
+        },
+        {
+          "endMs": 8680,
+          "startMs": 8180,
+          "text": "очереди"
+        },
+        {
+          "endMs": 9100,
+          "startMs": 8940,
+          "text": "и"
+        },
+        {
+          "endMs": 9640,
+          "startMs": 9160,
+          "text": "физическое"
+        },
+        {
+          "endMs": 10040,
+          "startMs": 9700,
+          "text": "железо"
+        },
+        {
+          "endMs": 10560,
+          "startMs": 10080,
+          "text": "работают"
+        },
+        {
+          "endMs": 10840,
+          "startMs": 10620,
+          "text": "как"
+        },
+        {
+          "endMs": 11460,
+          "startMs": 10980,
+          "text": "единая"
+        },
+        {
+          "endMs": 12140,
+          "startMs": 11520,
+          "text": "система."
+        },
+        {
+          "endMs": 12960,
+          "startMs": 12660,
+          "text": "Яркий"
+        },
+        {
+          "endMs": 13380,
+          "startMs": 13000,
+          "text": "пример"
+        },
+        {
+          "endMs": 13541,
+          "startMs": 13540,
+          "text": "—"
+        },
+        {
+          "endMs": 14200,
+          "startMs": 13600,
+          "text": "Lifecycle"
+        },
+        {
+          "endMs": 14700,
+          "startMs": 14280,
+          "text": "Messaging"
+        },
+        {
+          "endMs": 15300,
+          "startMs": 14780,
+          "text": "Platform,"
+        },
+        {
+          "endMs": 16180,
+          "startMs": 15660,
+          "text": "коммерческая"
+        },
+        {
+          "endMs": 16700,
+          "startMs": 16219,
+          "text": "платформа"
+        },
+        {
+          "endMs": 16880,
+          "startMs": 16760,
+          "text": "для"
+        },
+        {
+          "endMs": 17600,
+          "startMs": 16940,
+          "text": "согласованных"
+        },
+        {
+          "endMs": 18120,
+          "startMs": 17660,
+          "text": "клиентских"
+        },
+        {
+          "endMs": 18960,
+          "startMs": 18180,
+          "text": "коммуникаций,"
+        },
+        {
+          "endMs": 19820,
+          "startMs": 19320,
+          "text": "компаний"
+        },
+        {
+          "endMs": 19960,
+          "startMs": 19920,
+          "text": "и"
+        },
+        {
+          "endMs": 20480,
+          "startMs": 20020,
+          "text": "доставки"
+        },
+        {
+          "endMs": 20960,
+          "startMs": 20600,
+          "text": "SMS"
+        },
+        {
+          "endMs": 21260,
+          "startMs": 21020,
+          "text": "через"
+        },
+        {
+          "endMs": 21640,
+          "startMs": 21400,
+          "text": "пулы"
+        },
+        {
+          "endMs": 22760,
+          "startMs": 21740,
+          "text": "GSM-модемов."
+        },
+        {
+          "endMs": 23660,
+          "startMs": 23280,
+          "text": "Здесь"
+        },
+        {
+          "endMs": 23780,
+          "startMs": 23720,
+          "text": "на"
+        },
+        {
+          "endMs": 24420,
+          "startMs": 23820,
+          "text": "иллюстрации"
+        },
+        {
+          "endMs": 24740,
+          "startMs": 24480,
+          "text": "виден"
+        },
+        {
+          "endMs": 24980,
+          "startMs": 24820,
+          "text": "весь"
+        },
+        {
+          "endMs": 25500,
+          "startMs": 25040,
+          "text": "маршрут:"
+        },
+        {
+          "endMs": 25960,
+          "startMs": 25840,
+          "text": "от"
+        },
+        {
+          "endMs": 26660,
+          "startMs": 26020,
+          "text": "веб-панели"
+        },
+        {
+          "endMs": 27260,
+          "startMs": 26840,
+          "text": "API,"
+        },
+        {
+          "endMs": 27840,
+          "startMs": 27360,
+          "text": "Postgres"
+        },
+        {
+          "endMs": 28160,
+          "startMs": 28040,
+          "text": "и"
+        },
+        {
+          "endMs": 28820,
+          "startMs": 28380,
+          "text": "WebSocket"
+        },
+        {
+          "endMs": 29620,
+          "startMs": 28880,
+          "text": "синхронизации"
+        },
+        {
+          "endMs": 29920,
+          "startMs": 29740,
+          "text": "до"
+        },
+        {
+          "endMs": 30440,
+          "startMs": 29960,
+          "text": "удаленных"
+        },
+        {
+          "endMs": 30860,
+          "startMs": 30500,
+          "text": "узлов,"
+        },
+        {
+          "endMs": 31720,
+          "startMs": 31200,
+          "text": "управляющих"
+        },
+        {
+          "endMs": 32299,
+          "startMs": 31800,
+          "text": "модемами"
+        },
+        {
+          "endMs": 32759,
+          "startMs": 32360,
+          "text": "через"
+        },
+        {
+          "endMs": 33760,
+          "startMs": 32840,
+          "text": "AT-команды."
+        },
+        {
+          "endMs": 34260,
+          "startMs": 34220,
+          "text": "А"
+        },
+        {
+          "endMs": 34540,
+          "startMs": 34320,
+          "text": "чтобы"
+        },
+        {
+          "endMs": 34980,
+          "startMs": 34580,
+          "text": "проверять"
+        },
+        {
+          "endMs": 35420,
+          "startMs": 35060,
+          "text": "логику"
+        },
+        {
+          "endMs": 36000,
+          "startMs": 35460,
+          "text": "доставки"
+        },
+        {
+          "endMs": 36280,
+          "startMs": 36080,
+          "text": "без"
+        },
+        {
+          "endMs": 36900,
+          "startMs": 36320,
+          "text": "постоянного"
+        },
+        {
+          "endMs": 37360,
+          "startMs": 36960,
+          "text": "доступа"
+        },
+        {
+          "endMs": 37420,
+          "startMs": 37400,
+          "text": "к"
+        },
+        {
+          "endMs": 37980,
+          "startMs": 37460,
+          "text": "физическим"
+        },
+        {
+          "endMs": 38600,
+          "startMs": 38040,
+          "text": "устройствам,"
+        },
+        {
+          "endMs": 39060,
+          "startMs": 39000,
+          "text": "я"
+        },
+        {
+          "endMs": 39500,
+          "startMs": 39100,
+          "text": "сделал"
+        },
+        {
+          "endMs": 40060,
+          "startMs": 39640,
+          "text": "локальный"
+        },
+        {
+          "endMs": 40500,
+          "startMs": 40120,
+          "text": "digital"
+        },
+        {
+          "endMs": 40800,
+          "startMs": 40580,
+          "text": "twin"
+        },
+        {
+          "endMs": 40900,
+          "startMs": 40860,
+          "text": "с"
+        },
+        {
+          "endMs": 41460,
+          "startMs": 40920,
+          "text": "виртуальными"
+        },
+        {
+          "endMs": 42120,
+          "startMs": 41520,
+          "text": "модемами"
+        },
+        {
+          "endMs": 42440,
+          "startMs": 42320,
+          "text": "и"
+        },
+        {
+          "endMs": 43300,
+          "startMs": 42480,
+          "text": "воспроизводимыми"
+        },
+        {
+          "endMs": 43900,
+          "startMs": 43340,
+          "text": "сценариями"
+        },
+        {
+          "endMs": 44400,
+          "startMs": 43940,
+          "text": "трафика."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-hMx9O9VlNkmZoHNvZrOzKaMjMHlQvBi2Fx9C5JCBppM="
+}

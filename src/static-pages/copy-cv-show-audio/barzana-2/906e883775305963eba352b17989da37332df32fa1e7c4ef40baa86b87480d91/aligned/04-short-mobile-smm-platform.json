@@ -1,0 +1,432 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 41535,
+    "hash": "sha256:36469809d0798b8036afe4ad2aaf609bb9f29bfa874888e99677472bf3df80ff",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-Uez/iXPESyJM0GNiYn3JEHOvrxI+mSS0vnDZvUkfeEo=",
+  "turns": [
+    {
+      "endMs": 41535,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "В соцсетях важно не только публиковать контент, но и вовремя оказываться в нужном разговоре. Mobile SMM Platform закрывает весь этот цикл. Система находит подходящие обсуждения, помогает готовить ответы и публикации, ведет расписание и не дает упускать потенциальных клиентов. На этой схеме показан весь рабочий контур, профили, очередь с лимитами, журнал действий и работа мобильных приложений на Android устройствах. Если интерфейс приложения неожиданно меняется, выполнение останавливается, а агент сам готовит обновленные сценарии. Какие действия выполнять автоматически, а какие отправлять на согласование, задаете вы",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 300,
+          "startMs": 260,
+          "text": "В"
+        },
+        {
+          "endMs": 1040,
+          "startMs": 360,
+          "text": "соцсетях"
+        },
+        {
+          "endMs": 1400,
+          "startMs": 1100,
+          "text": "важно"
+        },
+        {
+          "endMs": 1560,
+          "startMs": 1440,
+          "text": "не"
+        },
+        {
+          "endMs": 1880,
+          "startMs": 1600,
+          "text": "только"
+        },
+        {
+          "endMs": 2520,
+          "startMs": 1940,
+          "text": "публиковать"
+        },
+        {
+          "endMs": 3020,
+          "startMs": 2560,
+          "text": "контент,"
+        },
+        {
+          "endMs": 3320,
+          "startMs": 3200,
+          "text": "но"
+        },
+        {
+          "endMs": 3480,
+          "startMs": 3380,
+          "text": "и"
+        },
+        {
+          "endMs": 3920,
+          "startMs": 3560,
+          "text": "вовремя"
+        },
+        {
+          "endMs": 4500,
+          "startMs": 3980,
+          "text": "оказываться"
+        },
+        {
+          "endMs": 4560,
+          "startMs": 4540,
+          "text": "в"
+        },
+        {
+          "endMs": 4940,
+          "startMs": 4640,
+          "text": "нужном"
+        },
+        {
+          "endMs": 5600,
+          "startMs": 4980,
+          "text": "разговоре."
+        },
+        {
+          "endMs": 6720,
+          "startMs": 6300,
+          "text": "Mobile"
+        },
+        {
+          "endMs": 7320,
+          "startMs": 6940,
+          "text": "SMM"
+        },
+        {
+          "endMs": 7800,
+          "startMs": 7360,
+          "text": "Platform"
+        },
+        {
+          "endMs": 8380,
+          "startMs": 7880,
+          "text": "закрывает"
+        },
+        {
+          "endMs": 8640,
+          "startMs": 8440,
+          "text": "весь"
+        },
+        {
+          "endMs": 8920,
+          "startMs": 8700,
+          "text": "этот"
+        },
+        {
+          "endMs": 9340,
+          "startMs": 9000,
+          "text": "цикл."
+        },
+        {
+          "endMs": 10320,
+          "startMs": 9940,
+          "text": "Система"
+        },
+        {
+          "endMs": 10760,
+          "startMs": 10380,
+          "text": "находит"
+        },
+        {
+          "endMs": 11280,
+          "startMs": 10800,
+          "text": "подходящие"
+        },
+        {
+          "endMs": 12060,
+          "startMs": 11320,
+          "text": "обсуждения,"
+        },
+        {
+          "endMs": 12740,
+          "startMs": 12260,
+          "text": "помогает"
+        },
+        {
+          "endMs": 13160,
+          "startMs": 12780,
+          "text": "готовить"
+        },
+        {
+          "endMs": 13600,
+          "startMs": 13220,
+          "text": "ответы"
+        },
+        {
+          "endMs": 13800,
+          "startMs": 13740,
+          "text": "и"
+        },
+        {
+          "endMs": 14620,
+          "startMs": 13880,
+          "text": "публикации,"
+        },
+        {
+          "endMs": 15240,
+          "startMs": 14980,
+          "text": "ведет"
+        },
+        {
+          "endMs": 15980,
+          "startMs": 15280,
+          "text": "расписание"
+        },
+        {
+          "endMs": 16180,
+          "startMs": 16120,
+          "text": "и"
+        },
+        {
+          "endMs": 16300,
+          "startMs": 16219,
+          "text": "не"
+        },
+        {
+          "endMs": 16700,
+          "startMs": 16379,
+          "text": "дает"
+        },
+        {
+          "endMs": 17240,
+          "startMs": 16780,
+          "text": "упускать"
+        },
+        {
+          "endMs": 17940,
+          "startMs": 17300,
+          "text": "потенциальных"
+        },
+        {
+          "endMs": 18600,
+          "startMs": 18000,
+          "text": "клиентов."
+        },
+        {
+          "endMs": 19400,
+          "startMs": 19320,
+          "text": "На"
+        },
+        {
+          "endMs": 19620,
+          "startMs": 19440,
+          "text": "этой"
+        },
+        {
+          "endMs": 19980,
+          "startMs": 19660,
+          "text": "схеме"
+        },
+        {
+          "endMs": 20400,
+          "startMs": 20020,
+          "text": "показан"
+        },
+        {
+          "endMs": 20680,
+          "startMs": 20460,
+          "text": "весь"
+        },
+        {
+          "endMs": 21100,
+          "startMs": 20720,
+          "text": "рабочий"
+        },
+        {
+          "endMs": 21540,
+          "startMs": 21160,
+          "text": "контур,"
+        },
+        {
+          "endMs": 22100,
+          "startMs": 21640,
+          "text": "профили,"
+        },
+        {
+          "endMs": 22660,
+          "startMs": 22340,
+          "text": "очередь"
+        },
+        {
+          "endMs": 22740,
+          "startMs": 22700,
+          "text": "с"
+        },
+        {
+          "endMs": 23320,
+          "startMs": 22780,
+          "text": "лимитами,"
+        },
+        {
+          "endMs": 24060,
+          "startMs": 23740,
+          "text": "журнал"
+        },
+        {
+          "endMs": 24600,
+          "startMs": 24160,
+          "text": "действий"
+        },
+        {
+          "endMs": 24800,
+          "startMs": 24740,
+          "text": "и"
+        },
+        {
+          "endMs": 25160,
+          "startMs": 24840,
+          "text": "работа"
+        },
+        {
+          "endMs": 25600,
+          "startMs": 25220,
+          "text": "мобильных"
+        },
+        {
+          "endMs": 26160,
+          "startMs": 25640,
+          "text": "приложений"
+        },
+        {
+          "endMs": 26440,
+          "startMs": 26220,
+          "text": "на"
+        },
+        {
+          "endMs": 26920,
+          "startMs": 26500,
+          "text": "Android"
+        },
+        {
+          "endMs": 27640,
+          "startMs": 27020,
+          "text": "устройствах."
+        },
+        {
+          "endMs": 28720,
+          "startMs": 28440,
+          "text": "Если"
+        },
+        {
+          "endMs": 29260,
+          "startMs": 28800,
+          "text": "интерфейс"
+        },
+        {
+          "endMs": 29800,
+          "startMs": 29300,
+          "text": "приложения"
+        },
+        {
+          "endMs": 30300,
+          "startMs": 29860,
+          "text": "неожиданно"
+        },
+        {
+          "endMs": 30940,
+          "startMs": 30380,
+          "text": "меняется,"
+        },
+        {
+          "endMs": 31820,
+          "startMs": 31300,
+          "text": "выполнение"
+        },
+        {
+          "endMs": 32700,
+          "startMs": 31860,
+          "text": "останавливается,"
+        },
+        {
+          "endMs": 33160,
+          "startMs": 33120,
+          "text": "а"
+        },
+        {
+          "endMs": 33600,
+          "startMs": 33220,
+          "text": "агент"
+        },
+        {
+          "endMs": 33840,
+          "startMs": 33680,
+          "text": "сам"
+        },
+        {
+          "endMs": 34280,
+          "startMs": 33900,
+          "text": "готовит"
+        },
+        {
+          "endMs": 34820,
+          "startMs": 34320,
+          "text": "обновленные"
+        },
+        {
+          "endMs": 35480,
+          "startMs": 34860,
+          "text": "сценарии."
+        },
+        {
+          "endMs": 36220,
+          "startMs": 35900,
+          "text": "Какие"
+        },
+        {
+          "endMs": 36700,
+          "startMs": 36300,
+          "text": "действия"
+        },
+        {
+          "endMs": 37140,
+          "startMs": 36720,
+          "text": "выполнять"
+        },
+        {
+          "endMs": 37960,
+          "startMs": 37180,
+          "text": "автоматически,"
+        },
+        {
+          "endMs": 38360,
+          "startMs": 38300,
+          "text": "а"
+        },
+        {
+          "endMs": 38740,
+          "startMs": 38420,
+          "text": "какие"
+        },
+        {
+          "endMs": 39240,
+          "startMs": 38800,
+          "text": "отправлять"
+        },
+        {
+          "endMs": 39400,
+          "startMs": 39300,
+          "text": "на"
+        },
+        {
+          "endMs": 40200,
+          "startMs": 39460,
+          "text": "согласование,"
+        },
+        {
+          "endMs": 41140,
+          "startMs": 40680,
+          "text": "задаете"
+        },
+        {
+          "endMs": 41360,
+          "startMs": 41200,
+          "text": "вы"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-zNmGQ1JE8a9kg/Tx1F5sQxWI/pKTTBUR2GFYdRze6j8="
+}

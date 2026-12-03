@@ -1,0 +1,417 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 35918,
+    "hash": "sha256:0c8bfdbf2430867e081c4e9001f2cc8037c2f660855d46624b974a1cea9a7bb8",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-WL4xiGiWd5quDfRz8X3SMIYIL5Ti4yJQLcQ4/vN9OxA=",
+  "turns": [
+    {
+      "endMs": 35918,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "В разных проектах часто приходится решать одни и те же серверные задачи. Для этого рядом с визуальным слоем появился Symbiot Engine. Это открытая библиотека компонуемых серверных модулей, а не жёсткий фреймворк. На схеме показана её архитектура. Команды, сервисы, графы выполнения и хранения состояния собираются из понятных блоков. Любое действие в интерфейсе можно связать с прозрачной цепочкой исполнения и получить наблюдаемый результат. Engine работает и самостоятельно, и в связке с Symbiot UI, образуя основу для следующей ступени — Symbiot Workspace",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 260,
+          "startMs": 220,
+          "text": "В"
+        },
+        {
+          "endMs": 620,
+          "startMs": 300,
+          "text": "разных"
+        },
+        {
+          "endMs": 1160,
+          "startMs": 700,
+          "text": "проектах"
+        },
+        {
+          "endMs": 1500,
+          "startMs": 1240,
+          "text": "часто"
+        },
+        {
+          "endMs": 2000,
+          "startMs": 1520,
+          "text": "приходится"
+        },
+        {
+          "endMs": 2320,
+          "startMs": 2020,
+          "text": "решать"
+        },
+        {
+          "endMs": 2540,
+          "startMs": 2360,
+          "text": "одни"
+        },
+        {
+          "endMs": 2620,
+          "startMs": 2580,
+          "text": "и"
+        },
+        {
+          "endMs": 2800,
+          "startMs": 2680,
+          "text": "те"
+        },
+        {
+          "endMs": 2960,
+          "startMs": 2840,
+          "text": "же"
+        },
+        {
+          "endMs": 3440,
+          "startMs": 3020,
+          "text": "серверные"
+        },
+        {
+          "endMs": 3860,
+          "startMs": 3480,
+          "text": "задачи."
+        },
+        {
+          "endMs": 4019,
+          "startMs": 3900,
+          "text": "Для"
+        },
+        {
+          "endMs": 4280,
+          "startMs": 4080,
+          "text": "этого"
+        },
+        {
+          "endMs": 4620,
+          "startMs": 4320,
+          "text": "рядом"
+        },
+        {
+          "endMs": 4940,
+          "startMs": 4920,
+          "text": "с"
+        },
+        {
+          "endMs": 5380,
+          "startMs": 4980,
+          "text": "визуальным"
+        },
+        {
+          "endMs": 5820,
+          "startMs": 5480,
+          "text": "слоем"
+        },
+        {
+          "endMs": 6400,
+          "startMs": 5900,
+          "text": "появился"
+        },
+        {
+          "endMs": 6960,
+          "startMs": 6520,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 7480,
+          "startMs": 7100,
+          "text": "Engine."
+        },
+        {
+          "endMs": 8480,
+          "startMs": 8119,
+          "text": "Это"
+        },
+        {
+          "endMs": 9140,
+          "startMs": 8620,
+          "text": "открытая"
+        },
+        {
+          "endMs": 9920,
+          "startMs": 9220,
+          "text": "библиотека"
+        },
+        {
+          "endMs": 10720,
+          "startMs": 10020,
+          "text": "компонуемых"
+        },
+        {
+          "endMs": 11260,
+          "startMs": 10800,
+          "text": "серверных"
+        },
+        {
+          "endMs": 11760,
+          "startMs": 11340,
+          "text": "модулей,"
+        },
+        {
+          "endMs": 12060,
+          "startMs": 11980,
+          "text": "а"
+        },
+        {
+          "endMs": 12280,
+          "startMs": 12180,
+          "text": "не"
+        },
+        {
+          "endMs": 12820,
+          "startMs": 12340,
+          "text": "жёсткий"
+        },
+        {
+          "endMs": 13440,
+          "startMs": 12880,
+          "text": "фреймворк."
+        },
+        {
+          "endMs": 14100,
+          "startMs": 14040,
+          "text": "На"
+        },
+        {
+          "endMs": 14480,
+          "startMs": 14140,
+          "text": "схеме"
+        },
+        {
+          "endMs": 14960,
+          "startMs": 14520,
+          "text": "показана"
+        },
+        {
+          "endMs": 15080,
+          "startMs": 15000,
+          "text": "её"
+        },
+        {
+          "endMs": 15720,
+          "startMs": 15120,
+          "text": "архитектура."
+        },
+        {
+          "endMs": 16200,
+          "startMs": 15800,
+          "text": "Команды,"
+        },
+        {
+          "endMs": 16660,
+          "startMs": 16300,
+          "text": "сервисы,"
+        },
+        {
+          "endMs": 17060,
+          "startMs": 16740,
+          "text": "графы"
+        },
+        {
+          "endMs": 17760,
+          "startMs": 17120,
+          "text": "выполнения"
+        },
+        {
+          "endMs": 18120,
+          "startMs": 18080,
+          "text": "и"
+        },
+        {
+          "endMs": 18640,
+          "startMs": 18160,
+          "text": "хранения"
+        },
+        {
+          "endMs": 19300,
+          "startMs": 18700,
+          "text": "состояния"
+        },
+        {
+          "endMs": 19900,
+          "startMs": 19360,
+          "text": "собираются"
+        },
+        {
+          "endMs": 20040,
+          "startMs": 19940,
+          "text": "из"
+        },
+        {
+          "endMs": 20500,
+          "startMs": 20100,
+          "text": "понятных"
+        },
+        {
+          "endMs": 20960,
+          "startMs": 20600,
+          "text": "блоков."
+        },
+        {
+          "endMs": 21960,
+          "startMs": 21680,
+          "text": "Любое"
+        },
+        {
+          "endMs": 22380,
+          "startMs": 22040,
+          "text": "действие"
+        },
+        {
+          "endMs": 22420,
+          "startMs": 22400,
+          "text": "в"
+        },
+        {
+          "endMs": 22940,
+          "startMs": 22460,
+          "text": "интерфейсе"
+        },
+        {
+          "endMs": 23240,
+          "startMs": 23020,
+          "text": "можно"
+        },
+        {
+          "endMs": 23620,
+          "startMs": 23280,
+          "text": "связать"
+        },
+        {
+          "endMs": 23680,
+          "startMs": 23660,
+          "text": "с"
+        },
+        {
+          "endMs": 24260,
+          "startMs": 23780,
+          "text": "прозрачной"
+        },
+        {
+          "endMs": 24740,
+          "startMs": 24320,
+          "text": "цепочкой"
+        },
+        {
+          "endMs": 25420,
+          "startMs": 24760,
+          "text": "исполнения"
+        },
+        {
+          "endMs": 25740,
+          "startMs": 25680,
+          "text": "и"
+        },
+        {
+          "endMs": 26140,
+          "startMs": 25780,
+          "text": "получить"
+        },
+        {
+          "endMs": 26720,
+          "startMs": 26180,
+          "text": "наблюдаемый"
+        },
+        {
+          "endMs": 27260,
+          "startMs": 26760,
+          "text": "результат."
+        },
+        {
+          "endMs": 28120,
+          "startMs": 27900,
+          "text": "Engine"
+        },
+        {
+          "endMs": 28600,
+          "startMs": 28180,
+          "text": "работает"
+        },
+        {
+          "endMs": 28720,
+          "startMs": 28680,
+          "text": "и"
+        },
+        {
+          "endMs": 29520,
+          "startMs": 28760,
+          "text": "самостоятельно,"
+        },
+        {
+          "endMs": 29780,
+          "startMs": 29700,
+          "text": "и"
+        },
+        {
+          "endMs": 29860,
+          "startMs": 29840,
+          "text": "в"
+        },
+        {
+          "endMs": 30340,
+          "startMs": 29940,
+          "text": "связке"
+        },
+        {
+          "endMs": 30441,
+          "startMs": 30440,
+          "text": "с"
+        },
+        {
+          "endMs": 30880,
+          "startMs": 30480,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 31400,
+          "startMs": 30980,
+          "text": "UI,"
+        },
+        {
+          "endMs": 32220,
+          "startMs": 31780,
+          "text": "образуя"
+        },
+        {
+          "endMs": 32700,
+          "startMs": 32280,
+          "text": "основу"
+        },
+        {
+          "endMs": 32920,
+          "startMs": 32759,
+          "text": "для"
+        },
+        {
+          "endMs": 33580,
+          "startMs": 33100,
+          "text": "следующей"
+        },
+        {
+          "endMs": 34120,
+          "startMs": 33640,
+          "text": "ступени"
+        },
+        {
+          "endMs": 34461,
+          "startMs": 34460,
+          "text": "—"
+        },
+        {
+          "endMs": 34960,
+          "startMs": 34520,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 35780,
+          "startMs": 35120,
+          "text": "Workspace"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-e0ExfslGva9BqIe0q/7gWC2qWCgiZaWSSuRbSX7Bob8="
+}

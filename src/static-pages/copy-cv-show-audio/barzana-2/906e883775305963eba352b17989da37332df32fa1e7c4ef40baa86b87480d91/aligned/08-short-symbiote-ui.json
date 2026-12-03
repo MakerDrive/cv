@@ -1,0 +1,487 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 43572,
+    "hash": "sha256:84c08e72dc7b028ef4fcf514a762dfdf40c4771070fd7872341b6f6111196b3f",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-AfSu4CyyIHK4V6KW4JoRZ8yf2zplRFOcjMKSkWH7lqY=",
+  "turns": [
+    {
+      "endMs": 43572,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Посмотрите на эту страницу. Здесь можно открыть проект, перейти к исходному коду или выбрать другой раздел. Для человека все понятно. А как с таким интерфейсом работать И-И агенту? Здесь показано, как устроена открытая библиотека Symbiot UI. Ее веб-компоненты, панели, графы, деревья, чат и медиа описывают не только свой внешний вид, но и назначение, состояние и доступные действия, в том числе через WebMCP. [смеется] Так агент взаимодействует с интерфейсом осмысленно, а не пытается угадать, куда нажать по картинке. Сама эта страница построена на Symbiot UI, и она же служит визуальной основой всей линейки Symbiot",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 820,
+          "startMs": 260,
+          "text": "Посмотрите"
+        },
+        {
+          "endMs": 920,
+          "startMs": 860,
+          "text": "на"
+        },
+        {
+          "endMs": 1080,
+          "startMs": 940,
+          "text": "эту"
+        },
+        {
+          "endMs": 1640,
+          "startMs": 1120,
+          "text": "страницу."
+        },
+        {
+          "endMs": 2300,
+          "startMs": 2040,
+          "text": "Здесь"
+        },
+        {
+          "endMs": 2600,
+          "startMs": 2340,
+          "text": "можно"
+        },
+        {
+          "endMs": 2960,
+          "startMs": 2640,
+          "text": "открыть"
+        },
+        {
+          "endMs": 3380,
+          "startMs": 3000,
+          "text": "проект,"
+        },
+        {
+          "endMs": 4100,
+          "startMs": 3720,
+          "text": "перейти"
+        },
+        {
+          "endMs": 4160,
+          "startMs": 4140,
+          "text": "к"
+        },
+        {
+          "endMs": 4740,
+          "startMs": 4220,
+          "text": "исходному"
+        },
+        {
+          "endMs": 5060,
+          "startMs": 4800,
+          "text": "коду"
+        },
+        {
+          "endMs": 5560,
+          "startMs": 5400,
+          "text": "или"
+        },
+        {
+          "endMs": 5900,
+          "startMs": 5600,
+          "text": "выбрать"
+        },
+        {
+          "endMs": 6220,
+          "startMs": 5940,
+          "text": "другой"
+        },
+        {
+          "endMs": 6680,
+          "startMs": 6260,
+          "text": "раздел."
+        },
+        {
+          "endMs": 7340,
+          "startMs": 7200,
+          "text": "Для"
+        },
+        {
+          "endMs": 7800,
+          "startMs": 7440,
+          "text": "человека"
+        },
+        {
+          "endMs": 8020,
+          "startMs": 7860,
+          "text": "все"
+        },
+        {
+          "endMs": 8600,
+          "startMs": 8060,
+          "text": "понятно."
+        },
+        {
+          "endMs": 9080,
+          "startMs": 9040,
+          "text": "А"
+        },
+        {
+          "endMs": 9320,
+          "startMs": 9180,
+          "text": "как"
+        },
+        {
+          "endMs": 9400,
+          "startMs": 9360,
+          "text": "с"
+        },
+        {
+          "endMs": 9680,
+          "startMs": 9440,
+          "text": "таким"
+        },
+        {
+          "endMs": 10380,
+          "startMs": 9740,
+          "text": "интерфейсом"
+        },
+        {
+          "endMs": 10900,
+          "startMs": 10460,
+          "text": "работать"
+        },
+        {
+          "endMs": 11360,
+          "startMs": 11000,
+          "text": "И-И"
+        },
+        {
+          "endMs": 12000,
+          "startMs": 11420,
+          "text": "агенту?"
+        },
+        {
+          "endMs": 13140,
+          "startMs": 12920,
+          "text": "Здесь"
+        },
+        {
+          "endMs": 13780,
+          "startMs": 13200,
+          "text": "показано,"
+        },
+        {
+          "endMs": 14020,
+          "startMs": 13900,
+          "text": "как"
+        },
+        {
+          "endMs": 14520,
+          "startMs": 14060,
+          "text": "устроена"
+        },
+        {
+          "endMs": 14980,
+          "startMs": 14580,
+          "text": "открытая"
+        },
+        {
+          "endMs": 15560,
+          "startMs": 15020,
+          "text": "библиотека"
+        },
+        {
+          "endMs": 16120,
+          "startMs": 15620,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 16560,
+          "startMs": 16180,
+          "text": "UI."
+        },
+        {
+          "endMs": 17220,
+          "startMs": 17040,
+          "text": "Ее"
+        },
+        {
+          "endMs": 18260,
+          "startMs": 17320,
+          "text": "веб-компоненты,"
+        },
+        {
+          "endMs": 19060,
+          "startMs": 18600,
+          "text": "панели,"
+        },
+        {
+          "endMs": 19760,
+          "startMs": 19340,
+          "text": "графы,"
+        },
+        {
+          "endMs": 20560,
+          "startMs": 20100,
+          "text": "деревья,"
+        },
+        {
+          "endMs": 21180,
+          "startMs": 20900,
+          "text": "чат"
+        },
+        {
+          "endMs": 21320,
+          "startMs": 21240,
+          "text": "и"
+        },
+        {
+          "endMs": 21780,
+          "startMs": 21380,
+          "text": "медиа"
+        },
+        {
+          "endMs": 22640,
+          "startMs": 22160,
+          "text": "описывают"
+        },
+        {
+          "endMs": 22780,
+          "startMs": 22680,
+          "text": "не"
+        },
+        {
+          "endMs": 23100,
+          "startMs": 22820,
+          "text": "только"
+        },
+        {
+          "endMs": 23380,
+          "startMs": 23160,
+          "text": "свой"
+        },
+        {
+          "endMs": 23800,
+          "startMs": 23420,
+          "text": "внешний"
+        },
+        {
+          "endMs": 24060,
+          "startMs": 23840,
+          "text": "вид,"
+        },
+        {
+          "endMs": 24480,
+          "startMs": 24380,
+          "text": "но"
+        },
+        {
+          "endMs": 24560,
+          "startMs": 24520,
+          "text": "и"
+        },
+        {
+          "endMs": 25340,
+          "startMs": 24620,
+          "text": "назначение,"
+        },
+        {
+          "endMs": 26240,
+          "startMs": 25600,
+          "text": "состояние"
+        },
+        {
+          "endMs": 26400,
+          "startMs": 26360,
+          "text": "и"
+        },
+        {
+          "endMs": 26940,
+          "startMs": 26460,
+          "text": "доступные"
+        },
+        {
+          "endMs": 27460,
+          "startMs": 27020,
+          "text": "действия,"
+        },
+        {
+          "endMs": 27620,
+          "startMs": 27600,
+          "text": "в"
+        },
+        {
+          "endMs": 27820,
+          "startMs": 27680,
+          "text": "том"
+        },
+        {
+          "endMs": 28240,
+          "startMs": 27900,
+          "text": "числе"
+        },
+        {
+          "endMs": 28620,
+          "startMs": 28320,
+          "text": "через"
+        },
+        {
+          "endMs": 29820,
+          "startMs": 28680,
+          "text": "WebMCP."
+        },
+        {
+          "endMs": 30800,
+          "startMs": 29840,
+          "text": "[смеется]"
+        },
+        {
+          "endMs": 31120,
+          "startMs": 30900,
+          "text": "Так"
+        },
+        {
+          "endMs": 31480,
+          "startMs": 31200,
+          "text": "агент"
+        },
+        {
+          "endMs": 32360,
+          "startMs": 31540,
+          "text": "взаимодействует"
+        },
+        {
+          "endMs": 32400,
+          "startMs": 32380,
+          "text": "с"
+        },
+        {
+          "endMs": 33100,
+          "startMs": 32439,
+          "text": "интерфейсом"
+        },
+        {
+          "endMs": 33860,
+          "startMs": 33180,
+          "text": "осмысленно,"
+        },
+        {
+          "endMs": 34060,
+          "startMs": 34020,
+          "text": "а"
+        },
+        {
+          "endMs": 34200,
+          "startMs": 34120,
+          "text": "не"
+        },
+        {
+          "endMs": 34660,
+          "startMs": 34240,
+          "text": "пытается"
+        },
+        {
+          "endMs": 35060,
+          "startMs": 34700,
+          "text": "угадать,"
+        },
+        {
+          "endMs": 35280,
+          "startMs": 35120,
+          "text": "куда"
+        },
+        {
+          "endMs": 35600,
+          "startMs": 35320,
+          "text": "нажать"
+        },
+        {
+          "endMs": 35700,
+          "startMs": 35640,
+          "text": "по"
+        },
+        {
+          "endMs": 36320,
+          "startMs": 35760,
+          "text": "картинке."
+        },
+        {
+          "endMs": 37240,
+          "startMs": 37020,
+          "text": "Сама"
+        },
+        {
+          "endMs": 37420,
+          "startMs": 37280,
+          "text": "эта"
+        },
+        {
+          "endMs": 37920,
+          "startMs": 37460,
+          "text": "страница"
+        },
+        {
+          "endMs": 38440,
+          "startMs": 37960,
+          "text": "построена"
+        },
+        {
+          "endMs": 38660,
+          "startMs": 38480,
+          "text": "на"
+        },
+        {
+          "endMs": 39120,
+          "startMs": 38700,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 39640,
+          "startMs": 39220,
+          "text": "UI,"
+        },
+        {
+          "endMs": 40160,
+          "startMs": 40120,
+          "text": "и"
+        },
+        {
+          "endMs": 40380,
+          "startMs": 40220,
+          "text": "она"
+        },
+        {
+          "endMs": 40520,
+          "startMs": 40420,
+          "text": "же"
+        },
+        {
+          "endMs": 40960,
+          "startMs": 40580,
+          "text": "служит"
+        },
+        {
+          "endMs": 41700,
+          "startMs": 41080,
+          "text": "визуальной"
+        },
+        {
+          "endMs": 42220,
+          "startMs": 41760,
+          "text": "основой"
+        },
+        {
+          "endMs": 42480,
+          "startMs": 42280,
+          "text": "всей"
+        },
+        {
+          "endMs": 43000,
+          "startMs": 42520,
+          "text": "линейки"
+        },
+        {
+          "endMs": 43520,
+          "startMs": 43040,
+          "text": "Symbiot"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-V6KzCSHINmw1PHXDfaQd+EVCVPccqUug8p0HOJhSuLk="
+}
