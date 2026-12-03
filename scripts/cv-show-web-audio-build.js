@@ -44,20 +44,34 @@ function opusArguments(input, output) {
   ];
 }
 
-/** Moves `@audio` / `@align` links in the ShowMD scenes from the source release to the new one. */
-async function relinkShowMd(moves) {
-  let changed = 0;
+const SHOW_MD_LINK_RE = /(@(?:audio|align)\s+)(\S*copy-cv-show-audio\/)(\S+)/gu;
+
+/**
+ * Points every `@audio` / `@align` link of the ShowMD scenes at the clip of the new release.
+ * A link is matched by the clip's ordered name (`01-short-overview`), not by its path, so the
+ * source may sit anywhere. Nothing is written unless every link resolves.
+ */
+async function relinkShowMd(clips, relativeRoot) {
+  let byStem = new Map(clips.map((clip) => [clip.stem, clip]));
+  let pending = [];
+  let links = 0;
   for (let entry of await fs.readdir(SHOW_MD_ROOT, { recursive: true })) {
     if (!entry.endsWith('.show.md')) continue;
     let file = path.join(SHOW_MD_ROOT, entry);
     let text = await fs.readFile(file, 'utf8');
-    let next = moves.reduce((current, [from, to]) => current.replaceAll(from, to), text);
-    if (next !== text) {
-      await fs.writeFile(file, next);
-      changed += 1;
-    }
+    let next = text.replace(SHOW_MD_LINK_RE, (match, command, prefix, link) => {
+      let basename = path.posix.basename(link);
+      let stem = basename.replace(/-[a-f0-9]{12}\.opus$/u, '').replace(/\.json$/u, '');
+      let clip = byStem.get(stem);
+      if (!clip) throw new Error(`ShowMD link ${link} in ${entry} has no clip in the new release.`);
+      links += 1;
+      let target = command.trim() === '@audio' ? clip.deliveryFile : clip.alignedSequenceFile;
+      return `${command}${prefix}${relativeRoot}/${target}`;
+    });
+    if (next !== text) pending.push([file, next]);
   }
-  return changed;
+  for (let [file, next] of pending) await fs.writeFile(file, next);
+  return { files: pending.length, links };
 }
 
 function readArguments(argv) {
@@ -110,17 +124,27 @@ export async function buildCvShowWebAudio({ source, ffmpeg = 'ffmpeg' }) {
       manifest: { path: `${relativeRoot}/manifest.json`, sha256: sha256(manifestBytes), bytes: manifestBytes.byteLength },
     };
     let result = await verifyCvShowWebAudio({ root, selector });
+    let scenes = await relinkShowMd(
+      clips.map((clip) => ({
+        stem: path.posix.basename(clip.alignedSequenceFile, '.json'),
+        deliveryFile: clip.deliveryFile,
+        alignedSequenceFile: clip.alignedSequenceFile,
+      })),
+      relativeRoot,
+    );
     await fs.writeFile(
       SELECTOR_PATH,
       `export const CV_SHOW_WEB_AUDIO_RELEASE = Object.freeze(${JSON.stringify(selector, null, 2)});\n`,
     );
-    let sourceRoot = path.relative(COPY_ROOT, source).split(path.sep).join('/');
-    let moves = [
-      ...sourceManifest.clips.map((clip, index) => [`${sourceRoot}/${clip.deliveryFile}`, `${relativeRoot}/${clips[index].deliveryFile}`]),
-      [`${sourceRoot}/aligned/`, `${relativeRoot}/aligned/`],
-    ];
-    let scenes = await relinkShowMd(moves);
-    return { root, scenes, ...result };
+    // The old release is replaced only now: the new one is verified and every scene points at it.
+    let removed = null;
+    let resolvedSource = path.resolve(source);
+    let inCopyRoot = resolvedSource.startsWith(`${COPY_ROOT}${path.sep}`);
+    if (inCopyRoot && resolvedSource !== root) {
+      await fs.rm(resolvedSource, { recursive: true, force: true });
+      removed = path.relative(REPOSITORY_ROOT, resolvedSource);
+    }
+    return { root, scenes, removed, ...result };
   } finally {
     await fs.rm(work, { recursive: true, force: true });
   }
