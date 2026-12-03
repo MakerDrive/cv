@@ -54,6 +54,7 @@ test('curated portfolio relations resolve to known project entries', () => {
   ]);
   assert.deepEqual(PORTFOLIO_PROJECT_RELATIONS['f360-studio'], ['autobox-v1', 'complexscan', 'photopizza']);
   assert.deepEqual(PORTFOLIO_SKILL_PROJECT_RELATIONS['skills/digital-presence'], [
+    'robla',
     'agent-portal',
     'symbiote-workspace',
     'symbiote-video-studio',

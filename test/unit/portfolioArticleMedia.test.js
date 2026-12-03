@@ -217,15 +217,13 @@ test('AUTOBOX full-video target owns the exact playable netsuke media', () => {
   );
 });
 
-test('every selected CV Show article target produces a semantic anchor in EN, RU, and ES', () => {
-  for (let [cellId, targetId] of [
-    ['cv-show:cue:symbiote-video-studio.03', 'article.symbiote-video-studio.semantic-flow'],
-    ['cv-show:cue:project-graph-mcp.05', 'article.project-graph-mcp.browser-fact'],
-    ['cv-show:cue:symbiote-engine-details.02', 'article.symbiote-engine.readonly-graph-demo'],
-  ]) {
-    let cell = CV_SHOW_PRESENTATION_PROJECT.cells.find(({ id }) => id === cellId);
-    assert.equal(cell?.cue?.targetId, targetId, cellId);
-  }
+test('every selected CV Show article target produces a semantic anchor in EN, RU, and ES', async () => {
+  let { PORTFOLIO_DIRECTIONS, getDirectionContentPath } = await import(
+    '../../src/static-pages/data/portfolioDirections.js'
+  );
+  let { loadPortfolioMarkdownContent } = await import(
+    '../../src/static-pages/data/markdownContent.js'
+  );
   let directives = [
     ...CV_SHOW_STORY.scenes.flatMap(scene => scene.directives),
     ...Object.values(CV_SHOW_STORY.branches).flatMap(branch => branch.directives),
@@ -235,20 +233,24 @@ test('every selected CV Show article target produces a semantic anchor in EN, RU
     .filter(target => String(target || '').startsWith('article.'));
   let uniqueTargets = [...new Set(articleTargets)];
   let projects = new Map(loadProjectEntries().map(project => [project.slug, project]));
+  let directions = new Map(PORTFOLIO_DIRECTIONS.map(direction => [direction.slug, direction]));
 
   assert.ok(uniqueTargets.length > 0, 'the Show still targets article content');
   for (let target of uniqueTargets) {
     let match = target.match(/^article\.([a-z0-9][a-z0-9-]*)\.([a-z0-9][a-z0-9-]*)$/);
     assert.ok(match, target);
     let [, slug, blockId] = match;
-    let project = projects.get(slug);
+    let isDirection = directions.has(slug);
+    let owner = projects.get(slug) || directions.get(slug);
     let slotKey = createPortfolioArticleTargetSlotKey(slug, blockId);
-    assert.ok(project, slug);
+    assert.ok(owner, slug);
     assert.equal(createPortfolioArticleTargetId(slug, blockId), target);
     assert.equal(getPortfolioArticleTargetIdFromSlotKey(slotKey), target);
 
     for (let locale of ['en', 'ru', 'es']) {
-      let content = loadProjectContent(slug, locale);
+      let content = isDirection
+        ? loadPortfolioMarkdownContent(getDirectionContentPath(slug, locale))
+        : loadProjectContent(slug, locale);
       assert.equal(
         parsePortfolioArticleBlocks(content).some(block => block.id === blockId),
         true,
@@ -256,7 +258,7 @@ test('every selected CV Show article target produces a semantic anchor in EN, RU
       );
       let composed = composePortfolioArticleMedia({
         slug,
-        summary: project.summary,
+        summary: owner.summary,
         details: content,
       });
       assert.equal(

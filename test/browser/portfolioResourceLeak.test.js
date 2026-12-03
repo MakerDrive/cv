@@ -9300,9 +9300,10 @@ test('all authored CV Show markers fit their hard budgets at real desktop and mo
     const setupProjectCell = CV_SHOW_PRESENTATION_PROJECT.cells.find((cell) => (
       cell.turnId === entry.id && cell.timing?.at?.anchor === 'turn-start'
     ));
-    const route = ['positioning', 'finale'].includes(entry.id)
-      ? '/cv/profile/photo/'
-      : `/cv/${scene?.projectId || ''}/`;
+    const routeTarget = scene?.projectId || setupProjectCell?.cue?.targetId || 'profile/photo';
+    const route = routeTarget === 'projects/index'
+      ? '/cv/projects/'
+      : `/cv/${routeTarget}/`;
     const params = new URLSearchParams({
       mode: 'structured',
       showMode: 'short',

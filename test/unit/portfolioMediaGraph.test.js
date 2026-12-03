@@ -97,6 +97,7 @@ const WEIGHTS = Object.freeze({
 });
 
 const EXPECTED_CATALOG_IDS = Object.freeze({
+  robla: Object.freeze(['media/robla/image/process-illustration']),
   'adaptive-maximo-workbench': Object.freeze([
     'media/adaptive-maximo-workbench/image/process-illustration',
     'media/adaptive-maximo-workbench/youtube/qsXmS4mFvYc',

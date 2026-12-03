@@ -2375,6 +2375,39 @@ export const PUBLICATIONS = [
       "es": { "title": "Tres direcciones permanentes sustituyen al conjunto de artículos", "summary": "La ingeniería de sistemas, la infraestructura de IA aplicada con delegación y la automatización de procesos son ahora secciones permanentes; los cuatro artículos se trasladaron a ellas y sus antiguas direcciones de Pulse apuntan a las páginas nuevas." }
     },
     "sourceLinks": []
+  },
+  {
+    "id": "pulse/robla-retrospective",
+    "slug": "robla-retrospective",
+    "kind": "retrospective",
+    "status": "published",
+    "publishedAt": null,
+    "updatedAt": null,
+    "subjectPeriod": "2026",
+    "relatedProjectIds": [
+      "projects/robla",
+      "projects/symbiote-ui",
+      "projects/symbiote-workspace"
+    ],
+    "primaryProjectId": "projects/robla",
+    "tags": [],
+    "locales": {
+      "en": {
+        "title": "Extracting Robla: Standalone ShowMD v1 Toolchain",
+        "summary": "Why the ShowMD v1 parser, OpenRouter word aligner, audio manifest builder, compiler, and rhythm checker moved out of a single portfolio repo into an open-source zero-dependency package."
+      },
+      "ru": {
+        "title": "Выделение Robla: отдельный конвейер ShowMD v1",
+        "summary": "Зачем парсер ShowMD v1, пословное выравнивание через OpenRouter, сборщик аудио-манифестов, компилятор и анализатор ритма переехали из скриптов портфолио в отдельный open-source пакет без зависимостей."
+      },
+      "es": {
+        "title": "Extracción de Robla: cadena ShowMD v1 independiente",
+        "summary": "Por qué el analizador ShowMD v1, el alineador por palabra vía OpenRouter, el constructor de manifiestos de audio, el compilador y el verificador de ritmo salieron del repositorio del portafolio hacia un paquete open-source sin dependencias."
+      }
+    },
+    "sourceLinks": [
+      { "href": "https://github.com/rnd-pro/robla", "label": "github.com" }
+    ]
   }
 
 ];

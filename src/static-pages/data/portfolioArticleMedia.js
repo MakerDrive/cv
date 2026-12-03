@@ -2,6 +2,9 @@ const MEDIA_FRAGMENT_PREFIX = 'media-';
 const ARTICLE_BLOCK_MARKER = /^:::article-block ([a-z0-9][a-z0-9-]*)$/;
 
 export const PORTFOLIO_ARTICLE_MEDIA_PLACEMENTS = Object.freeze({
+  robla: Object.freeze({
+    'media/robla/image/process-illustration': 'script-sync',
+  }),
   'symbiote-ui': Object.freeze({
     'media/symbiote-ui/image/process-illustration': 'manifest-demo',
   }),
@@ -15,7 +18,7 @@ export const PORTFOLIO_ARTICLE_MEDIA_PLACEMENTS = Object.freeze({
     'media/project-graph-mcp/image/process-illustration': 'graph-example',
   }),
   'lifecycle-messaging-platform': Object.freeze({
-    'media/lifecycle-messaging-platform/image/process-illustration': 'delivery-flow',
+    'media/lifecycle-messaging-platform/image/process-illustration': 'backend-runtime',
   }),
   'mobile-smm-platform': Object.freeze({
     'media/mobile-smm-platform/image/process-illustration': 'system-map',
@@ -69,15 +72,15 @@ export const PORTFOLIO_ARTICLE_MEDIA_PLACEMENTS = Object.freeze({
   }),
   'agent-portal': Object.freeze({
     'media/agent-portal/image/process-illustration': 'process-diagram',
-    'media/agent-portal/ims/gallery': 'workspace',
+    'media/agent-portal/ims/gallery': 'resource-groups',
   }),
   boothbot: Object.freeze({
     'media/boothbot/image/process-illustration': 'solution',
     'media/boothbot/ims/gallery': 'solution',
   }),
   'symbiote-video-studio': Object.freeze({
-    'media/symbiote-video-studio/image/process-illustration': 'semantic-flow',
-    'media/symbiote-video-studio/image/interface': 'overview',
+    'media/symbiote-video-studio/image/process-illustration': 'timeline',
+    'media/symbiote-video-studio/image/interface': 'demo',
   }),
 });
 

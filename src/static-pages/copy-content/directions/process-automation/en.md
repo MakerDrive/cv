@@ -1,7 +1,12 @@
+:::article-block intro
 ## Processes I automate
 
 I automate repeatable operations in browsers, mobile applications, and service systems. A process defines when to start, what to do at each step, how to check the service response, and how to recover from failures or retries.
 
+:::article-block web-automation-diagram
+![Multi-step web form automation route](illustrations/web-automation-route.webp)
+
+:::article-block projects
 ## Project examples
 
 ![Lifecycle Messaging Platform](illustrations/lifecycle-messaging-platform.webp)
@@ -27,6 +32,7 @@ For Android, I prepared JSON scenarios that check a test interface and stop when
 
 In the Lifecycle Messaging Platform, I designed queues and repeatable execution around the modem runtime. Operation state and deduplication help control repeated actions.
 
+:::article-block verification
 ## How verification works
 
 Before a run, the process checks its conditions and whether the operation is allowed. At each step, it records state and checks the service response. If the connection is lost or the interface changes, execution stops; a retry takes the recorded result into account. A confirmation required by a service or a person cannot be replaced by an agent click.

@@ -74,6 +74,25 @@ export const PORTFOLIO_DIRECTIONS = Object.freeze([
     ]),
     contentPaths: createDirectionContentPaths('process-automation'),
   }),
+  Object.freeze({
+    id: 'directions/product-ui',
+    slug: 'product-ui',
+    labelKey: 'direction.productUi.label',
+    summaryKey: 'direction.productUi.summary',
+    icon: 'palette',
+    order: 40,
+    skillIds: Object.freeze([
+      'skills/product-ui',
+      'skills/digital-presence',
+    ]),
+    projectSlugs: Object.freeze([
+      'robla',
+      'symbiote-ui',
+      'symbiote-video-studio',
+      'agent-portal',
+    ]),
+    contentPaths: createDirectionContentPaths('product-ui'),
+  }),
 ]);
 
 export const PORTFOLIO_DIRECTION_INDEX_ID = 'directions/index';

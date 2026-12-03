@@ -120,9 +120,9 @@ function makeOnlineCvUrl(locale) {
 }
 
 export function makeCvShowUrl(locale) {
-  const url = new URL(makeOnlineCvUrl(locale));
+  let url = new URL(makeOnlineCvUrl(locale));
   url.searchParams.set('showMode', 'short');
-  url.searchParams.set('showEntry', 'positioning');
+  url.searchParams.set('showEntry', 'overview');
   return url.href;
 }
 

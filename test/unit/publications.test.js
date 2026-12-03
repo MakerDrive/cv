@@ -105,6 +105,7 @@ const RETIREMENT_TARGETS = new Map([
 ]);
 
 const PROJECT_SOURCE_HREFS = new Map([
+  ['projects/robla', 'https://github.com/rnd-pro/robla'],
   ['projects/agent-portal', 'https://rnd-pro.com/projects/agent-portal/'],
   ['projects/symbiote-video-studio', 'https://rnd-pro.com/projects/svs/'],
   ['projects/autobox-v1', 'https://rnd-pro.com/pulse/autobox-v1/'],
@@ -176,6 +177,7 @@ const DIRECTION_SOURCE_SLUGS = new Map([
 ]);
 
 const UNDATED_PUBLICATION_SLUGS = new Set([
+  'robla-retrospective',
   'agent-portal-retrospective',
   'symbiote-video-studio-retrospective',
   'autobox-v1-retrospective',
@@ -344,7 +346,7 @@ function getPublicationBody(publication, locale) {
 }
 
 test('Production PUBLICATIONS registry integrity', () => {
-  assert.equal(PUBLICATIONS.length, 105, 'Production registry must contain exactly 105 portfolio publications');
+  assert.equal(PUBLICATIONS.length, 106, 'Production registry must contain exactly 106 portfolio publications');
   for (const pub of PUBLICATIONS) {
     // 'update' records portfolio-level changes such as the 2026-11-12 section
     // reorganization; it is a supported publication kind in the runtime feed.
@@ -373,13 +375,13 @@ test('Production editorial classification matches the current retirement matrix'
   let published = getPublicPublications(PUBLICATIONS);
   let bySlug = new Map(PUBLICATIONS.map(publication => [publication.slug, publication]));
 
-  assert.equal(PUBLICATIONS.length, 105);
+  assert.equal(PUBLICATIONS.length, 106);
   assert.equal(KEEP_PUBLICATION_SLUGS.size, 6);
   assert.equal(DIRECT_RETIREMENT_TARGETS.size, 23);
   assert.equal(MERGE_RETIREMENT_TARGETS.size, 23);
   assert.equal(RETIREMENT_TARGETS.size, 46);
   assert.equal(retired.length, 46);
-  assert.equal(published.length, 59);
+  assert.equal(published.length, 60);
 
   for (let slug of KEEP_PUBLICATION_SLUGS) {
     assert.equal(bySlug.get(slug)?.status, 'published', `${slug} must remain published`);
@@ -394,7 +396,7 @@ test('Production editorial classification matches the current retirement matrix'
   let rewriteSlugs = published
     .map(publication => publication.slug)
     .filter(slug => !KEEP_PUBLICATION_SLUGS.has(slug));
-  assert.equal(rewriteSlugs.length, 53);
+  assert.equal(rewriteSlugs.length, 54);
   assert.deepEqual(
     retired.map(publication => publication.slug).sort(),
     [...RETIREMENT_TARGETS.keys()].sort(),

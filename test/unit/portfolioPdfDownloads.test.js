@@ -12,7 +12,7 @@ test('PDF CV presentation link uses the absolute localized autostart route', () 
     const href = makeCvShowUrl(locale);
     assert.equal(
       href,
-      `https://makerdrive.github.io/cv/?lang=${locale}&showMode=short&showEntry=positioning`,
+      `https://makerdrive.github.io/cv/?lang=${locale}&showMode=short&showEntry=overview`,
     );
     assert.doesNotMatch(href, /showPlay=/u);
   }

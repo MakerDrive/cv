@@ -25,10 +25,10 @@ const DIRECTION_SOURCE_SLUGS = [
   'digital-employee-delegation-to-action',
 ];
 
-test('three directions are registered with stable ids, routes and pages', async () => {
-  assert.equal(PORTFOLIO_DIRECTIONS.length, 3);
-  assert.equal(new Set(PORTFOLIO_DIRECTIONS.map((direction) => direction.id)).size, 3);
-  assert.equal(new Set(PORTFOLIO_DIRECTIONS.map((direction) => direction.slug)).size, 3);
+test('four directions are registered with stable ids, routes and pages', async () => {
+  assert.equal(PORTFOLIO_DIRECTIONS.length, 4);
+  assert.equal(new Set(PORTFOLIO_DIRECTIONS.map((direction) => direction.id)).size, 4);
+  assert.equal(new Set(PORTFOLIO_DIRECTIONS.map((direction) => direction.slug)).size, 4);
 
   for (const direction of PORTFOLIO_DIRECTIONS) {
     assert.equal(direction.id, `directions/${direction.slug}`);

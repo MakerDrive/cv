@@ -1,5 +1,8 @@
 export const PROJECT_TRANSLATIONS = Object.freeze({
   ru: {
+    robla: {
+      summary: 'Платформа интерактивного контента по сценарию и в реальном времени: презентации, продуктовые гайды и технические демонстрации, где ShowMD синхронизирует речь, курсор и живые сцены.',
+    },
     'adaptive-maximo-workbench': {
       title: 'Adaptive Maximo Workbench',
       summary: 'Demo / Alpha возможностей Symbiote Workspace для обслуживания оборудования: заявки, активы, локации, бригады и объявленные действия в общем контексте человека и агента.'
@@ -70,6 +73,9 @@ export const PROJECT_TRANSLATIONS = Object.freeze({
     },
   },
   es: {
+    robla: {
+      summary: 'Plataforma de contenido interactivo por guion y en tiempo real: presentaciones, guías de producto y demos técnicas donde ShowMD sincroniza voz, cursor y escenas vivas.',
+    },
     'adaptive-maximo-workbench': {
       title: 'Adaptive Maximo Workbench',
       summary: 'Demo / Alpha de Symbiote Workspace para mantenimiento: órdenes, activos, ubicaciones, equipos y acciones declaradas en un contexto compartido entre persona y agente.'

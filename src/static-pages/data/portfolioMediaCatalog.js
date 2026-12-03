@@ -93,6 +93,11 @@ function image(slug, name, { src, label, projectPage, targetIds }) {
 }
 
 export const PORTFOLIO_MEDIA_CATALOG = Object.freeze([
+  image('robla', 'process-illustration', {
+    src: 'illustrations/robla.webp',
+    label: 'Conceptual illustration: ShowMD script synchronized with voice timing, presenter cursor and live interface scenes',
+    projectPage: 'https://makerdrive.github.io/cv/projects/robla/',
+  }),
   image('symbiote-workspace', 'configuration-illustration', {
     src: 'illustrations/workspace-configuration.webp',
     label: 'Conceptual illustration: composing and reopening a portable workspace',

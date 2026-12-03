@@ -13,12 +13,14 @@ export const PORTFOLIO_SKILL_PROJECT_RELATIONS = Object.freeze({
     'boothbot',
   ]),
   'skills/product-ui': Object.freeze([
+    'robla',
     'lifecycle-messaging-platform',
     'symbiote-video-studio',
     'symbiote-ui',
     'megavisor',
   ]),
   'skills/digital-presence': Object.freeze([
+    'robla',
     'agent-portal',
     'symbiote-workspace',
     'symbiote-video-studio',
@@ -34,6 +36,7 @@ export const PORTFOLIO_SKILL_PROJECT_RELATIONS = Object.freeze({
 });
 
 export const PORTFOLIO_PROJECT_RELATIONS = Object.freeze({
+  robla: Object.freeze(['symbiote-ui', 'symbiote-workspace', 'symbiote-video-studio']),
   'agent-portal': Object.freeze([
     'project-graph-mcp',
     'agent-pool-mcp',

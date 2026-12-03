@@ -874,7 +874,7 @@ document.addEventListener('click', (event) => {
   if (target instanceof Element && target.closest('.pulse-tour-button')) {
     event.preventDefault();
     document.dispatchEvent(new CustomEvent('portfolio-open-tour', {
-      detail: { entryId: 'positioning', source: 'portfolio-header' },
+      detail: { entryId: 'overview', source: 'portfolio-header' },
     }));
     return;
   }
@@ -889,7 +889,7 @@ document.addEventListener('click', (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
     document.dispatchEvent(new CustomEvent('portfolio-open-tour', {
-      detail: { entryId: 'positioning', source: 'cv-presentation-link' },
+      detail: { entryId: 'overview', source: 'cv-presentation-link' },
     }));
     return;
   }
@@ -920,20 +920,23 @@ const projects = projectsElement ? JSON.parse(projectsElement.textContent || '[]
 // The CV Show walks the projects in this order; the overview grid mirrors it so
 // the finale reads as a recap of the story. Other projects follow in catalog order.
 const PROJECT_PREVIEW_ORDER = Object.freeze([
-  'symbiote-workspace',
+  'mobile-smm-platform',
+  'robla',
   'symbiote-ui',
   'symbiote-engine',
-  'agent-portal',
-  'symbiote-video-studio',
+  'symbiote-workspace',
   'adaptive-maximo-workbench',
-  'agent-pool-mcp',
+  'symbiote-video-studio',
   'project-graph-mcp',
+  'agent-pool-mcp',
+  'agent-portal',
   'lifecycle-messaging-platform',
-  'mobile-smm-platform',
-  'f360-studio',
-  'autobox-v1',
-  'complexscan',
+  'megavisor',
   'photopizza',
+  'complexscan',
+  'boothbot',
+  'autobox-v1',
+  'f360-studio',
 ]);
 const publicPublications = getPublicPublications();
 const publicArticleEntryIds = new Set([
@@ -1004,6 +1007,7 @@ const directionEntries = PORTFOLIO_DIRECTIONS.map((direction) => ({
   summary: tPortfolio(direction.summaryKey),
   projectSlugs: [...direction.projectSlugs],
   skillIds: [...direction.skillIds],
+  mediaSlug: direction.slug,
   bodyPath: direction.contentPaths[portfolioLocalization.locale] || direction.contentPaths.en,
 }));
 
@@ -1033,6 +1037,7 @@ const PROJECT_TREE_GROUPS = [
     icon: 'web_asset',
     skillId: 'skills/product-ui',
     slugs: new Set([
+      'robla',
       'symbiote-video-studio',
       'megavisor',
       'lifecycle-messaging-platform',

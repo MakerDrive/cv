@@ -82,6 +82,31 @@
       "project": "photopizza",
       "file": "illustrations/photopizza.webp",
       "prompt": "Original EXPLANATORY technical editorial illustration for an engineering portfolio. Landscape16:9. Reference is STYLE ONLY: warm bone paper #EDEBE6, ink #111110 contours, warm greys, tiny signal-orange #FF4D1F highlights, crisp lightly dimensional shapes and soft shadows, generous margins. No text, letters, numerals, logos, people or robots. Conceptual equipment/interface, NOT a photograph, not an exact product reproduction, not a real screenshot. Modular motorized PHOTO CAPTURE equipment: a plain object sits on a lightweight rotating platform connected to one compact control unit; the same controller also connects to a small camera slider and a motorized panorama head. At the right a phone-like browser-control surface and a fan/ring of object-view photographs represent control and the resulting 360 image sequence. Precise conceptual mechanical cutaway with accessible modular parts. No museum scanning enclosure, no robotics arm, no actual branded product model. Show ONE controller supporting the different motion tools, not separate unrelated gadgets."
+    },
+    {
+      "project": "robla",
+      "file": "illustrations/robla.webp",
+      "prompt": "Original conceptual editorial illustration for an engineering portfolio, landscape 16:9. Warm bone paper #EDEBE6, crisp ink #111110 outlines, warm greys, sparse signal-orange #FF4D1F highlights, clean technical drafting style, shallow shadows, generous margins. No words, letters, numbers, logos, people, faces or robots. Left: a structured script sheet with an abstract audio waveform strip below it. Center: orange sync rails mapping timed beats to a floating interactive UI canvas with a stylized pointer reticle highlighting a panel and diagram card. Right: branching interactive state cards representing clickable user actions and scenes. Crisp software architecture diagram."
+    },
+    {
+      "project": "directions/product-ui",
+      "file": "illustrations/product-ui.webp",
+      "prompt": "Original conceptual editorial illustration for an engineering portfolio direction page, landscape 16:9. Warm bone paper #EDEBE6, crisp ink #111110 outlines, warm greys, sparse signal-orange #FF4D1F highlights, generous margins. No words, letters, numbers, logos, people or robots. Expressive product UI and interactive web craft: left a modular design grid with geometric graphics and motion trajectory arcs; center a layered desktop interface with an embedded 3D wireframe prism and interactive cards; right a harmonized vertical smartphone viewport sharing the same visual tokens connected by thin orange correspondence lines."
+    },
+    {
+      "project": "directions/process-automation",
+      "file": "illustrations/web-automation-route.webp",
+      "prompt": "Original conceptual editorial illustration for an engineering portfolio direction page, landscape 16:9. Warm bone paper #EDEBE6, crisp ink #111110 outlines, warm greys, sparse signal-orange #FF4D1F highlights, generous margins. No words, letters, numbers, logos, people or robots. Multi-step web form automation with checkpoints: a sequence of compact browser form cards connected by directed orange paths passing through validation gate rings, a persisted state ledger block below, a short retry loop on a stalled step, and a locked human confirmation checkpoint before final submission."
+    },
+    {
+      "project": "directions/applied-ai",
+      "file": "illustrations/ai-infrastructure-placement.webp",
+      "prompt": "Original conceptual editorial illustration for an engineering portfolio direction page, landscape 16:9. Warm bone paper #EDEBE6, crisp ink #111110 outlines, warm greys, sparse signal-orange #FF4D1F highlights, generous margins. No words, letters, numbers, logos, people or robots. AI infrastructure placement spectrum from left to right: a compact local desktop workstation module, a contained on-premise server enclosure behind a perimeter boundary frame, and an external cloud cluster connected through a routing switch with guarded orange policy connectors separating sensitive local data from external compute."
+    },
+    {
+      "project": "directions/applied-ai",
+      "file": "illustrations/digital-employee-architecture.webp",
+      "prompt": "Converted to WebP from prepared digital-employee architecture asset (TMP/audit-v41/pack/assets/digital-employee-architecture.png)."
     }
   ]
 }

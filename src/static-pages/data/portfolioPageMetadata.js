@@ -15,6 +15,7 @@ const PAGE_KEYS = {
   'directions/systems-engineering': ['direction.systemsEngineering.label', 'direction.systemsEngineering.summary'],
   'directions/applied-ai': ['direction.appliedAi.label', 'direction.appliedAi.summary'],
   'directions/process-automation': ['direction.processAutomation.label', 'direction.processAutomation.summary'],
+  'directions/product-ui': ['direction.productUi.label', 'direction.productUi.summary'],
 };
 
 export const PORTFOLIO_PAGE_METADATA = Object.freeze(Object.fromEntries(

@@ -1,4 +1,5 @@
 export const PORTFOLIO_PROJECT_SLUGS = Object.freeze([
+  'robla',
   'agent-portal',
   'symbiote-video-studio',
   'adaptive-maximo-workbench',
