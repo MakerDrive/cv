@@ -180,10 +180,18 @@ URL: https://makerdrive.github.io/cv/directions/applied-ai/?lang=en
 
 I build tools and workflows where AI agents use project context, share tasks, and return results for review.
 
+:::article-block intro
 #### What I work on
 
 I build tools and workflows in which AI agents work with project context and pass tasks between executors. These systems support research, development, and result review while preserving the state of ongoing work.
 
+:::article-block digital-employee-diagram
+![Digital employee architecture](illustrations/digital-employee-architecture.webp)
+
+:::article-block ai-infrastructure-diagram
+![AI infrastructure placement options](illustrations/ai-infrastructure-placement.webp)
+
+:::article-block projects
 #### Projects
 
 ![Agent Portal](illustrations/agent-portal.webp)
@@ -205,12 +213,14 @@ I build tools and workflows in which AI agents work with project context and pas
 **[Browser X MCP](../../projects/browser-x-mcp/)** — An early Playwright browser tool for controlled UI operations.
 
 
+:::article-block contribution
 #### My contribution
 
 In Agent Portal, I designed resource groups and task-placement rules. They match process stages with available models and limits. In Agent Pool, I developed the delegation path for CLI tasks: a call returns an identifier that can be used to follow execution and retrieve its result. Acceptance remains with the calling process.
 
 Project Graph MCP produces a compact representation of a codebase for an agent. Symbiote Workspace assembles an interface for a specific task from a validated configuration. Together, these projects show how context, tools, and execution can work as one process.
 
+:::article-block boundaries
 #### Boundaries and ongoing work
 
 Agent Portal includes resource groups and model routing. Deployment options and the handling of sensitive data depend on configuration and integration; an architecture diagram alone does not provide privacy.
@@ -227,10 +237,15 @@ URL: https://makerdrive.github.io/cv/directions/process-automation/?lang=en
 
 I automate repeatable browser, mobile, and service operations with checks on state, outcomes, and safe retries.
 
+:::article-block intro
 #### Processes I automate
 
 I automate repeatable operations in browsers, mobile applications, and service systems. A process defines when to start, what to do at each step, how to check the service response, and how to recover from failures or retries.
 
+:::article-block web-automation-diagram
+![Multi-step web form automation route](illustrations/web-automation-route.webp)
+
+:::article-block projects
 #### Project examples
 
 ![Lifecycle Messaging Platform](illustrations/lifecycle-messaging-platform.webp)
@@ -256,6 +271,7 @@ For Android, I prepared JSON scenarios that check a test interface and stop when
 
 In the Lifecycle Messaging Platform, I designed queues and repeatable execution around the modem runtime. Operation state and deduplication help control repeated actions.
 
+:::article-block verification
 #### How verification works
 
 Before a run, the process checks its conditions and whether the operation is allowed. At each step, it records state and checks the service response. If the connection is lost or the interface changes, execution stops; a retry takes the recorded result into account. A confirmation required by a service or a person cannot be replaced by an agent click.
@@ -267,6 +283,50 @@ The public Adaptive Maximo Workbench demo is read-only. Production integration w
 Describe the process steps, the services it uses, and what should count as a completed result. I can help define the checks and recovery rules.
 
 Contact: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
+
+#### Product UI and Interactive Web
+
+URL: https://makerdrive.github.io/cv/directions/product-ui/?lang=en
+
+I design complex product interfaces, interactive presentations, custom graphics, motion, and reusable Web Components across desktop and mobile.
+
+:::article-block intro
+#### What I Design and Build
+
+I design complex product interfaces and expressive interactive websites from layout structure and custom graphics to motion and 3D scenes. Visual craft serves clarity of the task and stays consistent on both desktop monitors and smartphones.
+
+:::article-block showcase-diagram
+![Product UI and interactive web showcase](illustrations/product-ui.webp)
+
+:::article-block projects
+#### Selected Projects
+
+![Robla](illustrations/robla.webp)
+
+**[Robla](../../projects/robla/)** — Scripted and real-time interactive content platform combining Markdown narration, presenter cursor choreography, and live UI scenes.
+
+![Symbiote UI](illustrations/symbiote-ui.webp)
+
+**[Symbiote UI](../../projects/symbiote-ui/)** — Web Component library for dashboards, graph canvases, trees, boards, editors, and Cascade themes.
+
+![Symbiote Video Studio](illustrations/symbiote-video-studio.webp)
+
+**[Symbiote Video Studio](../../projects/symbiote-video-studio/)** — Multi-track timeline, node graph, and live composition preview interface.
+
+![Agent Portal](illustrations/agent-portal.webp)
+
+**[Agent Portal](../../projects/agent-portal/)** — Executable Kanban workspace with resource routing, logs, and interactive inspection panels.
+
+:::article-block principles
+#### Working Principles
+
+Typography, spacing, custom iconography, and motion are built as reusable design-system tokens and Web Components. Responsive layouts adapt structurally across wide workspaces and narrow mobile rails while preserving speed and readability.
+
+#### Discuss a Task
+
+Share the product workflow, target audience, or reference feel you want to achieve. I can design the visual system and build the interactive frontend end to end.
+
+Contacts: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
 
 ### Project case studies
 
@@ -630,6 +690,29 @@ Context enrichment layer that researches the step before execution: detect the t
 - [npm](https://www.npmjs.com/package/context-x-mcp)
 
 - [Project source](https://github.com/rnd-pro/context-x-mcp): View repository
+
+#### Robla
+
+URL: https://makerdrive.github.io/cv/projects/robla/?lang=en
+
+Period: 2026
+
+Open-source ShowMD v1 platform and toolchain for interactive scripted and real-time guided content: Markdown scenes, word-aligned voiceover, cursor cues, and static rhythm checks.
+
+Robla is a platform for creating and running interactive guided content, both scripted and in real time: product walkthroughs, technical demonstrations, presentations, and interactive simulations.
+
+A single ShowMD v1 Markdown script keeps narration, cursor movements, UI highlights, and viewer actions synchronized. Visual cues attach directly to spoken words and compile deterministically against word-level alignment JSON.
+
+Built on the same approach, interactive scenes can combine voiceover, live UI components, diagrams, media galleries, and animated characters. The guided tour running inside this portfolio uses this ShowMD pipeline.
+
+The core ShowMD v1 parser, catalog compiler, OpenRouter word aligner, audio manifest builder, and static rhythm analyzer are published as the open-source `robla` package under `rnd-pro/robla` with zero runtime dependencies.
+
+##### External links
+
+- [GitHub](https://github.com/rnd-pro/robla)
+- [Demos](https://playground.rnd-pro.com/)
+
+- [Project source](https://github.com/rnd-pro/robla): View repository
 
 #### Terminal X MCP
 
@@ -1908,6 +1991,28 @@ The experiment implemented tool contracts and stdio server wiring. Terminal exec
 
 - [github.com](https://github.com/rnd-pro/terminal-x-mcp)
 
+#### Extracting Robla: Standalone ShowMD v1 Toolchain
+
+URL: https://makerdrive.github.io/cv/pulse/robla-retrospective/?lang=en
+
+Period: 2026
+
+Why the ShowMD v1 parser, OpenRouter word aligner, audio manifest builder, compiler, and rhythm checker moved out of a single portfolio repo into an open-source zero-dependency package.
+
+When interactive guided tours started living inside this portfolio, every part of the authoring pipeline was tied directly to site scripts: a hardcoded 30-clip release count, Ubuntu-specific Opus transcoding checks, and scene-start pauses before every visual cue.
+
+Moving the authoring toolchain into `rnd-pro/robla` separated generic ShowMD v1 concerns from host-site registries:
+
+- **Format and compilation:** Markdown scenes (`NNN-id/main.show.md`) parse into deterministic presentation timelines with explicit speech-pause semantics (`speechWait: explicit`), so cues animate alongside voiceover unless a pause is requested.
+- **Audio alignment:** Recorded `.mp3` or `.opus` voiceovers align at word level through OpenRouter (`elevenlabs/scribe-v2`) into canonical `workspace-aligned-sequence-v3` JSON files with self-verifying release manifests.
+- **Static rhythm checks:** Before opening a browser, `robla rhythm` flags tight cue windows, long unillustrated spans, service-word anchors, and page backtracks.
+
+This site now consumes `robla` as an external package while keeping its own target registry (`projects/*`, `directions/*`, article blocks, and media catalog) inside the host repository.
+
+##### Project resources
+
+- [github.com](https://github.com/rnd-pro/robla)
+
 ## Locale: Russian
 
 ### Профиль
@@ -2078,10 +2183,18 @@ URL: https://makerdrive.github.io/cv/directions/applied-ai/?lang=ru
 
 Разрабатываю инструменты и процессы, в которых агенты работают с контекстом проекта, передают задачи и возвращают результат на проверку.
 
+:::article-block intro
 #### Какие задачи я решаю
 
 Я разрабатываю инструменты и процессы, в которых ИИ-агенты работают с проектным контекстом и передают задачи между исполнителями. Такая система помогает организовать исследование, разработку и проверку результата, сохраняя состояние работы.
 
+:::article-block digital-employee-diagram
+![Архитектура цифровых сотрудников](illustrations/digital-employee-architecture.webp)
+
+:::article-block ai-infrastructure-diagram
+![Варианты размещения AI-инфраструктуры](illustrations/ai-infrastructure-placement.webp)
+
+:::article-block projects
 #### Проекты
 
 ![Agent Portal](illustrations/agent-portal.webp)
@@ -2103,12 +2216,14 @@ URL: https://makerdrive.github.io/cv/directions/applied-ai/?lang=ru
 **[Browser X MCP](../../projects/browser-x-mcp/)** — Ранний браузерный инструмент на Playwright для управляемых UI-операций.
 
 
+:::article-block contribution
 #### Мой вклад
 
 В Agent Portal я спроектировал группы ресурсов и правила размещения задач. Они сопоставляют этап процесса с доступными моделями и лимитами. В Agent Pool я разработал путь делегирования CLI-задач: вызов возвращает идентификатор, по которому можно следить за исполнением и получить результат. Решение о приёмке остаётся за вызывающим процессом.
 
 Project Graph MCP формирует компактное представление кодовой базы для работы агента. Symbiote Workspace позволяет собирать интерфейс под конкретную задачу из проверяемой конфигурации. Вместе эти проекты показывают, как соединить контекст, инструменты и исполнение в рабочем процессе.
 
+:::article-block boundaries
 #### Границы и развитие
 
 В Agent Portal есть группы ресурсов и маршрутизация моделей. Конкретные варианты размещения и обработки чувствительных данных зависят от настройки и интеграции; одна схема сама по себе не обеспечивает приватность.
@@ -2125,10 +2240,15 @@ URL: https://makerdrive.github.io/cv/directions/process-automation/?lang=ru
 
 Автоматизирую повторяемые операции в браузере, мобильных приложениях и сервисах с проверкой состояния и результата, а также безопасным повторным запуском.
 
+:::article-block intro
 #### Какие процессы я автоматизирую
 
 Я автоматизирую повторяемые операции в браузере, мобильных приложениях и сервисных системах. Процесс включает условия запуска, действия по шагам, проверку ответа сервиса и правила восстановления при сбое или повторном запуске.
 
+:::article-block web-automation-diagram
+![Маршрут автоматизации сложных веб-форм](illustrations/web-automation-route.webp)
+
+:::article-block projects
 #### Примеры проектов
 
 ![Lifecycle Messaging Platform](illustrations/lifecycle-messaging-platform.webp)
@@ -2154,6 +2274,7 @@ URL: https://makerdrive.github.io/cv/directions/process-automation/?lang=ru
 
 В Lifecycle Messaging Platform я проектировал очереди и повторяемое исполнение вокруг модемного runtime. Состояние операции и дедупликация помогают контролировать повторные действия.
 
+:::article-block verification
 #### Как устроена проверка
 
 Перед запуском процесс проверяет условия и допустимость операции. На каждом шаге он сохраняет состояние и проверяет ответ сервиса. Если соединение потеряно или интерфейс изменился, выполнение останавливается; повторный запуск учитывает уже записанный результат. Подтверждение, которое требует сервис или человек, нельзя заменить кликом агента.
@@ -2163,6 +2284,50 @@ URL: https://makerdrive.github.io/cv/directions/process-automation/?lang=ru
 #### Обсудить задачу
 
 Расскажите, какие шаги выполняет процесс, с какими сервисами он работает и что должно считаться завершённым результатом. Я помогу определить проверки и правила безопасного восстановления.
+
+Контакты: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
+
+#### Продуктовый UI и интерактивный веб
+
+URL: https://makerdrive.github.io/cv/directions/product-ui/?lang=ru
+
+Проектирую сложные продуктовые интерфейсы, интерактивные презентации, кастомную графику, анимацию и Web Components для больших экранов и смартфонов.
+
+:::article-block intro
+#### Какие интерфейсы я проектирую
+
+Я проектирую сложный продуктовый UI и выразительные интерактивные сайты: от композиции и визуальной системы до кастомной графики, плавной анимации и трёхмерных сцен. Визуальная выразительность работает на ясность задачи и одинаково аккуратно ощущается на большом экране и на смартфоне.
+
+:::article-block showcase-diagram
+![Продуктовый UI и выразительные веб-интерфейсы](illustrations/product-ui.webp)
+
+:::article-block projects
+#### Проекты и примеры
+
+![Robla](illustrations/robla.webp)
+
+**[Robla](../../projects/robla/)** — Платформа интерактивного контента с живыми сценами, курсором, подсветкой и синхронизацией речи.
+
+![Symbiote UI](illustrations/symbiote-ui.webp)
+
+**[Symbiote UI](../../projects/symbiote-ui/)** — Библиотека Web Components для порталов, графов, деревьев, редакторов, дашбордов и темизации Cascade.
+
+![Symbiote Video Studio](illustrations/symbiote-video-studio.webp)
+
+**[Symbiote Video Studio](../../projects/symbiote-video-studio/)** — Интерфейс с графом сцен, многодорожечным таймлайном и живым предпросмотром.
+
+![Agent Portal](illustrations/agent-portal.webp)
+
+**[Agent Portal](../../projects/agent-portal/)** — Исполняемая Kanban-среда с настройкой ресурсов, логами и инспекцией задач.
+
+:::article-block principles
+#### Принципы работы
+
+Типографика, сетка, кастомная графика и анимация собираются в переиспользуемые токены и Web Components. Интерфейс адаптируется между широким рабочим пространством и мобильным экраном без потери скорости и читаемости.
+
+#### Обсудить задачу
+
+Расскажите о продукте, сценариях пользователей и желаемой подаче. Я помогу спроектировать визуальную систему и реализовать интерактивный фронтенд.
 
 Контакты: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
 
@@ -2532,6 +2697,29 @@ Context engineering и RAG-style retrieval для многоагентной р�
 - [npm](https://www.npmjs.com/package/context-x-mcp)
 
 - [Project source](https://github.com/rnd-pro/context-x-mcp): View repository
+
+#### Robla
+
+URL: https://makerdrive.github.io/cv/projects/robla/?lang=ru
+
+Period: 2026
+
+Платформа интерактивного контента по сценарию и в реальном времени: презентации, продуктовые гайды и технические демонстрации, где ShowMD синхронизирует речь, курсор и живые сцены.
+
+Robla — платформа для создания и показа интерактивного контента по сценарию и в реальном времени: презентаций, продуктовых гайдов, технических демонстраций и обучающих симуляций.
+
+В едином текстовом сценарии ShowMD v1 синхронизируются речь, движения курсора, подсветка элементов интерфейса и действия зрителя. Визуальные команды привязываются к произносимым словам и компилируются по пословной разметке аудио.
+
+На этой основе собираются интерактивные сцены с озвучкой, живыми UI-компонентами, схемами, галереями и персонажами. Сама интерактивная презентация в этом портфолио работает на том же конвейере ShowMD.
+
+Парсер ShowMD v1, компилятор каталога сцен, клиент пословного выравнивания через OpenRouter, сборщик аудио-манифестов и статический анализатор ритма опубликованы как открытый пакет `robla` в репозитории `rnd-pro/robla` без внешних runtime-зависимостей.
+
+##### External links
+
+- [GitHub](https://github.com/rnd-pro/robla)
+- [Demos](https://playground.rnd-pro.com/)
+
+- [Project source](https://github.com/rnd-pro/robla): View repository
 
 #### Terminal X MCP
 
@@ -3810,6 +3998,28 @@ Period: 2025
 
 - [github.com](https://github.com/rnd-pro/terminal-x-mcp)
 
+#### Выделение Robla: отдельный конвейер ShowMD v1
+
+URL: https://makerdrive.github.io/cv/pulse/robla-retrospective/?lang=ru
+
+Period: 2026
+
+Зачем парсер ShowMD v1, пословное выравнивание через OpenRouter, сборщик аудио-манифестов, компилятор и анализатор ритма переехали из скриптов портфолио в отдельный open-source пакет без зависимостей.
+
+Когда интерактивный тур развивался прямо внутри скриптов этого портфолио, конвейер быстро оброс жёсткими допущениями хоста: фиксированным числом из 30 клипов, привязкой к конкретной сборке `ffmpeg` под Ubuntu для `.opus` и остановкой речи перед каждой визуальной командой по умолчанию.
+
+Выделение инструментов в отдельный репозиторий `rnd-pro/robla` разделило общий формат ShowMD v1 и реестры конкретного сайта:
+
+- **Формат и компиляция:** сцены в Markdown (`NNN-id/main.show.md`) собираются в детерминированный таймлайн с режимом `speechWait: explicit` — жесты и подсветка идут параллельно с речью и не рвут озвучку без явного `wait:yes`.
+- **Выравнивание звука:** готовые `.mp3` или `.opus` записи размечаются по словам через OpenRouter (`elevenlabs/scribe-v2`) в канонический формат `workspace-aligned-sequence-v3` с самопроверяемым `manifest.json`.
+- **Статическая проверка ритма:** до запуска браузера `robla rhythm` подсвечивает короткие окна между жестами, длинные паузы без визуальных событий, якоря на служебных словах и откаты вверх по странице.
+
+Портфолио теперь подключает `robla` как внешний пакет и передаёт ему собственный реестр целей (`projects/*`, `directions/*`, блоки статей и медиакаталог).
+
+##### Материалы проекта
+
+- [github.com](https://github.com/rnd-pro/robla)
+
 ## Locale: Spanish
 
 ### Perfil profesional
@@ -3981,13 +4191,20 @@ URL: https://makerdrive.github.io/cv/directions/applied-ai/?lang=es
 
 Desarrollo herramientas y flujos de trabajo en los que los agentes usan contexto del proyecto, comparten tareas y devuelven resultados para su revisión.
 
+:::article-block intro
 #### En qué trabajo
 
 Desarrollo herramientas y procesos en los que los agentes de IA trabajan con contexto de proyecto y pasan tareas entre ejecutores. Estos sistemas sirven para investigación, desarrollo y revisión de resultados, conservando el estado del trabajo en curso.
 
+:::article-block digital-employee-diagram
+![Arquitectura de empleados digitales](illustrations/digital-employee-architecture.webp)
+
+:::article-block ai-infrastructure-diagram
+![Opciones de despliegue de infraestructura de IA](illustrations/ai-infrastructure-placement.webp)
+
+:::article-block projects
 #### Proyectos
 
-| Proyecto | Ejemplo |
 ![Agent Portal](illustrations/agent-portal.webp)
 
 **[Agent Portal](../../projects/agent-portal/)** — Entorno de ingeniería con grupos de recursos, enrutamiento de modelos y un tablero Kanban ejecutable.
@@ -4007,12 +4224,14 @@ Desarrollo herramientas y procesos en los que los agentes de IA trabajan con con
 **[Browser X MCP](../../projects/browser-x-mcp/)** — Una primera herramienta de navegador con Playwright para operaciones de UI controladas.
 
 
+:::article-block contribution
 #### Mi contribución
 
 En Agent Portal diseñé los grupos de recursos y las reglas para asignar tareas. Relacionan cada etapa del proceso con los modelos y límites disponibles. En Agent Pool desarrollé la delegación de tareas CLI: una llamada devuelve un identificador que permite seguir la ejecución y obtener el resultado. La aceptación corresponde al proceso que solicitó el trabajo.
 
 Project Graph MCP genera una representación compacta del código para un agente. Symbiote Workspace ensambla una interfaz para una tarea concreta a partir de una configuración validada. En conjunto, estos proyectos muestran cómo conectar contexto, herramientas y ejecución en un mismo proceso.
 
+:::article-block boundaries
 #### Límites y trabajo en curso
 
 Agent Portal incluye grupos de recursos y enrutamiento de modelos. Las opciones de despliegue y el tratamiento de datos sensibles dependen de la configuración y la integración; un esquema por sí solo no ofrece privacidad.
@@ -4029,13 +4248,17 @@ URL: https://makerdrive.github.io/cv/directions/process-automation/?lang=es
 
 Automatizo operaciones repetibles en navegadores, móviles y servicios, con controles de estado y resultado, y reintentos seguros.
 
+:::article-block intro
 #### Procesos que automatizo
 
 Automatizo operaciones repetibles en navegadores, aplicaciones móviles y sistemas de servicios. Un proceso define cuándo empezar, qué hacer en cada etapa, cómo comprobar la respuesta del servicio y cómo recuperarse de fallos o reintentos.
 
+:::article-block web-automation-diagram
+![Ruta de automatización de formularios web complejos](illustrations/web-automation-route.webp)
+
+:::article-block projects
 #### Ejemplos de proyectos
 
-| Proyecto | Ejemplo |
 ![Lifecycle Messaging Platform](illustrations/lifecycle-messaging-platform.webp)
 
 **[Lifecycle Messaging Platform](../../projects/lifecycle-messaging-platform/)** — Colas y ejecución de campañas mediante un runtime distribuido y módems GSM.
@@ -4059,6 +4282,7 @@ Para Android preparé escenarios JSON que comprueban una interfaz de prueba y se
 
 En Lifecycle Messaging Platform diseñé colas y ejecución repetible alrededor del runtime de módems. El estado de las operaciones y la deduplicación ayudan a controlar las acciones repetidas.
 
+:::article-block verification
 #### Cómo se verifica
 
 Antes de empezar, el proceso comprueba las condiciones y si la operación está permitida. En cada etapa registra el estado y comprueba la respuesta del servicio. Si se pierde la conexión o cambia la interfaz, la ejecución se detiene; un reintento tiene en cuenta el resultado registrado. Un clic del agente no sustituye una confirmación que requiera el servicio o una persona.
@@ -4070,6 +4294,50 @@ La demo pública de Adaptive Maximo Workbench es de solo lectura. La integració
 Describe los pasos del proceso, los servicios que utiliza y qué debe considerarse un resultado completo. Puedo ayudar a definir las comprobaciones y las reglas de recuperación.
 
 Contacto: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
+
+#### UI de producto y web interactiva
+
+URL: https://makerdrive.github.io/cv/directions/product-ui/?lang=es
+
+Diseño interfaces de producto complejas, presentaciones interactivas, gráfica a medida, animación y Web Components para escritorio y móvil.
+
+:::article-block intro
+#### Qué interfaces diseño y construyo
+
+Diseño interfaces de producto complejas y sitios web interactivos expresivos: desde la composición y la gráfica a medida hasta la animación fluida y escenas 3D. La expresividad visual sirve a la claridad de la tarea y funciona con la misma precisión en pantallas grandes y teléfonos.
+
+:::article-block showcase-diagram
+![UI de producto e interfaces web expresivas](illustrations/product-ui.webp)
+
+:::article-block projects
+#### Proyectos destacados
+
+![Robla](illustrations/robla.webp)
+
+**[Robla](../../projects/robla/)** — Plataforma de contenido interactivo con guion y en tiempo real que sincroniza voz, cursor y escenas vivas.
+
+![Symbiote UI](illustrations/symbiote-ui.webp)
+
+**[Symbiote UI](../../projects/symbiote-ui/)** — Biblioteca de Web Components para portales, grafos, árboles, editores, tableros y temas Cascade.
+
+![Symbiote Video Studio](illustrations/symbiote-video-studio.webp)
+
+**[Symbiote Video Studio](../../projects/symbiote-video-studio/)** — Interfaz con grafo de escenas, línea de tiempo multipista y vista previa en vivo.
+
+![Agent Portal](illustrations/agent-portal.webp)
+
+**[Agent Portal](../../projects/agent-portal/)** — Espacio Kanban ejecutable con enrutamiento de recursos e inspección de tareas.
+
+:::article-block principles
+#### Principios de trabajo
+
+La tipografía, la retícula, la gráfica y el movimiento se construyen como tokens reutilizables y Web Components. El diseño responde entre escritorios amplios y pantallas móviles manteniendo velocidad y legibilidad.
+
+#### Hablar de un proyecto
+
+Comparte el producto, los flujos de usuario y el estilo que buscas. Puedo diseñar el sistema visual y desarrollar el frontend interactivo completo.
+
+Contactos: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
 
 ### Project case studies
 
@@ -4431,6 +4699,29 @@ Capa de enriquecimiento de contexto que investiga el paso previo a la ejecución
 - [npm](https://www.npmjs.com/package/context-x-mcp)
 
 - [Project source](https://github.com/rnd-pro/context-x-mcp): View repository
+
+#### Robla
+
+URL: https://makerdrive.github.io/cv/projects/robla/?lang=es
+
+Period: 2026
+
+Plataforma de contenido interactivo por guion y en tiempo real: presentaciones, guías de producto y demos técnicas donde ShowMD sincroniza voz, cursor y escenas vivas.
+
+Robla es una plataforma para crear y ejecutar contenido interactivo guiado, tanto con guion como en tiempo real: presentaciones, guías de producto, demostraciones técnicas y simulaciones interactivas.
+
+Un único guion Markdown ShowMD v1 sincroniza voz, movimientos del cursor, resaltados de interfaz y acciones de la persona espectadora. Los comandos visuales se anclan a las palabras habladas y se compilan con tiempos por palabra.
+
+Con este enfoque se construyen escenas interactivas con narración, componentes UI reales, diagramas, galerías y personajes animados. La presentación guiada de este portafolio funciona sobre el mismo flujo ShowMD.
+
+El parser ShowMD v1, el compilador de catálogo, el alineador por palabras vía OpenRouter, el generador de manifiestos de audio y el analizador estático de ritmo están publicados como paquete open-source `robla` en `rnd-pro/robla` sin dependencias externas en ejecución.
+
+##### External links
+
+- [GitHub](https://github.com/rnd-pro/robla)
+- [Demos](https://playground.rnd-pro.com/)
+
+- [Project source](https://github.com/rnd-pro/robla): View repository
 
 #### Terminal X MCP
 
@@ -5708,4 +5999,26 @@ El experimento implementó contratos de herramientas y cableado del servidor std
 ##### Recursos del proyecto
 
 - [github.com](https://github.com/rnd-pro/terminal-x-mcp)
+
+#### Extracción de Robla: cadena ShowMD v1 independiente
+
+URL: https://makerdrive.github.io/cv/pulse/robla-retrospective/?lang=es
+
+Period: 2026
+
+Por qué el analizador ShowMD v1, el alineador por palabra vía OpenRouter, el constructor de manifiestos de audio, el compilador y el verificador de ritmo salieron del repositorio del portafolio hacia un paquete open-source sin dependencias.
+
+Mientras el recorrido interactivo creció dentro de los scripts de este portafolio, la cadena de autoría quedó acoplada al sitio anfitrión: un número fijo de 30 clips, comprobaciones ligadas a una compilación concreta de `ffmpeg` para `.opus` y pausas de voz antes de cada señal visual por defecto.
+
+Extraer las herramientas al repositorio independiente `rnd-pro/robla` separó el formato ShowMD v1 de los registros propios del sitio:
+
+- **Formato y compilación:** las escenas Markdown (`NNN-id/main.show.md`) se compilan en una línea temporal determinista con `speechWait: explicit`, ejecutando gestos y resaltados en paralelo a la narración salvo cuando se solicita una pausa explícita.
+- **Alineación de audio:** las locuciones `.mp3` u `.opus` se alinean por palabra mediante OpenRouter (`elevenlabs/scribe-v2`) en archivos `workspace-aligned-sequence-v3` junto a un `manifest.json` autoverificable.
+- **Revisión estática de ritmo:** antes de abrir el navegador, `robla rhythm` señala ventanas cortas entre gestos, tramos largos sin eventos, anclas en palabras vacías y retrocesos en la página.
+
+El portafolio consume ahora `robla` como paquete externo y aporta únicamente su propio registro de destinos (`projects/*`, `directions/*`, bloques de artículo y catálogo multimedia).
+
+##### Recursos del proyecto
+
+- [github.com](https://github.com/rnd-pro/robla)
 

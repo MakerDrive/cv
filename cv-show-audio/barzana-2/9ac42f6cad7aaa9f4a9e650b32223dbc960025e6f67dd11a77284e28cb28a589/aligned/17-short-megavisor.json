@@ -1,0 +1,572 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 49920,
+    "hash": "sha256:f2cf24fb2feedae77e1869ff1c65b0ebef68966395b99f6a88f55dd2d0cb500d",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-4E1GOxxBqh26DdcvRwJyllHMMFKYzCPBZudR8GFAFQo=",
+  "turns": [
+    {
+      "endMs": 49920,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Мой инженерный опыт начался задолго до эпохи веб-кодинга. Я не только писал софт, но и создавал железо, которым этот софт управлял. Одной из главных отправных точек стал Megaviser — облачная платформа для фото на 360 градусов, сферических панорам и виртуальных туров. Как сооснователь и технический директор, я руководил 3D фотостудией Gate Nine, отвечал за R&D съемочного направления и создавал оборудование для быстрой автоматизированной съемки. На этой схеме и в обзорном видео видно, как форматы связывались в едином интерактивном плеере. Прямо из панорамы помещения можно было открыть предмет и покрутить его со всех сторон. А когда объемы выездной съемки выросли, процесс потребовалось поставить на поток. Так внутри Megaviser родилась Photo Pizza.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 440,
+          "startMs": 280,
+          "text": "Мой"
+        },
+        {
+          "endMs": 1020,
+          "startMs": 460,
+          "text": "инженерный"
+        },
+        {
+          "endMs": 1320,
+          "startMs": 1080,
+          "text": "опыт"
+        },
+        {
+          "endMs": 1840,
+          "startMs": 1360,
+          "text": "начался"
+        },
+        {
+          "endMs": 2360,
+          "startMs": 1900,
+          "text": "задолго"
+        },
+        {
+          "endMs": 2480,
+          "startMs": 2400,
+          "text": "до"
+        },
+        {
+          "endMs": 2880,
+          "startMs": 2520,
+          "text": "эпохи"
+        },
+        {
+          "endMs": 3640,
+          "startMs": 2920,
+          "text": "веб-кодинга."
+        },
+        {
+          "endMs": 4059,
+          "startMs": 4000,
+          "text": "Я"
+        },
+        {
+          "endMs": 4180,
+          "startMs": 4080,
+          "text": "не"
+        },
+        {
+          "endMs": 4520,
+          "startMs": 4220,
+          "text": "только"
+        },
+        {
+          "endMs": 4900,
+          "startMs": 4560,
+          "text": "писал"
+        },
+        {
+          "endMs": 5280,
+          "startMs": 5000,
+          "text": "софт,"
+        },
+        {
+          "endMs": 5600,
+          "startMs": 5480,
+          "text": "но"
+        },
+        {
+          "endMs": 5860,
+          "startMs": 5680,
+          "text": "и"
+        },
+        {
+          "endMs": 6420,
+          "startMs": 5940,
+          "text": "создавал"
+        },
+        {
+          "endMs": 6900,
+          "startMs": 6480,
+          "text": "железо,"
+        },
+        {
+          "endMs": 7600,
+          "startMs": 7220,
+          "text": "которым"
+        },
+        {
+          "endMs": 7900,
+          "startMs": 7680,
+          "text": "этот"
+        },
+        {
+          "endMs": 8200,
+          "startMs": 7980,
+          "text": "софт"
+        },
+        {
+          "endMs": 8680,
+          "startMs": 8260,
+          "text": "управлял."
+        },
+        {
+          "endMs": 9440,
+          "startMs": 9160,
+          "text": "Одной"
+        },
+        {
+          "endMs": 9580,
+          "startMs": 9460,
+          "text": "из"
+        },
+        {
+          "endMs": 9960,
+          "startMs": 9620,
+          "text": "главных"
+        },
+        {
+          "endMs": 10400,
+          "startMs": 10000,
+          "text": "отправных"
+        },
+        {
+          "endMs": 10720,
+          "startMs": 10460,
+          "text": "точек"
+        },
+        {
+          "endMs": 11060,
+          "startMs": 10800,
+          "text": "стал"
+        },
+        {
+          "endMs": 11900,
+          "startMs": 11220,
+          "text": "Megaviser"
+        },
+        {
+          "endMs": 12141,
+          "startMs": 12140,
+          "text": "—"
+        },
+        {
+          "endMs": 12620,
+          "startMs": 12200,
+          "text": "облачная"
+        },
+        {
+          "endMs": 13160,
+          "startMs": 12680,
+          "text": "платформа"
+        },
+        {
+          "endMs": 13340,
+          "startMs": 13200,
+          "text": "для"
+        },
+        {
+          "endMs": 13640,
+          "startMs": 13400,
+          "text": "фото"
+        },
+        {
+          "endMs": 13800,
+          "startMs": 13700,
+          "text": "на"
+        },
+        {
+          "endMs": 14780,
+          "startMs": 13980,
+          "text": "360"
+        },
+        {
+          "endMs": 15340,
+          "startMs": 14840,
+          "text": "градусов,"
+        },
+        {
+          "endMs": 16379,
+          "startMs": 15740,
+          "text": "сферических"
+        },
+        {
+          "endMs": 16960,
+          "startMs": 16460,
+          "text": "панорам"
+        },
+        {
+          "endMs": 17060,
+          "startMs": 17000,
+          "text": "и"
+        },
+        {
+          "endMs": 17680,
+          "startMs": 17100,
+          "text": "виртуальных"
+        },
+        {
+          "endMs": 18100,
+          "startMs": 17780,
+          "text": "туров."
+        },
+        {
+          "endMs": 18680,
+          "startMs": 18520,
+          "text": "Как"
+        },
+        {
+          "endMs": 19440,
+          "startMs": 18740,
+          "text": "сооснователь"
+        },
+        {
+          "endMs": 19760,
+          "startMs": 19580,
+          "text": "и"
+        },
+        {
+          "endMs": 20380,
+          "startMs": 19860,
+          "text": "технический"
+        },
+        {
+          "endMs": 20840,
+          "startMs": 20420,
+          "text": "директор,"
+        },
+        {
+          "endMs": 21040,
+          "startMs": 20980,
+          "text": "я"
+        },
+        {
+          "endMs": 21560,
+          "startMs": 21080,
+          "text": "руководил"
+        },
+        {
+          "endMs": 21980,
+          "startMs": 21660,
+          "text": "3D"
+        },
+        {
+          "endMs": 22780,
+          "startMs": 22080,
+          "text": "фотостудией"
+        },
+        {
+          "endMs": 23060,
+          "startMs": 22860,
+          "text": "Gate"
+        },
+        {
+          "endMs": 23400,
+          "startMs": 23140,
+          "text": "Nine,"
+        },
+        {
+          "endMs": 24260,
+          "startMs": 23840,
+          "text": "отвечал"
+        },
+        {
+          "endMs": 24420,
+          "startMs": 24300,
+          "text": "за"
+        },
+        {
+          "endMs": 25100,
+          "startMs": 24540,
+          "text": "R&D"
+        },
+        {
+          "endMs": 25780,
+          "startMs": 25260,
+          "text": "съемочного"
+        },
+        {
+          "endMs": 26440,
+          "startMs": 25820,
+          "text": "направления"
+        },
+        {
+          "endMs": 26780,
+          "startMs": 26740,
+          "text": "и"
+        },
+        {
+          "endMs": 27240,
+          "startMs": 26840,
+          "text": "создавал"
+        },
+        {
+          "endMs": 27940,
+          "startMs": 27300,
+          "text": "оборудование"
+        },
+        {
+          "endMs": 28200,
+          "startMs": 28000,
+          "text": "для"
+        },
+        {
+          "endMs": 28640,
+          "startMs": 28300,
+          "text": "быстрой"
+        },
+        {
+          "endMs": 29500,
+          "startMs": 28680,
+          "text": "автоматизированной"
+        },
+        {
+          "endMs": 30040,
+          "startMs": 29580,
+          "text": "съемки."
+        },
+        {
+          "endMs": 31000,
+          "startMs": 30900,
+          "text": "На"
+        },
+        {
+          "endMs": 31240,
+          "startMs": 31060,
+          "text": "этой"
+        },
+        {
+          "endMs": 31740,
+          "startMs": 31300,
+          "text": "схеме"
+        },
+        {
+          "endMs": 32200,
+          "startMs": 32040,
+          "text": "и"
+        },
+        {
+          "endMs": 32299,
+          "startMs": 32259,
+          "text": "в"
+        },
+        {
+          "endMs": 32759,
+          "startMs": 32340,
+          "text": "обзорном"
+        },
+        {
+          "endMs": 33120,
+          "startMs": 32820,
+          "text": "видео"
+        },
+        {
+          "endMs": 33500,
+          "startMs": 33160,
+          "text": "видно,"
+        },
+        {
+          "endMs": 33860,
+          "startMs": 33700,
+          "text": "как"
+        },
+        {
+          "endMs": 34300,
+          "startMs": 33920,
+          "text": "форматы"
+        },
+        {
+          "endMs": 34920,
+          "startMs": 34380,
+          "text": "связывались"
+        },
+        {
+          "endMs": 35000,
+          "startMs": 34960,
+          "text": "в"
+        },
+        {
+          "endMs": 35400,
+          "startMs": 35080,
+          "text": "едином"
+        },
+        {
+          "endMs": 36060,
+          "startMs": 35440,
+          "text": "интерактивном"
+        },
+        {
+          "endMs": 36620,
+          "startMs": 36160,
+          "text": "плеере."
+        },
+        {
+          "endMs": 37320,
+          "startMs": 37020,
+          "text": "Прямо"
+        },
+        {
+          "endMs": 37440,
+          "startMs": 37340,
+          "text": "из"
+        },
+        {
+          "endMs": 37920,
+          "startMs": 37480,
+          "text": "панорамы"
+        },
+        {
+          "endMs": 38540,
+          "startMs": 37960,
+          "text": "помещения"
+        },
+        {
+          "endMs": 38840,
+          "startMs": 38600,
+          "text": "можно"
+        },
+        {
+          "endMs": 39040,
+          "startMs": 38900,
+          "text": "было"
+        },
+        {
+          "endMs": 39380,
+          "startMs": 39080,
+          "text": "открыть"
+        },
+        {
+          "endMs": 39820,
+          "startMs": 39420,
+          "text": "предмет"
+        },
+        {
+          "endMs": 40140,
+          "startMs": 40060,
+          "text": "и"
+        },
+        {
+          "endMs": 40620,
+          "startMs": 40160,
+          "text": "покрутить"
+        },
+        {
+          "endMs": 40820,
+          "startMs": 40680,
+          "text": "его"
+        },
+        {
+          "endMs": 40960,
+          "startMs": 40880,
+          "text": "со"
+        },
+        {
+          "endMs": 41200,
+          "startMs": 41000,
+          "text": "всех"
+        },
+        {
+          "endMs": 41680,
+          "startMs": 41280,
+          "text": "сторон."
+        },
+        {
+          "endMs": 42260,
+          "startMs": 42220,
+          "text": "А"
+        },
+        {
+          "endMs": 42560,
+          "startMs": 42320,
+          "text": "когда"
+        },
+        {
+          "endMs": 42960,
+          "startMs": 42600,
+          "text": "объемы"
+        },
+        {
+          "endMs": 43400,
+          "startMs": 43000,
+          "text": "выездной"
+        },
+        {
+          "endMs": 43840,
+          "startMs": 43480,
+          "text": "съемки"
+        },
+        {
+          "endMs": 44360,
+          "startMs": 43900,
+          "text": "выросли,"
+        },
+        {
+          "endMs": 45140,
+          "startMs": 44740,
+          "text": "процесс"
+        },
+        {
+          "endMs": 45800,
+          "startMs": 45200,
+          "text": "потребовалось"
+        },
+        {
+          "endMs": 46260,
+          "startMs": 45840,
+          "text": "поставить"
+        },
+        {
+          "endMs": 46420,
+          "startMs": 46300,
+          "text": "на"
+        },
+        {
+          "endMs": 46820,
+          "startMs": 46440,
+          "text": "поток."
+        },
+        {
+          "endMs": 47340,
+          "startMs": 47140,
+          "text": "Так"
+        },
+        {
+          "endMs": 47720,
+          "startMs": 47380,
+          "text": "внутри"
+        },
+        {
+          "endMs": 48440,
+          "startMs": 47780,
+          "text": "Megaviser"
+        },
+        {
+          "endMs": 49180,
+          "startMs": 48720,
+          "text": "родилась"
+        },
+        {
+          "endMs": 49460,
+          "startMs": 49220,
+          "text": "Photo"
+        },
+        {
+          "endMs": 49880,
+          "startMs": 49560,
+          "text": "Pizza."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-REZ70EtlgIJQ0sTNn2RWH8VSW0U4/rFvuCUjJU14ABU="
+}

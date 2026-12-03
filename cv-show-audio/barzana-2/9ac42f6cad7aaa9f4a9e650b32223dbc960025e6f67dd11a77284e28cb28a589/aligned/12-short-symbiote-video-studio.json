@@ -1,0 +1,427 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 43337,
+    "hash": "sha256:5e3da81a3a88cf704406fe3ee16d9ea73fbff2de2ceb53f9bbd03f2075e9b26c",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-koXq8Q7jie938WVxAMbP/JWjKn9guZwWBPvNM79lVbM=",
+  "turns": [
+    {
+      "endMs": 43337,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Один сценарий и сразу несколько вариантов видео для разных площадок. Например, короткий вертикальный ролик для соцсетей или горизонтальная версия для презентации. В Symbiot Video Studio материалы, граф сцен, анимация, озвучка, субтитры и timeline собраны в единый процесс. Он показан на этой схеме. Агент работает не с непрозрачным редактором вслепую, а через понятную семантическую модель проекта. На экране интерфейса студии удобно проверить живой предпросмотр, поменять динамику и отправить ролик на экспорт. Видеоядро уже работает, а сама студия развивается как конфигурация Symbiot Workspace.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 540,
+          "startMs": 300,
+          "text": "Один"
+        },
+        {
+          "endMs": 1180,
+          "startMs": 600,
+          "text": "сценарий"
+        },
+        {
+          "endMs": 1380,
+          "startMs": 1320,
+          "text": "и"
+        },
+        {
+          "endMs": 1700,
+          "startMs": 1440,
+          "text": "сразу"
+        },
+        {
+          "endMs": 2160,
+          "startMs": 1740,
+          "text": "несколько"
+        },
+        {
+          "endMs": 2700,
+          "startMs": 2180,
+          "text": "вариантов"
+        },
+        {
+          "endMs": 3180,
+          "startMs": 2760,
+          "text": "видео"
+        },
+        {
+          "endMs": 3620,
+          "startMs": 3340,
+          "text": "для"
+        },
+        {
+          "endMs": 4140,
+          "startMs": 3820,
+          "text": "разных"
+        },
+        {
+          "endMs": 4760,
+          "startMs": 4200,
+          "text": "площадок."
+        },
+        {
+          "endMs": 5620,
+          "startMs": 5100,
+          "text": "Например,"
+        },
+        {
+          "endMs": 6460,
+          "startMs": 5980,
+          "text": "короткий"
+        },
+        {
+          "endMs": 7120,
+          "startMs": 6500,
+          "text": "вертикальный"
+        },
+        {
+          "endMs": 7520,
+          "startMs": 7180,
+          "text": "ролик"
+        },
+        {
+          "endMs": 7860,
+          "startMs": 7640,
+          "text": "для"
+        },
+        {
+          "endMs": 8760,
+          "startMs": 8020,
+          "text": "соцсетей"
+        },
+        {
+          "endMs": 9320,
+          "startMs": 9040,
+          "text": "или"
+        },
+        {
+          "endMs": 10120,
+          "startMs": 9400,
+          "text": "горизонтальная"
+        },
+        {
+          "endMs": 10540,
+          "startMs": 10180,
+          "text": "версия"
+        },
+        {
+          "endMs": 10820,
+          "startMs": 10600,
+          "text": "для"
+        },
+        {
+          "endMs": 11720,
+          "startMs": 10940,
+          "text": "презентации."
+        },
+        {
+          "endMs": 12400,
+          "startMs": 12360,
+          "text": "В"
+        },
+        {
+          "endMs": 12840,
+          "startMs": 12440,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 13100,
+          "startMs": 12900,
+          "text": "Video"
+        },
+        {
+          "endMs": 13580,
+          "startMs": 13220,
+          "text": "Studio"
+        },
+        {
+          "endMs": 14260,
+          "startMs": 13660,
+          "text": "материалы,"
+        },
+        {
+          "endMs": 14720,
+          "startMs": 14440,
+          "text": "граф"
+        },
+        {
+          "endMs": 15140,
+          "startMs": 14760,
+          "text": "сцен,"
+        },
+        {
+          "endMs": 15880,
+          "startMs": 15340,
+          "text": "анимация,"
+        },
+        {
+          "endMs": 16520,
+          "startMs": 16000,
+          "text": "озвучка,"
+        },
+        {
+          "endMs": 17300,
+          "startMs": 16780,
+          "text": "субтитры"
+        },
+        {
+          "endMs": 17460,
+          "startMs": 17420,
+          "text": "и"
+        },
+        {
+          "endMs": 18080,
+          "startMs": 17540,
+          "text": "timeline"
+        },
+        {
+          "endMs": 18860,
+          "startMs": 18420,
+          "text": "собраны"
+        },
+        {
+          "endMs": 18960,
+          "startMs": 18920,
+          "text": "в"
+        },
+        {
+          "endMs": 19280,
+          "startMs": 19000,
+          "text": "единый"
+        },
+        {
+          "endMs": 19760,
+          "startMs": 19320,
+          "text": "процесс."
+        },
+        {
+          "endMs": 20280,
+          "startMs": 20180,
+          "text": "Он"
+        },
+        {
+          "endMs": 20800,
+          "startMs": 20380,
+          "text": "показан"
+        },
+        {
+          "endMs": 20880,
+          "startMs": 20820,
+          "text": "на"
+        },
+        {
+          "endMs": 21100,
+          "startMs": 20920,
+          "text": "этой"
+        },
+        {
+          "endMs": 21560,
+          "startMs": 21140,
+          "text": "схеме."
+        },
+        {
+          "endMs": 22540,
+          "startMs": 22280,
+          "text": "Агент"
+        },
+        {
+          "endMs": 23100,
+          "startMs": 22580,
+          "text": "работает"
+        },
+        {
+          "endMs": 23380,
+          "startMs": 23200,
+          "text": "не"
+        },
+        {
+          "endMs": 23540,
+          "startMs": 23480,
+          "text": "с"
+        },
+        {
+          "endMs": 24260,
+          "startMs": 23600,
+          "text": "непрозрачным"
+        },
+        {
+          "endMs": 24820,
+          "startMs": 24300,
+          "text": "редактором"
+        },
+        {
+          "endMs": 25440,
+          "startMs": 24860,
+          "text": "вслепую,"
+        },
+        {
+          "endMs": 25880,
+          "startMs": 25820,
+          "text": "а"
+        },
+        {
+          "endMs": 26200,
+          "startMs": 25960,
+          "text": "через"
+        },
+        {
+          "endMs": 26740,
+          "startMs": 26240,
+          "text": "понятную"
+        },
+        {
+          "endMs": 27460,
+          "startMs": 26780,
+          "text": "семантическую"
+        },
+        {
+          "endMs": 27840,
+          "startMs": 27520,
+          "text": "модель"
+        },
+        {
+          "endMs": 28440,
+          "startMs": 27900,
+          "text": "проекта."
+        },
+        {
+          "endMs": 29300,
+          "startMs": 29240,
+          "text": "На"
+        },
+        {
+          "endMs": 29640,
+          "startMs": 29340,
+          "text": "экране"
+        },
+        {
+          "endMs": 30380,
+          "startMs": 29680,
+          "text": "интерфейса"
+        },
+        {
+          "endMs": 30860,
+          "startMs": 30420,
+          "text": "студии"
+        },
+        {
+          "endMs": 31400,
+          "startMs": 30940,
+          "text": "удобно"
+        },
+        {
+          "endMs": 32100,
+          "startMs": 31620,
+          "text": "проверить"
+        },
+        {
+          "endMs": 32540,
+          "startMs": 32140,
+          "text": "живой"
+        },
+        {
+          "endMs": 33400,
+          "startMs": 32640,
+          "text": "предпросмотр,"
+        },
+        {
+          "endMs": 34260,
+          "startMs": 33820,
+          "text": "поменять"
+        },
+        {
+          "endMs": 34900,
+          "startMs": 34300,
+          "text": "динамику"
+        },
+        {
+          "endMs": 35260,
+          "startMs": 35220,
+          "text": "и"
+        },
+        {
+          "endMs": 35820,
+          "startMs": 35320,
+          "text": "отправить"
+        },
+        {
+          "endMs": 36340,
+          "startMs": 35900,
+          "text": "ролик"
+        },
+        {
+          "endMs": 36640,
+          "startMs": 36440,
+          "text": "на"
+        },
+        {
+          "endMs": 37460,
+          "startMs": 37000,
+          "text": "экспорт."
+        },
+        {
+          "endMs": 38580,
+          "startMs": 37960,
+          "text": "Видеоядро"
+        },
+        {
+          "endMs": 38820,
+          "startMs": 38660,
+          "text": "уже"
+        },
+        {
+          "endMs": 39400,
+          "startMs": 38860,
+          "text": "работает,"
+        },
+        {
+          "endMs": 39740,
+          "startMs": 39700,
+          "text": "а"
+        },
+        {
+          "endMs": 40020,
+          "startMs": 39800,
+          "text": "сама"
+        },
+        {
+          "endMs": 40400,
+          "startMs": 40080,
+          "text": "студия"
+        },
+        {
+          "endMs": 41080,
+          "startMs": 40420,
+          "text": "развивается"
+        },
+        {
+          "endMs": 41400,
+          "startMs": 41180,
+          "text": "как"
+        },
+        {
+          "endMs": 42100,
+          "startMs": 41440,
+          "text": "конфигурация"
+        },
+        {
+          "endMs": 42520,
+          "startMs": 42160,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 43200,
+          "startMs": 42600,
+          "text": "Workspace."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-Ow8A98wwh16TmuRFWErLD47Vr5PMC6sZxeDqlQd40oA="
+}

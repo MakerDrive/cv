@@ -1,0 +1,517 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 48300,
+    "hash": "sha256:48daf7577e212fb34214bcb7c36f4911c0081cfe6c2441942c4fc57f97ff817d",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-sgEQjScIYansq7MR8BFu1iPtwWKRyRbqZsTzVumh4nA=",
+  "turns": [
+    {
+      "endMs": 48300,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Все эти проекты из разных областей: от агентных платформ, автоматизации и системной архитектуры до электроники, механики и 3D-сканирования. Но суть одна: разобраться в сложной задаче и довести ее до работающего решения. Я могу запустить новый продукт с нуля либо подключиться к существующей системе, разобраться в ее архитектуре и развить ее дальше. В зависимости от масштаба задачи доступны два равноценных формата сотрудничества: индивидуальная работа над проектом или интеграция в ваш проект команды R&D Pro. Здесь на странице можно спокойно изучить сами проекты, открыть демо, исходный код и резюме или сразу связаться со мной через контакты. Буду рад обсудить вашу задачу",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 380,
+          "startMs": 200,
+          "text": "Все"
+        },
+        {
+          "endMs": 600,
+          "startMs": 420,
+          "text": "эти"
+        },
+        {
+          "endMs": 1200,
+          "startMs": 640,
+          "text": "проекты"
+        },
+        {
+          "endMs": 1620,
+          "startMs": 1500,
+          "text": "из"
+        },
+        {
+          "endMs": 1960,
+          "startMs": 1660,
+          "text": "разных"
+        },
+        {
+          "endMs": 2640,
+          "startMs": 2020,
+          "text": "областей:"
+        },
+        {
+          "endMs": 3120,
+          "startMs": 3040,
+          "text": "от"
+        },
+        {
+          "endMs": 3580,
+          "startMs": 3160,
+          "text": "агентных"
+        },
+        {
+          "endMs": 4180,
+          "startMs": 3660,
+          "text": "платформ,"
+        },
+        {
+          "endMs": 5440,
+          "startMs": 4560,
+          "text": "автоматизации"
+        },
+        {
+          "endMs": 5660,
+          "startMs": 5580,
+          "text": "и"
+        },
+        {
+          "endMs": 6160,
+          "startMs": 5720,
+          "text": "системной"
+        },
+        {
+          "endMs": 6940,
+          "startMs": 6180,
+          "text": "архитектуры"
+        },
+        {
+          "endMs": 7360,
+          "startMs": 7120,
+          "text": "до"
+        },
+        {
+          "endMs": 8160,
+          "startMs": 7420,
+          "text": "электроники,"
+        },
+        {
+          "endMs": 9220,
+          "startMs": 8500,
+          "text": "механики"
+        },
+        {
+          "endMs": 9600,
+          "startMs": 9500,
+          "text": "и"
+        },
+        {
+          "endMs": 11060,
+          "startMs": 9640,
+          "text": "3D-сканирования."
+        },
+        {
+          "endMs": 11680,
+          "startMs": 11540,
+          "text": "Но"
+        },
+        {
+          "endMs": 11960,
+          "startMs": 11780,
+          "text": "суть"
+        },
+        {
+          "endMs": 12300,
+          "startMs": 12020,
+          "text": "одна:"
+        },
+        {
+          "endMs": 13260,
+          "startMs": 12680,
+          "text": "разобраться"
+        },
+        {
+          "endMs": 13520,
+          "startMs": 13480,
+          "text": "в"
+        },
+        {
+          "endMs": 14000,
+          "startMs": 13580,
+          "text": "сложной"
+        },
+        {
+          "endMs": 14540,
+          "startMs": 14040,
+          "text": "задаче"
+        },
+        {
+          "endMs": 14860,
+          "startMs": 14800,
+          "text": "и"
+        },
+        {
+          "endMs": 15340,
+          "startMs": 14900,
+          "text": "довести"
+        },
+        {
+          "endMs": 15600,
+          "startMs": 15420,
+          "text": "ее"
+        },
+        {
+          "endMs": 15740,
+          "startMs": 15660,
+          "text": "до"
+        },
+        {
+          "endMs": 16600,
+          "startMs": 15800,
+          "text": "работающего"
+        },
+        {
+          "endMs": 17260,
+          "startMs": 16820,
+          "text": "решения."
+        },
+        {
+          "endMs": 17940,
+          "startMs": 17880,
+          "text": "Я"
+        },
+        {
+          "endMs": 18280,
+          "startMs": 18000,
+          "text": "могу"
+        },
+        {
+          "endMs": 18840,
+          "startMs": 18340,
+          "text": "запустить"
+        },
+        {
+          "endMs": 19140,
+          "startMs": 18900,
+          "text": "новый"
+        },
+        {
+          "endMs": 19620,
+          "startMs": 19180,
+          "text": "продукт"
+        },
+        {
+          "endMs": 19720,
+          "startMs": 19680,
+          "text": "с"
+        },
+        {
+          "endMs": 20160,
+          "startMs": 19820,
+          "text": "нуля"
+        },
+        {
+          "endMs": 20580,
+          "startMs": 20320,
+          "text": "либо"
+        },
+        {
+          "endMs": 21260,
+          "startMs": 20680,
+          "text": "подключиться"
+        },
+        {
+          "endMs": 21320,
+          "startMs": 21300,
+          "text": "к"
+        },
+        {
+          "endMs": 22020,
+          "startMs": 21380,
+          "text": "существующей"
+        },
+        {
+          "endMs": 22540,
+          "startMs": 22080,
+          "text": "системе,"
+        },
+        {
+          "endMs": 23380,
+          "startMs": 22860,
+          "text": "разобраться"
+        },
+        {
+          "endMs": 23460,
+          "startMs": 23420,
+          "text": "в"
+        },
+        {
+          "endMs": 23740,
+          "startMs": 23560,
+          "text": "ее"
+        },
+        {
+          "endMs": 24480,
+          "startMs": 23800,
+          "text": "архитектуре"
+        },
+        {
+          "endMs": 24780,
+          "startMs": 24740,
+          "text": "и"
+        },
+        {
+          "endMs": 25180,
+          "startMs": 24820,
+          "text": "развить"
+        },
+        {
+          "endMs": 25380,
+          "startMs": 25260,
+          "text": "ее"
+        },
+        {
+          "endMs": 25800,
+          "startMs": 25440,
+          "text": "дальше."
+        },
+        {
+          "endMs": 26300,
+          "startMs": 26280,
+          "text": "В"
+        },
+        {
+          "endMs": 27000,
+          "startMs": 26340,
+          "text": "зависимости"
+        },
+        {
+          "endMs": 27160,
+          "startMs": 27060,
+          "text": "от"
+        },
+        {
+          "endMs": 27640,
+          "startMs": 27200,
+          "text": "масштаба"
+        },
+        {
+          "endMs": 28140,
+          "startMs": 27680,
+          "text": "задачи"
+        },
+        {
+          "endMs": 29020,
+          "startMs": 28440,
+          "text": "доступны"
+        },
+        {
+          "endMs": 29360,
+          "startMs": 29160,
+          "text": "два"
+        },
+        {
+          "endMs": 29940,
+          "startMs": 29420,
+          "text": "равноценных"
+        },
+        {
+          "endMs": 30360,
+          "startMs": 30000,
+          "text": "формата"
+        },
+        {
+          "endMs": 31220,
+          "startMs": 30420,
+          "text": "сотрудничества:"
+        },
+        {
+          "endMs": 32280,
+          "startMs": 31540,
+          "text": "индивидуальная"
+        },
+        {
+          "endMs": 32759,
+          "startMs": 32320,
+          "text": "работа"
+        },
+        {
+          "endMs": 33000,
+          "startMs": 32820,
+          "text": "над"
+        },
+        {
+          "endMs": 33580,
+          "startMs": 33040,
+          "text": "проектом"
+        },
+        {
+          "endMs": 33960,
+          "startMs": 33860,
+          "text": "или"
+        },
+        {
+          "endMs": 34660,
+          "startMs": 34000,
+          "text": "интеграция"
+        },
+        {
+          "endMs": 34720,
+          "startMs": 34680,
+          "text": "в"
+        },
+        {
+          "endMs": 34920,
+          "startMs": 34740,
+          "text": "ваш"
+        },
+        {
+          "endMs": 35420,
+          "startMs": 34960,
+          "text": "проект"
+        },
+        {
+          "endMs": 36320,
+          "startMs": 35840,
+          "text": "команды"
+        },
+        {
+          "endMs": 37040,
+          "startMs": 36620,
+          "text": "R&D"
+        },
+        {
+          "endMs": 37320,
+          "startMs": 37120,
+          "text": "Pro."
+        },
+        {
+          "endMs": 38000,
+          "startMs": 37780,
+          "text": "Здесь"
+        },
+        {
+          "endMs": 38100,
+          "startMs": 38040,
+          "text": "на"
+        },
+        {
+          "endMs": 38580,
+          "startMs": 38140,
+          "text": "странице"
+        },
+        {
+          "endMs": 38880,
+          "startMs": 38640,
+          "text": "можно"
+        },
+        {
+          "endMs": 39380,
+          "startMs": 38920,
+          "text": "спокойно"
+        },
+        {
+          "endMs": 39840,
+          "startMs": 39400,
+          "text": "изучить"
+        },
+        {
+          "endMs": 40160,
+          "startMs": 39900,
+          "text": "сами"
+        },
+        {
+          "endMs": 40660,
+          "startMs": 40180,
+          "text": "проекты,"
+        },
+        {
+          "endMs": 41320,
+          "startMs": 40960,
+          "text": "открыть"
+        },
+        {
+          "endMs": 41700,
+          "startMs": 41380,
+          "text": "демо,"
+        },
+        {
+          "endMs": 42500,
+          "startMs": 42020,
+          "text": "исходный"
+        },
+        {
+          "endMs": 42820,
+          "startMs": 42540,
+          "text": "код"
+        },
+        {
+          "endMs": 42940,
+          "startMs": 42860,
+          "text": "и"
+        },
+        {
+          "endMs": 43460,
+          "startMs": 42960,
+          "text": "резюме"
+        },
+        {
+          "endMs": 44180,
+          "startMs": 44000,
+          "text": "или"
+        },
+        {
+          "endMs": 44600,
+          "startMs": 44360,
+          "text": "сразу"
+        },
+        {
+          "endMs": 45060,
+          "startMs": 44640,
+          "text": "связаться"
+        },
+        {
+          "endMs": 45180,
+          "startMs": 45120,
+          "text": "со"
+        },
+        {
+          "endMs": 45420,
+          "startMs": 45220,
+          "text": "мной"
+        },
+        {
+          "endMs": 45680,
+          "startMs": 45460,
+          "text": "через"
+        },
+        {
+          "endMs": 46240,
+          "startMs": 45720,
+          "text": "контакты."
+        },
+        {
+          "endMs": 46900,
+          "startMs": 46720,
+          "text": "Буду"
+        },
+        {
+          "endMs": 47100,
+          "startMs": 46940,
+          "text": "рад"
+        },
+        {
+          "endMs": 47540,
+          "startMs": 47160,
+          "text": "обсудить"
+        },
+        {
+          "endMs": 47820,
+          "startMs": 47580,
+          "text": "вашу"
+        },
+        {
+          "endMs": 48280,
+          "startMs": 47860,
+          "text": "задачу"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-dBwZeWwt/fZDRAnUtS7Y/C5k51AizvaC7RGLPd/n8J8="
+}

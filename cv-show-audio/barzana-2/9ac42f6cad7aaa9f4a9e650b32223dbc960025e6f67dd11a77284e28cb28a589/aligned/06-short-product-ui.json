@@ -1,0 +1,407 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 37120,
+    "hash": "sha256:14c21d29755fa900fcae6affadcdae7f9530e94cc6aef3dffe9531b7715fe3e2",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-0jzqTOymtqblmR9KlFjMNGIZByMs3v2VnCmDDTAPdMA=",
+  "turns": [
+    {
+      "endMs": 37120,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Хороший интерфейс чувствуется с первой секунды, особенно сегодня, когда вокруг столько однотипных шаблонных сайтов. Отдельное направление моей работы — проектирование сложного продуктового UI и выразительных интерактивных сайтов: от идеи композиции до кастомной графики, плавной анимации и трехмерных сцен. Посмотрите на эту подборку примеров. Здесь и концепты интерактивных страниц, и сложные рабочие интерфейсы, порталы, редакторы и дашборды. Главный принцип простой: визуальная выразительность всегда работает на ясность задачи и одинаково аккуратно ощущается и на большом экране, и на смартфоне.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 540,
+          "startMs": 220,
+          "text": "Хороший"
+        },
+        {
+          "endMs": 1020,
+          "startMs": 580,
+          "text": "интерфейс"
+        },
+        {
+          "endMs": 1740,
+          "startMs": 1060,
+          "text": "чувствуется"
+        },
+        {
+          "endMs": 1900,
+          "startMs": 1880,
+          "text": "с"
+        },
+        {
+          "endMs": 2280,
+          "startMs": 2020,
+          "text": "первой"
+        },
+        {
+          "endMs": 2780,
+          "startMs": 2320,
+          "text": "секунды,"
+        },
+        {
+          "endMs": 3540,
+          "startMs": 3140,
+          "text": "особенно"
+        },
+        {
+          "endMs": 4000,
+          "startMs": 3600,
+          "text": "сегодня,"
+        },
+        {
+          "endMs": 4420,
+          "startMs": 4100,
+          "text": "когда"
+        },
+        {
+          "endMs": 5080,
+          "startMs": 4800,
+          "text": "вокруг"
+        },
+        {
+          "endMs": 5580,
+          "startMs": 5160,
+          "text": "столько"
+        },
+        {
+          "endMs": 6280,
+          "startMs": 5740,
+          "text": "однотипных"
+        },
+        {
+          "endMs": 6740,
+          "startMs": 6340,
+          "text": "шаблонных"
+        },
+        {
+          "endMs": 7200,
+          "startMs": 6820,
+          "text": "сайтов."
+        },
+        {
+          "endMs": 7960,
+          "startMs": 7580,
+          "text": "Отдельное"
+        },
+        {
+          "endMs": 8560,
+          "startMs": 8020,
+          "text": "направление"
+        },
+        {
+          "endMs": 8760,
+          "startMs": 8640,
+          "text": "моей"
+        },
+        {
+          "endMs": 9260,
+          "startMs": 8800,
+          "text": "работы"
+        },
+        {
+          "endMs": 9561,
+          "startMs": 9560,
+          "text": "—"
+        },
+        {
+          "endMs": 10360,
+          "startMs": 9600,
+          "text": "проектирование"
+        },
+        {
+          "endMs": 10880,
+          "startMs": 10460,
+          "text": "сложного"
+        },
+        {
+          "endMs": 11440,
+          "startMs": 10960,
+          "text": "продуктового"
+        },
+        {
+          "endMs": 11820,
+          "startMs": 11520,
+          "text": "UI"
+        },
+        {
+          "endMs": 12260,
+          "startMs": 12180,
+          "text": "и"
+        },
+        {
+          "endMs": 12980,
+          "startMs": 12400,
+          "text": "выразительных"
+        },
+        {
+          "endMs": 13620,
+          "startMs": 13040,
+          "text": "интерактивных"
+        },
+        {
+          "endMs": 14120,
+          "startMs": 13720,
+          "text": "сайтов:"
+        },
+        {
+          "endMs": 14600,
+          "startMs": 14500,
+          "text": "от"
+        },
+        {
+          "endMs": 14960,
+          "startMs": 14660,
+          "text": "идеи"
+        },
+        {
+          "endMs": 15700,
+          "startMs": 15020,
+          "text": "композиции"
+        },
+        {
+          "endMs": 15920,
+          "startMs": 15780,
+          "text": "до"
+        },
+        {
+          "endMs": 16360,
+          "startMs": 15980,
+          "text": "кастомной"
+        },
+        {
+          "endMs": 16840,
+          "startMs": 16440,
+          "text": "графики,"
+        },
+        {
+          "endMs": 17280,
+          "startMs": 16980,
+          "text": "плавной"
+        },
+        {
+          "endMs": 17920,
+          "startMs": 17340,
+          "text": "анимации"
+        },
+        {
+          "endMs": 18420,
+          "startMs": 18320,
+          "text": "и"
+        },
+        {
+          "endMs": 19080,
+          "startMs": 18540,
+          "text": "трехмерных"
+        },
+        {
+          "endMs": 19480,
+          "startMs": 19140,
+          "text": "сцен."
+        },
+        {
+          "endMs": 20420,
+          "startMs": 19900,
+          "text": "Посмотрите"
+        },
+        {
+          "endMs": 20540,
+          "startMs": 20480,
+          "text": "на"
+        },
+        {
+          "endMs": 20740,
+          "startMs": 20600,
+          "text": "эту"
+        },
+        {
+          "endMs": 21240,
+          "startMs": 20800,
+          "text": "подборку"
+        },
+        {
+          "endMs": 21780,
+          "startMs": 21320,
+          "text": "примеров."
+        },
+        {
+          "endMs": 22340,
+          "startMs": 22100,
+          "text": "Здесь"
+        },
+        {
+          "endMs": 22460,
+          "startMs": 22400,
+          "text": "и"
+        },
+        {
+          "endMs": 23000,
+          "startMs": 22520,
+          "text": "концепты"
+        },
+        {
+          "endMs": 23600,
+          "startMs": 23060,
+          "text": "интерактивных"
+        },
+        {
+          "endMs": 24020,
+          "startMs": 23660,
+          "text": "страниц,"
+        },
+        {
+          "endMs": 24340,
+          "startMs": 24300,
+          "text": "и"
+        },
+        {
+          "endMs": 24740,
+          "startMs": 24400,
+          "text": "сложные"
+        },
+        {
+          "endMs": 25160,
+          "startMs": 24780,
+          "text": "рабочие"
+        },
+        {
+          "endMs": 25840,
+          "startMs": 25200,
+          "text": "интерфейсы,"
+        },
+        {
+          "endMs": 26620,
+          "startMs": 26100,
+          "text": "порталы,"
+        },
+        {
+          "endMs": 27480,
+          "startMs": 26920,
+          "text": "редакторы"
+        },
+        {
+          "endMs": 27700,
+          "startMs": 27660,
+          "text": "и"
+        },
+        {
+          "endMs": 28340,
+          "startMs": 27760,
+          "text": "дашборды."
+        },
+        {
+          "endMs": 29020,
+          "startMs": 28700,
+          "text": "Главный"
+        },
+        {
+          "endMs": 29420,
+          "startMs": 29080,
+          "text": "принцип"
+        },
+        {
+          "endMs": 29920,
+          "startMs": 29480,
+          "text": "простой:"
+        },
+        {
+          "endMs": 30760,
+          "startMs": 30320,
+          "text": "визуальная"
+        },
+        {
+          "endMs": 31380,
+          "startMs": 30800,
+          "text": "выразительность"
+        },
+        {
+          "endMs": 31620,
+          "startMs": 31400,
+          "text": "всегда"
+        },
+        {
+          "endMs": 32060,
+          "startMs": 31660,
+          "text": "работает"
+        },
+        {
+          "endMs": 32180,
+          "startMs": 32119,
+          "text": "на"
+        },
+        {
+          "endMs": 32520,
+          "startMs": 32280,
+          "text": "ясность"
+        },
+        {
+          "endMs": 33020,
+          "startMs": 32580,
+          "text": "задачи"
+        },
+        {
+          "endMs": 33220,
+          "startMs": 33180,
+          "text": "и"
+        },
+        {
+          "endMs": 33740,
+          "startMs": 33280,
+          "text": "одинаково"
+        },
+        {
+          "endMs": 34160,
+          "startMs": 33780,
+          "text": "аккуратно"
+        },
+        {
+          "endMs": 34820,
+          "startMs": 34220,
+          "text": "ощущается"
+        },
+        {
+          "endMs": 35140,
+          "startMs": 35100,
+          "text": "и"
+        },
+        {
+          "endMs": 35260,
+          "startMs": 35180,
+          "text": "на"
+        },
+        {
+          "endMs": 35620,
+          "startMs": 35320,
+          "text": "большом"
+        },
+        {
+          "endMs": 36060,
+          "startMs": 35660,
+          "text": "экране,"
+        },
+        {
+          "endMs": 36360,
+          "startMs": 36320,
+          "text": "и"
+        },
+        {
+          "endMs": 36480,
+          "startMs": 36420,
+          "text": "на"
+        },
+        {
+          "endMs": 37080,
+          "startMs": 36560,
+          "text": "смартфоне."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-aDd/FiHjkxrtBLlcnisHMVHdpnx4mF15QIzTmIQNCzc="
+}

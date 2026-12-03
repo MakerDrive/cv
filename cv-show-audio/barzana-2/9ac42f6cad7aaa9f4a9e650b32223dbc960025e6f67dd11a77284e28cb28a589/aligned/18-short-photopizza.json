@@ -1,0 +1,502 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 46916,
+    "hash": "sha256:2ae10ca1d9517ae574fcda99511540de8989216c6059da821341bee7bbb66f05",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-FKrKgy4OVXH0a1biJaSZPw5hdkmcLZj4GTGd7XvVGog=",
+  "turns": [
+    {
+      "endMs": 46916,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Фотопицца выросла из практической задачи: сделать круговую предметную съемку доступной, быстрой и мобильной, чтобы платформу мог привезти и развернуть один фотограф. После Megavizer я продолжил ее как самостоятельный открытый проект оборудования и софта. Написал собственную прошивку на JavaScript и Espruino с управлением камерой и движением прямо из браузера по Wi-Fi. На этой схеме видна модульная система. Один контроллер управлял поворотными столами разных размеров, слайдером, камерой и панорамной головкой. А здесь в интерактивном примере можно покрутить со всех сторон мотоцикл. Результат масштабирования технологии на крупные тяжелые объекты. Этот опыт стал инженерной базой для коммерческой линейки Комплекс Скан.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 880,
+          "startMs": 280,
+          "text": "Фотопицца"
+        },
+        {
+          "endMs": 1260,
+          "startMs": 920,
+          "text": "выросла"
+        },
+        {
+          "endMs": 1440,
+          "startMs": 1280,
+          "text": "из"
+        },
+        {
+          "endMs": 2100,
+          "startMs": 1480,
+          "text": "практической"
+        },
+        {
+          "endMs": 2620,
+          "startMs": 2140,
+          "text": "задачи:"
+        },
+        {
+          "endMs": 3420,
+          "startMs": 3020,
+          "text": "сделать"
+        },
+        {
+          "endMs": 3880,
+          "startMs": 3440,
+          "text": "круговую"
+        },
+        {
+          "endMs": 4480,
+          "startMs": 3920,
+          "text": "предметную"
+        },
+        {
+          "endMs": 4880,
+          "startMs": 4540,
+          "text": "съемку"
+        },
+        {
+          "endMs": 5500,
+          "startMs": 4920,
+          "text": "доступной,"
+        },
+        {
+          "endMs": 6280,
+          "startMs": 5900,
+          "text": "быстрой"
+        },
+        {
+          "endMs": 6440,
+          "startMs": 6400,
+          "text": "и"
+        },
+        {
+          "endMs": 6940,
+          "startMs": 6500,
+          "text": "мобильной,"
+        },
+        {
+          "endMs": 7380,
+          "startMs": 7140,
+          "text": "чтобы"
+        },
+        {
+          "endMs": 7960,
+          "startMs": 7420,
+          "text": "платформу"
+        },
+        {
+          "endMs": 8200,
+          "startMs": 8020,
+          "text": "мог"
+        },
+        {
+          "endMs": 8740,
+          "startMs": 8240,
+          "text": "привезти"
+        },
+        {
+          "endMs": 8940,
+          "startMs": 8900,
+          "text": "и"
+        },
+        {
+          "endMs": 9540,
+          "startMs": 8980,
+          "text": "развернуть"
+        },
+        {
+          "endMs": 9840,
+          "startMs": 9640,
+          "text": "один"
+        },
+        {
+          "endMs": 10380,
+          "startMs": 9900,
+          "text": "фотограф."
+        },
+        {
+          "endMs": 11260,
+          "startMs": 11020,
+          "text": "После"
+        },
+        {
+          "endMs": 11960,
+          "startMs": 11320,
+          "text": "Megavizer"
+        },
+        {
+          "endMs": 12140,
+          "startMs": 12040,
+          "text": "я"
+        },
+        {
+          "endMs": 12620,
+          "startMs": 12180,
+          "text": "продолжил"
+        },
+        {
+          "endMs": 12880,
+          "startMs": 12700,
+          "text": "ее"
+        },
+        {
+          "endMs": 13060,
+          "startMs": 12940,
+          "text": "как"
+        },
+        {
+          "endMs": 13840,
+          "startMs": 13100,
+          "text": "самостоятельный"
+        },
+        {
+          "endMs": 14300,
+          "startMs": 13880,
+          "text": "открытый"
+        },
+        {
+          "endMs": 14660,
+          "startMs": 14340,
+          "text": "проект"
+        },
+        {
+          "endMs": 15360,
+          "startMs": 14720,
+          "text": "оборудования"
+        },
+        {
+          "endMs": 15540,
+          "startMs": 15480,
+          "text": "и"
+        },
+        {
+          "endMs": 15980,
+          "startMs": 15620,
+          "text": "софта."
+        },
+        {
+          "endMs": 16740,
+          "startMs": 16300,
+          "text": "Написал"
+        },
+        {
+          "endMs": 17460,
+          "startMs": 16940,
+          "text": "собственную"
+        },
+        {
+          "endMs": 17980,
+          "startMs": 17500,
+          "text": "прошивку"
+        },
+        {
+          "endMs": 18160,
+          "startMs": 18020,
+          "text": "на"
+        },
+        {
+          "endMs": 18820,
+          "startMs": 18200,
+          "text": "JavaScript"
+        },
+        {
+          "endMs": 18900,
+          "startMs": 18860,
+          "text": "и"
+        },
+        {
+          "endMs": 19560,
+          "startMs": 18960,
+          "text": "Espruino"
+        },
+        {
+          "endMs": 19900,
+          "startMs": 19860,
+          "text": "с"
+        },
+        {
+          "endMs": 20520,
+          "startMs": 19940,
+          "text": "управлением"
+        },
+        {
+          "endMs": 20980,
+          "startMs": 20620,
+          "text": "камерой"
+        },
+        {
+          "endMs": 21160,
+          "startMs": 21120,
+          "text": "и"
+        },
+        {
+          "endMs": 21780,
+          "startMs": 21220,
+          "text": "движением"
+        },
+        {
+          "endMs": 22260,
+          "startMs": 21880,
+          "text": "прямо"
+        },
+        {
+          "endMs": 22440,
+          "startMs": 22340,
+          "text": "из"
+        },
+        {
+          "endMs": 22980,
+          "startMs": 22500,
+          "text": "браузера"
+        },
+        {
+          "endMs": 23220,
+          "startMs": 23160,
+          "text": "по"
+        },
+        {
+          "endMs": 23720,
+          "startMs": 23280,
+          "text": "Wi-Fi."
+        },
+        {
+          "endMs": 24060,
+          "startMs": 24000,
+          "text": "На"
+        },
+        {
+          "endMs": 24280,
+          "startMs": 24120,
+          "text": "этой"
+        },
+        {
+          "endMs": 24740,
+          "startMs": 24320,
+          "text": "схеме"
+        },
+        {
+          "endMs": 25080,
+          "startMs": 24780,
+          "text": "видна"
+        },
+        {
+          "endMs": 25560,
+          "startMs": 25140,
+          "text": "модульная"
+        },
+        {
+          "endMs": 26120,
+          "startMs": 25640,
+          "text": "система."
+        },
+        {
+          "endMs": 26760,
+          "startMs": 26560,
+          "text": "Один"
+        },
+        {
+          "endMs": 27300,
+          "startMs": 26820,
+          "text": "контроллер"
+        },
+        {
+          "endMs": 27940,
+          "startMs": 27540,
+          "text": "управлял"
+        },
+        {
+          "endMs": 28500,
+          "startMs": 28020,
+          "text": "поворотными"
+        },
+        {
+          "endMs": 28940,
+          "startMs": 28560,
+          "text": "столами"
+        },
+        {
+          "endMs": 29280,
+          "startMs": 29000,
+          "text": "разных"
+        },
+        {
+          "endMs": 29800,
+          "startMs": 29320,
+          "text": "размеров,"
+        },
+        {
+          "endMs": 30600,
+          "startMs": 30160,
+          "text": "слайдером,"
+        },
+        {
+          "endMs": 31080,
+          "startMs": 30700,
+          "text": "камерой"
+        },
+        {
+          "endMs": 31380,
+          "startMs": 31300,
+          "text": "и"
+        },
+        {
+          "endMs": 31900,
+          "startMs": 31440,
+          "text": "панорамной"
+        },
+        {
+          "endMs": 32479,
+          "startMs": 31960,
+          "text": "головкой."
+        },
+        {
+          "endMs": 33340,
+          "startMs": 33300,
+          "text": "А"
+        },
+        {
+          "endMs": 33740,
+          "startMs": 33400,
+          "text": "здесь"
+        },
+        {
+          "endMs": 34180,
+          "startMs": 34160,
+          "text": "в"
+        },
+        {
+          "endMs": 34780,
+          "startMs": 34220,
+          "text": "интерактивном"
+        },
+        {
+          "endMs": 35240,
+          "startMs": 34820,
+          "text": "примере"
+        },
+        {
+          "endMs": 35760,
+          "startMs": 35480,
+          "text": "можно"
+        },
+        {
+          "endMs": 36300,
+          "startMs": 35820,
+          "text": "покрутить"
+        },
+        {
+          "endMs": 36440,
+          "startMs": 36340,
+          "text": "со"
+        },
+        {
+          "endMs": 36680,
+          "startMs": 36480,
+          "text": "всех"
+        },
+        {
+          "endMs": 36980,
+          "startMs": 36740,
+          "text": "сторон"
+        },
+        {
+          "endMs": 37580,
+          "startMs": 37020,
+          "text": "мотоцикл."
+        },
+        {
+          "endMs": 38400,
+          "startMs": 37900,
+          "text": "Результат"
+        },
+        {
+          "endMs": 39160,
+          "startMs": 38460,
+          "text": "масштабирования"
+        },
+        {
+          "endMs": 39820,
+          "startMs": 39220,
+          "text": "технологии"
+        },
+        {
+          "endMs": 40280,
+          "startMs": 40180,
+          "text": "на"
+        },
+        {
+          "endMs": 40720,
+          "startMs": 40340,
+          "text": "крупные"
+        },
+        {
+          "endMs": 41140,
+          "startMs": 40760,
+          "text": "тяжелые"
+        },
+        {
+          "endMs": 41640,
+          "startMs": 41200,
+          "text": "объекты."
+        },
+        {
+          "endMs": 42560,
+          "startMs": 42300,
+          "text": "Этот"
+        },
+        {
+          "endMs": 42880,
+          "startMs": 42660,
+          "text": "опыт"
+        },
+        {
+          "endMs": 43340,
+          "startMs": 42980,
+          "text": "стал"
+        },
+        {
+          "endMs": 43960,
+          "startMs": 43400,
+          "text": "инженерной"
+        },
+        {
+          "endMs": 44320,
+          "startMs": 44000,
+          "text": "базой"
+        },
+        {
+          "endMs": 44500,
+          "startMs": 44380,
+          "text": "для"
+        },
+        {
+          "endMs": 45200,
+          "startMs": 44540,
+          "text": "коммерческой"
+        },
+        {
+          "endMs": 45660,
+          "startMs": 45240,
+          "text": "линейки"
+        },
+        {
+          "endMs": 46220,
+          "startMs": 45740,
+          "text": "Комплекс"
+        },
+        {
+          "endMs": 46860,
+          "startMs": 46460,
+          "text": "Скан."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-ryADrmdkRuI4eY+aIta0JALtAw0qxqY6WG+9ntDQmHI="
+}

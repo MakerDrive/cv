@@ -1,0 +1,527 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 52558,
+    "hash": "sha256:e10420da4486c12c7ed53e1487b0d9aa6a157061ba4d19d5f9f20c43f6f059fb",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-QkaS1pfzX9TFKpunvqDiSZgLsWKo7Zt2MHDk8w0VJ1o=",
+  "turns": [
+    {
+      "endMs": 52558,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Если в каталожной съемке процесс настраивается под однотипные товары, то в музеях почти каждый экспонат уникален: своя геометрия, хрупкий материал и сложные бликующие поверхности. Для высокодетального 3D-сканирования в музеях внутри линии Complex Scan я разработал программно-аппаратный комплекс Autobox. На схеме показан весь контур: повторяемое движение, кастомный модульный свет с кросс-поляризацией и компьютерное зрение, которое оценивает резкость и отбирает исходные кадры для фотограмметрии. Здесь на видео и в интерактивном обзоре моделей виден путь от первых прототипов до реальной работы в Эрмитаже на японских нэцкэ, позолоте, полированном металле и сложных музейных материалах. Эта музейная дисциплина и привела к следующему шагу - F360 Studio.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 660,
+          "startMs": 280,
+          "text": "Если"
+        },
+        {
+          "endMs": 760,
+          "startMs": 720,
+          "text": "в"
+        },
+        {
+          "endMs": 1340,
+          "startMs": 840,
+          "text": "каталожной"
+        },
+        {
+          "endMs": 1740,
+          "startMs": 1380,
+          "text": "съемке"
+        },
+        {
+          "endMs": 2120,
+          "startMs": 1800,
+          "text": "процесс"
+        },
+        {
+          "endMs": 2820,
+          "startMs": 2180,
+          "text": "настраивается"
+        },
+        {
+          "endMs": 3000,
+          "startMs": 2880,
+          "text": "под"
+        },
+        {
+          "endMs": 3560,
+          "startMs": 3040,
+          "text": "однотипные"
+        },
+        {
+          "endMs": 4000,
+          "startMs": 3600,
+          "text": "товары,"
+        },
+        {
+          "endMs": 4320,
+          "startMs": 4140,
+          "text": "то"
+        },
+        {
+          "endMs": 4660,
+          "startMs": 4640,
+          "text": "в"
+        },
+        {
+          "endMs": 5220,
+          "startMs": 4740,
+          "text": "музеях"
+        },
+        {
+          "endMs": 5880,
+          "startMs": 5560,
+          "text": "почти"
+        },
+        {
+          "endMs": 6220,
+          "startMs": 5920,
+          "text": "каждый"
+        },
+        {
+          "endMs": 6720,
+          "startMs": 6240,
+          "text": "экспонат"
+        },
+        {
+          "endMs": 7440,
+          "startMs": 6860,
+          "text": "уникален:"
+        },
+        {
+          "endMs": 8180,
+          "startMs": 7820,
+          "text": "своя"
+        },
+        {
+          "endMs": 8840,
+          "startMs": 8240,
+          "text": "геометрия,"
+        },
+        {
+          "endMs": 9680,
+          "startMs": 9360,
+          "text": "хрупкий"
+        },
+        {
+          "endMs": 10200,
+          "startMs": 9740,
+          "text": "материал"
+        },
+        {
+          "endMs": 10480,
+          "startMs": 10440,
+          "text": "и"
+        },
+        {
+          "endMs": 11040,
+          "startMs": 10660,
+          "text": "сложные"
+        },
+        {
+          "endMs": 11620,
+          "startMs": 11080,
+          "text": "бликующие"
+        },
+        {
+          "endMs": 12300,
+          "startMs": 11660,
+          "text": "поверхности."
+        },
+        {
+          "endMs": 12880,
+          "startMs": 12740,
+          "text": "Для"
+        },
+        {
+          "endMs": 13780,
+          "startMs": 12940,
+          "text": "высокодетального"
+        },
+        {
+          "endMs": 14840,
+          "startMs": 13860,
+          "text": "3D-сканирования"
+        },
+        {
+          "endMs": 14920,
+          "startMs": 14900,
+          "text": "в"
+        },
+        {
+          "endMs": 15440,
+          "startMs": 14980,
+          "text": "музеях"
+        },
+        {
+          "endMs": 15760,
+          "startMs": 15460,
+          "text": "внутри"
+        },
+        {
+          "endMs": 16180,
+          "startMs": 15840,
+          "text": "линии"
+        },
+        {
+          "endMs": 16580,
+          "startMs": 16239,
+          "text": "Complex"
+        },
+        {
+          "endMs": 16960,
+          "startMs": 16640,
+          "text": "Scan"
+        },
+        {
+          "endMs": 17380,
+          "startMs": 17320,
+          "text": "я"
+        },
+        {
+          "endMs": 17920,
+          "startMs": 17420,
+          "text": "разработал"
+        },
+        {
+          "endMs": 18960,
+          "startMs": 18000,
+          "text": "программно-аппаратный"
+        },
+        {
+          "endMs": 19440,
+          "startMs": 19020,
+          "text": "комплекс"
+        },
+        {
+          "endMs": 20140,
+          "startMs": 19500,
+          "text": "Autobox."
+        },
+        {
+          "endMs": 20600,
+          "startMs": 20540,
+          "text": "На"
+        },
+        {
+          "endMs": 21060,
+          "startMs": 20680,
+          "text": "схеме"
+        },
+        {
+          "endMs": 21520,
+          "startMs": 21140,
+          "text": "показан"
+        },
+        {
+          "endMs": 21780,
+          "startMs": 21560,
+          "text": "весь"
+        },
+        {
+          "endMs": 22200,
+          "startMs": 21840,
+          "text": "контур:"
+        },
+        {
+          "endMs": 23340,
+          "startMs": 22740,
+          "text": "повторяемое"
+        },
+        {
+          "endMs": 23920,
+          "startMs": 23380,
+          "text": "движение,"
+        },
+        {
+          "endMs": 24700,
+          "startMs": 24200,
+          "text": "кастомный"
+        },
+        {
+          "endMs": 25280,
+          "startMs": 24880,
+          "text": "модульный"
+        },
+        {
+          "endMs": 25680,
+          "startMs": 25360,
+          "text": "свет"
+        },
+        {
+          "endMs": 25880,
+          "startMs": 25840,
+          "text": "с"
+        },
+        {
+          "endMs": 26940,
+          "startMs": 25940,
+          "text": "кросс-поляризацией"
+        },
+        {
+          "endMs": 27060,
+          "startMs": 27000,
+          "text": "и"
+        },
+        {
+          "endMs": 27720,
+          "startMs": 27140,
+          "text": "компьютерное"
+        },
+        {
+          "endMs": 28140,
+          "startMs": 27780,
+          "text": "зрение,"
+        },
+        {
+          "endMs": 28860,
+          "startMs": 28500,
+          "text": "которое"
+        },
+        {
+          "endMs": 29380,
+          "startMs": 28920,
+          "text": "оценивает"
+        },
+        {
+          "endMs": 29960,
+          "startMs": 29440,
+          "text": "резкость"
+        },
+        {
+          "endMs": 30080,
+          "startMs": 30020,
+          "text": "и"
+        },
+        {
+          "endMs": 30700,
+          "startMs": 30140,
+          "text": "отбирает"
+        },
+        {
+          "endMs": 31320,
+          "startMs": 30740,
+          "text": "исходные"
+        },
+        {
+          "endMs": 31720,
+          "startMs": 31440,
+          "text": "кадры"
+        },
+        {
+          "endMs": 31960,
+          "startMs": 31780,
+          "text": "для"
+        },
+        {
+          "endMs": 32740,
+          "startMs": 32020,
+          "text": "фотограмметрии."
+        },
+        {
+          "endMs": 33420,
+          "startMs": 33180,
+          "text": "Здесь"
+        },
+        {
+          "endMs": 33560,
+          "startMs": 33460,
+          "text": "на"
+        },
+        {
+          "endMs": 34100,
+          "startMs": 33620,
+          "text": "видео"
+        },
+        {
+          "endMs": 34280,
+          "startMs": 34180,
+          "text": "и"
+        },
+        {
+          "endMs": 34340,
+          "startMs": 34320,
+          "text": "в"
+        },
+        {
+          "endMs": 35000,
+          "startMs": 34380,
+          "text": "интерактивном"
+        },
+        {
+          "endMs": 35520,
+          "startMs": 35060,
+          "text": "обзоре"
+        },
+        {
+          "endMs": 36020,
+          "startMs": 35580,
+          "text": "моделей"
+        },
+        {
+          "endMs": 36660,
+          "startMs": 36380,
+          "text": "виден"
+        },
+        {
+          "endMs": 36980,
+          "startMs": 36780,
+          "text": "путь"
+        },
+        {
+          "endMs": 37160,
+          "startMs": 37020,
+          "text": "от"
+        },
+        {
+          "endMs": 37620,
+          "startMs": 37220,
+          "text": "первых"
+        },
+        {
+          "endMs": 38620,
+          "startMs": 37920,
+          "text": "прототипов"
+        },
+        {
+          "endMs": 38840,
+          "startMs": 38700,
+          "text": "до"
+        },
+        {
+          "endMs": 39300,
+          "startMs": 38980,
+          "text": "реальной"
+        },
+        {
+          "endMs": 39760,
+          "startMs": 39340,
+          "text": "работы"
+        },
+        {
+          "endMs": 39820,
+          "startMs": 39800,
+          "text": "в"
+        },
+        {
+          "endMs": 40480,
+          "startMs": 39860,
+          "text": "Эрмитаже"
+        },
+        {
+          "endMs": 40900,
+          "startMs": 40820,
+          "text": "на"
+        },
+        {
+          "endMs": 41440,
+          "startMs": 40940,
+          "text": "японских"
+        },
+        {
+          "endMs": 42040,
+          "startMs": 41520,
+          "text": "нэцкэ,"
+        },
+        {
+          "endMs": 42860,
+          "startMs": 42200,
+          "text": "позолоте,"
+        },
+        {
+          "endMs": 44080,
+          "startMs": 43420,
+          "text": "полированном"
+        },
+        {
+          "endMs": 44580,
+          "startMs": 44140,
+          "text": "металле"
+        },
+        {
+          "endMs": 44760,
+          "startMs": 44700,
+          "text": "и"
+        },
+        {
+          "endMs": 45340,
+          "startMs": 44860,
+          "text": "сложных"
+        },
+        {
+          "endMs": 45840,
+          "startMs": 45440,
+          "text": "музейных"
+        },
+        {
+          "endMs": 46540,
+          "startMs": 45900,
+          "text": "материалах."
+        },
+        {
+          "endMs": 47080,
+          "startMs": 46920,
+          "text": "Эта"
+        },
+        {
+          "endMs": 47500,
+          "startMs": 47120,
+          "text": "музейная"
+        },
+        {
+          "endMs": 48240,
+          "startMs": 47560,
+          "text": "дисциплина"
+        },
+        {
+          "endMs": 48360,
+          "startMs": 48280,
+          "text": "и"
+        },
+        {
+          "endMs": 48760,
+          "startMs": 48400,
+          "text": "привела"
+        },
+        {
+          "endMs": 48840,
+          "startMs": 48800,
+          "text": "к"
+        },
+        {
+          "endMs": 49620,
+          "startMs": 48920,
+          "text": "следующему"
+        },
+        {
+          "endMs": 50000,
+          "startMs": 49660,
+          "text": "шагу"
+        },
+        {
+          "endMs": 50361,
+          "startMs": 50360,
+          "text": "-"
+        },
+        {
+          "endMs": 51560,
+          "startMs": 50540,
+          "text": "F360"
+        },
+        {
+          "endMs": 52060,
+          "startMs": 51640,
+          "text": "Studio."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-/nDJRNHVBcMBV9U94wTNE1L7wp2D5LqBYlUS1cUgjNA="
+}

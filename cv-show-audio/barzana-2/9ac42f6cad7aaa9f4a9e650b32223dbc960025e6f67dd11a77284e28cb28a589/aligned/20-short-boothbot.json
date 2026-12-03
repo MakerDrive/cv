@@ -1,0 +1,487 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 43938,
+    "hash": "sha256:ef8aa2fed9313a26988f90852741fadc8b2f94c80adccba7fd8266f8e3adf250",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-iAS/hOy9UkUvqHyWiz7sZwLzHGy49qrrhfft7wa6wjg=",
+  "turns": [
+    {
+      "endMs": 43938,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Отдельной прикладной веткой этой аппаратной линии стал BootBot — автоматизация каталожной съемки винных бутылок прямо на складе заказчика. Стекло и блики обычно требуют полноценной фотостудии, но здесь задача звучала иначе: не везти тысячи бутылок в студию, а перенести студийный процесс прямо к товару. На схеме и в галерее видно, как устроена эта компактная закрытая фотобудка. Управляемые световые панели задают точный рисунок бликов. Моторизированная камера подстраивается под высоту бутылки, а софт автоматически отделяет ее от фона. Сотруднику склада оставалось лишь поставить бутылку внутрь. Все остальное система делала сама и выдавала готовые кадры для каталога.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 560,
+          "startMs": 200,
+          "text": "Отдельной"
+        },
+        {
+          "endMs": 1060,
+          "startMs": 620,
+          "text": "прикладной"
+        },
+        {
+          "endMs": 1420,
+          "startMs": 1100,
+          "text": "веткой"
+        },
+        {
+          "endMs": 1620,
+          "startMs": 1480,
+          "text": "этой"
+        },
+        {
+          "endMs": 2080,
+          "startMs": 1640,
+          "text": "аппаратной"
+        },
+        {
+          "endMs": 2440,
+          "startMs": 2100,
+          "text": "линии"
+        },
+        {
+          "endMs": 3000,
+          "startMs": 2780,
+          "text": "стал"
+        },
+        {
+          "endMs": 3740,
+          "startMs": 3140,
+          "text": "BootBot"
+        },
+        {
+          "endMs": 4020,
+          "startMs": 4019,
+          "text": "—"
+        },
+        {
+          "endMs": 4860,
+          "startMs": 4059,
+          "text": "автоматизация"
+        },
+        {
+          "endMs": 5480,
+          "startMs": 4940,
+          "text": "каталожной"
+        },
+        {
+          "endMs": 5880,
+          "startMs": 5540,
+          "text": "съемки"
+        },
+        {
+          "endMs": 6280,
+          "startMs": 6020,
+          "text": "винных"
+        },
+        {
+          "endMs": 6840,
+          "startMs": 6340,
+          "text": "бутылок"
+        },
+        {
+          "endMs": 7380,
+          "startMs": 7100,
+          "text": "прямо"
+        },
+        {
+          "endMs": 7520,
+          "startMs": 7440,
+          "text": "на"
+        },
+        {
+          "endMs": 7980,
+          "startMs": 7580,
+          "text": "складе"
+        },
+        {
+          "endMs": 8680,
+          "startMs": 8039,
+          "text": "заказчика."
+        },
+        {
+          "endMs": 9540,
+          "startMs": 9080,
+          "text": "Стекло"
+        },
+        {
+          "endMs": 9660,
+          "startMs": 9580,
+          "text": "и"
+        },
+        {
+          "endMs": 10120,
+          "startMs": 9740,
+          "text": "блики"
+        },
+        {
+          "endMs": 10520,
+          "startMs": 10180,
+          "text": "обычно"
+        },
+        {
+          "endMs": 10980,
+          "startMs": 10560,
+          "text": "требуют"
+        },
+        {
+          "endMs": 11620,
+          "startMs": 11080,
+          "text": "полноценной"
+        },
+        {
+          "endMs": 12340,
+          "startMs": 11700,
+          "text": "фотостудии,"
+        },
+        {
+          "endMs": 12680,
+          "startMs": 12620,
+          "text": "но"
+        },
+        {
+          "endMs": 12920,
+          "startMs": 12760,
+          "text": "здесь"
+        },
+        {
+          "endMs": 13320,
+          "startMs": 12980,
+          "text": "задача"
+        },
+        {
+          "endMs": 13720,
+          "startMs": 13380,
+          "text": "звучала"
+        },
+        {
+          "endMs": 14160,
+          "startMs": 13780,
+          "text": "иначе:"
+        },
+        {
+          "endMs": 14660,
+          "startMs": 14580,
+          "text": "не"
+        },
+        {
+          "endMs": 15040,
+          "startMs": 14680,
+          "text": "везти"
+        },
+        {
+          "endMs": 15480,
+          "startMs": 15140,
+          "text": "тысячи"
+        },
+        {
+          "endMs": 15960,
+          "startMs": 15540,
+          "text": "бутылок"
+        },
+        {
+          "endMs": 15981,
+          "startMs": 15980,
+          "text": "в"
+        },
+        {
+          "endMs": 16420,
+          "startMs": 16040,
+          "text": "студию,"
+        },
+        {
+          "endMs": 16620,
+          "startMs": 16580,
+          "text": "а"
+        },
+        {
+          "endMs": 17160,
+          "startMs": 16700,
+          "text": "перенести"
+        },
+        {
+          "endMs": 17660,
+          "startMs": 17200,
+          "text": "студийный"
+        },
+        {
+          "endMs": 18120,
+          "startMs": 17720,
+          "text": "процесс"
+        },
+        {
+          "endMs": 18460,
+          "startMs": 18180,
+          "text": "прямо"
+        },
+        {
+          "endMs": 18540,
+          "startMs": 18520,
+          "text": "к"
+        },
+        {
+          "endMs": 19080,
+          "startMs": 18620,
+          "text": "товару."
+        },
+        {
+          "endMs": 19580,
+          "startMs": 19500,
+          "text": "На"
+        },
+        {
+          "endMs": 20140,
+          "startMs": 19640,
+          "text": "схеме"
+        },
+        {
+          "endMs": 20340,
+          "startMs": 20220,
+          "text": "и"
+        },
+        {
+          "endMs": 20420,
+          "startMs": 20380,
+          "text": "в"
+        },
+        {
+          "endMs": 21080,
+          "startMs": 20480,
+          "text": "галерее"
+        },
+        {
+          "endMs": 21460,
+          "startMs": 21160,
+          "text": "видно,"
+        },
+        {
+          "endMs": 21880,
+          "startMs": 21760,
+          "text": "как"
+        },
+        {
+          "endMs": 22500,
+          "startMs": 21940,
+          "text": "устроена"
+        },
+        {
+          "endMs": 22760,
+          "startMs": 22600,
+          "text": "эта"
+        },
+        {
+          "endMs": 23400,
+          "startMs": 22820,
+          "text": "компактная"
+        },
+        {
+          "endMs": 23900,
+          "startMs": 23440,
+          "text": "закрытая"
+        },
+        {
+          "endMs": 24580,
+          "startMs": 23960,
+          "text": "фотобудка."
+        },
+        {
+          "endMs": 25480,
+          "startMs": 24760,
+          "text": "Управляемые"
+        },
+        {
+          "endMs": 25940,
+          "startMs": 25540,
+          "text": "световые"
+        },
+        {
+          "endMs": 26420,
+          "startMs": 26000,
+          "text": "панели"
+        },
+        {
+          "endMs": 27180,
+          "startMs": 26760,
+          "text": "задают"
+        },
+        {
+          "endMs": 27520,
+          "startMs": 27240,
+          "text": "точный"
+        },
+        {
+          "endMs": 27940,
+          "startMs": 27560,
+          "text": "рисунок"
+        },
+        {
+          "endMs": 28460,
+          "startMs": 28060,
+          "text": "бликов."
+        },
+        {
+          "endMs": 29500,
+          "startMs": 28780,
+          "text": "Моторизированная"
+        },
+        {
+          "endMs": 29900,
+          "startMs": 29560,
+          "text": "камера"
+        },
+        {
+          "endMs": 30740,
+          "startMs": 30000,
+          "text": "подстраивается"
+        },
+        {
+          "endMs": 31020,
+          "startMs": 30880,
+          "text": "под"
+        },
+        {
+          "endMs": 31420,
+          "startMs": 31060,
+          "text": "высоту"
+        },
+        {
+          "endMs": 32000,
+          "startMs": 31460,
+          "text": "бутылки,"
+        },
+        {
+          "endMs": 32340,
+          "startMs": 32299,
+          "text": "а"
+        },
+        {
+          "endMs": 32920,
+          "startMs": 32439,
+          "text": "софт"
+        },
+        {
+          "endMs": 33660,
+          "startMs": 32980,
+          "text": "автоматически"
+        },
+        {
+          "endMs": 34180,
+          "startMs": 33720,
+          "text": "отделяет"
+        },
+        {
+          "endMs": 34500,
+          "startMs": 34240,
+          "text": "ее"
+        },
+        {
+          "endMs": 34680,
+          "startMs": 34560,
+          "text": "от"
+        },
+        {
+          "endMs": 35100,
+          "startMs": 34760,
+          "text": "фона."
+        },
+        {
+          "endMs": 36160,
+          "startMs": 35640,
+          "text": "Сотруднику"
+        },
+        {
+          "endMs": 36880,
+          "startMs": 36220,
+          "text": "склада"
+        },
+        {
+          "endMs": 37440,
+          "startMs": 36940,
+          "text": "оставалось"
+        },
+        {
+          "endMs": 37680,
+          "startMs": 37500,
+          "text": "лишь"
+        },
+        {
+          "endMs": 38140,
+          "startMs": 37720,
+          "text": "поставить"
+        },
+        {
+          "endMs": 38580,
+          "startMs": 38180,
+          "text": "бутылку"
+        },
+        {
+          "endMs": 39040,
+          "startMs": 38640,
+          "text": "внутрь."
+        },
+        {
+          "endMs": 39480,
+          "startMs": 39360,
+          "text": "Все"
+        },
+        {
+          "endMs": 40000,
+          "startMs": 39540,
+          "text": "остальное"
+        },
+        {
+          "endMs": 40540,
+          "startMs": 40060,
+          "text": "система"
+        },
+        {
+          "endMs": 40940,
+          "startMs": 40620,
+          "text": "делала"
+        },
+        {
+          "endMs": 41300,
+          "startMs": 41000,
+          "text": "сама"
+        },
+        {
+          "endMs": 41660,
+          "startMs": 41620,
+          "text": "и"
+        },
+        {
+          "endMs": 42160,
+          "startMs": 41700,
+          "text": "выдавала"
+        },
+        {
+          "endMs": 42680,
+          "startMs": 42220,
+          "text": "готовые"
+        },
+        {
+          "endMs": 43040,
+          "startMs": 42740,
+          "text": "кадры"
+        },
+        {
+          "endMs": 43240,
+          "startMs": 43100,
+          "text": "для"
+        },
+        {
+          "endMs": 43880,
+          "startMs": 43300,
+          "text": "каталога."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-orTAvgckqazCBDRKV8q7o7dbs8zRZ4FhfSRI+9XNBZY="
+}

@@ -1,0 +1,392 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 35945,
+    "hash": "sha256:da9eac6c4419add382d70106418fba949d66d59ce58d5e9c778f8d6a4f02a77d",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-44I2e28p2iHjNXq1vY6mfeSDxeGwVMzx7cjs6R/JKaI=",
+  "turns": [
+    {
+      "endMs": 35945,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "При работе с большими кодовыми базами AI агенты расходуют огромное количество токенов на чтение исходного кода. Для решения этой проблемы я разработал Project Graph — открытый MCP сервер, который строит компактную карту проекта, его компонентов и зависимостей. На иллюстрации показано, как вместо загрузки всего репозитория агент получает только нужную зону, ее связи и структурированную документацию. А в специальном компактном режиме он умеет читать и редактировать сжатый код, существенно экономя контекст и сохраняя общую картину",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 300,
+          "startMs": 180,
+          "text": "При"
+        },
+        {
+          "endMs": 740,
+          "startMs": 340,
+          "text": "работе"
+        },
+        {
+          "endMs": 820,
+          "startMs": 780,
+          "text": "с"
+        },
+        {
+          "endMs": 1200,
+          "startMs": 860,
+          "text": "большими"
+        },
+        {
+          "endMs": 1700,
+          "startMs": 1280,
+          "text": "кодовыми"
+        },
+        {
+          "endMs": 2180,
+          "startMs": 1780,
+          "text": "базами"
+        },
+        {
+          "endMs": 2660,
+          "startMs": 2380,
+          "text": "AI"
+        },
+        {
+          "endMs": 3300,
+          "startMs": 2760,
+          "text": "агенты"
+        },
+        {
+          "endMs": 4059,
+          "startMs": 3540,
+          "text": "расходуют"
+        },
+        {
+          "endMs": 4480,
+          "startMs": 4100,
+          "text": "огромное"
+        },
+        {
+          "endMs": 4960,
+          "startMs": 4520,
+          "text": "количество"
+        },
+        {
+          "endMs": 5440,
+          "startMs": 5000,
+          "text": "токенов"
+        },
+        {
+          "endMs": 5640,
+          "startMs": 5540,
+          "text": "на"
+        },
+        {
+          "endMs": 6200,
+          "startMs": 5740,
+          "text": "чтение"
+        },
+        {
+          "endMs": 7140,
+          "startMs": 6640,
+          "text": "исходного"
+        },
+        {
+          "endMs": 7580,
+          "startMs": 7240,
+          "text": "кода."
+        },
+        {
+          "endMs": 8320,
+          "startMs": 8200,
+          "text": "Для"
+        },
+        {
+          "endMs": 8840,
+          "startMs": 8360,
+          "text": "решения"
+        },
+        {
+          "endMs": 9080,
+          "startMs": 8900,
+          "text": "этой"
+        },
+        {
+          "endMs": 9580,
+          "startMs": 9120,
+          "text": "проблемы"
+        },
+        {
+          "endMs": 9700,
+          "startMs": 9640,
+          "text": "я"
+        },
+        {
+          "endMs": 10240,
+          "startMs": 9720,
+          "text": "разработал"
+        },
+        {
+          "endMs": 10600,
+          "startMs": 10320,
+          "text": "Project"
+        },
+        {
+          "endMs": 10960,
+          "startMs": 10680,
+          "text": "Graph"
+        },
+        {
+          "endMs": 11221,
+          "startMs": 11220,
+          "text": "—"
+        },
+        {
+          "endMs": 11740,
+          "startMs": 11280,
+          "text": "открытый"
+        },
+        {
+          "endMs": 12180,
+          "startMs": 11860,
+          "text": "MCP"
+        },
+        {
+          "endMs": 12620,
+          "startMs": 12260,
+          "text": "сервер,"
+        },
+        {
+          "endMs": 13300,
+          "startMs": 13000,
+          "text": "который"
+        },
+        {
+          "endMs": 13640,
+          "startMs": 13360,
+          "text": "строит"
+        },
+        {
+          "endMs": 14180,
+          "startMs": 13680,
+          "text": "компактную"
+        },
+        {
+          "endMs": 14480,
+          "startMs": 14240,
+          "text": "карту"
+        },
+        {
+          "endMs": 15000,
+          "startMs": 14560,
+          "text": "проекта,"
+        },
+        {
+          "endMs": 15480,
+          "startMs": 15340,
+          "text": "его"
+        },
+        {
+          "endMs": 16180,
+          "startMs": 15540,
+          "text": "компонентов"
+        },
+        {
+          "endMs": 16320,
+          "startMs": 16260,
+          "text": "и"
+        },
+        {
+          "endMs": 17140,
+          "startMs": 16379,
+          "text": "зависимостей."
+        },
+        {
+          "endMs": 17860,
+          "startMs": 17780,
+          "text": "На"
+        },
+        {
+          "endMs": 18520,
+          "startMs": 17900,
+          "text": "иллюстрации"
+        },
+        {
+          "endMs": 19140,
+          "startMs": 18600,
+          "text": "показано,"
+        },
+        {
+          "endMs": 19620,
+          "startMs": 19340,
+          "text": "как"
+        },
+        {
+          "endMs": 19980,
+          "startMs": 19680,
+          "text": "вместо"
+        },
+        {
+          "endMs": 20480,
+          "startMs": 20020,
+          "text": "загрузки"
+        },
+        {
+          "endMs": 20840,
+          "startMs": 20540,
+          "text": "всего"
+        },
+        {
+          "endMs": 21580,
+          "startMs": 20880,
+          "text": "репозитория"
+        },
+        {
+          "endMs": 22000,
+          "startMs": 21680,
+          "text": "агент"
+        },
+        {
+          "endMs": 22580,
+          "startMs": 22080,
+          "text": "получает"
+        },
+        {
+          "endMs": 22880,
+          "startMs": 22640,
+          "text": "только"
+        },
+        {
+          "endMs": 23300,
+          "startMs": 22940,
+          "text": "нужную"
+        },
+        {
+          "endMs": 23660,
+          "startMs": 23380,
+          "text": "зону,"
+        },
+        {
+          "endMs": 24160,
+          "startMs": 24020,
+          "text": "ее"
+        },
+        {
+          "endMs": 24620,
+          "startMs": 24240,
+          "text": "связи"
+        },
+        {
+          "endMs": 25180,
+          "startMs": 25100,
+          "text": "и"
+        },
+        {
+          "endMs": 26040,
+          "startMs": 25320,
+          "text": "структурированную"
+        },
+        {
+          "endMs": 26900,
+          "startMs": 26080,
+          "text": "документацию."
+        },
+        {
+          "endMs": 27500,
+          "startMs": 27480,
+          "text": "А"
+        },
+        {
+          "endMs": 27680,
+          "startMs": 27660,
+          "text": "в"
+        },
+        {
+          "endMs": 28240,
+          "startMs": 27740,
+          "text": "специальном"
+        },
+        {
+          "endMs": 28840,
+          "startMs": 28300,
+          "text": "компактном"
+        },
+        {
+          "endMs": 29300,
+          "startMs": 28880,
+          "text": "режиме"
+        },
+        {
+          "endMs": 29660,
+          "startMs": 29580,
+          "text": "он"
+        },
+        {
+          "endMs": 29960,
+          "startMs": 29700,
+          "text": "умеет"
+        },
+        {
+          "endMs": 30300,
+          "startMs": 30000,
+          "text": "читать"
+        },
+        {
+          "endMs": 30380,
+          "startMs": 30320,
+          "text": "и"
+        },
+        {
+          "endMs": 31060,
+          "startMs": 30400,
+          "text": "редактировать"
+        },
+        {
+          "endMs": 31620,
+          "startMs": 31200,
+          "text": "сжатый"
+        },
+        {
+          "endMs": 31940,
+          "startMs": 31700,
+          "text": "код,"
+        },
+        {
+          "endMs": 32920,
+          "startMs": 32400,
+          "text": "существенно"
+        },
+        {
+          "endMs": 33320,
+          "startMs": 32960,
+          "text": "экономя"
+        },
+        {
+          "endMs": 33900,
+          "startMs": 33360,
+          "text": "контекст"
+        },
+        {
+          "endMs": 34280,
+          "startMs": 34240,
+          "text": "и"
+        },
+        {
+          "endMs": 34880,
+          "startMs": 34340,
+          "text": "сохраняя"
+        },
+        {
+          "endMs": 35260,
+          "startMs": 34960,
+          "text": "общую"
+        },
+        {
+          "endMs": 35800,
+          "startMs": 35300,
+          "text": "картину"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-jtOOo6ki12XvZZbIWRalKEo5PneWohGMrV4/OcVlAqU="
+}

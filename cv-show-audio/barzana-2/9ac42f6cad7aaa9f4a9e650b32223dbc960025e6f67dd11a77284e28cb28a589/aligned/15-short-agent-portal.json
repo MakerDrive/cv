@@ -1,0 +1,552 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 51357,
+    "hash": "sha256:06de1ea925bc347fbaebcb11a19cfe6e5374802506ffe818760c4d7d824e4b26",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-OEzAJP5wIymfrQo3tHcbEVbA6HmpQNiWRS9xH9KzQO0=",
+  "turns": [
+    {
+      "endMs": 51357,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Когда я начинал Agent Portal, подходящего решения для оркестрации разных агентных харнесов в одном процессе еще не было. Так появился открытый проект Harness над харнесами, объединяющий Project Graph, Agent Pool и долговременную память в единый рабочий контур. В центре системы исполняемый канбан. Каждая колонка связана со своим агентом, моделью, скиллами и харнесом. По мере выполнения задачи система автоматически переключает исполнителей и гибко задействует доступные подписки. На этой схеме показан весь цикл: изолированная ветка кода, проверка другим агентом и передача человеку при спорном вопросе. А в галерее интерфейса видны реальные экраны портала, настройка ресурсов в колонке и движение карточек. Постепенно портал переходит в формат конфигурации Symbiot Workspace.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 400,
+          "startMs": 180,
+          "text": "Когда"
+        },
+        {
+          "endMs": 500,
+          "startMs": 440,
+          "text": "я"
+        },
+        {
+          "endMs": 940,
+          "startMs": 520,
+          "text": "начинал"
+        },
+        {
+          "endMs": 1380,
+          "startMs": 1080,
+          "text": "Agent"
+        },
+        {
+          "endMs": 1860,
+          "startMs": 1480,
+          "text": "Portal,"
+        },
+        {
+          "endMs": 2920,
+          "startMs": 2320,
+          "text": "подходящего"
+        },
+        {
+          "endMs": 3400,
+          "startMs": 2960,
+          "text": "решения"
+        },
+        {
+          "endMs": 3560,
+          "startMs": 3460,
+          "text": "для"
+        },
+        {
+          "endMs": 4260,
+          "startMs": 3600,
+          "text": "оркестрации"
+        },
+        {
+          "endMs": 4660,
+          "startMs": 4320,
+          "text": "разных"
+        },
+        {
+          "endMs": 5200,
+          "startMs": 4740,
+          "text": "агентных"
+        },
+        {
+          "endMs": 5840,
+          "startMs": 5260,
+          "text": "харнесов"
+        },
+        {
+          "endMs": 6180,
+          "startMs": 6140,
+          "text": "в"
+        },
+        {
+          "endMs": 6480,
+          "startMs": 6220,
+          "text": "одном"
+        },
+        {
+          "endMs": 6960,
+          "startMs": 6520,
+          "text": "процессе"
+        },
+        {
+          "endMs": 7220,
+          "startMs": 7040,
+          "text": "еще"
+        },
+        {
+          "endMs": 7400,
+          "startMs": 7260,
+          "text": "не"
+        },
+        {
+          "endMs": 7640,
+          "startMs": 7440,
+          "text": "было."
+        },
+        {
+          "endMs": 8160,
+          "startMs": 8000,
+          "text": "Так"
+        },
+        {
+          "endMs": 8600,
+          "startMs": 8200,
+          "text": "появился"
+        },
+        {
+          "endMs": 9020,
+          "startMs": 8640,
+          "text": "открытый"
+        },
+        {
+          "endMs": 9420,
+          "startMs": 9060,
+          "text": "проект"
+        },
+        {
+          "endMs": 10020,
+          "startMs": 9680,
+          "text": "Harness"
+        },
+        {
+          "endMs": 10220,
+          "startMs": 10060,
+          "text": "над"
+        },
+        {
+          "endMs": 10800,
+          "startMs": 10260,
+          "text": "харнесами,"
+        },
+        {
+          "endMs": 11780,
+          "startMs": 11100,
+          "text": "объединяющий"
+        },
+        {
+          "endMs": 12140,
+          "startMs": 11820,
+          "text": "Project"
+        },
+        {
+          "endMs": 12500,
+          "startMs": 12220,
+          "text": "Graph,"
+        },
+        {
+          "endMs": 12860,
+          "startMs": 12600,
+          "text": "Agent"
+        },
+        {
+          "endMs": 13180,
+          "startMs": 12940,
+          "text": "Pool"
+        },
+        {
+          "endMs": 13740,
+          "startMs": 13600,
+          "text": "и"
+        },
+        {
+          "endMs": 14580,
+          "startMs": 13940,
+          "text": "долговременную"
+        },
+        {
+          "endMs": 15020,
+          "startMs": 14680,
+          "text": "память"
+        },
+        {
+          "endMs": 15200,
+          "startMs": 15160,
+          "text": "в"
+        },
+        {
+          "endMs": 15560,
+          "startMs": 15280,
+          "text": "единый"
+        },
+        {
+          "endMs": 15980,
+          "startMs": 15600,
+          "text": "рабочий"
+        },
+        {
+          "endMs": 16400,
+          "startMs": 16040,
+          "text": "контур."
+        },
+        {
+          "endMs": 16840,
+          "startMs": 16820,
+          "text": "В"
+        },
+        {
+          "endMs": 17180,
+          "startMs": 16900,
+          "text": "центре"
+        },
+        {
+          "endMs": 17740,
+          "startMs": 17240,
+          "text": "системы"
+        },
+        {
+          "endMs": 18580,
+          "startMs": 17960,
+          "text": "исполняемый"
+        },
+        {
+          "endMs": 19100,
+          "startMs": 18640,
+          "text": "канбан."
+        },
+        {
+          "endMs": 19960,
+          "startMs": 19640,
+          "text": "Каждая"
+        },
+        {
+          "endMs": 20400,
+          "startMs": 20020,
+          "text": "колонка"
+        },
+        {
+          "endMs": 20860,
+          "startMs": 20460,
+          "text": "связана"
+        },
+        {
+          "endMs": 20980,
+          "startMs": 20900,
+          "text": "со"
+        },
+        {
+          "endMs": 21320,
+          "startMs": 21040,
+          "text": "своим"
+        },
+        {
+          "endMs": 21860,
+          "startMs": 21400,
+          "text": "агентом,"
+        },
+        {
+          "endMs": 22660,
+          "startMs": 22200,
+          "text": "моделью,"
+        },
+        {
+          "endMs": 23480,
+          "startMs": 22960,
+          "text": "скиллами"
+        },
+        {
+          "endMs": 23580,
+          "startMs": 23520,
+          "text": "и"
+        },
+        {
+          "endMs": 24160,
+          "startMs": 23660,
+          "text": "харнесом."
+        },
+        {
+          "endMs": 24620,
+          "startMs": 24560,
+          "text": "По"
+        },
+        {
+          "endMs": 24900,
+          "startMs": 24700,
+          "text": "мере"
+        },
+        {
+          "endMs": 25460,
+          "startMs": 24940,
+          "text": "выполнения"
+        },
+        {
+          "endMs": 25880,
+          "startMs": 25520,
+          "text": "задачи"
+        },
+        {
+          "endMs": 26400,
+          "startMs": 25960,
+          "text": "система"
+        },
+        {
+          "endMs": 27280,
+          "startMs": 26480,
+          "text": "автоматически"
+        },
+        {
+          "endMs": 28060,
+          "startMs": 27360,
+          "text": "переключает"
+        },
+        {
+          "endMs": 28940,
+          "startMs": 28200,
+          "text": "исполнителей"
+        },
+        {
+          "endMs": 29400,
+          "startMs": 29340,
+          "text": "и"
+        },
+        {
+          "endMs": 29840,
+          "startMs": 29500,
+          "text": "гибко"
+        },
+        {
+          "endMs": 30440,
+          "startMs": 29900,
+          "text": "задействует"
+        },
+        {
+          "endMs": 31000,
+          "startMs": 30480,
+          "text": "доступные"
+        },
+        {
+          "endMs": 31660,
+          "startMs": 31040,
+          "text": "подписки."
+        },
+        {
+          "endMs": 32800,
+          "startMs": 32720,
+          "text": "На"
+        },
+        {
+          "endMs": 33000,
+          "startMs": 32860,
+          "text": "этой"
+        },
+        {
+          "endMs": 33360,
+          "startMs": 33060,
+          "text": "схеме"
+        },
+        {
+          "endMs": 33800,
+          "startMs": 33420,
+          "text": "показан"
+        },
+        {
+          "endMs": 34040,
+          "startMs": 33860,
+          "text": "весь"
+        },
+        {
+          "endMs": 34400,
+          "startMs": 34120,
+          "text": "цикл:"
+        },
+        {
+          "endMs": 35220,
+          "startMs": 34540,
+          "text": "изолированная"
+        },
+        {
+          "endMs": 35580,
+          "startMs": 35300,
+          "text": "ветка"
+        },
+        {
+          "endMs": 36040,
+          "startMs": 35720,
+          "text": "кода,"
+        },
+        {
+          "endMs": 36820,
+          "startMs": 36380,
+          "text": "проверка"
+        },
+        {
+          "endMs": 37180,
+          "startMs": 36880,
+          "text": "другим"
+        },
+        {
+          "endMs": 37740,
+          "startMs": 37240,
+          "text": "агентом"
+        },
+        {
+          "endMs": 38120,
+          "startMs": 38040,
+          "text": "и"
+        },
+        {
+          "endMs": 38620,
+          "startMs": 38160,
+          "text": "передача"
+        },
+        {
+          "endMs": 39200,
+          "startMs": 38700,
+          "text": "человеку"
+        },
+        {
+          "endMs": 39400,
+          "startMs": 39300,
+          "text": "при"
+        },
+        {
+          "endMs": 39900,
+          "startMs": 39460,
+          "text": "спорном"
+        },
+        {
+          "endMs": 40520,
+          "startMs": 39940,
+          "text": "вопросе."
+        },
+        {
+          "endMs": 41220,
+          "startMs": 41140,
+          "text": "А"
+        },
+        {
+          "endMs": 41320,
+          "startMs": 41280,
+          "text": "в"
+        },
+        {
+          "endMs": 41760,
+          "startMs": 41360,
+          "text": "галерее"
+        },
+        {
+          "endMs": 42400,
+          "startMs": 41800,
+          "text": "интерфейса"
+        },
+        {
+          "endMs": 42720,
+          "startMs": 42440,
+          "text": "видны"
+        },
+        {
+          "endMs": 43060,
+          "startMs": 42760,
+          "text": "реальные"
+        },
+        {
+          "endMs": 43460,
+          "startMs": 43080,
+          "text": "экраны"
+        },
+        {
+          "endMs": 43940,
+          "startMs": 43500,
+          "text": "портала,"
+        },
+        {
+          "endMs": 44800,
+          "startMs": 44340,
+          "text": "настройка"
+        },
+        {
+          "endMs": 45360,
+          "startMs": 44840,
+          "text": "ресурсов"
+        },
+        {
+          "endMs": 45440,
+          "startMs": 45380,
+          "text": "в"
+        },
+        {
+          "endMs": 45980,
+          "startMs": 45500,
+          "text": "колонке"
+        },
+        {
+          "endMs": 46080,
+          "startMs": 46020,
+          "text": "и"
+        },
+        {
+          "endMs": 46560,
+          "startMs": 46120,
+          "text": "движение"
+        },
+        {
+          "endMs": 47120,
+          "startMs": 46620,
+          "text": "карточек."
+        },
+        {
+          "endMs": 48140,
+          "startMs": 47580,
+          "text": "Постепенно"
+        },
+        {
+          "endMs": 48500,
+          "startMs": 48180,
+          "text": "портал"
+        },
+        {
+          "endMs": 49040,
+          "startMs": 48540,
+          "text": "переходит"
+        },
+        {
+          "endMs": 49140,
+          "startMs": 49060,
+          "text": "в"
+        },
+        {
+          "endMs": 49540,
+          "startMs": 49200,
+          "text": "формат"
+        },
+        {
+          "endMs": 50280,
+          "startMs": 49580,
+          "text": "конфигурации"
+        },
+        {
+          "endMs": 50660,
+          "startMs": 50320,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 51260,
+          "startMs": 50700,
+          "text": "Workspace."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-u6ziobyRs+Q3sZPxc71HgLmsdD0eNAf9TFC1FBoDn5w="
+}

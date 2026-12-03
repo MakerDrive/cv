@@ -141,11 +141,13 @@ R&D is the shared method across these areas, spanning domain research and protot
 - [Browser Control for PhotoPizza Turntables release](https://makerdrive.github.io/cv/pulse/photopizza-remote-browser-hardware-control/?lang=en): The browser connects to a local controller over WebSocket to configure capture parameters, start or stop motion, and show remaining frames.
 - [PhotoSnail: Implemented Motion and Planned Object Tracking research note](https://makerdrive.github.io/cv/pulse/photosnail-public-motion-control-object-tracking/?lang=en): The open motorized slider implements carriage movement and capture settings; object tracking, CV, and ML remain unevidenced plans.
 - [Terminal X Execution-State Contracts field note](https://makerdrive.github.io/cv/pulse/terminal-x-mcp-terminal-execution-state/?lang=en): The prototype defines MCP schemas for command, monitoring, security, and workflow operations; its handlers remained placeholders.
+- [Extracting Robla: Standalone ShowMD v1 Toolchain R&D note](https://makerdrive.github.io/cv/pulse/robla-retrospective/?lang=en): Why the ShowMD v1 parser, OpenRouter word aligner, audio manifest builder, compiler, and rhythm checker moved out of a single portfolio repo into an open-source zero-dependency package.
 
 ## Directions
 - [Systems Engineering and Integration](https://makerdrive.github.io/cv/directions/systems-engineering/?lang=en): I connect software, data, queues, and devices into products that can be operated and recovered when something fails.
 - [Applied AI and Agent Systems](https://makerdrive.github.io/cv/directions/applied-ai/?lang=en): I build tools and workflows where AI agents use project context, share tasks, and return results for review.
 - [Process Automation and Verification](https://makerdrive.github.io/cv/directions/process-automation/?lang=en): I automate repeatable browser, mobile, and service operations with checks on state, outcomes, and safe retries.
+- [Product UI and Interactive Web](https://makerdrive.github.io/cv/directions/product-ui/?lang=en): I design complex product interfaces, interactive presentations, custom graphics, motion, and reusable Web Components across desktop and mobile.
 
 ## Skill pages
 - [R&D Engineering](https://makerdrive.github.io/cv/skills/rnd-engineering/?lang=en): Full-stack research, prototyping, constraint discovery, and practical delivery across AI, software, media, operations, and physical systems when useful.

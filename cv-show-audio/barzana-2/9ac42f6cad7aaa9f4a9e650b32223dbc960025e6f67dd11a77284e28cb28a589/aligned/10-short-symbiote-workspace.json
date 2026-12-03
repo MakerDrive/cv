@@ -1,0 +1,437 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 43311,
+    "hash": "sha256:47dfc1027f9059ac9b533408434250361a0b5b94f15b77eaffd7855b446a727f",
+    "locale": "ru"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-M7uleZxdQsIr0ZTCIjm3kt2iUuYBbpi4WQnzbEwYXuc=",
+  "turns": [
+    {
+      "endMs": 43311,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Чтобы начать работать со сложной программой, обычно приходится изучать ее интерфейс, документацию и десятки разделов. В открытом проекте Symbiot Workspace соединяются Symbiot UI и Symbiot Engine. Пользователь описывает задачу, а AI-agent динамически собирает нужное рабочее пространство из готовых компонентов. На иллюстрации виден весь путь от запроса до переносимой конфигурации, которую можно сохранить, доработать и передать коллегам. Более того, интерфейс способен сам объяснить, как он устроен, запуская живой интерактивный гайд с голосом, курсором и подсветкой. А на видео демо показан этот подход в действии",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 620,
+          "startMs": 380,
+          "text": "Чтобы"
+        },
+        {
+          "endMs": 920,
+          "startMs": 660,
+          "text": "начать"
+        },
+        {
+          "endMs": 1420,
+          "startMs": 960,
+          "text": "работать"
+        },
+        {
+          "endMs": 1680,
+          "startMs": 1500,
+          "text": "со"
+        },
+        {
+          "endMs": 2140,
+          "startMs": 1760,
+          "text": "сложной"
+        },
+        {
+          "endMs": 2680,
+          "startMs": 2180,
+          "text": "программой,"
+        },
+        {
+          "endMs": 3340,
+          "startMs": 3040,
+          "text": "обычно"
+        },
+        {
+          "endMs": 3940,
+          "startMs": 3380,
+          "text": "приходится"
+        },
+        {
+          "endMs": 4420,
+          "startMs": 4000,
+          "text": "изучать"
+        },
+        {
+          "endMs": 4660,
+          "startMs": 4480,
+          "text": "ее"
+        },
+        {
+          "endMs": 5320,
+          "startMs": 4720,
+          "text": "интерфейс,"
+        },
+        {
+          "endMs": 6220,
+          "startMs": 5420,
+          "text": "документацию"
+        },
+        {
+          "endMs": 6720,
+          "startMs": 6480,
+          "text": "и"
+        },
+        {
+          "endMs": 7320,
+          "startMs": 6840,
+          "text": "десятки"
+        },
+        {
+          "endMs": 7920,
+          "startMs": 7360,
+          "text": "разделов."
+        },
+        {
+          "endMs": 8980,
+          "startMs": 8960,
+          "text": "В"
+        },
+        {
+          "endMs": 9400,
+          "startMs": 9020,
+          "text": "открытом"
+        },
+        {
+          "endMs": 9880,
+          "startMs": 9440,
+          "text": "проекте"
+        },
+        {
+          "endMs": 10360,
+          "startMs": 10020,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 11000,
+          "startMs": 10420,
+          "text": "Workspace"
+        },
+        {
+          "endMs": 11880,
+          "startMs": 11280,
+          "text": "соединяются"
+        },
+        {
+          "endMs": 12300,
+          "startMs": 11940,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 12720,
+          "startMs": 12400,
+          "text": "UI"
+        },
+        {
+          "endMs": 13020,
+          "startMs": 12960,
+          "text": "и"
+        },
+        {
+          "endMs": 13420,
+          "startMs": 13080,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 13940,
+          "startMs": 13580,
+          "text": "Engine."
+        },
+        {
+          "endMs": 14820,
+          "startMs": 14340,
+          "text": "Пользователь"
+        },
+        {
+          "endMs": 15460,
+          "startMs": 14900,
+          "text": "описывает"
+        },
+        {
+          "endMs": 16059,
+          "startMs": 15560,
+          "text": "задачу,"
+        },
+        {
+          "endMs": 16740,
+          "startMs": 16660,
+          "text": "а"
+        },
+        {
+          "endMs": 17700,
+          "startMs": 16940,
+          "text": "AI-agent"
+        },
+        {
+          "endMs": 18400,
+          "startMs": 17840,
+          "text": "динамически"
+        },
+        {
+          "endMs": 18880,
+          "startMs": 18440,
+          "text": "собирает"
+        },
+        {
+          "endMs": 19260,
+          "startMs": 18940,
+          "text": "нужное"
+        },
+        {
+          "endMs": 19680,
+          "startMs": 19300,
+          "text": "рабочее"
+        },
+        {
+          "endMs": 20400,
+          "startMs": 19720,
+          "text": "пространство"
+        },
+        {
+          "endMs": 20900,
+          "startMs": 20660,
+          "text": "из"
+        },
+        {
+          "endMs": 21540,
+          "startMs": 21080,
+          "text": "готовых"
+        },
+        {
+          "endMs": 22280,
+          "startMs": 21620,
+          "text": "компонентов."
+        },
+        {
+          "endMs": 23040,
+          "startMs": 23000,
+          "text": "На"
+        },
+        {
+          "endMs": 23680,
+          "startMs": 23080,
+          "text": "иллюстрации"
+        },
+        {
+          "endMs": 23960,
+          "startMs": 23720,
+          "text": "виден"
+        },
+        {
+          "endMs": 24220,
+          "startMs": 24040,
+          "text": "весь"
+        },
+        {
+          "endMs": 24560,
+          "startMs": 24360,
+          "text": "путь"
+        },
+        {
+          "endMs": 24940,
+          "startMs": 24880,
+          "text": "от"
+        },
+        {
+          "endMs": 25400,
+          "startMs": 24980,
+          "text": "запроса"
+        },
+        {
+          "endMs": 25560,
+          "startMs": 25460,
+          "text": "до"
+        },
+        {
+          "endMs": 26240,
+          "startMs": 25640,
+          "text": "переносимой"
+        },
+        {
+          "endMs": 27100,
+          "startMs": 26340,
+          "text": "конфигурации,"
+        },
+        {
+          "endMs": 27480,
+          "startMs": 27180,
+          "text": "которую"
+        },
+        {
+          "endMs": 27760,
+          "startMs": 27540,
+          "text": "можно"
+        },
+        {
+          "endMs": 28260,
+          "startMs": 27820,
+          "text": "сохранить,"
+        },
+        {
+          "endMs": 28940,
+          "startMs": 28380,
+          "text": "доработать"
+        },
+        {
+          "endMs": 29060,
+          "startMs": 28980,
+          "text": "и"
+        },
+        {
+          "endMs": 29560,
+          "startMs": 29120,
+          "text": "передать"
+        },
+        {
+          "endMs": 30140,
+          "startMs": 29620,
+          "text": "коллегам."
+        },
+        {
+          "endMs": 31380,
+          "startMs": 31100,
+          "text": "Более"
+        },
+        {
+          "endMs": 31660,
+          "startMs": 31420,
+          "text": "того,"
+        },
+        {
+          "endMs": 32520,
+          "startMs": 31940,
+          "text": "интерфейс"
+        },
+        {
+          "endMs": 33200,
+          "startMs": 32759,
+          "text": "способен"
+        },
+        {
+          "endMs": 33420,
+          "startMs": 33280,
+          "text": "сам"
+        },
+        {
+          "endMs": 33940,
+          "startMs": 33480,
+          "text": "объяснить,"
+        },
+        {
+          "endMs": 34360,
+          "startMs": 34220,
+          "text": "как"
+        },
+        {
+          "endMs": 34500,
+          "startMs": 34400,
+          "text": "он"
+        },
+        {
+          "endMs": 35020,
+          "startMs": 34540,
+          "text": "устроен,"
+        },
+        {
+          "endMs": 35920,
+          "startMs": 35380,
+          "text": "запуская"
+        },
+        {
+          "endMs": 36260,
+          "startMs": 35960,
+          "text": "живой"
+        },
+        {
+          "endMs": 36940,
+          "startMs": 36320,
+          "text": "интерактивный"
+        },
+        {
+          "endMs": 37280,
+          "startMs": 37000,
+          "text": "гайд"
+        },
+        {
+          "endMs": 37420,
+          "startMs": 37360,
+          "text": "с"
+        },
+        {
+          "endMs": 37900,
+          "startMs": 37500,
+          "text": "голосом,"
+        },
+        {
+          "endMs": 38680,
+          "startMs": 38120,
+          "text": "курсором"
+        },
+        {
+          "endMs": 38940,
+          "startMs": 38860,
+          "text": "и"
+        },
+        {
+          "endMs": 39620,
+          "startMs": 38980,
+          "text": "подсветкой."
+        },
+        {
+          "endMs": 40420,
+          "startMs": 40340,
+          "text": "А"
+        },
+        {
+          "endMs": 40620,
+          "startMs": 40520,
+          "text": "на"
+        },
+        {
+          "endMs": 40940,
+          "startMs": 40660,
+          "text": "видео"
+        },
+        {
+          "endMs": 41260,
+          "startMs": 41000,
+          "text": "демо"
+        },
+        {
+          "endMs": 41760,
+          "startMs": 41320,
+          "text": "показан"
+        },
+        {
+          "endMs": 42040,
+          "startMs": 41840,
+          "text": "этот"
+        },
+        {
+          "endMs": 42440,
+          "startMs": 42080,
+          "text": "подход"
+        },
+        {
+          "endMs": 42560,
+          "startMs": 42520,
+          "text": "в"
+        },
+        {
+          "endMs": 43120,
+          "startMs": 42620,
+          "text": "действии"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-EBmbIdbTHieM7ge35xpOgJZ5OV3cJr4RDBVo1CkkkQY="
+}
