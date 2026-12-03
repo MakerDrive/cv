@@ -36,6 +36,7 @@ import {
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const DIST_DIR = path.join(ROOT, 'dist');
 const SYMBIOTE_UI_DIR = path.join(ROOT, 'node_modules', 'symbiote-ui');
+const ROBLA_SRC_DIR = path.join(ROOT, 'node_modules', 'robla', 'src');
 const CHROME_PATH = process.env.CV_CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const CHROME_LAUNCH_TIMEOUT_MS = Number(process.env.CV_CHROME_LAUNCH_TIMEOUT_MS || 60_000);
 const MOBILE_VIEWPORT = Object.freeze({
@@ -213,12 +214,18 @@ function safeDistPath(urlPath) {
   return resolvedPath.startsWith(DIST_DIR) ? resolvedPath : null;
 }
 
-function safeSymbioteUiModulePath(urlPath) {
+function safeProviderModulePath(urlPath) {
   let pathname = decodeURIComponent(new URL(urlPath, 'http://localhost').pathname);
-  const prefix = '/__cv-test-provider/symbiote-ui/';
-  if (!pathname.startsWith(prefix)) return null;
-  let resolvedPath = path.resolve(SYMBIOTE_UI_DIR, pathname.slice(prefix.length));
-  return resolvedPath.startsWith(`${SYMBIOTE_UI_DIR}${path.sep}`) ? resolvedPath : null;
+  const providers = [
+    ['/__cv-test-provider/symbiote-ui/', SYMBIOTE_UI_DIR],
+    ['/__cv-test-provider/robla/', ROBLA_SRC_DIR],
+  ];
+  for (const [prefix, dir] of providers) {
+    if (!pathname.startsWith(prefix)) continue;
+    let resolvedPath = path.resolve(dir, pathname.slice(prefix.length));
+    return resolvedPath.startsWith(`${dir}${path.sep}`) ? resolvedPath : null;
+  }
+  return null;
 }
 
 async function fileExists(filePath) {
@@ -234,7 +241,7 @@ function startStaticServer(options = {}) {
   let server = createServer(async (request, response) => {
     try {
       let providerModulePath = options.providerModules
-        ? safeSymbioteUiModulePath(request.url || '/')
+        ? safeProviderModulePath(request.url || '/')
         : null;
       let filePath = providerModulePath || safeDistPath(request.url || '/');
       if (!filePath) {
@@ -1017,7 +1024,7 @@ async function installCvShowTerminalHarness(cdp) {
         const composer = workspace?.querySelector('chat-composer');
         const transcript = workspace?.querySelector('chat-transcript');
         const scroller = transcript?.getScrollContainer?.() || transcript?.ref?.chatMessages || null;
-        const overlay = document.querySelector('.symbiote-presenter-cursor');
+        const overlay = document.querySelector('.robla-presenter-cursor');
         const cursor = overlay?.querySelector('.pc-cursor');
         const cursorPath = cursor?.querySelector('path');
         const selection = document.getSelection?.();
@@ -1376,7 +1383,7 @@ async function installCvShowTerminalHarness(cdp) {
           zIndex: '2147483000',
         });
         document.body.append(fixture);
-        const module = await import('/__cv-test-provider/symbiote-ui/chat/presenter-cursor.js');
+        const module = await import('/__cv-test-provider/robla/player/visual/cursor.js');
         const cursor = module.createPresenterCursor(document);
         globalThis.__cvShowTerminalProviderCursor = cursor;
         const receipt = cursor.presentAnnotationFrame(fixture, {
@@ -1392,7 +1399,7 @@ async function installCvShowTerminalHarness(cdp) {
           ownsCursor: false,
         });
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        const overlay = document.querySelector('.symbiote-presenter-cursor');
+        const overlay = document.querySelector('.robla-presenter-cursor');
         const ink = overlay?.querySelector('.pc-ink');
         const path = ink?.querySelector('path');
         return {
@@ -4470,7 +4477,7 @@ test.skip('legacy CV Show browser contract superseded by shared chat/transport a
     expression: `new Promise((resolve) => requestAnimationFrame(() => resolve({
       playing: document.querySelector('portfolio-tour-panel tour-player')?.isPlaying,
       selected: document.querySelector('.sn-tree-row[aria-selected="true"]')?.dataset.treeId,
-      presenterVisible: document.querySelector('.symbiote-presenter-cursor')?.classList.contains('is-visible') || false,
+      presenterVisible: document.querySelector('.robla-presenter-cursor')?.classList.contains('is-visible') || false,
       startVisible: !document.querySelector('.tour-start')?.hidden,
     })))`,
   });
@@ -4545,7 +4552,7 @@ test.skip('legacy CV Show browser contract superseded by shared chat/transport a
       return {
         selectedSequence,
         selected: document.querySelector('.sn-tree-row[aria-selected="true"] .sn-tree-label')?.textContent?.trim(),
-        presenterVisible: document.querySelector('.symbiote-presenter-cursor')?.classList.contains('is-visible') || false,
+        presenterVisible: document.querySelector('.robla-presenter-cursor')?.classList.contains('is-visible') || false,
         startVisible: !document.querySelector('.tour-start')?.hidden,
         triggerFocused: document.activeElement?.classList.contains('pulse-tour-button') || false,
       };
@@ -4585,7 +4592,7 @@ test.skip('legacy CV Show browser contract superseded by shared chat/transport a
     expression: `new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve({
       playing: document.querySelector('portfolio-tour-panel tour-player')?.isPlaying || false,
       selected: document.querySelector('.sn-tree-row[aria-selected="true"]')?.dataset.treeId,
-      presenterVisible: document.querySelector('.symbiote-presenter-cursor')?.classList.contains('is-visible') || false,
+      presenterVisible: document.querySelector('.robla-presenter-cursor')?.classList.contains('is-visible') || false,
       triggerFocused: document.activeElement?.classList.contains('pulse-tour-button') || false,
     }))))`,
   });
@@ -6023,7 +6030,7 @@ test('profile presentation link completes one marker preroll before Opus narrati
         if (activeId === 'positioning') return resolve({
           href: location.href,
           playerPlaying: player?.$.playing,
-          presenterCount: document.querySelectorAll('.symbiote-presenter-cursor').length,
+          presenterCount: document.querySelectorAll('.robla-presenter-cursor').length,
           receiptCount: globalThis.__profileLinkReceipts.length,
           activeId,
           paused: host?.narrationSnapshot?.active?.paused,
@@ -6620,7 +6627,7 @@ test('CV Show mounts shared controls and plays the selected public Opus narratio
     expression: `new Promise((resolve, reject) => {
       const started = performance.now();
       const check = () => {
-        const ink = document.querySelector('.symbiote-presenter-cursor .pc-ink path')
+        const ink = document.querySelector('.robla-presenter-cursor .pc-ink path')
           ?.getAttribute('d') || '';
         if (ink) return resolve(true);
         if (performance.now() - started > 1000) {
@@ -6653,8 +6660,8 @@ test('CV Show mounts shared controls and plays the selected public Opus narratio
   let pausedPresenter = await cdp.send('Runtime.evaluate', {
     returnByValue: true,
     expression: `(() => {
-      const overlay = document.querySelector('.symbiote-presenter-cursor');
-      const overlays = Array.from(document.querySelectorAll('.symbiote-presenter-cursor'));
+      const overlay = document.querySelector('.robla-presenter-cursor');
+      const overlays = Array.from(document.querySelectorAll('.robla-presenter-cursor'));
       const ink = overlay?.querySelector('.pc-ink path');
       const click = overlay?.querySelector('.pc-click');
       const cursorPath = overlay?.querySelector('.pc-cursor path');
@@ -6708,7 +6715,7 @@ test('CV Show mounts shared controls and plays the selected public Opus narratio
     'Pause must keep the pending cue inside the transition barrier instead of completing it',
   );
   assert.deepEqual(pausedPresenter.result.value.overlayStates, [
-    { className: 'symbiote-presenter-cursor has-presenter-hose is-visible', opacity: '1' },
+    { className: 'robla-presenter-cursor symbiote-presenter-cursor has-presenter-hose is-visible', opacity: '1' },
   ]);
 
   await clickVisible(
@@ -7279,7 +7286,7 @@ test('CV Show mounts shared controls and plays the selected public Opus narratio
         const narration = host?.narrationSnapshot;
         const alignment = host?.alignmentSnapshot;
         const checkpoint = globalThis.__cvShowBranchClickPosition;
-        const overlay = document.querySelector('.symbiote-presenter-cursor');
+        const overlay = document.querySelector('.robla-presenter-cursor');
         return {
           checkpoint,
           activeId: alignment?.activeId || '',
@@ -7290,7 +7297,7 @@ test('CV Show mounts shared controls and plays the selected public Opus narratio
           lastExecutionReceipt: alignment?.lastExecutionReceipt || null,
           lastSeekFailure: alignment?.lastSeekFailure || null,
           presenter: {
-            count: document.querySelectorAll('.symbiote-presenter-cursor').length,
+            count: document.querySelectorAll('.robla-presenter-cursor').length,
             visible: overlay?.classList.contains('is-visible') || false,
             opacity: overlay ? getComputedStyle(overlay).opacity : '',
             ink: overlay?.querySelector('.pc-ink path')?.getAttribute('d') || '',
@@ -7361,7 +7368,7 @@ test('CV Show mounts shared controls and plays the selected public Opus narratio
         globalThis.__cvShowBranchSeekFailureIndex || 0,
       );
       const seekedEvents = mediaEvents.filter(({ type }) => type === 'seeked');
-      const overlay = document.querySelector('.symbiote-presenter-cursor');
+      const overlay = document.querySelector('.robla-presenter-cursor');
       const overlayOpacity = overlay ? Number(getComputedStyle(overlay).opacity) : 0;
       const marquee = overlay?.querySelector('.pc-marquee');
       const marqueeRect = marquee?.getBoundingClientRect();
@@ -7789,7 +7796,7 @@ test('CV Show mounts shared controls and plays the selected public Opus narratio
   let stoppedPresenter = await cdp.send('Runtime.evaluate', {
     returnByValue: true,
     expression: `({
-      presenterCount: document.querySelectorAll('.symbiote-presenter-cursor').length,
+      presenterCount: document.querySelectorAll('.robla-presenter-cursor').length,
       selectionRanges: document.getSelection()?.rangeCount || 0,
     })`,
   }, { label: 'verify manual stop removes presenter resources', timeoutMs: 5_000 });
@@ -7823,7 +7830,7 @@ test('CV Show mounts shared controls and plays the selected public Opus narratio
       const started = performance.now();
       const checkStarted = () => {
         if (host?.narrationSnapshot?.active?.activeId
-          && document.querySelectorAll('.symbiote-presenter-cursor').length === 1) {
+          && document.querySelectorAll('.robla-presenter-cursor').length === 1) {
           const player = document.querySelector('agent-dock-shell')?.getChat?.()
             ?.querySelector('chat-show-player');
           const positionLabel = player?.$.positionLabel;
@@ -7831,7 +7838,7 @@ test('CV Show mounts shared controls and plays the selected public Opus narratio
           requestAnimationFrame(() => resolve({
             activeId: host?.narrationSnapshot?.active?.activeId || '',
             fullPositionLabel: positionLabel,
-            presenterCount: document.querySelectorAll('.symbiote-presenter-cursor').length,
+            presenterCount: document.querySelectorAll('.robla-presenter-cursor').length,
             selectionRanges: document.getSelection()?.rangeCount || 0,
           }));
           return;
@@ -7840,7 +7847,7 @@ test('CV Show mounts shared controls and plays the selected public Opus narratio
           resolve({
             timeout: true,
             activeId: host?.narrationSnapshot?.active?.activeId || '',
-            presenterCount: document.querySelectorAll('.symbiote-presenter-cursor').length,
+            presenterCount: document.querySelectorAll('.robla-presenter-cursor').length,
             playerPositionLabel: document.querySelector('agent-dock-shell')?.getChat?.()
               ?.querySelector('chat-show-player')?.$.positionLabel || '',
             transcript: document.querySelector('agent-dock-shell')?.getChat?.()
@@ -8838,7 +8845,7 @@ test('CV navigation presents exactly one real row click for an authored scene tr
     document.addEventListener('click', (event) => {
       const treeRow = event.target.closest?.('sn-tree-row, sn-tree-item,[role="treeitem"]');
       const viewerHost = document.querySelector('portfolio-workspace');
-      const activeCursor = document.querySelector('.symbiote-presenter-cursor');
+      const activeCursor = document.querySelector('.robla-presenter-cursor');
       const cursorRect = activeCursor?.getBoundingClientRect?.();
       globalThis.__cvGestureLog.push({
         at: performance.now(),
@@ -8933,9 +8940,9 @@ for (let viewport of [DESKTOP_VIEWPORT, MOBILE_VIEWPORT]) {
           let row = event.target.closest?.('.portfolio-tree .sn-tree-row');
           if (!row) return;
           let rect = row.getBoundingClientRect();
-          let cursor = document.querySelector('.symbiote-presenter-cursor .pc-cursor');
+          let cursor = document.querySelector('.robla-presenter-cursor .pc-cursor');
           let cursorRect = cursor?.getBoundingClientRect();
-          let overlay = cursor?.closest('.symbiote-presenter-cursor');
+          let overlay = cursor?.closest('.robla-presenter-cursor');
           let hit = {
             id: row.dataset.treeId,
             visible: rect.width > 0 && rect.height > 0
@@ -8950,7 +8957,7 @@ for (let viewport of [DESKTOP_VIEWPORT, MOBILE_VIEWPORT]) {
           globalThis.__cvNavigationClicks.push(hit);
           let frames = 0;
           let observeRipple = () => {
-            let halo = document.querySelector('.symbiote-presenter-cursor .pc-click');
+            let halo = document.querySelector('.robla-presenter-cursor .pc-click');
             hit.ripple = Boolean(halo && Number(getComputedStyle(halo).opacity) > 0);
             if (!hit.ripple && ++frames < 12) requestAnimationFrame(observeRipple);
           };
@@ -9180,7 +9187,7 @@ test('paused workspace checkpoint restores the scene without replaying completed
     returnByValue: true,
     expression: `(() => {
       const viewer = document.querySelector('source-viewer');
-      const overlay = document.querySelector('.symbiote-presenter-cursor');
+      const overlay = document.querySelector('.robla-presenter-cursor');
       const cursor = overlay?.querySelector('.pc-cursor');
       const marquee = overlay?.querySelector('.pc-marquee');
       const marqueeRect = marquee?.getBoundingClientRect();
@@ -9799,10 +9806,10 @@ test('terminal CV Show proves uninterrupted desktop and mobile timing, attention
   const presenterBeforePause = await cdp.send('Runtime.evaluate', {
     returnByValue: true,
     expression: `(() => {
-      const overlay = document.querySelector('.symbiote-presenter-cursor');
+      const overlay = document.querySelector('.robla-presenter-cursor');
       const cursor = overlay?.querySelector('.pc-cursor');
       return {
-        count: document.querySelectorAll('.symbiote-presenter-cursor').length,
+        count: document.querySelectorAll('.robla-presenter-cursor').length,
         visible: overlay?.classList.contains('is-visible') || false,
         opacity: overlay ? getComputedStyle(overlay).opacity : '',
         cursorPath: cursor?.querySelector('path')?.getAttribute('d') || '',
@@ -9827,10 +9834,10 @@ test('terminal CV Show proves uninterrupted desktop and mobile timing, attention
     awaitPromise: true,
     returnByValue: true,
     expression: `new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => {
-      const overlay = document.querySelector('.symbiote-presenter-cursor');
+      const overlay = document.querySelector('.robla-presenter-cursor');
       const cursor = overlay?.querySelector('.pc-cursor');
       resolve({
-        count: document.querySelectorAll('.symbiote-presenter-cursor').length,
+        count: document.querySelectorAll('.robla-presenter-cursor').length,
         visible: overlay?.classList.contains('is-visible') || false,
         opacity: overlay ? getComputedStyle(overlay).opacity : '',
         cursorPath: cursor?.querySelector('path')?.getAttribute('d') || '',
@@ -9878,7 +9885,7 @@ test('terminal CV Show proves uninterrupted desktop and mobile timing, attention
     awaitPromise: true,
     returnByValue: true,
     expression: `new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve({
-      presenterCount: document.querySelectorAll('.symbiote-presenter-cursor').length,
+      presenterCount: document.querySelectorAll('.robla-presenter-cursor').length,
       selectionRanges: document.getSelection()?.rangeCount || 0,
       playerPresent: Boolean(document.querySelector(
         'agent-dock-shell agent-show-chat chat-show-player',
@@ -10011,7 +10018,7 @@ test('CV Show preserves presenter layers on pause and removes them on terminal l
       const started = performance.now();
       const check = () => {
         const host = document.querySelector('portfolio-show-chat');
-        const overlay = document.querySelector('.symbiote-presenter-cursor');
+        const overlay = document.querySelector('.robla-presenter-cursor');
         if (host?.narrationSnapshot?.active?.activeId && overlay) return resolve(true);
         if (performance.now() - started > 8000) return reject(new Error('Show presenter did not start'));
         setTimeout(check, 25);
@@ -10061,7 +10068,7 @@ test('CV Show preserves presenter layers on pause and removes them on terminal l
     expression: `new Promise((resolve, reject) => {
       const started = performance.now();
       const check = () => {
-        const overlay = document.querySelector('.symbiote-presenter-cursor');
+        const overlay = document.querySelector('.robla-presenter-cursor');
         let inkPath = overlay?.querySelector('.pc-ink path');
         let activeInk = inkPath?.getAttribute('d') || '';
         if (overlay?.classList.contains('is-visible') && activeInk) {
@@ -10186,7 +10193,7 @@ test('CV Show preserves presenter layers on pause and removes them on terminal l
     awaitPromise: true,
     returnByValue: true,
     expression: `new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve({
-        presenterCount: document.querySelectorAll('.symbiote-presenter-cursor').length,
+        presenterCount: document.querySelectorAll('.robla-presenter-cursor').length,
         selectionRanges: document.getSelection()?.rangeCount || 0,
       }))))`,
   }, { label: 'verify manual terminal presenter disposal', timeoutMs: 5_000 });
@@ -10223,7 +10230,7 @@ test('CV Show preserves presenter layers on pause and removes them on terminal l
       const check = () => {
         if (host?.$.isRunning
           && host?.narrationSnapshot?.active?.activeId
-          && document.querySelectorAll('.symbiote-presenter-cursor').length === 1) {
+          && document.querySelectorAll('.robla-presenter-cursor').length === 1) {
           return resolve(true);
         }
         if (performance.now() - started > 10000) return reject(new Error('Show presenter did not recreate'));
@@ -10244,7 +10251,7 @@ test('CV Show preserves presenter layers on pause and removes them on terminal l
         const host = document.querySelector('portfolio-show-chat');
         const result = {
           activeId: host?.narrationSnapshot?.active?.activeId || '',
-          presenterCount: document.querySelectorAll('.symbiote-presenter-cursor').length,
+          presenterCount: document.querySelectorAll('.robla-presenter-cursor').length,
           selectionRanges: document.getSelection()?.rangeCount || 0,
         };
         if (!result.activeId && result.presenterCount === 0 && result.selectionRanges === 0) {

@@ -1,7 +1,7 @@
 import {
   ShowAlignedMediaRuntime,
   validateShowAlignedSequence,
-} from 'symbiote-ui/chat/show-runtime';
+} from 'robla/player/visual';
 import { warmShowUrl } from './showPrefetch.js';
 import { getCvShowRuntimeAuthority } from './cvShowRuntimeAuthority.js';
 import {

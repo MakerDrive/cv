@@ -1,5 +1,4 @@
-import { createShowSoundscape } from 'symbiote-ui/chat/show-soundscape.js';
-import { watchPresenterCues } from 'symbiote-ui/chat/show-soundscape-cues.js';
+import { createShowSoundscape, watchPresenterCues } from 'robla/player/visual';
 import { getShowLog } from '../show-log/index.js';
 
 const POLL_MS = 250;

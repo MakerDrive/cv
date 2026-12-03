@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { watchPresenterCues } from 'symbiote-ui/chat/show-soundscape-cues.js';
+import { watchPresenterCues } from 'robla/player/visual';
 
 function fixture() {
   class FakeElement {

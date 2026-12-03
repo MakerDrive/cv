@@ -13,7 +13,7 @@ export function startShowProbe(doc = document) {
   const log = getShowLog();
   const hoseReach = () => {
     let longest = 0;
-    const overlay = doc.querySelector('.symbiote-presenter-cursor');
+    const overlay = doc.querySelector('.robla-presenter-cursor');
     for (const svg of [...(overlay?.children || [])].filter((node) => node.tagName.toLowerCase() === 'svg').slice(0, 2)) {
       for (const path of svg.querySelectorAll('path')) {
         const box = path.getBoundingClientRect();

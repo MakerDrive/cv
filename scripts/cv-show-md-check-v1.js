@@ -5,7 +5,7 @@ import {
   alignNarrationWords,
   checkShowMdScene,
 } from 'robla';
-import { SHOW_MEDIA_MODES } from 'symbiote-ui/chat/show-runtime';
+import { SHOW_MEDIA_MODES } from 'robla/player/visual';
 
 import {
   classifyCvShowTarget,

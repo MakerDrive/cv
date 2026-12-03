@@ -40,7 +40,7 @@ html[data-portfolio-theme-mode] chat-show-player {
 }
 
 /* The presenter robot takes the same theme tokens: paper, ink and accent. */
-html[data-portfolio-theme-mode] .symbiote-presenter-cursor {
+html[data-portfolio-theme-mode] .robla-presenter-cursor {
   --presenter-hose-outline: var(--sn-sys-surface-panel);
   --presenter-hose-ink: var(--sn-sys-on-surface);
   --presenter-hose-accent: var(--sn-sys-accent);

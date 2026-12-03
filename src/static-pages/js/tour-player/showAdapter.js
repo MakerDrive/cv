@@ -3,7 +3,7 @@ import {
   normalizeShowDirective,
   waitForShowDomReadiness,
   waitForShowVisualSettlement,
-} from 'symbiote-ui/chat/show-runtime';
+} from 'robla/player/visual';
 import { isCvShowDecorativeCell } from './failurePolicy.js';
 import {
   CV_SHOW_FINALE_PREVIEW_TARGET,

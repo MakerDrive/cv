@@ -1,4 +1,4 @@
-import { SHOW_ALIGNED_SEQUENCE_VERSION } from 'symbiote-ui/chat/show-runtime';
+import { SHOW_ALIGNED_SEQUENCE_VERSION } from 'robla/player/visual';
 
 const SELECTOR_SCHEMA = 'cv-show-web-audio-selector-v1';
 const RELEASE_SCHEMA = 'cv-show-web-audio-release-v1';

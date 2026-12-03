@@ -9,7 +9,7 @@ import {
   ShowAttentionController,
   ShowAudioArbiter,
   ShowSessionState,
-} from 'symbiote-ui/chat/show-runtime';
+} from 'robla/player/visual';
 import {
   PRESENTATION_EFFECT_ADMISSION_VERSION,
   PRESENTATION_EFFECT_RECEIPT_VERSION,
@@ -3936,7 +3936,7 @@ function createInstalledPresenterCursor(events, durationMs = 220) {
     events.push(frame?.planOnly ? `ui:plan:${mode}` : `ui:pixel:${mode}`);
     return Object.freeze({
       presented: true,
-      planVersion: 'symbiote-presenter-kinematics-v2',
+      planVersion: 'robla-presenter-kinematics-v2',
       planIdentity: `installed-plan:${mode}:${target.id}`,
       normalizedPathHash: `installed-path:${mode}:${target.id}`,
       geometryIdentity: `installed-geometry:${target.id}`,
@@ -6588,7 +6588,7 @@ test('Show integration is lazy, semantic, provider-backed, and chat-owned', asyn
   assert.doesNotMatch(main, /intent: 'cv-show'/, 'the obsolete viewer-toolbar launch action stays removed');
   assert.match(main, /show\.openPresentation/);
   assert.match(main, /getCvShowStartHref\(\)/);
-  assert.match(`${logic}\n${runtime}\n${adapter}`, /symbiote-ui\/chat\/show-runtime/);
+  assert.match(`${logic}\n${runtime}\n${adapter}`, /robla\/player\/visual/);
   assert.match(logic, /ShowSessionState/);
   assert.match(runtime, /ShowAttentionController/);
   assert.doesNotMatch(runtime, /function createNativeSelection/);

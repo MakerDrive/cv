@@ -1,6 +1,6 @@
 import { getShowLog } from '../show-log/index.js';
 import '../../../ui-components/client-only/tour-player/tour-player.js';
-import { createPresenterCursor } from 'symbiote-ui/chat/presenter-cursor.js';
+import { createPresenterCursor } from 'robla/player/visual';
 import { createCvShowSound } from './showSound.js';
 import {
   ShowAttentionController,
@@ -9,7 +9,7 @@ import {
   monitorMeaningfulShowInteractions,
   waitForShowDomReadiness,
   waitForShowVisualSettlement,
-} from 'symbiote-ui/chat/show-runtime';
+} from 'robla/player/visual';
 import { TOUR_LOCALE_MESSAGES } from '../../data/tourTranslations.js';
 import { PORTFOLIO_LAYOUT_RESPONSIVE_BREAKPOINT } from '../../data/portfolioLayoutConfig.js';
 import { activateCvShowTarget, activateCvShowUserAction } from './activation.js';
@@ -1275,7 +1275,7 @@ export function installPortfolioTour({ workspace, runtime, title }) {
     // The newest overlay is this session's cursor (an older one may still be fading out).
     // The presenter is on stage from the moment the show session exists, paused or playing.
     requestAnimationFrame(() => cursor.present?.());
-    showSound.watchOverlay([...document.querySelectorAll('.symbiote-presenter-cursor')].pop() || null);
+    showSound.watchOverlay([...document.querySelectorAll('.robla-presenter-cursor')].pop() || null);
     const attention = new ShowAttentionController({
       cursor,
       resolveTarget: (target) => target,

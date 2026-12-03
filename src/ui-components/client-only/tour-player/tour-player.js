@@ -1,6 +1,6 @@
 import syncCompactShowProgress from '../../../static-pages/js/tour-player/compactShowProgress.js';
 import 'symbiote-ui/chat/show-chat';
-import { ShowSessionState } from 'symbiote-ui/chat/show-runtime';
+import { ShowSessionState } from 'robla/player/visual';
 import { TOUR_LOCALE_MESSAGES } from '../../../static-pages/data/tourTranslations.js';
 import { getCvShowRuntimeAuthority } from '../../../static-pages/js/tour-player/cvShowRuntimeAuthority.js';
 import {
