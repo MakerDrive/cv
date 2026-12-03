@@ -25,6 +25,9 @@ The construction path is explicit: intent becomes a configuration, the configura
 :::article-block config-artifact
 It can be validated, saved, updated while the workspace is running, and reopened by a compatible host application. The portable artifact records the layout, modules, actions, connections, theme state, runtime slots, and host requirements without embedding credentials or user identity.
 
+:::article-block guide
+An interactive guide can explain the workspace as it runs, using narration, a pointer, and highlights to connect an explanation to the controls it describes.
+
 :::article-block agent-portal
 Agent Portal is being shaped as a Workspace configuration for agent-assisted engineering. Its current status remains active development.
 

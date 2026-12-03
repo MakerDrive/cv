@@ -3,11 +3,9 @@
 
 I build tools and workflows in which AI agents work with project context and pass tasks between executors. These systems support research, development, and result review while preserving the state of ongoing work.
 
-:::article-block digital-employee-diagram
-![Digital employee architecture](illustrations/digital-employee-architecture.webp)
+## Topics
 
-:::article-block ai-infrastructure-diagram
-![AI infrastructure placement options](illustrations/ai-infrastructure-placement.webp)
+[Digital Employees](directions/digital-employees/) · [AI Infrastructure](directions/ai-infrastructure/)
 
 :::article-block projects
 ## Projects

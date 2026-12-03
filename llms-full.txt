@@ -185,11 +185,9 @@ I build tools and workflows where AI agents use project context, share tasks, an
 
 I build tools and workflows in which AI agents work with project context and pass tasks between executors. These systems support research, development, and result review while preserving the state of ongoing work.
 
-:::article-block digital-employee-diagram
-![Digital employee architecture](illustrations/digital-employee-architecture.webp)
+#### Topics
 
-:::article-block ai-infrastructure-diagram
-![AI infrastructure placement options](illustrations/ai-infrastructure-placement.webp)
+[Digital Employees](directions/digital-employees/) · [AI Infrastructure](directions/ai-infrastructure/)
 
 :::article-block projects
 #### Projects
@@ -231,6 +229,56 @@ Describe the process you want to automate and the constraints that matter. I can
 
 Contact: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
 
+#### Digital Employees
+
+URL: https://makerdrive.github.io/cv/directions/digital-employees/?lang=en
+
+Agent roles, intake channels, and human approval.
+
+:::article-block intro
+#### How work arrives
+
+A digital employee is an agent assigned a role in an existing workflow. Tasks can come from a team chat or Kanban board, or through a telephone integration when the deployment includes one. Depending on the task, the agent uses a server service, a browser, or an Android device.
+
+:::article-block diagram
+![How work arrives](illustrations/digital-employee-architecture.webp)
+
+:::article-block practice
+#### Roles and approvals
+
+Content, sales and support can use distinct roles and permissions. Routine work can be delegated within those permissions. Actions that need approval are sent to a person with the context needed to decide.
+
+#### Related projects
+
+[Agent Portal](../../projects/agent-portal/) · [Agent Pool MCP](../../projects/agent-pool-mcp/) · [Symbiote Workspace](../../projects/symbiote-workspace/)
+
+Contact: [Telegram](https://t.me/text2code).
+
+#### AI Infrastructure
+
+URL: https://makerdrive.github.io/cv/directions/ai-infrastructure/?lang=en
+
+Local, cloud, hybrid, and self-hosted deployment options.
+
+:::article-block intro
+#### Where models run
+
+A local model may be enough for work on one machine. Cloud services, hybrid deployments, or a managed internal cluster fit different workloads and operating constraints.
+
+:::article-block diagram
+![Where models run](illustrations/ai-infrastructure-placement.webp)
+
+:::article-block practice
+#### Choosing a deployment
+
+Choose placement based on the workload, budget, and rules for the data. For example, confidential documents can stay in an internal system, while a hosted model is called only for approved tasks and inputs.
+
+#### Related projects
+
+[Agent Portal](../../projects/agent-portal/) · [Symbiote Workspace](../../projects/symbiote-workspace/) · [Agent Pool MCP](../../projects/agent-pool-mcp/)
+
+Contact: [Telegram](https://t.me/text2code).
+
 #### Process Automation and Verification
 
 URL: https://makerdrive.github.io/cv/directions/process-automation/?lang=en
@@ -242,8 +290,9 @@ I automate repeatable browser, mobile, and service operations with checks on sta
 
 I automate repeatable operations in browsers, mobile applications, and service systems. A process defines when to start, what to do at each step, how to check the service response, and how to recover from failures or retries.
 
-:::article-block web-automation-diagram
-![Multi-step web form automation route](illustrations/web-automation-route.webp)
+#### Example
+
+[Complex Web Automation](directions/web-automation/)
 
 :::article-block projects
 #### Project examples
@@ -283,6 +332,31 @@ The public Adaptive Maximo Workbench demo is read-only. Production integration w
 Describe the process steps, the services it uses, and what should count as a completed result. I can help define the checks and recovery rules.
 
 Contact: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
+
+#### Complex Web Automation
+
+URL: https://makerdrive.github.io/cv/directions/web-automation/?lang=en
+
+Multi-step web forms, outcome checks, and safe retries.
+
+:::article-block intro
+#### Example: a multi-step form
+
+When a registration slot becomes available, the workflow can start an authorized session, complete dependent fields, and attach the required documents. It checks the response from the service before recording the outcome.
+
+:::article-block diagram
+![Example: a multi-step form](illustrations/web-automation-route.webp)
+
+:::article-block practice
+#### State and recovery
+
+Each step records its state and outcome. If the session expires or the interface changes, the workflow stops at a recoverable point. A retry reads the record before deciding which steps still need to run.
+
+#### Related projects
+
+[Browser X MCP](../../projects/browser-x-mcp/) · [Mobile SMM Platform](../../projects/mobile-smm-platform/) · [Adaptive Maximo Workbench](../../projects/adaptive-maximo-workbench/)
+
+Contact: [Telegram](https://t.me/text2code).
 
 #### Product UI and Interactive Web
 
@@ -592,11 +666,11 @@ My work covered the shooting process: inventing the 360-degree product-photograp
 
 The capture studio inside MEGAVISOR was called Gate9. I organized on-site shoots for photo-360 sequences and spherical 3D panoramas at large customer warehouses and retail stores, found and coordinated photographers and retouchers for processing the resulting media, and turned the capture setup into a field workflow that could run with real inventory and client constraints.
 
-PhotoPizza was born inside this work: I invented the motorized turntable for MEGAVISOR's affordable photo-360 product capture process. After MEGAVISOR, I began developing the equipment-control software myself in JavaScript/Espruino and continued the line independently as an open-source hardware and software project.
-
 MEGAVISOR belongs in the product-platform line because the hardware and shooting process served a larger portal: cloud publishing, client-facing interactive media, and production operations.
 
 I contributed product ideas for the MEGAVISOR player, which could present photo-360 sequences, spherical 3D panoramas, and virtual tours and move between those content types — for example, opening the interactive photo-360 of an object from the panorama where it appeared.
+
+PhotoPizza was born inside this work: I invented the motorized turntable for MEGAVISOR's affordable photo-360 product capture process. After MEGAVISOR, I began developing the equipment-control software myself in JavaScript/Espruino and continued the line independently as an open-source hardware and software project.
 
 I also produced the related media work and organized its production: product [promos](https://www.youtube.com/watch?v=6CpdVcjtZoU), a [360 photo-studio promo](https://www.youtube.com/watch?v=ySBWZPHZqsw), a [stop-motion promo](https://www.youtube.com/watch?v=492LvEkyhbg), advertising videos, and training tutorials.
 
@@ -745,6 +819,8 @@ The result is a portable executable configuration.
 The construction path is explicit: intent becomes a configuration, the configuration is validated, and the host mounts the resulting workspace. Symbiote UI supplies reusable visual blocks; Symbiote Engine supplies reusable execution blocks.
 
 It can be validated, saved, updated while the workspace is running, and reopened by a compatible host application. The portable artifact records the layout, modules, actions, connections, theme state, runtime slots, and host requirements without embedding credentials or user identity.
+
+An interactive guide can explain the workspace as it runs, using narration, a pointer, and highlights to connect an explanation to the controls it describes.
 
 Agent Portal is being shaped as a Workspace configuration for agent-assisted engineering. Its current status remains active development.
 
@@ -2188,11 +2264,9 @@ URL: https://makerdrive.github.io/cv/directions/applied-ai/?lang=ru
 
 Я разрабатываю инструменты и процессы, в которых ИИ-агенты работают с проектным контекстом и передают задачи между исполнителями. Такая система помогает организовать исследование, разработку и проверку результата, сохраняя состояние работы.
 
-:::article-block digital-employee-diagram
-![Архитектура цифровых сотрудников](illustrations/digital-employee-architecture.webp)
+#### Темы
 
-:::article-block ai-infrastructure-diagram
-![Варианты размещения AI-инфраструктуры](illustrations/ai-infrastructure-placement.webp)
+[Цифровые сотрудники](directions/digital-employees/) · [AI-инфраструктура](directions/ai-infrastructure/)
 
 :::article-block projects
 #### Проекты
@@ -2234,6 +2308,56 @@ Project Graph MCP формирует компактное представлен
 
 Контакты: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
 
+#### Цифровые сотрудники
+
+URL: https://makerdrive.github.io/cv/directions/digital-employees/?lang=ru
+
+Роли агентов, каналы постановки задач и согласование с человеком.
+
+:::article-block intro
+#### Как поступают задачи
+
+Цифровой сотрудник — агент с определённой ролью в существующем процессе. Задачу можно принять из командного чата или с Kanban-доски, а при подключённой телефонии — из звонка. Для выполнения агент может использовать серверный сервис, браузер или Android-устройство.
+
+:::article-block diagram
+![Как поступают задачи](illustrations/digital-employee-architecture.webp)
+
+:::article-block practice
+#### Роли и согласование
+
+У агентов, работающих с контентом, продажами и поддержкой, могут быть разные роли и полномочия. Рутинные действия выполняются в пределах этих полномочий. На согласование человек получает само действие и контекст для принятия решения.
+
+#### Связанные проекты
+
+[Agent Portal](../../projects/agent-portal/) · [Agent Pool MCP](../../projects/agent-pool-mcp/) · [Symbiote Workspace](../../projects/symbiote-workspace/)
+
+Контакты: [Telegram](https://t.me/text2code).
+
+#### AI-инфраструктура
+
+URL: https://makerdrive.github.io/cv/directions/ai-infrastructure/?lang=ru
+
+Локальное, облачное, гибридное и собственное размещение.
+
+:::article-block intro
+#### Где работают модели
+
+Для задач на одной машине может хватить локальной модели. Облако, гибридная схема или собственный кластер подходят для других нагрузок и условий эксплуатации.
+
+:::article-block diagram
+![Где работают модели](illustrations/ai-infrastructure-placement.webp)
+
+:::article-block practice
+#### Как выбрать размещение
+
+Размещение зависит от нагрузки, бюджета и правил обработки данных. Например, конфиденциальные документы могут оставаться внутри компании, а внешняя модель получает только разрешённые задачи и входные данные.
+
+#### Связанные проекты
+
+[Agent Portal](../../projects/agent-portal/) · [Symbiote Workspace](../../projects/symbiote-workspace/) · [Agent Pool MCP](../../projects/agent-pool-mcp/)
+
+Контакты: [Telegram](https://t.me/text2code).
+
 #### Автоматизация процессов и проверка результата
 
 URL: https://makerdrive.github.io/cv/directions/process-automation/?lang=ru
@@ -2245,8 +2369,9 @@ URL: https://makerdrive.github.io/cv/directions/process-automation/?lang=ru
 
 Я автоматизирую повторяемые операции в браузере, мобильных приложениях и сервисных системах. Процесс включает условия запуска, действия по шагам, проверку ответа сервиса и правила восстановления при сбое или повторном запуске.
 
-:::article-block web-automation-diagram
-![Маршрут автоматизации сложных веб-форм](illustrations/web-automation-route.webp)
+#### Пример
+
+[Автоматизация сложных веб-процессов](directions/web-automation/)
 
 :::article-block projects
 #### Примеры проектов
@@ -2286,6 +2411,31 @@ URL: https://makerdrive.github.io/cv/directions/process-automation/?lang=ru
 Расскажите, какие шаги выполняет процесс, с какими сервисами он работает и что должно считаться завершённым результатом. Я помогу определить проверки и правила безопасного восстановления.
 
 Контакты: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
+
+#### Автоматизация сложных веб-процессов
+
+URL: https://makerdrive.github.io/cv/directions/web-automation/?lang=ru
+
+Многошаговые веб-формы, проверка результата и безопасный повтор.
+
+:::article-block intro
+#### Пример: многошаговая анкета
+
+Когда появляется место для записи, процесс может открыть разрешённую сессию, заполнить зависимые поля и приложить нужные документы. Прежде чем записать итог, он проверяет ответ сервиса.
+
+:::article-block diagram
+![Пример: многошаговая анкета](illustrations/web-automation-route.webp)
+
+:::article-block practice
+#### Состояние и восстановление
+
+Каждый шаг сохраняет состояние и результат. Если сессия истекла или интерфейс изменился, процесс останавливается в точке, из которой можно восстановиться. При повторном запуске журнал показывает, какие шаги ещё нужно выполнить.
+
+#### Связанные проекты
+
+[Browser X MCP](../../projects/browser-x-mcp/) · [Mobile SMM Platform](../../projects/mobile-smm-platform/) · [Adaptive Maximo Workbench](../../projects/adaptive-maximo-workbench/)
+
+Контакты: [Telegram](https://t.me/text2code).
 
 #### Продуктовый UI и интерактивный веб
 
@@ -2599,11 +2749,11 @@ Period: 2010-2014
 
 Съёмочная студия внутри MEGAVISOR называлась Gate9. Я организовывал выездную съёмку фото-360-секвенций и сферических 3D-панорам на крупных складах заказчиков и в магазинах, находил и координировал фотографов и ретушёров для обработки материалов и превращал съёмочную установку в полевой процесс, который работал с реальными товарами и клиентскими ограничениями.
 
-PhotoPizza родилась внутри этой работы: я придумал моторизированный поворотный стол для потребности MEGAVISOR в доступной предметной фото-360-съёмке. После MEGAVISOR я сам начал разрабатывать управляющее ПО на JavaScript/Espruino и продолжил линию как самостоятельный open-source проект на стыке оборудования и софта.
-
 MEGAVISOR входит в число продуктовых платформ: его оборудование и съёмочный процесс обеспечивали работу более широкого сервиса — облачной публикации, интерактивных медиа для клиентов и производственных операций.
 
 Я участвовал в проработке функций плеера MEGAVISOR, который проигрывал фото-360-секвенции, сферические 3D-панорамы и виртуальные туры и позволял переходить между этими типами контента — например, открывать фото-360 предмета из панорамы, где он находился.
+
+PhotoPizza родилась внутри этой работы: я придумал моторизированный поворотный стол для потребности MEGAVISOR в доступной предметной фото-360-съёмке. После MEGAVISOR я сам начал разрабатывать управляющее ПО на JavaScript/Espruino и продолжил линию как самостоятельный open-source проект на стыке оборудования и софта.
 
 Я также продюсировал и организовывал медиапроизводство: продуктовые [промо](https://www.youtube.com/watch?v=6CpdVcjtZoU), [промо фотостудии](https://www.youtube.com/watch?v=ySBWZPHZqsw), [стоп-моушен-ролик](https://www.youtube.com/watch?v=492LvEkyhbg), рекламные и обучающие ролики.
 
@@ -2752,6 +2902,8 @@ Symbiote Workspace — универсальная среда для работы
 Путь сборки задан явно: намерение превращается в конфигурацию, конфигурация проходит валидацию, а host монтирует готовое рабочее пространство. Symbiote UI поставляет переиспользуемые визуальные блоки, Symbiote Engine — блоки исполнения.
 
 Её можно проверить, сохранить, обновить во время работы и снова открыть в совместимом host-приложении. Переносимый артефакт описывает layout, модули, действия, связи, состояние темы, runtime slots и требования к host, но не включает учётные данные и идентификацию пользователя.
+
+Интерактивный гайд объясняет уже собранное рабочее пространство. Озвучка, курсор и подсветка связывают объяснение с элементами интерфейса.
 
 Agent Portal оформляется как конфигурация Workspace для инженерной работы с агентами. Проект находится в активной разработке.
 
@@ -4196,11 +4348,9 @@ Desarrollo herramientas y flujos de trabajo en los que los agentes usan contexto
 
 Desarrollo herramientas y procesos en los que los agentes de IA trabajan con contexto de proyecto y pasan tareas entre ejecutores. Estos sistemas sirven para investigación, desarrollo y revisión de resultados, conservando el estado del trabajo en curso.
 
-:::article-block digital-employee-diagram
-![Arquitectura de empleados digitales](illustrations/digital-employee-architecture.webp)
+#### Temas
 
-:::article-block ai-infrastructure-diagram
-![Opciones de despliegue de infraestructura de IA](illustrations/ai-infrastructure-placement.webp)
+[Empleados digitales](directions/digital-employees/) · [Infraestructura de IA](directions/ai-infrastructure/)
 
 :::article-block projects
 #### Proyectos
@@ -4242,6 +4392,56 @@ Describe el proceso que quieres automatizar y las restricciones que importan. Pu
 
 Contacto: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
 
+#### Empleados digitales
+
+URL: https://makerdrive.github.io/cv/directions/digital-employees/?lang=es
+
+Roles de agentes, canales de entrada y aprobación humana.
+
+:::article-block intro
+#### Cómo llegan las tareas
+
+Un empleado digital es un agente con un rol definido dentro de un proceso existente. Puede recibir tareas por chat de equipo, por un tablero Kanban o por teléfono si el despliegue incorpora esa integración. Según la tarea, puede usar un servicio, el navegador o un dispositivo Android.
+
+:::article-block diagram
+![Cómo llegan las tareas](illustrations/digital-employee-architecture.webp)
+
+:::article-block practice
+#### Roles y aprobación
+
+Los agentes de contenidos, ventas y soporte pueden tener roles y permisos distintos. Las acciones rutinarias se delegan dentro de esos permisos. Cuando una acción requiere aprobación, una persona recibe el contexto necesario para decidir.
+
+#### Proyectos relacionados
+
+[Agent Portal](../../projects/agent-portal/) · [Agent Pool MCP](../../projects/agent-pool-mcp/) · [Symbiote Workspace](../../projects/symbiote-workspace/)
+
+Contacto: [Telegram](https://t.me/text2code).
+
+#### Infraestructura de IA
+
+URL: https://makerdrive.github.io/cv/directions/ai-infrastructure/?lang=es
+
+Opciones de despliegue local, en la nube, híbrido y en infraestructura propia.
+
+:::article-block intro
+#### Dónde se ejecutan los modelos
+
+Un modelo local puede bastar para trabajar en un solo equipo. La nube, los despliegues híbridos y los clústeres propios responden a distintas cargas y condiciones de operación.
+
+:::article-block diagram
+![Dónde se ejecutan los modelos](illustrations/ai-infrastructure-placement.webp)
+
+:::article-block practice
+#### Cómo elegir el despliegue
+
+El despliegue depende de la carga, el presupuesto y las reglas para los datos. Por ejemplo, los documentos confidenciales pueden quedarse dentro de la organización y el modelo externo recibe solo tareas y datos autorizados.
+
+#### Proyectos relacionados
+
+[Agent Portal](../../projects/agent-portal/) · [Symbiote Workspace](../../projects/symbiote-workspace/) · [Agent Pool MCP](../../projects/agent-pool-mcp/)
+
+Contacto: [Telegram](https://t.me/text2code).
+
 #### Automatización de procesos y verificación
 
 URL: https://makerdrive.github.io/cv/directions/process-automation/?lang=es
@@ -4253,8 +4453,9 @@ Automatizo operaciones repetibles en navegadores, móviles y servicios, con cont
 
 Automatizo operaciones repetibles en navegadores, aplicaciones móviles y sistemas de servicios. Un proceso define cuándo empezar, qué hacer en cada etapa, cómo comprobar la respuesta del servicio y cómo recuperarse de fallos o reintentos.
 
-:::article-block web-automation-diagram
-![Ruta de automatización de formularios web complejos](illustrations/web-automation-route.webp)
+#### Ejemplo
+
+[Automatización web compleja](directions/web-automation/)
 
 :::article-block projects
 #### Ejemplos de proyectos
@@ -4294,6 +4495,31 @@ La demo pública de Adaptive Maximo Workbench es de solo lectura. La integració
 Describe los pasos del proceso, los servicios que utiliza y qué debe considerarse un resultado completo. Puedo ayudar a definir las comprobaciones y las reglas de recuperación.
 
 Contacto: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
+
+#### Automatización web compleja
+
+URL: https://makerdrive.github.io/cv/directions/web-automation/?lang=es
+
+Formularios web de varios pasos, verificación y reintentos seguros.
+
+:::article-block intro
+#### Ejemplo: formulario de varios pasos
+
+Cuando se abre un cupo, el proceso puede iniciar una sesión autorizada, completar campos dependientes y adjuntar los documentos requeridos. Antes de registrar el resultado, verifica la respuesta del servicio.
+
+:::article-block diagram
+![Ejemplo: formulario de varios pasos](illustrations/web-automation-route.webp)
+
+:::article-block practice
+#### Estado y recuperación
+
+Cada paso registra su estado y resultado. Si la sesión vence o la interfaz cambia, el proceso se detiene en un punto recuperable. Al reintentar, el historial indica qué pasos siguen pendientes.
+
+#### Proyectos relacionados
+
+[Browser X MCP](../../projects/browser-x-mcp/) · [Mobile SMM Platform](../../projects/mobile-smm-platform/) · [Adaptive Maximo Workbench](../../projects/adaptive-maximo-workbench/)
+
+Contacto: [Telegram](https://t.me/text2code).
 
 #### UI de producto y web interactiva
 
@@ -4601,11 +4827,11 @@ Mi trabajo cubría el proceso de captura: inventar la tecnología de fotografía
 
 El estudio de captura dentro de MEGAVISOR se llamaba Gate9. Organicé sesiones de secuencias foto-360 y panoramas 3D esféricos en grandes almacenes de clientes y tiendas, busqué y coordiné fotógrafos y retocadores para procesar los materiales y convertí la configuración de captura en un proceso de campo que podía operar con inventario real y restricciones del cliente.
 
-PhotoPizza nació dentro de este trabajo: inventé la plataforma giratoria motorizada para la necesidad de MEGAVISOR de una captura foto-360 de producto accesible. Después de MEGAVISOR empecé a desarrollar personalmente el software de control en JavaScript/Espruino y continué la línea como proyecto open-source independiente de hardware y software.
-
 MEGAVISOR queda en la línea de plataformas de producto porque el hardware y el proceso de captura servían a un portal más amplio: publicación en la nube, medios interactivos para clientes y operaciones de producción.
 
 Aporté ideas para las funciones del reproductor MEGAVISOR, que presentaba secuencias foto-360, panoramas 3D esféricos y tours virtuales y permitía pasar entre esos tipos de contenido, por ejemplo abriendo la foto-360 de un objeto desde el panorama donde aparecía.
+
+PhotoPizza nació dentro de este trabajo: inventé la plataforma giratoria motorizada para la necesidad de MEGAVISOR de una captura foto-360 de producto accesible. Después de MEGAVISOR empecé a desarrollar personalmente el software de control en JavaScript/Espruino y continué la línea como proyecto open-source independiente de hardware y software.
 
 También produje y organicé el trabajo multimedia: [promos](https://www.youtube.com/watch?v=6CpdVcjtZoU) de producto, una [promo del estudio fotográfico](https://www.youtube.com/watch?v=ySBWZPHZqsw), una [promo en stop-motion](https://www.youtube.com/watch?v=492LvEkyhbg), videos publicitarios y tutoriales de formación.
 
@@ -4754,6 +4980,8 @@ El resultado se conserva como una configuración ejecutable y portátil.
 El recorrido de construcción es explícito: la intención se convierte en configuración, la configuración se valida y el host monta el workspace resultante. Symbiote UI aporta bloques visuales reutilizables; Symbiote Engine aporta bloques reutilizables de ejecución.
 
 Puede validarse, guardarse, actualizarse mientras el workspace está activo y abrirse de nuevo en una aplicación host compatible. El artefacto portátil registra layout, módulos, acciones, conexiones, estado del tema, runtime slots y requisitos del host sin incorporar credenciales ni identidad de usuario.
+
+Una guía interactiva puede explicar el espacio de trabajo en funcionamiento. La narración, el cursor y el resaltado vinculan la explicación con los elementos de la interfaz.
 
 Agent Portal se está preparando como una configuración de Workspace para ingeniería asistida por agentes. Su estado actual sigue siendo desarrollo activo.
 

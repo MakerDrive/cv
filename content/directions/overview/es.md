@@ -6,7 +6,10 @@ Como Product Engineer, desarrollo sistemas de automatización para procesos que 
 
 - **[Ingeniería de sistemas e integración](systems-engineering/)** — diseñar un producto como un todo: interfaz, API, servicios, almacenamiento, colas y conexiones con dispositivos.
 - **[IA aplicada y sistemas de agentes](applied-ai/)** — herramientas y procesos que proporcionan a modelos y agentes el contexto, las tareas y los recursos necesarios.
+  - [Empleados digitales](digital-employees/)
+  - [Infraestructura de IA](ai-infrastructure/)
 - **[Automatización de procesos](process-automation/)** — operaciones en navegador y móvil con comprobaciones, estado persistente y reintentos controlados.
+  - [Automatización web compleja](web-automation/)
 - **[UI de producto y web interactiva](product-ui/)** — interfaces de producto complejas, presentaciones interactivas, gráfica a medida, animación y Web Components.
 
 ## Proyectos y ejemplos

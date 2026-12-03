@@ -9,8 +9,8 @@ chat: Начинаю обзор портфолио и показываю мар�
 ---
 
 ## [overview | mode=read] Обзор и маршрут
-@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/01-short-overview-98c5caa0679c.opus
-@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/01-short-overview.json
+@audio ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/clips/01-short-overview-98c5caa0679c.opus
+@align ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/aligned/01-short-overview.json
 
 <!-- @go profile/photo -->Привет, я Владимир.
 Я Product Engineer.

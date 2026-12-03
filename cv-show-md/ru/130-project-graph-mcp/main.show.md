@@ -10,8 +10,8 @@ chat: Показываю Project Graph MCP — компактную карту �
 ---
 
 ## [project-graph-mcp | mode=read] Project Graph MCP
-@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/13-short-project-graph-mcp-3013f1a4d20e.opus
-@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/13-short-project-graph-mcp.json
+@audio ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/clips/13-short-project-graph-mcp-3013f1a4d20e.opus
+@align ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/aligned/13-short-project-graph-mcp.json
 
 <!-- @go projects/project-graph-mcp -->При работе с большими кодовыми базами AI-агенты расходуют огромное количество токенов на чтение исходного кода.
 Для решения этой проблемы я <!-- @show article.project-graph-mcp.repository-root -->разработал Project Graph — открытый MCP-сервер, который строит компактную карту проекта, его компонентов и зависимостей.

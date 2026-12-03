@@ -3,11 +3,9 @@
 
 Desarrollo herramientas y procesos en los que los agentes de IA trabajan con contexto de proyecto y pasan tareas entre ejecutores. Estos sistemas sirven para investigación, desarrollo y revisión de resultados, conservando el estado del trabajo en curso.
 
-:::article-block digital-employee-diagram
-![Arquitectura de empleados digitales](illustrations/digital-employee-architecture.webp)
+## Temas
 
-:::article-block ai-infrastructure-diagram
-![Opciones de despliegue de infraestructura de IA](illustrations/ai-infrastructure-placement.webp)
+[Empleados digitales](directions/digital-employees/) · [Infraestructura de IA](directions/ai-infrastructure/)
 
 :::article-block projects
 ## Proyectos

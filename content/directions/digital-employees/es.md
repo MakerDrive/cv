@@ -1,0 +1,18 @@
+:::article-block intro
+## Cómo llegan las tareas
+
+Un empleado digital es un agente con un rol definido dentro de un proceso existente. Puede recibir tareas por chat de equipo, por un tablero Kanban o por teléfono si el despliegue incorpora esa integración. Según la tarea, puede usar un servicio, el navegador o un dispositivo Android.
+
+:::article-block diagram
+![Cómo llegan las tareas](illustrations/digital-employee-architecture.webp)
+
+:::article-block practice
+## Roles y aprobación
+
+Los agentes de contenidos, ventas y soporte pueden tener roles y permisos distintos. Las acciones rutinarias se delegan dentro de esos permisos. Cuando una acción requiere aprobación, una persona recibe el contexto necesario para decidir.
+
+## Proyectos relacionados
+
+[Agent Portal](../../projects/agent-portal/) · [Agent Pool MCP](../../projects/agent-pool-mcp/) · [Symbiote Workspace](../../projects/symbiote-workspace/)
+
+Contacto: [Telegram](https://t.me/text2code).

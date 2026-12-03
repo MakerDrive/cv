@@ -10,8 +10,8 @@ chat: Показываю open-source PhotoPizza — прошивку на JS/Esp
 ---
 
 ## [photopizza | mode=read] PhotoPizza
-@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/18-short-photopizza-c98dc444606c.opus
-@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/18-short-photopizza.json
+@audio ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/clips/18-short-photopizza-c98dc444606c.opus
+@align ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/aligned/18-short-photopizza.json
 
 <!-- @go projects/photopizza -->PhotoPizza выросла из практической задачи: сделать круговую предметную съёмку доступной, быстрой и мобильной, чтобы платформу мог привезти и развернуть один фотограф.
 После Megavisor я продолжил её как самостоятельный открытый проект оборудования и софта — <!-- @show media/photopizza/youtube/HeLMIjuMZac -->написал собственную прошивку на JavaScript и Espruino с управлением камерой и движением прямо из браузера по Wi-Fi.

@@ -9,8 +9,8 @@ chat: Показываю направление продуктового UI, в�
 ---
 
 ## [product-ui | mode=read] Продуктовый UI и веб-интерфейсы
-@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/06-short-product-ui-ad05b464bf9e.opus
-@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/06-short-product-ui.json
+@audio ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/clips/06-short-product-ui-ad05b464bf9e.opus
+@align ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/aligned/06-short-product-ui.json
 
 <!-- @go directions/product-ui -->Хороший интерфейс чувствуется с первой секунды — особенно сегодня, когда вокруг столько однотипных шаблонных сайтов.
 Отдельное направление моей работы — <!-- @show article.product-ui.intro -->проектирование сложного продуктового UI и выразительных интерактивных сайтов: от идеи и композиции до кастомной графики, плавной анимации и трёхмерных сцен.

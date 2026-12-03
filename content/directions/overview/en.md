@@ -6,7 +6,10 @@ As a Product Engineer, I build automation systems for processes that connect sof
 
 - **[Systems engineering and integration](systems-engineering/)** — designing a product as a whole: its interface, APIs, services, data stores, queues, and device connections.
 - **[Applied AI and agent systems](applied-ai/)** — tools and workflows that give models and agents the context, tasks, and resources they need.
+  - [Digital Employees](digital-employees/)
+  - [AI Infrastructure](ai-infrastructure/)
 - **[Process automation](process-automation/)** — browser and mobile operations with condition checks, saved state, and controlled retries.
+  - [Complex Web Automation](web-automation/)
 - **[Product UI and interactive web](product-ui/)** — complex product interfaces, interactive presentations, custom graphics, motion, and reusable Web Components.
 
 ## Projects and examples

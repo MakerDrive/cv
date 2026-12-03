@@ -10,6 +10,9 @@ El recorrido de construcción es explícito: la intención se convierte en confi
 :::article-block config-artifact
 Puede validarse, guardarse, actualizarse mientras el workspace está activo y abrirse de nuevo en una aplicación host compatible. El artefacto portátil registra layout, módulos, acciones, conexiones, estado del tema, runtime slots y requisitos del host sin incorporar credenciales ni identidad de usuario.
 
+:::article-block guide
+Una guía interactiva puede explicar el espacio de trabajo en funcionamiento. La narración, el cursor y el resaltado vinculan la explicación con los elementos de la interfaz.
+
 :::article-block agent-portal
 Agent Portal se está preparando como una configuración de Workspace para ingeniería asistida por agentes. Su estado actual sigue siendo desarrollo activo.
 

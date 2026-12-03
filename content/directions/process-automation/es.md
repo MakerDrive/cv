@@ -3,8 +3,9 @@
 
 Automatizo operaciones repetibles en navegadores, aplicaciones móviles y sistemas de servicios. Un proceso define cuándo empezar, qué hacer en cada etapa, cómo comprobar la respuesta del servicio y cómo recuperarse de fallos o reintentos.
 
-:::article-block web-automation-diagram
-![Ruta de automatización de formularios web complejos](illustrations/web-automation-route.webp)
+## Ejemplo
+
+[Automatización web compleja](directions/web-automation/)
 
 :::article-block projects
 ## Ejemplos de proyectos

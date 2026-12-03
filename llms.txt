@@ -146,7 +146,10 @@ R&D is the shared method across these areas, spanning domain research and protot
 ## Directions
 - [Systems Engineering and Integration](https://makerdrive.github.io/cv/directions/systems-engineering/?lang=en): I connect software, data, queues, and devices into products that can be operated and recovered when something fails.
 - [Applied AI and Agent Systems](https://makerdrive.github.io/cv/directions/applied-ai/?lang=en): I build tools and workflows where AI agents use project context, share tasks, and return results for review.
+- [Digital Employees](https://makerdrive.github.io/cv/directions/digital-employees/?lang=en): Agent roles, intake channels, and human approval.
+- [AI Infrastructure](https://makerdrive.github.io/cv/directions/ai-infrastructure/?lang=en): Local, cloud, hybrid, and self-hosted deployment options.
 - [Process Automation and Verification](https://makerdrive.github.io/cv/directions/process-automation/?lang=en): I automate repeatable browser, mobile, and service operations with checks on state, outcomes, and safe retries.
+- [Complex Web Automation](https://makerdrive.github.io/cv/directions/web-automation/?lang=en): Multi-step web forms, outcome checks, and safe retries.
 - [Product UI and Interactive Web](https://makerdrive.github.io/cv/directions/product-ui/?lang=en): I design complex product interfaces, interactive presentations, custom graphics, motion, and reusable Web Components across desktop and mobile.
 
 ## Skill pages

@@ -10,8 +10,8 @@ chat: Показываю Agent Portal: исполняемый канбан, гр
 ---
 
 ## [agent-portal | mode=read] Agent Portal
-@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/15-short-agent-portal-70feed65be95.opus
-@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/15-short-agent-portal.json
+@audio ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/clips/15-short-agent-portal-70feed65be95.opus
+@align ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/aligned/15-short-agent-portal.json
 
 <!-- @go projects/agent-portal -->Когда я начинал Agent Portal, подходящего решения для оркестрации разных агентных харнесов в одном процессе ещё не было.
 Так появился открытый проект — «харнес над харнесами», объединяющий Project Graph, Agent Pool и долговременную память в <!-- @show article.agent-portal.workspace -->единый рабочий контур.

@@ -3,8 +3,9 @@
 
 I automate repeatable operations in browsers, mobile applications, and service systems. A process defines when to start, what to do at each step, how to check the service response, and how to recover from failures or retries.
 
-:::article-block web-automation-diagram
-![Multi-step web form automation route](illustrations/web-automation-route.webp)
+## Example
+
+[Complex Web Automation](directions/web-automation/)
 
 :::article-block projects
 ## Project examples
