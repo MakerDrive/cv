@@ -10,8 +10,8 @@ chat: Показываю Symbiote Video Studio: семантическую мо�
 ---
 
 ## [symbiote-video-studio | mode=read] Symbiote Video Studio
-@audio ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/clips/12-short-symbiote-video-studio-5e3da81a3a88.mp3
-@align ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/aligned/12-short-symbiote-video-studio.json
+@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/12-short-symbiote-video-studio-948104b5f450.opus
+@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/12-short-symbiote-video-studio.json
 
 <!-- @go projects/symbiote-video-studio -->Один сценарий — и сразу несколько вариантов видео для разных площадок: например, короткий вертикальный ролик для соцсетей или горизонтальная версия для презентации.
 В <!-- @show article.symbiote-video-studio.overview -->Symbiote Video Studio материалы, граф сцен, анимация, озвучка, субтитры и таймлайн собраны в единый процесс — он показан на этой <!-- @show media/symbiote-video-studio/image/process-illustration -->схеме.

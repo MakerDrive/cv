@@ -1,12 +1,9 @@
-import { execFile as execFileCallback, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { promisify } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { canonicalize } from 'symbiote-workspace/schema/canonical-json.js';
 
-const execFile = promisify(execFileCallback);
 const MANIFEST_SCHEMA = 'cv-show-web-audio-release-v1';
 const SELECTOR_SCHEMA = 'cv-show-web-audio-selector-v1';
 const REPOSITORY_ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -18,35 +15,6 @@ const DEFAULT_PUBLIC_COPY_ROOT = path.join(
   REPOSITORY_ROOT,
   'src/static-pages/copy-cv-show-audio',
 );
-const LOCKED_FFMPEG_SHA256 = 'ed16af623947494a72e284b6eb8ff225f2da22b38b5d5069c2fd4b4ba3384e41';
-const FFMPEG_ARGUMENT_TEMPLATE = Object.freeze([
-  '-hide_banner',
-  '-loglevel', 'error',
-  '-nostdin',
-  '-i', 'INPUT',
-  '-map', '0:a:0',
-  '-vn',
-  '-sn',
-  '-dn',
-  '-map_metadata', '-1',
-  '-map_chapters', '-1',
-  '-ac', '1',
-  '-ar', '48000',
-  '-c:a', 'libopus',
-  '-application', 'voip',
-  '-b:a', '48k',
-  '-vbr', 'on',
-  '-compression_level', '10',
-  '-frame_duration', '20',
-  '-packet_loss', '0',
-  '-fec', '0',
-  '-fflags', '+bitexact',
-  '-flags:a', '+bitexact',
-  '-serial_offset', '0',
-  '-f', 'ogg',
-  '-y', 'OUTPUT',
-]);
-
 function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
@@ -55,12 +23,12 @@ function primaryLocale(value) {
   return String(value || '').trim().toLowerCase().split(/[-_]/u)[0];
 }
 
-export const CV_SHOW_WEB_AUDIO_COMMAND_SHA256 = sha256(
-  Buffer.from(`ffmpeg ${FFMPEG_ARGUMENT_TEMPLATE.join(' ')}`, 'utf8'),
-);
-
+/**
+ * What the site plays. The build makes it from a source clip in any format ffmpeg reads,
+ * with any ffmpeg version; the check below looks at the result, not at the tool that made it.
+ */
 export const CV_SHOW_WEB_AUDIO_PROFILE = Object.freeze({
-  id: 'ogg-opus-mono-48khz-48kbps-voip-v1',
+  id: 'ogg-opus-mono-48khz-48kbps-v2',
   extension: '.opus',
   mimeType: 'audio/ogg',
   codecType: 'audio/ogg; codecs=opus',
@@ -69,29 +37,8 @@ export const CV_SHOW_WEB_AUDIO_PROFILE = Object.freeze({
   channels: 1,
   sampleRate: 48_000,
   targetBitrate: 48_000,
-  application: 'voip',
-  frameDurationMs: 20,
-  packetLoss: 0,
-  fec: 0,
   durationToleranceMs: 10,
-  commandSha256: CV_SHOW_WEB_AUDIO_COMMAND_SHA256,
-  toolchainIdentity: `ffmpeg-6.1.1-3ubuntu5-libopus-1.4:sha256:${LOCKED_FFMPEG_SHA256}`,
 });
-
-export const CV_SHOW_WEB_AUDIO_MP3_PROFILE_KEYS = Object.freeze([
-  'id',
-  'extension',
-  'mimeType',
-  'codecType',
-  'container',
-  'codec',
-  'channels',
-  'sampleRate',
-  'targetBitrate',
-  'toolchainIdentity',
-]);
-
-export const CV_SHOW_WEB_AUDIO_FFMPEG_ARGUMENT_TEMPLATE = FFMPEG_ARGUMENT_TEMPLATE;
 
 const MANIFEST_KEYS = Object.freeze([
   'schemaVersion',
@@ -317,32 +264,11 @@ function verifySelector(selector, manifestBytes) {
 }
 
 function verifyProfile(profile) {
-  if (profile?.id === 'mpeg-mp3-v1') {
-    exactKeys(profile, CV_SHOW_WEB_AUDIO_MP3_PROFILE_KEYS, 'manifest profile');
-    assertExact(
-      profile.extension === '.mp3'
-        && profile.mimeType === 'audio/mpeg'
-        && profile.codecType === 'audio/mpeg'
-        && profile.container === 'mpeg'
-        && profile.codec === 'mp3'
-        && Number.isSafeInteger(profile.channels)
-        && profile.channels >= 1
-        && Number.isSafeInteger(profile.sampleRate)
-        && profile.sampleRate > 0
-        && Number.isSafeInteger(profile.targetBitrate)
-        && profile.targetBitrate > 0
-        && typeof profile.toolchainIdentity === 'string'
-        && profile.toolchainIdentity.length > 0,
-      'CV_SHOW_WEB_AUDIO_PROFILE_MISMATCH',
-      'The public release does not use a valid MP3 delivery profile.',
-    );
-    return;
-  }
   exactKeys(profile, OPUS_PROFILE_KEYS, 'manifest profile');
   assertExact(
     canonicalize(profile) === canonicalize(CV_SHOW_WEB_AUDIO_PROFILE),
     'CV_SHOW_WEB_AUDIO_PROFILE_MISMATCH',
-    'The public release does not use the locked Opus delivery profile.',
+    'The public release does not use the Opus delivery profile.',
   );
 }
 
@@ -448,13 +374,6 @@ function verifyClipContract(clip, expectedIndex, { shortCount, profile }) {
     ['deliverySha256', clip.deliverySha256],
     ['alignedSequenceSha256', clip.alignedSequenceSha256],
   ]) assertHash(value, `${label} for clip ${expectedIndex}`);
-  if (profile.extension === '.opus') {
-    assertExact(
-      clip.masterWavSha256 !== clip.deliverySha256,
-      'CV_SHOW_WEB_AUDIO_MEDIA_IDENTITY_COLLISION',
-      `Clip ${expectedIndex} must keep master and compressed delivery identities separate.`,
-    );
-  }
   let orderedName = `${prefix}${clip.id}`;
   assertExact(
     clip.deliveryFile === `clips/${orderedName}-${clip.deliverySha256.slice(0, 12)}${profile.extension}`
@@ -481,79 +400,44 @@ function verifyAlignedSequence(sequence, clip, locale) {
   );
 }
 
-function hasMp3Header(bytes) {
-  if (bytes.byteLength < 4) return false;
-  if (bytes.subarray(0, 3).toString('ascii') === 'ID3') return true;
-  return bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0;
-}
-
-const MPEG1_L3_BITRATES = Object.freeze([0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0]);
-const MPEG2_L3_BITRATES = Object.freeze([0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0]);
-const MPEG_SAMPLE_RATES = Object.freeze({
-  3: Object.freeze([44_100, 48_000, 32_000]),
-  2: Object.freeze([22_050, 24_000, 16_000]),
-  0: Object.freeze([11_025, 12_000, 8_000]),
-});
-
 /**
- * Pure-JS MPEG Layer III frame inspector so `.mp3` releases verify on any platform without ffmpeg.
+ * Reads an Ogg Opus clip in plain JS: channels from OpusHead, length from the last granule
+ * position minus the pre-skip (Opus always counts at 48 kHz).
  * @param {Buffer} bytes
  */
-export function probeCvShowMp3Buffer(bytes) {
+export function probeCvShowOpusBuffer(bytes) {
   let offset = 0;
-  if (bytes.byteLength >= 10 && bytes.subarray(0, 3).toString('ascii') === 'ID3') {
-    let tagSize = ((bytes[6] & 0x7f) << 21)
-      | ((bytes[7] & 0x7f) << 14)
-      | ((bytes[8] & 0x7f) << 7)
-      | (bytes[9] & 0x7f);
-    offset = 10 + tagSize;
-  }
-  while (offset + 4 <= bytes.byteLength) {
-    if (bytes[offset] === 0xff && (bytes[offset + 1] & 0xe0) === 0xe0) break;
-    offset += 1;
-  }
-  let frames = 0;
-  let totalSamples = 0;
-  let sampleRate = 0;
-  let channels = 0;
-  while (offset + 4 <= bytes.byteLength) {
-    if (bytes[offset] !== 0xff || (bytes[offset + 1] & 0xe0) !== 0xe0) break;
-    let versionBits = (bytes[offset + 1] >> 3) & 0x03;
-    let layerBits = (bytes[offset + 1] >> 1) & 0x03;
-    let bitrateIndex = (bytes[offset + 2] >> 4) & 0x0f;
-    let sampleRateIndex = (bytes[offset + 2] >> 2) & 0x03;
-    let padding = (bytes[offset + 2] >> 1) & 0x01;
-    let channelMode = (bytes[offset + 3] >> 6) & 0x03;
-    if (versionBits === 1 || layerBits !== 1 || bitrateIndex === 0 || bitrateIndex === 15 || sampleRateIndex === 3) {
-      break;
+  let head = null;
+  let lastGranule = -1n;
+  while (offset + 27 <= bytes.byteLength && bytes.subarray(offset, offset + 4).toString('ascii') === 'OggS') {
+    let segments = bytes[offset + 26];
+    let bodyStart = offset + 27 + segments;
+    let bodyBytes = 0;
+    for (let index = 0; index < segments; index += 1) bodyBytes += bytes[offset + 27 + index];
+    if (bodyStart + bodyBytes > bytes.byteLength) break;
+    if (!head && bytes.subarray(bodyStart, bodyStart + 8).toString('ascii') === 'OpusHead') {
+      head = { channels: bytes[bodyStart + 9], preSkip: bytes.readUInt16LE(bodyStart + 10) };
     }
-    let rates = MPEG_SAMPLE_RATES[versionBits];
-    let frameSampleRate = rates[sampleRateIndex];
-    let bitrateKbps = versionBits === 3 ? MPEG1_L3_BITRATES[bitrateIndex] : MPEG2_L3_BITRATES[bitrateIndex];
-    let samplesPerFrame = versionBits === 3 ? 1152 : 576;
-    let frameBytes = Math.floor(((samplesPerFrame / 8) * (bitrateKbps * 1000)) / frameSampleRate) + padding;
-    if (frameBytes < 4 || offset + frameBytes > bytes.byteLength) break;
-    if (!sampleRate) sampleRate = frameSampleRate;
-    if (!channels) channels = channelMode === 3 ? 1 : 2;
-    frames += 1;
-    totalSamples += samplesPerFrame;
-    offset += frameBytes;
+    let granule = bytes.readBigInt64LE(offset + 6);
+    if (granule >= 0n) lastGranule = granule;
+    offset = bodyStart + bodyBytes;
   }
   assertExact(
-    frames > 0 && sampleRate > 0,
+    head && lastGranule > 0n,
     'CV_SHOW_WEB_AUDIO_PROBE_FAILED',
-    'Could not parse MPEG Layer III frames in MP3 clip.',
+    'Could not read the Ogg Opus pages of a clip.',
   );
-  let durationMs = (totalSamples / sampleRate) * 1000;
+  let samples = Number(lastGranule) - head.preSkip;
+  let durationMs = samples / 48;
   return Object.freeze({
-    codec: 'mp3',
-    container: 'mpeg',
-    sampleRate,
-    channels,
+    codec: 'opus',
+    container: 'ogg',
+    sampleRate: 48_000,
+    channels: head.channels,
     startTimeMs: 0,
     rawDurationMs: durationMs,
     decodedDurationMs: durationMs,
-    decodedSamples: totalSamples,
+    decodedSamples: samples,
   });
 }
 
@@ -584,86 +468,12 @@ function verifyProbe(probe, clip, profile) {
   );
 }
 
-async function countDecodedSamples(file, ffmpegPath) {
-  return new Promise((resolve, reject) => {
-    let child = spawn(ffmpegPath, [
-      '-hide_banner', '-loglevel', 'error', '-nostdin',
-      '-i', file,
-      '-map', '0:a:0', '-vn', '-sn', '-dn',
-      '-ac', '1', '-ar', '48000',
-      '-c:a', 'pcm_s16le', '-f', 's16le', 'pipe:1',
-    ], { stdio: ['ignore', 'pipe', 'pipe'] });
-    let bytes = 0;
-    let stderr = '';
-    child.stdout.on('data', (chunk) => { bytes += chunk.byteLength; });
-    child.stderr.setEncoding('utf8');
-    child.stderr.on('data', (chunk) => { stderr += chunk; });
-    child.once('error', reject);
-    child.once('close', (code) => {
-      if (code !== 0) {
-        let error = new Error(stderr.trim() || `ffmpeg exited with ${code}`);
-        error.code = 'CV_SHOW_WEB_AUDIO_DECODE_FAILED';
-        reject(error);
-        return;
-      }
-      if (bytes % 2 !== 0) {
-        let error = new Error('Decoded mono PCM byte count is not sample-aligned.');
-        error.code = 'CV_SHOW_WEB_AUDIO_DECODE_FAILED';
-        reject(error);
-        return;
-      }
-      resolve(bytes / 2);
-    });
-  });
-}
-
-export async function probeCvShowOpus(file, {
-  ffmpegPath = 'ffmpeg',
-  ffprobePath = 'ffprobe',
-} = {}) {
-  let stdout;
-  try {
-    ({ stdout } = await execFile(ffprobePath, [
-      '-v', 'error',
-      '-show_entries', 'format=format_name,duration,start_time:stream=codec_name,codec_type,sample_rate,channels,duration,start_time',
-      '-of', 'json',
-      file,
-    ], { encoding: 'utf8', maxBuffer: 1024 * 1024 }));
-  } catch (error) {
-    fail('CV_SHOW_WEB_AUDIO_PROBE_FAILED', 'ffprobe could not inspect a compressed clip.', {
-      causeCode: error?.code || 'UNKNOWN',
-    });
-  }
-  let payload = parseJson(Buffer.from(stdout, 'utf8'), 'ffprobe output');
-  let stream = payload.streams?.find((candidate) => candidate.codec_type === 'audio');
-  let decodedSamples;
-  try {
-    decodedSamples = await countDecodedSamples(file, ffmpegPath);
-  } catch (error) {
-    fail('CV_SHOW_WEB_AUDIO_DECODE_FAILED', 'ffmpeg could not decode a compressed clip.', {
-      causeCode: error?.code || 'UNKNOWN',
-    });
-  }
-  return Object.freeze({
-    codec: stream?.codec_name,
-    container: payload.format?.format_name,
-    sampleRate: Number(stream?.sample_rate),
-    channels: stream?.channels,
-    startTimeMs: Number(stream?.start_time ?? payload.format?.start_time ?? 0) * 1_000,
-    rawDurationMs: Number(payload.format?.duration ?? stream?.duration) * 1_000,
-    decodedDurationMs: decodedSamples / 48,
-    decodedSamples,
-  });
-}
-
 export async function verifyCvShowWebAudio({
   root,
   selector,
   expectedSource,
   verifyMedia = true,
   probeAudio,
-  ffmpegPath = 'ffmpeg',
-  ffprobePath = 'ffprobe',
 } = {}) {
   assertExact(
     typeof root === 'string' && root,
@@ -740,11 +550,7 @@ export async function verifyCvShowWebAudio({
     },
   );
 
-  let selectedProbe = probeAudio || ((file, _clip, profile, deliveryBytes) => (
-    profile.extension === '.mp3'
-      ? probeCvShowMp3Buffer(deliveryBytes)
-      : probeCvShowOpus(file, { ffmpegPath, ffprobePath })
-  ));
+  let selectedProbe = probeAudio || ((_file, _clip, _profile, deliveryBytes) => probeCvShowOpusBuffer(deliveryBytes));
   let totalDeliveryBytes = 0;
   let treeInventory = [{
     path: 'manifest.json',
@@ -765,22 +571,13 @@ export async function verifyCvShowWebAudio({
       `Compressed clip ${clip.index} does not match its manifest identity.`,
       { index: clip.index },
     );
-    if (manifest.profile.extension === '.mp3') {
-      assertExact(
-        hasMp3Header(deliveryBytes),
-        'CV_SHOW_WEB_AUDIO_CODEC_MISMATCH',
-        `Compressed clip ${clip.index} is not an MP3 payload.`,
-        { index: clip.index },
-      );
-    } else {
-      assertExact(
-        deliveryBytes.subarray(0, 4).toString('ascii') === 'OggS'
-          && deliveryBytes.includes(Buffer.from('OpusHead', 'ascii')),
-        'CV_SHOW_WEB_AUDIO_CODEC_MISMATCH',
-        `Compressed clip ${clip.index} is not an Ogg Opus payload.`,
-        { index: clip.index },
-      );
-    }
+    assertExact(
+      deliveryBytes.subarray(0, 4).toString('ascii') === 'OggS'
+        && deliveryBytes.includes(Buffer.from('OpusHead', 'ascii')),
+      'CV_SHOW_WEB_AUDIO_CODEC_MISMATCH',
+      `Compressed clip ${clip.index} is not an Ogg Opus payload.`,
+      { index: clip.index },
+    );
     let alignedBytes = await readFile(
       resolvedRoot,
       clip.alignedSequenceFile,

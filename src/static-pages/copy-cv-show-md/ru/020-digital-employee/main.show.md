@@ -9,8 +9,8 @@ chat: Показываю направление прикладного ИИ и �
 ---
 
 ## [digital-employee | mode=read] Цифровые сотрудники
-@audio ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/clips/02-short-digital-employee-feab411c9d8d.mp3
-@align ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/aligned/02-short-digital-employee.json
+@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/02-short-digital-employee-76560b3fb971.opus
+@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/02-short-digital-employee.json
 
 <!-- @go directions/applied-ai -->Цифровые сотрудники на базе AI-агентов встраиваются в привычные процессы — под них не нужно подстраиваться.
 <!-- @show article.applied-ai.intro -->Такому сотруднику можно позвонить, написать в командный чат или поставить задачу на Kanban-доске.

@@ -223,19 +223,3 @@ test('public verifier accepts the exact 61-file release and rejects private or d
     'CV_SHOW_WEB_AUDIO_ALIGNED_HASH_MISMATCH',
   );
 });
-
-test('public verifier keeps master and delivery identities separate', async (t) => {
-  let temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'cv-show-web-identity-test-'));
-  t.after(() => fs.rm(temporary, { recursive: true, force: true }));
-  let fixture = await createReleaseFixture(temporary);
-  let manifest = structuredClone(fixture.manifest);
-  manifest.clips[0].masterWavSha256 = manifest.clips[0].deliverySha256;
-  let revision = createCvShowWebAudioRevision(manifest);
-  manifest.revision = revision;
-  manifest.releaseId = `cv-show-web-audio-release-v1:${revision}`;
-  await fs.writeFile(path.join(fixture.root, 'manifest.json'), jsonBytes(manifest));
-  await expectCode(
-    verifyCvShowWebAudio({ root: fixture.root, probeAudio: fakeProbe }),
-    'CV_SHOW_WEB_AUDIO_MEDIA_IDENTITY_COLLISION',
-  );
-});

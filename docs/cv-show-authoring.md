@@ -6,8 +6,8 @@ rhythm analyzer live in the standalone open-source package
 [`robla`](https://github.com/rnd-pro/robla). The generic timeline, layer, cell,
 dependency, timing, hash, and transaction contracts come from the
 `symbiote-workspace` Presentation Authoring library. CV connects its project
-and direction target registries, semantic `article-block` slots, `.mp3`/`.opus`
-web-audio verification, and runtime validation without hardcoding scene counts.
+and direction target registries, semantic `article-block` slots, Opus
+web-audio build and verification, and runtime validation without hardcoding scene counts.
 
 ## Sources and projections
 
@@ -25,9 +25,13 @@ web-audio verification, and runtime validation without hardcoding scene counts.
 - **Audio:** a recorded clip, its Whisper alignment and the release `manifest.json`
   under `src/static-pages/copy-cv-show-audio/`, selected by
   `src/static-pages/data/cvShowWebAudioRelease.js`. Producing audio is outside this
-  repository: a clip arrives as a file. The narration text of a scene must match the
-  recorded text (`speechSha256`); `npm run verify:cv-show-web-audio` checks the
-  published release.
+  repository: a clip arrives as a file in any format ffmpeg reads (MP3, WAV, Opus).
+  `npm run cv-show:audio -- <source-release-dir>` (owner decision 2026-12-03: any input
+  format, any ffmpeg version) encodes every clip to Opus, writes the new release, updates
+  the selector and the `@audio`/`@align` links of the scenes; `FFMPEG` or `--ffmpeg`
+  names the binary. The narration text of a scene must match the recorded text
+  (`speechSha256`); `npm run verify:cv-show-web-audio` checks the published release
+  (files, hashes, Opus pages and duration) without external tools.
 
 ## Editing a scene
 

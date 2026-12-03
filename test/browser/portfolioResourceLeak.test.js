@@ -90,7 +90,7 @@ async function loadSelectedCvShowWebAudioManifest() {
   assert.equal(manifest.locale, CV_SHOW_WEB_AUDIO_RELEASE.locale);
   assert.equal(manifest.profile.mimeType, 'audio/ogg');
   assert.equal(manifest.profile.codecType, 'audio/ogg; codecs=opus');
-  assert.equal(manifest.clips.length, 30);
+  assert.equal(manifest.clips.length, 23);
   return { manifest, manifestPath };
 }
 

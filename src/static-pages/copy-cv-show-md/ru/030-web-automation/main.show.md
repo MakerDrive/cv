@@ -9,8 +9,8 @@ chat: Показываю автоматизацию сложных многош�
 ---
 
 ## [web-automation | mode=read] Автоматизация сложных процессов
-@audio ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/clips/03-short-web-automation-a94de21a8e4b.mp3
-@align ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/aligned/03-short-web-automation.json
+@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/03-short-web-automation-3538e9f7c452.opus
+@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/03-short-web-automation.json
 
 <!-- @go directions/process-automation -->Иногда всё решают секунды.
 Например, когда открывается запись на ограниченное количество мест и нужно быстро <!-- @show article.process-automation.intro -->пройти длинную онлайн-анкету — с авторизацией, зависимыми полями и документами.

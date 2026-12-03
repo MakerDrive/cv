@@ -10,8 +10,8 @@ chat: Показываю MEGAVISOR — облачную платформу фо�
 ---
 
 ## [megavisor | mode=read] MEGAVISOR
-@audio ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/clips/17-short-megavisor-f2cf24fb2fee.mp3
-@align ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/aligned/17-short-megavisor.json
+@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/17-short-megavisor-e80844f8f82e.opus
+@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/17-short-megavisor.json
 
 <!-- @go projects/megavisor -->Мой инженерный опыт начался задолго до эпохи вайбкодинга.
 Я не только писал софт, но и создавал железо, которым этот софт управлял.

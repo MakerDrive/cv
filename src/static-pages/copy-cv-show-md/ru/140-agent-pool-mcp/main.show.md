@@ -10,8 +10,8 @@ chat: Показываю Agent Pool MCP — распределение зада�
 ---
 
 ## [agent-pool-mcp | mode=read] Agent Pool MCP
-@audio ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/clips/14-short-agent-pool-mcp-91b0ca029f98.mp3
-@align ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/aligned/14-short-agent-pool-mcp.json
+@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/14-short-agent-pool-mcp-b2c15e0d0f96.opus
+@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/14-short-agent-pool-mcp.json
 
 <!-- @go projects/agent-pool-mcp -->Когда в работе участвуют сразу несколько разных моделей и подписок, управлять ими вручную быстро становится невозможно.
 <!-- @show article.agent-pool-mcp.intro -->Agent Pool MCP — это самостоятельный исполнительный слой, который распределяет задачи между агентами с учётом доступных моделей, аккаунтов и лимитов.

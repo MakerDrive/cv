@@ -9,8 +9,8 @@ chat: Показываю варианты размещения AI-инфраст
 ---
 
 ## [ai-infrastructure | mode=read] AI-инфраструктура
-@audio ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/clips/05-short-ai-infrastructure-c40752e0ebda.mp3
-@align ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/aligned/05-short-ai-infrastructure.json
+@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/05-short-ai-infrastructure-9a5e817115af.opus
+@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/05-short-ai-infrastructure.json
 
 <!-- @go directions/applied-ai -->Для работы AI не всегда нужны огромные серверы.
 На <!-- @show article.applied-ai.ai-infrastructure-diagram -->диаграмме показаны разные варианты размещения: иногда достаточно одного компьютера с локальной моделью, а для других задач потребуется облако, гибридный контур или собственный кластер.

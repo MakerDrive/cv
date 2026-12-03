@@ -5084,7 +5084,7 @@ test('selected public web audio loads from its artifact-equivalent historical Pr
   assert.equal(release.clips.length, EXPECTED_SHORT_SEQUENCE.length);
   assert.equal(release.source.masterReleaseId, CV_SHOW_WEB_AUDIO_RELEASE.sourceMasterReleaseId);
   assert.equal(release.source.generator, 'robla');
-  assert.equal(release.profile.mimeType, 'audio/mpeg');
+  assert.equal(release.profile.mimeType, 'audio/ogg');
 });
 
 test('web audio release rejects tampering while retaining immutable historical speech', async () => {
@@ -5095,7 +5095,6 @@ test('web audio release rejects tampering while retaining immutable historical s
     }],
     ['story contractRevision', (value) => { value.story.contractRevision = 'stale'; }],
     ['profile', (value) => { value.profile.durationToleranceMs = 11; }],
-    ['profile', (value) => { value.profile.toolchainIdentity = ''; }],
     ['clip 1', (value) => { value.clips[0].order = 2; }],
     ['clip 17', (value) => { value.clips[16].order = 1; }],
     ['clip 1', (value) => { value.clips[0].deliveryFile = '../private.wav'; }],

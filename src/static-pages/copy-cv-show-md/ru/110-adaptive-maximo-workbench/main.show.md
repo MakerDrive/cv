@@ -10,8 +10,8 @@ chat: Показываю Adaptive Maximo Workbench — пример конфиг
 ---
 
 ## [adaptive-maximo-workbench | mode=read] Adaptive Maximo Workbench
-@audio ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/clips/11-short-adaptive-maximo-workbench-92cd73cdc573.mp3
-@align ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/aligned/11-short-adaptive-maximo-workbench.json
+@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/11-short-adaptive-maximo-workbench-535c2b4c5b46.opus
+@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/11-short-adaptive-maximo-workbench.json
 
 <!-- @go projects/adaptive-maximo-workbench -->Как этот подход работает на реальной сложной задаче, показывает экспериментальный проект Adaptive Maximo Workbench — конфигурация Workspace для обслуживания оборудования.
 В больших корпоративных системах <!-- @select article.adaptive-maximo-workbench.asset-context text:"человек и агент видят одну актуальную информацию" -->заявки, активы, локации и бригады<!-- /select --> разбросаны по десяткам экранов.

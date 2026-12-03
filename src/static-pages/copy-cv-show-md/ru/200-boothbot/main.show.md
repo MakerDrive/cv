@@ -10,8 +10,8 @@ chat: Показываю BoothBot — автоматизированную фо�
 ---
 
 ## [boothbot | mode=read] BoothBot
-@audio ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/clips/20-short-boothbot-ef8aa2fed931.mp3
-@align ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/aligned/20-short-boothbot.json
+@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/20-short-boothbot-7fcf5a90c0e7.opus
+@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/20-short-boothbot.json
 
 <!-- @go projects/boothbot -->Отдельной прикладной веткой этой аппаратной линии стал BoothBot — автоматизация каталожной съёмки винных бутылок прямо на складе заказчика.
 Стекло и блики обычно требуют полноценной фотостудии, но здесь задача звучала иначе: не <!-- @select article.boothbot.solution text:"повторяемые продуктовые фотографии" -->везти тысячи бутылок в студию,<!-- /select --> а перенести студийный процесс прямо к товару.

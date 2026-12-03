@@ -2,8 +2,6 @@ import { SHOW_ALIGNED_SEQUENCE_VERSION } from 'robla/player/visual';
 
 const SELECTOR_SCHEMA = 'cv-show-web-audio-selector-v1';
 const RELEASE_SCHEMA = 'cv-show-web-audio-release-v1';
-const OPUS_PROFILE_ID = 'ogg-opus-mono-48khz-48kbps-voip-v1';
-const MP3_PROFILE_ID = 'mpeg-mp3-v1';
 const SETTINGS_STORAGE_KEY = 'cv-show-settings';
 const RELEASE_ID_RE = /^cv-show-web-audio-release-v1:[a-f0-9]{64}$/u;
 const MASTER_RELEASE_ID_RE = /^cv-show-audio-release-v1:[a-f0-9]{64}$/u;
@@ -14,7 +12,7 @@ const SHA256_HASH_RE = /^sha256:[a-f0-9]{64}$/u;
 const AUTHORING_PROJECT_HASH_RE = /^workspace-presentation-authoring-project-v[12]:sha256-[A-Za-z0-9+/]{43}=$/u;
 const ALIGNED_HASH_RE = /^workspace-aligned-sequence-v3:sha256-[A-Za-z0-9+/]{43}=$/u;
 const TIMELINE_HASH_RE = /^presentation-timeline-v3:sha256-[A-Za-z0-9+/]{43}=$/u;
-const DELIVERY_FILE_RE = /^clips\/[a-z0-9][a-z0-9._-]*-([a-f0-9]{12,64})\.(opus|mp3)$/u;
+const DELIVERY_FILE_RE = /^clips\/[a-z0-9][a-z0-9._-]*-([a-f0-9]{12,64})\.opus$/u;
 const SEQUENCE_FILE_RE = /^aligned\/[a-z0-9][a-z0-9._-]*\.json$/u;
 
 const SELECTOR_KEYS = Object.freeze([
@@ -61,36 +59,19 @@ const STORY_KEYS = Object.freeze([
   'shortCount',
   'detailCount',
 ]);
-const OPUS_PROFILE_KEYS = Object.freeze([
-  'id',
-  'extension',
-  'mimeType',
-  'codecType',
-  'container',
-  'codec',
-  'channels',
-  'sampleRate',
-  'targetBitrate',
-  'application',
-  'frameDurationMs',
-  'packetLoss',
-  'fec',
-  'durationToleranceMs',
-  'commandSha256',
-  'toolchainIdentity',
-]);
-const MP3_PROFILE_KEYS = Object.freeze([
-  'id',
-  'extension',
-  'mimeType',
-  'codecType',
-  'container',
-  'codec',
-  'channels',
-  'sampleRate',
-  'targetBitrate',
-  'toolchainIdentity',
-]);
+// The site always plays the Opus file the build makes; the source the build read can be any format.
+const DELIVERY_PROFILE = Object.freeze({
+  id: 'ogg-opus-mono-48khz-48kbps-v2',
+  extension: '.opus',
+  mimeType: 'audio/ogg',
+  codecType: 'audio/ogg; codecs=opus',
+  container: 'ogg',
+  codec: 'opus',
+  channels: 1,
+  sampleRate: 48_000,
+  targetBitrate: 48_000,
+  durationToleranceMs: 10,
+});
 const CLIP_KEYS = Object.freeze([
   'index',
   'kind',
@@ -192,47 +173,8 @@ function validateSelector(selector) {
 }
 
 function validateProfile(profile) {
-  if (profile?.id === MP3_PROFILE_ID) {
-    if (
-      !hasExactKeys(profile, MP3_PROFILE_KEYS)
-      || profile.extension !== '.mp3'
-      || profile.mimeType !== 'audio/mpeg'
-      || profile.codecType !== 'audio/mpeg'
-      || profile.container !== 'mpeg'
-      || profile.codec !== 'mp3'
-      || !Number.isSafeInteger(profile.channels)
-      || profile.channels < 1
-      || !Number.isSafeInteger(profile.sampleRate)
-      || profile.sampleRate <= 0
-      || !Number.isSafeInteger(profile.targetBitrate)
-      || profile.targetBitrate <= 0
-      || typeof profile.toolchainIdentity !== 'string'
-      || profile.toolchainIdentity.length === 0
-    ) {
-      throw invalidRelease('profile');
-    }
-    return;
-  }
-  if (
-    !hasExactKeys(profile, OPUS_PROFILE_KEYS)
-    || profile.id !== OPUS_PROFILE_ID
-    || profile.extension !== '.opus'
-    || profile.mimeType !== 'audio/ogg'
-    || profile.codecType !== 'audio/ogg; codecs=opus'
-    || profile.container !== 'ogg'
-    || profile.codec !== 'opus'
-    || profile.channels !== 1
-    || profile.sampleRate !== 48_000
-    || profile.targetBitrate !== 48_000
-    || profile.application !== 'voip'
-    || profile.frameDurationMs !== 20
-    || profile.packetLoss !== 0
-    || profile.fec !== 0
-    || profile.durationToleranceMs !== 10
-    || !SHA256_RE.test(String(profile.commandSha256 || ''))
-    || typeof profile.toolchainIdentity !== 'string'
-    || profile.toolchainIdentity.length === 0
-  ) {
+  let keys = Object.keys(DELIVERY_PROFILE);
+  if (!hasExactKeys(profile, keys) || keys.some((key) => profile[key] !== DELIVERY_PROFILE[key])) {
     throw invalidRelease('profile');
   }
 }
@@ -400,8 +342,6 @@ export async function validateCvShowWebAudioRelease(manifest, story, config) {
   ) {
     throw invalidRelease('clip count');
   }
-  let expectedExt = manifest.profile.extension.replace(/^\./u, '');
-  let requireSeparateMaster = manifest.profile.extension === '.opus';
   let byId = new Map();
   let deliveryFiles = new Set();
   let sequenceFiles = new Set();
@@ -425,10 +365,8 @@ export async function validateCvShowWebAudioRelease(manifest, story, config) {
       || !Number.isSafeInteger(clip.masterDurationMs)
       || clip.masterDurationMs <= 0
       || !deliveryFileMatch
-      || deliveryFileMatch[2] !== expectedExt
       || !SHA256_RE.test(String(clip.deliverySha256 || ''))
       || !clip.deliverySha256.startsWith(deliveryFileMatch?.[1] || '')
-      || (requireSeparateMaster && clip.deliverySha256 === clip.masterWavSha256)
       || !Number.isSafeInteger(clip.deliveryBytes)
       || clip.deliveryBytes <= 0
       || !SEQUENCE_FILE_RE.test(String(clip.alignedSequenceFile || ''))

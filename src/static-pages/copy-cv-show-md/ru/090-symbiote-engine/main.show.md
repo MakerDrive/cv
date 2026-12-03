@@ -10,8 +10,8 @@ chat: Показываю серверный слой исполнения Symbio
 ---
 
 ## [symbiote-engine | mode=read] Symbiote Engine
-@audio ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/clips/09-short-symbiote-engine-0c8bfdbf2430.mp3
-@align ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/aligned/09-short-symbiote-engine.json
+@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/09-short-symbiote-engine-2412f9e13c10.opus
+@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/09-short-symbiote-engine.json
 
 <!-- @go projects/symbiote-engine -->В разных проектах часто приходится решать одни и те же серверные задачи — для этого рядом с визуальным слоем появился Symbiote Engine.
 Это <!-- @show article.symbiote-engine.intro -->открытая библиотека компонуемых серверных модулей, а не жёсткий фреймворк.

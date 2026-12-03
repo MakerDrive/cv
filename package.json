@@ -29,6 +29,7 @@
     "cv-show:build": "node ./scripts/cv-show-md-build.js",
     "cv-show:watch": "node ./scripts/cv-show-md-build.js --watch",
     "cv-show:rhythm": "node ./scripts/cv-show-rhythm.js",
+    "cv-show:audio": "node ./scripts/cv-show-web-audio-build.js",
     "verify:cv-show-web-audio": "node ./scripts/verify-cv-show-web-audio.js",
     "preview:cv-show-tts": "node ./scripts/cv-show-tts-preview.js --docs docs/cv-show-tts-preview.md",
     "clean": "rm -rf ./dist",

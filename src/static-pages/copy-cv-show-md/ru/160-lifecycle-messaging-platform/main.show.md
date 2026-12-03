@@ -10,8 +10,8 @@ chat: Показываю Lifecycle Messaging Platform — системную и�
 ---
 
 ## [lifecycle-messaging-platform | mode=read] Lifecycle Messaging Platform
-@audio ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/clips/16-short-lifecycle-messaging-platform-e4b6b994bf61.mp3
-@align ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/aligned/16-short-lifecycle-messaging-platform.json
+@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/16-short-lifecycle-messaging-platform-1dadaa2fa841.opus
+@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/16-short-lifecycle-messaging-platform.json
 
 <!-- @go projects/lifecycle-messaging-platform -->За пределами агентных инструментов большой пласт моей работы — системная инженерия, где веб-интерфейс, бэкенд, очереди и физическое железо работают как единая система.
 <!-- @show article.lifecycle-messaging-platform.product-scope -->Яркий пример — Lifecycle Messaging Platform, коммерческая платформа для согласованных клиентских коммуникаций, кампаний и доставки SMS через пулы GSM-модемов.

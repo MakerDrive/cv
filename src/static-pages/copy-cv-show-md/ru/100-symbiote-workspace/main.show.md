@@ -10,8 +10,8 @@ chat: Показываю Symbiote Workspace — динамическую сбо�
 ---
 
 ## [symbiote-workspace | mode=read] Symbiote Workspace
-@audio ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/clips/10-short-symbiote-workspace-47dfc1027f90.mp3
-@align ../../../copy-cv-show-audio/barzana-2/906e883775305963eba352b17989da37332df32fa1e7c4ef40baa86b87480d91/aligned/10-short-symbiote-workspace.json
+@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/10-short-symbiote-workspace-81d9d70c975c.opus
+@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/10-short-symbiote-workspace.json
 
 <!-- @go projects/symbiote-workspace -->Чтобы начать работать со сложной программой, обычно приходится изучать её интерфейс, документацию и десятки разделов.
 В <!-- @show article.symbiote-workspace.intro -->открытом проекте Symbiote Workspace соединяются Symbiote UI и Symbiote Engine: пользователь описывает задачу, а AI-агент динамически собирает нужное рабочее пространство из готовых компонентов.
