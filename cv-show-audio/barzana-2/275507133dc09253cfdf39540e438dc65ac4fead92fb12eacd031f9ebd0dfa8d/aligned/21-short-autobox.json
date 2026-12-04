@@ -1,0 +1,702 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 52820,
+    "hash": "sha256:c19ab19d6fef5b5b758c168b8a625b1ca74dcd8e3c7a9c047d89c766fde363f2",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-mMYGuh9MiRM6ilD7mdg/JblKd4oArUsBmIPiNLo9NJI=",
+  "turns": [
+    {
+      "endMs": 52820,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Si en la fotografía de catálogo el proceso se ajusta para productos parecidos, en los museos casi cada pieza es única, tiene su propia geometría, un material frágil y superficies complejas con brillos. Para el escaneo 3D de alto detalle en museos, dentro de la línea Complex Scan, desarrollé el sistema de hardware y software Autobox. En el esquema se muestra todo el circuito, movimiento repetible, luz modular a medida con polarización cruzada y visión por computadora que evalúa la nitidez y selecciona los fotogramas para la fotogrametría. Acá, en el video y en la vista interactiva del modelo, se ve el camino desde los primeros prototipos hasta el trabajo real en el Hermitage, con netsuke japoneses, dorados, metal pulido y materiales de museo complicados. Esa disciplina de museo llevó al paso siguiente, F36 Turbo Studio",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 180,
+          "startMs": 100,
+          "text": "Si"
+        },
+        {
+          "endMs": 260,
+          "startMs": 220,
+          "text": "en"
+        },
+        {
+          "endMs": 360,
+          "startMs": 300,
+          "text": "la"
+        },
+        {
+          "endMs": 1060,
+          "startMs": 420,
+          "text": "fotografía"
+        },
+        {
+          "endMs": 1180,
+          "startMs": 1100,
+          "text": "de"
+        },
+        {
+          "endMs": 1680,
+          "startMs": 1220,
+          "text": "catálogo"
+        },
+        {
+          "endMs": 1800,
+          "startMs": 1720,
+          "text": "el"
+        },
+        {
+          "endMs": 2300,
+          "startMs": 1880,
+          "text": "proceso"
+        },
+        {
+          "endMs": 2440,
+          "startMs": 2360,
+          "text": "se"
+        },
+        {
+          "endMs": 2940,
+          "startMs": 2480,
+          "text": "ajusta"
+        },
+        {
+          "endMs": 3320,
+          "startMs": 3200,
+          "text": "para"
+        },
+        {
+          "endMs": 3760,
+          "startMs": 3380,
+          "text": "productos"
+        },
+        {
+          "endMs": 4380,
+          "startMs": 3820,
+          "text": "parecidos,"
+        },
+        {
+          "endMs": 4800,
+          "startMs": 4740,
+          "text": "en"
+        },
+        {
+          "endMs": 4940,
+          "startMs": 4820,
+          "text": "los"
+        },
+        {
+          "endMs": 5440,
+          "startMs": 5000,
+          "text": "museos"
+        },
+        {
+          "endMs": 5780,
+          "startMs": 5580,
+          "text": "casi"
+        },
+        {
+          "endMs": 6000,
+          "startMs": 5840,
+          "text": "cada"
+        },
+        {
+          "endMs": 6300,
+          "startMs": 6080,
+          "text": "pieza"
+        },
+        {
+          "endMs": 6500,
+          "startMs": 6340,
+          "text": "es"
+        },
+        {
+          "endMs": 6940,
+          "startMs": 6600,
+          "text": "única,"
+        },
+        {
+          "endMs": 7380,
+          "startMs": 7200,
+          "text": "tiene"
+        },
+        {
+          "endMs": 7500,
+          "startMs": 7420,
+          "text": "su"
+        },
+        {
+          "endMs": 7800,
+          "startMs": 7540,
+          "text": "propia"
+        },
+        {
+          "endMs": 8460,
+          "startMs": 7860,
+          "text": "geometría,"
+        },
+        {
+          "endMs": 9040,
+          "startMs": 8960,
+          "text": "un"
+        },
+        {
+          "endMs": 9440,
+          "startMs": 9080,
+          "text": "material"
+        },
+        {
+          "endMs": 9940,
+          "startMs": 9540,
+          "text": "frágil"
+        },
+        {
+          "endMs": 10240,
+          "startMs": 10200,
+          "text": "y"
+        },
+        {
+          "endMs": 10820,
+          "startMs": 10300,
+          "text": "superficies"
+        },
+        {
+          "endMs": 11360,
+          "startMs": 10880,
+          "text": "complejas"
+        },
+        {
+          "endMs": 11540,
+          "startMs": 11400,
+          "text": "con"
+        },
+        {
+          "endMs": 12000,
+          "startMs": 11600,
+          "text": "brillos."
+        },
+        {
+          "endMs": 12600,
+          "startMs": 12440,
+          "text": "Para"
+        },
+        {
+          "endMs": 12720,
+          "startMs": 12640,
+          "text": "el"
+        },
+        {
+          "endMs": 13320,
+          "startMs": 12760,
+          "text": "escaneo"
+        },
+        {
+          "endMs": 13900,
+          "startMs": 13420,
+          "text": "3D"
+        },
+        {
+          "endMs": 14060,
+          "startMs": 13980,
+          "text": "de"
+        },
+        {
+          "endMs": 14380,
+          "startMs": 14140,
+          "text": "alto"
+        },
+        {
+          "endMs": 14980,
+          "startMs": 14660,
+          "text": "detalle"
+        },
+        {
+          "endMs": 15100,
+          "startMs": 15020,
+          "text": "en"
+        },
+        {
+          "endMs": 15640,
+          "startMs": 15180,
+          "text": "museos,"
+        },
+        {
+          "endMs": 16400,
+          "startMs": 16100,
+          "text": "dentro"
+        },
+        {
+          "endMs": 16520,
+          "startMs": 16440,
+          "text": "de"
+        },
+        {
+          "endMs": 16700,
+          "startMs": 16620,
+          "text": "la"
+        },
+        {
+          "endMs": 17040,
+          "startMs": 16740,
+          "text": "línea"
+        },
+        {
+          "endMs": 17540,
+          "startMs": 17120,
+          "text": "Complex"
+        },
+        {
+          "endMs": 17960,
+          "startMs": 17680,
+          "text": "Scan,"
+        },
+        {
+          "endMs": 18740,
+          "startMs": 18240,
+          "text": "desarrollé"
+        },
+        {
+          "endMs": 18880,
+          "startMs": 18800,
+          "text": "el"
+        },
+        {
+          "endMs": 19320,
+          "startMs": 18920,
+          "text": "sistema"
+        },
+        {
+          "endMs": 19460,
+          "startMs": 19360,
+          "text": "de"
+        },
+        {
+          "endMs": 20000,
+          "startMs": 19520,
+          "text": "hardware"
+        },
+        {
+          "endMs": 20080,
+          "startMs": 20040,
+          "text": "y"
+        },
+        {
+          "endMs": 20640,
+          "startMs": 20180,
+          "text": "software"
+        },
+        {
+          "endMs": 21220,
+          "startMs": 20720,
+          "text": "Autobox."
+        },
+        {
+          "endMs": 21720,
+          "startMs": 21640,
+          "text": "En"
+        },
+        {
+          "endMs": 21840,
+          "startMs": 21760,
+          "text": "el"
+        },
+        {
+          "endMs": 22240,
+          "startMs": 21880,
+          "text": "esquema"
+        },
+        {
+          "endMs": 22360,
+          "startMs": 22300,
+          "text": "se"
+        },
+        {
+          "endMs": 22800,
+          "startMs": 22420,
+          "text": "muestra"
+        },
+        {
+          "endMs": 23120,
+          "startMs": 22920,
+          "text": "todo"
+        },
+        {
+          "endMs": 23240,
+          "startMs": 23160,
+          "text": "el"
+        },
+        {
+          "endMs": 23780,
+          "startMs": 23300,
+          "text": "circuito,"
+        },
+        {
+          "endMs": 24620,
+          "startMs": 24160,
+          "text": "movimiento"
+        },
+        {
+          "endMs": 25300,
+          "startMs": 24700,
+          "text": "repetible,"
+        },
+        {
+          "endMs": 25800,
+          "startMs": 25620,
+          "text": "luz"
+        },
+        {
+          "endMs": 26300,
+          "startMs": 25860,
+          "text": "modular"
+        },
+        {
+          "endMs": 26500,
+          "startMs": 26440,
+          "text": "a"
+        },
+        {
+          "endMs": 26940,
+          "startMs": 26560,
+          "text": "medida"
+        },
+        {
+          "endMs": 27160,
+          "startMs": 27040,
+          "text": "con"
+        },
+        {
+          "endMs": 27840,
+          "startMs": 27240,
+          "text": "polarización"
+        },
+        {
+          "endMs": 28380,
+          "startMs": 27920,
+          "text": "cruzada"
+        },
+        {
+          "endMs": 28720,
+          "startMs": 28680,
+          "text": "y"
+        },
+        {
+          "endMs": 29040,
+          "startMs": 28760,
+          "text": "visión"
+        },
+        {
+          "endMs": 29200,
+          "startMs": 29100,
+          "text": "por"
+        },
+        {
+          "endMs": 29900,
+          "startMs": 29260,
+          "text": "computadora"
+        },
+        {
+          "endMs": 30320,
+          "startMs": 30220,
+          "text": "que"
+        },
+        {
+          "endMs": 30780,
+          "startMs": 30400,
+          "text": "evalúa"
+        },
+        {
+          "endMs": 30900,
+          "startMs": 30840,
+          "text": "la"
+        },
+        {
+          "endMs": 31460,
+          "startMs": 30960,
+          "text": "nitidez"
+        },
+        {
+          "endMs": 31860,
+          "startMs": 31820,
+          "text": "y"
+        },
+        {
+          "endMs": 32439,
+          "startMs": 31940,
+          "text": "selecciona"
+        },
+        {
+          "endMs": 32600,
+          "startMs": 32479,
+          "text": "los"
+        },
+        {
+          "endMs": 33220,
+          "startMs": 32640,
+          "text": "fotogramas"
+        },
+        {
+          "endMs": 33440,
+          "startMs": 33300,
+          "text": "para"
+        },
+        {
+          "endMs": 33540,
+          "startMs": 33480,
+          "text": "la"
+        },
+        {
+          "endMs": 34360,
+          "startMs": 33600,
+          "text": "fotogrametría."
+        },
+        {
+          "endMs": 35180,
+          "startMs": 34880,
+          "text": "Acá,"
+        },
+        {
+          "endMs": 35660,
+          "startMs": 35600,
+          "text": "en"
+        },
+        {
+          "endMs": 35780,
+          "startMs": 35680,
+          "text": "el"
+        },
+        {
+          "endMs": 36280,
+          "startMs": 35820,
+          "text": "video"
+        },
+        {
+          "endMs": 36560,
+          "startMs": 36520,
+          "text": "y"
+        },
+        {
+          "endMs": 36680,
+          "startMs": 36600,
+          "text": "en"
+        },
+        {
+          "endMs": 36780,
+          "startMs": 36720,
+          "text": "la"
+        },
+        {
+          "endMs": 37040,
+          "startMs": 36840,
+          "text": "vista"
+        },
+        {
+          "endMs": 37560,
+          "startMs": 37060,
+          "text": "interactiva"
+        },
+        {
+          "endMs": 37700,
+          "startMs": 37600,
+          "text": "del"
+        },
+        {
+          "endMs": 38140,
+          "startMs": 37760,
+          "text": "modelo,"
+        },
+        {
+          "endMs": 38520,
+          "startMs": 38460,
+          "text": "se"
+        },
+        {
+          "endMs": 38600,
+          "startMs": 38560,
+          "text": "ve"
+        },
+        {
+          "endMs": 38720,
+          "startMs": 38640,
+          "text": "el"
+        },
+        {
+          "endMs": 39120,
+          "startMs": 38800,
+          "text": "camino"
+        },
+        {
+          "endMs": 39420,
+          "startMs": 39160,
+          "text": "desde"
+        },
+        {
+          "endMs": 39580,
+          "startMs": 39460,
+          "text": "los"
+        },
+        {
+          "endMs": 39980,
+          "startMs": 39620,
+          "text": "primeros"
+        },
+        {
+          "endMs": 40580,
+          "startMs": 40020,
+          "text": "prototipos"
+        },
+        {
+          "endMs": 40980,
+          "startMs": 40680,
+          "text": "hasta"
+        },
+        {
+          "endMs": 41080,
+          "startMs": 41000,
+          "text": "el"
+        },
+        {
+          "endMs": 41480,
+          "startMs": 41120,
+          "text": "trabajo"
+        },
+        {
+          "endMs": 41740,
+          "startMs": 41540,
+          "text": "real"
+        },
+        {
+          "endMs": 41840,
+          "startMs": 41780,
+          "text": "en"
+        },
+        {
+          "endMs": 41980,
+          "startMs": 41880,
+          "text": "el"
+        },
+        {
+          "endMs": 42500,
+          "startMs": 42020,
+          "text": "Hermitage,"
+        },
+        {
+          "endMs": 43040,
+          "startMs": 42920,
+          "text": "con"
+        },
+        {
+          "endMs": 43460,
+          "startMs": 43080,
+          "text": "netsuke"
+        },
+        {
+          "endMs": 44100,
+          "startMs": 43500,
+          "text": "japoneses,"
+        },
+        {
+          "endMs": 44840,
+          "startMs": 44420,
+          "text": "dorados,"
+        },
+        {
+          "endMs": 45400,
+          "startMs": 45160,
+          "text": "metal"
+        },
+        {
+          "endMs": 45900,
+          "startMs": 45500,
+          "text": "pulido"
+        },
+        {
+          "endMs": 46240,
+          "startMs": 46200,
+          "text": "y"
+        },
+        {
+          "endMs": 46740,
+          "startMs": 46280,
+          "text": "materiales"
+        },
+        {
+          "endMs": 46840,
+          "startMs": 46780,
+          "text": "de"
+        },
+        {
+          "endMs": 47160,
+          "startMs": 46880,
+          "text": "museo"
+        },
+        {
+          "endMs": 47880,
+          "startMs": 47220,
+          "text": "complicados."
+        },
+        {
+          "endMs": 48480,
+          "startMs": 48320,
+          "text": "Esa"
+        },
+        {
+          "endMs": 49020,
+          "startMs": 48520,
+          "text": "disciplina"
+        },
+        {
+          "endMs": 49120,
+          "startMs": 49040,
+          "text": "de"
+        },
+        {
+          "endMs": 49520,
+          "startMs": 49180,
+          "text": "museo"
+        },
+        {
+          "endMs": 49800,
+          "startMs": 49560,
+          "text": "llevó"
+        },
+        {
+          "endMs": 49940,
+          "startMs": 49840,
+          "text": "al"
+        },
+        {
+          "endMs": 50200,
+          "startMs": 49980,
+          "text": "paso"
+        },
+        {
+          "endMs": 50680,
+          "startMs": 50240,
+          "text": "siguiente,"
+        },
+        {
+          "endMs": 51880,
+          "startMs": 51040,
+          "text": "F36"
+        },
+        {
+          "endMs": 52160,
+          "startMs": 51920,
+          "text": "Turbo"
+        },
+        {
+          "endMs": 52620,
+          "startMs": 52260,
+          "text": "Studio"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-gYD+CQXr8nTGFuIvcOUrHaXz49FSv6qmwIHZi0GRpwA="
+}

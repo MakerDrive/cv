@@ -16,7 +16,7 @@ Desarrollo herramientas y procesos en los que los agentes de IA trabajan con con
 
 ![Agent Pool MCP](illustrations/agent-pool-mcp.webp)
 
-**[Agent Pool MCP](../../projects/agent-pool-mcp/)** — Delegación a agentes CLI con responsabilidad y estado de ejecución visibles.
+**[Agent Pool MCP](../../projects/agent-pool-mcp/)** — Delegación de tareas a agentes CLI con responsable y estado de ejecución visibles.
 
 ![Project Graph MCP](illustrations/project-graph-mcp.webp)
 
@@ -26,7 +26,7 @@ Desarrollo herramientas y procesos en los que los agentes de IA trabajan con con
 
 **[Symbiote Workspace](../../projects/symbiote-workspace/)** — Un espacio de trabajo para una tarea concreta, ensamblado desde una configuración portátil.
 
-**[Browser X MCP](../../projects/browser-x-mcp/)** — Una primera herramienta de navegador con Playwright para operaciones de UI controladas.
+**[Browser X MCP](../../projects/browser-x-mcp/)** — Herramienta de navegador temprana, basada en Playwright, para operaciones de UI controladas.
 
 
 :::article-block contribution
@@ -39,10 +39,10 @@ Project Graph MCP genera una representación compacta del código para un agente
 :::article-block boundaries
 ## Límites y trabajo en curso
 
-Agent Portal incluye grupos de recursos y enrutamiento de modelos. Las opciones de despliegue y el tratamiento de datos sensibles dependen de la configuración y la integración; un esquema por sí solo no ofrece privacidad.
+Agent Portal incluye grupos de recursos y enrutamiento de modelos. Las opciones de despliegue y el tratamiento de datos sensibles dependen de la configuración y la integración; un esquema por sí solo no garantiza la privacidad.
 
-## Conversar sobre una tarea
+## Hablemos de tu tarea
 
-Describe el proceso que quieres automatizar y las restricciones que importan. Puedo ayudar a identificar herramientas, ejecutores y puntos de verificación adecuados.
+Contame qué proceso querés automatizar y qué restricciones hay que tener en cuenta. Puedo ayudarte a definir las herramientas, los ejecutores y los puntos de control adecuados.
 
 Contacto: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).

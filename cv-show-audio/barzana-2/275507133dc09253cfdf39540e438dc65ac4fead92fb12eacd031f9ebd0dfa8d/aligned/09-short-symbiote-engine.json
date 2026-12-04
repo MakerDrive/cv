@@ -1,0 +1,487 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 42345,
+    "hash": "sha256:33d9c4d5c57f87dd36ea2fd3a328754bc4ca1606a0384d1aa3f7bbce970fcda4",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-9jS3xvf/9dWX8z3i0YtvVFut6Ql/riffzJRkC7PPjtQ=",
+  "turns": [
+    {
+      "endMs": 42345,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "En distintos proyectos suelen repetirse las mismas tareas del lado del servidor y para eso, junto a la capa visual, apareció Symbiot Engine. Es una biblioteca abierta de módulos de servidor componibles, no un framework rígido. En el esquema se muestra su arquitectura. Comandos, servicios, grafos de ejecución y almacenamiento de estado se arman con bloques claros. Cualquier acción en la interfaz se puede conectar con la cadena de ejecución transparente y obtener un resultado observable. Engine funciona solo o junto con Symbiot UI y forman la base del siguiente escalón, Symbiot Workspace",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 300,
+          "startMs": 180,
+          "text": "En"
+        },
+        {
+          "endMs": 820,
+          "startMs": 340,
+          "text": "distintos"
+        },
+        {
+          "endMs": 1520,
+          "startMs": 900,
+          "text": "proyectos"
+        },
+        {
+          "endMs": 2160,
+          "startMs": 1840,
+          "text": "suelen"
+        },
+        {
+          "endMs": 2780,
+          "startMs": 2220,
+          "text": "repetirse"
+        },
+        {
+          "endMs": 2940,
+          "startMs": 2820,
+          "text": "las"
+        },
+        {
+          "endMs": 3320,
+          "startMs": 3000,
+          "text": "mismas"
+        },
+        {
+          "endMs": 3760,
+          "startMs": 3400,
+          "text": "tareas"
+        },
+        {
+          "endMs": 3960,
+          "startMs": 3820,
+          "text": "del"
+        },
+        {
+          "endMs": 4240,
+          "startMs": 4000,
+          "text": "lado"
+        },
+        {
+          "endMs": 4440,
+          "startMs": 4280,
+          "text": "del"
+        },
+        {
+          "endMs": 5080,
+          "startMs": 4520,
+          "text": "servidor"
+        },
+        {
+          "endMs": 5620,
+          "startMs": 5580,
+          "text": "y"
+        },
+        {
+          "endMs": 5900,
+          "startMs": 5700,
+          "text": "para"
+        },
+        {
+          "endMs": 6240,
+          "startMs": 5980,
+          "text": "eso,"
+        },
+        {
+          "endMs": 7060,
+          "startMs": 6740,
+          "text": "junto"
+        },
+        {
+          "endMs": 7120,
+          "startMs": 7080,
+          "text": "a"
+        },
+        {
+          "endMs": 7220,
+          "startMs": 7160,
+          "text": "la"
+        },
+        {
+          "endMs": 7500,
+          "startMs": 7280,
+          "text": "capa"
+        },
+        {
+          "endMs": 7980,
+          "startMs": 7540,
+          "text": "visual,"
+        },
+        {
+          "endMs": 9040,
+          "startMs": 8400,
+          "text": "apareció"
+        },
+        {
+          "endMs": 9780,
+          "startMs": 9260,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 10520,
+          "startMs": 10000,
+          "text": "Engine."
+        },
+        {
+          "endMs": 11080,
+          "startMs": 10980,
+          "text": "Es"
+        },
+        {
+          "endMs": 11280,
+          "startMs": 11140,
+          "text": "una"
+        },
+        {
+          "endMs": 11880,
+          "startMs": 11340,
+          "text": "biblioteca"
+        },
+        {
+          "endMs": 12360,
+          "startMs": 11920,
+          "text": "abierta"
+        },
+        {
+          "endMs": 12500,
+          "startMs": 12420,
+          "text": "de"
+        },
+        {
+          "endMs": 12900,
+          "startMs": 12580,
+          "text": "módulos"
+        },
+        {
+          "endMs": 13020,
+          "startMs": 12960,
+          "text": "de"
+        },
+        {
+          "endMs": 13540,
+          "startMs": 13100,
+          "text": "servidor"
+        },
+        {
+          "endMs": 14340,
+          "startMs": 13620,
+          "text": "componibles,"
+        },
+        {
+          "endMs": 15000,
+          "startMs": 14800,
+          "text": "no"
+        },
+        {
+          "endMs": 15440,
+          "startMs": 15240,
+          "text": "un"
+        },
+        {
+          "endMs": 16040,
+          "startMs": 15520,
+          "text": "framework"
+        },
+        {
+          "endMs": 16740,
+          "startMs": 16280,
+          "text": "rígido."
+        },
+        {
+          "endMs": 17340,
+          "startMs": 17260,
+          "text": "En"
+        },
+        {
+          "endMs": 17440,
+          "startMs": 17380,
+          "text": "el"
+        },
+        {
+          "endMs": 17860,
+          "startMs": 17480,
+          "text": "esquema"
+        },
+        {
+          "endMs": 17980,
+          "startMs": 17900,
+          "text": "se"
+        },
+        {
+          "endMs": 18300,
+          "startMs": 18040,
+          "text": "muestra"
+        },
+        {
+          "endMs": 18420,
+          "startMs": 18360,
+          "text": "su"
+        },
+        {
+          "endMs": 19160,
+          "startMs": 18480,
+          "text": "arquitectura."
+        },
+        {
+          "endMs": 20120,
+          "startMs": 19600,
+          "text": "Comandos,"
+        },
+        {
+          "endMs": 21060,
+          "startMs": 20420,
+          "text": "servicios,"
+        },
+        {
+          "endMs": 21700,
+          "startMs": 21380,
+          "text": "grafos"
+        },
+        {
+          "endMs": 21800,
+          "startMs": 21760,
+          "text": "de"
+        },
+        {
+          "endMs": 22500,
+          "startMs": 21840,
+          "text": "ejecución"
+        },
+        {
+          "endMs": 22900,
+          "startMs": 22860,
+          "text": "y"
+        },
+        {
+          "endMs": 23640,
+          "startMs": 22960,
+          "text": "almacenamiento"
+        },
+        {
+          "endMs": 23740,
+          "startMs": 23680,
+          "text": "de"
+        },
+        {
+          "endMs": 24220,
+          "startMs": 23780,
+          "text": "estado"
+        },
+        {
+          "endMs": 24680,
+          "startMs": 24600,
+          "text": "se"
+        },
+        {
+          "endMs": 25040,
+          "startMs": 24780,
+          "text": "arman"
+        },
+        {
+          "endMs": 25240,
+          "startMs": 25100,
+          "text": "con"
+        },
+        {
+          "endMs": 25620,
+          "startMs": 25300,
+          "text": "bloques"
+        },
+        {
+          "endMs": 26160,
+          "startMs": 25740,
+          "text": "claros."
+        },
+        {
+          "endMs": 26880,
+          "startMs": 26520,
+          "text": "Cualquier"
+        },
+        {
+          "endMs": 27380,
+          "startMs": 26940,
+          "text": "acción"
+        },
+        {
+          "endMs": 27500,
+          "startMs": 27440,
+          "text": "en"
+        },
+        {
+          "endMs": 27580,
+          "startMs": 27540,
+          "text": "la"
+        },
+        {
+          "endMs": 28160,
+          "startMs": 27620,
+          "text": "interfaz"
+        },
+        {
+          "endMs": 28560,
+          "startMs": 28500,
+          "text": "se"
+        },
+        {
+          "endMs": 28840,
+          "startMs": 28660,
+          "text": "puede"
+        },
+        {
+          "endMs": 29340,
+          "startMs": 28900,
+          "text": "conectar"
+        },
+        {
+          "endMs": 29540,
+          "startMs": 29420,
+          "text": "con"
+        },
+        {
+          "endMs": 29640,
+          "startMs": 29560,
+          "text": "la"
+        },
+        {
+          "endMs": 30020,
+          "startMs": 29700,
+          "text": "cadena"
+        },
+        {
+          "endMs": 30120,
+          "startMs": 30060,
+          "text": "de"
+        },
+        {
+          "endMs": 30780,
+          "startMs": 30140,
+          "text": "ejecución"
+        },
+        {
+          "endMs": 31560,
+          "startMs": 30860,
+          "text": "transparente"
+        },
+        {
+          "endMs": 32060,
+          "startMs": 32020,
+          "text": "y"
+        },
+        {
+          "endMs": 32659,
+          "startMs": 32119,
+          "text": "obtener"
+        },
+        {
+          "endMs": 32840,
+          "startMs": 32740,
+          "text": "un"
+        },
+        {
+          "endMs": 33440,
+          "startMs": 32880,
+          "text": "resultado"
+        },
+        {
+          "endMs": 34280,
+          "startMs": 33500,
+          "text": "observable."
+        },
+        {
+          "endMs": 35240,
+          "startMs": 34900,
+          "text": "Engine"
+        },
+        {
+          "endMs": 35720,
+          "startMs": 35320,
+          "text": "funciona"
+        },
+        {
+          "endMs": 36140,
+          "startMs": 35840,
+          "text": "solo"
+        },
+        {
+          "endMs": 36340,
+          "startMs": 36300,
+          "text": "o"
+        },
+        {
+          "endMs": 36780,
+          "startMs": 36440,
+          "text": "junto"
+        },
+        {
+          "endMs": 36980,
+          "startMs": 36840,
+          "text": "con"
+        },
+        {
+          "endMs": 37460,
+          "startMs": 37040,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 37920,
+          "startMs": 37580,
+          "text": "UI"
+        },
+        {
+          "endMs": 38420,
+          "startMs": 38360,
+          "text": "y"
+        },
+        {
+          "endMs": 38820,
+          "startMs": 38520,
+          "text": "forman"
+        },
+        {
+          "endMs": 38980,
+          "startMs": 38880,
+          "text": "la"
+        },
+        {
+          "endMs": 39320,
+          "startMs": 39040,
+          "text": "base"
+        },
+        {
+          "endMs": 39480,
+          "startMs": 39360,
+          "text": "del"
+        },
+        {
+          "endMs": 39880,
+          "startMs": 39540,
+          "text": "siguiente"
+        },
+        {
+          "endMs": 40400,
+          "startMs": 39900,
+          "text": "escalón,"
+        },
+        {
+          "endMs": 41240,
+          "startMs": 40720,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 42140,
+          "startMs": 41480,
+          "text": "Workspace"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-wcTuwt1+nt+Y1sV25H3Py8tSf9jyLPrurimCv/8xEJU="
+}

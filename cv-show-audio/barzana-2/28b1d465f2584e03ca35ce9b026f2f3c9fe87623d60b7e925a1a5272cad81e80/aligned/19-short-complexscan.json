@@ -1,0 +1,602 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 46446,
+    "hash": "sha256:92c03f96702ce22c6cf9c12a1fae56fc1e32054711a87cbd1e598aa0c6fa15e0",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-WD7xvVbFs/PcC0u/m3CjK01NUJn6TZMTzArQBHo2cGM=",
+  "turns": [
+    {
+      "endMs": 46446,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "When we moved from hobby and on-site jobs to a studio production flow, the requirements for precision, durability, and source image quality grew many times over. So after the OpenPhotoPiza came the commercial complex scan equipment line. It's built around professional turntables with a transparent disk of tempered glass and controlled light from below and around the object. The illustration on the video show how the mechanics and the lighting scheme work together in step and continuous modes, giving clean masks and stable geometry already at the capture stage. I took this product through the full cycle, from R&D prototypes and coordinating contractors to final assembly, protective packaging, and international shipping to customers in different countries.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 260,
+          "startMs": 140,
+          "text": "When"
+        },
+        {
+          "endMs": 380,
+          "startMs": 300,
+          "text": "we"
+        },
+        {
+          "endMs": 680,
+          "startMs": 420,
+          "text": "moved"
+        },
+        {
+          "endMs": 920,
+          "startMs": 720,
+          "text": "from"
+        },
+        {
+          "endMs": 1280,
+          "startMs": 980,
+          "text": "hobby"
+        },
+        {
+          "endMs": 1480,
+          "startMs": 1320,
+          "text": "and"
+        },
+        {
+          "endMs": 2040,
+          "startMs": 1580,
+          "text": "on-site"
+        },
+        {
+          "endMs": 2440,
+          "startMs": 2160,
+          "text": "jobs"
+        },
+        {
+          "endMs": 2600,
+          "startMs": 2520,
+          "text": "to"
+        },
+        {
+          "endMs": 2720,
+          "startMs": 2640,
+          "text": "a"
+        },
+        {
+          "endMs": 3060,
+          "startMs": 2800,
+          "text": "studio"
+        },
+        {
+          "endMs": 3600,
+          "startMs": 3140,
+          "text": "production"
+        },
+        {
+          "endMs": 3980,
+          "startMs": 3700,
+          "text": "flow,"
+        },
+        {
+          "endMs": 4500,
+          "startMs": 4440,
+          "text": "the"
+        },
+        {
+          "endMs": 5060,
+          "startMs": 4540,
+          "text": "requirements"
+        },
+        {
+          "endMs": 5200,
+          "startMs": 5100,
+          "text": "for"
+        },
+        {
+          "endMs": 5780,
+          "startMs": 5280,
+          "text": "precision,"
+        },
+        {
+          "endMs": 6560,
+          "startMs": 5980,
+          "text": "durability,"
+        },
+        {
+          "endMs": 6680,
+          "startMs": 6600,
+          "text": "and"
+        },
+        {
+          "endMs": 7080,
+          "startMs": 6800,
+          "text": "source"
+        },
+        {
+          "endMs": 7360,
+          "startMs": 7120,
+          "text": "image"
+        },
+        {
+          "endMs": 7800,
+          "startMs": 7420,
+          "text": "quality"
+        },
+        {
+          "endMs": 8480,
+          "startMs": 8260,
+          "text": "grew"
+        },
+        {
+          "endMs": 8740,
+          "startMs": 8560,
+          "text": "many"
+        },
+        {
+          "endMs": 9160,
+          "startMs": 8820,
+          "text": "times"
+        },
+        {
+          "endMs": 9520,
+          "startMs": 9280,
+          "text": "over."
+        },
+        {
+          "endMs": 10180,
+          "startMs": 10000,
+          "text": "So"
+        },
+        {
+          "endMs": 10540,
+          "startMs": 10300,
+          "text": "after"
+        },
+        {
+          "endMs": 10700,
+          "startMs": 10600,
+          "text": "the"
+        },
+        {
+          "endMs": 11740,
+          "startMs": 10780,
+          "text": "OpenPhotoPiza"
+        },
+        {
+          "endMs": 12080,
+          "startMs": 11860,
+          "text": "came"
+        },
+        {
+          "endMs": 12500,
+          "startMs": 12400,
+          "text": "the"
+        },
+        {
+          "endMs": 12980,
+          "startMs": 12540,
+          "text": "commercial"
+        },
+        {
+          "endMs": 13520,
+          "startMs": 13080,
+          "text": "complex"
+        },
+        {
+          "endMs": 13700,
+          "startMs": 13560,
+          "text": "scan"
+        },
+        {
+          "endMs": 14200,
+          "startMs": 13760,
+          "text": "equipment"
+        },
+        {
+          "endMs": 14600,
+          "startMs": 14300,
+          "text": "line."
+        },
+        {
+          "endMs": 15380,
+          "startMs": 15240,
+          "text": "It's"
+        },
+        {
+          "endMs": 15660,
+          "startMs": 15440,
+          "text": "built"
+        },
+        {
+          "endMs": 15960,
+          "startMs": 15720,
+          "text": "around"
+        },
+        {
+          "endMs": 16560,
+          "startMs": 16040,
+          "text": "professional"
+        },
+        {
+          "endMs": 17340,
+          "startMs": 16660,
+          "text": "turntables"
+        },
+        {
+          "endMs": 17800,
+          "startMs": 17680,
+          "text": "with"
+        },
+        {
+          "endMs": 17900,
+          "startMs": 17860,
+          "text": "a"
+        },
+        {
+          "endMs": 18520,
+          "startMs": 17960,
+          "text": "transparent"
+        },
+        {
+          "endMs": 18820,
+          "startMs": 18600,
+          "text": "disk"
+        },
+        {
+          "endMs": 18960,
+          "startMs": 18880,
+          "text": "of"
+        },
+        {
+          "endMs": 19420,
+          "startMs": 19040,
+          "text": "tempered"
+        },
+        {
+          "endMs": 19800,
+          "startMs": 19500,
+          "text": "glass"
+        },
+        {
+          "endMs": 20240,
+          "startMs": 20120,
+          "text": "and"
+        },
+        {
+          "endMs": 20760,
+          "startMs": 20300,
+          "text": "controlled"
+        },
+        {
+          "endMs": 21100,
+          "startMs": 20860,
+          "text": "light"
+        },
+        {
+          "endMs": 21580,
+          "startMs": 21420,
+          "text": "from"
+        },
+        {
+          "endMs": 21940,
+          "startMs": 21620,
+          "text": "below"
+        },
+        {
+          "endMs": 22220,
+          "startMs": 22100,
+          "text": "and"
+        },
+        {
+          "endMs": 22500,
+          "startMs": 22260,
+          "text": "around"
+        },
+        {
+          "endMs": 22620,
+          "startMs": 22540,
+          "text": "the"
+        },
+        {
+          "endMs": 23100,
+          "startMs": 22720,
+          "text": "object."
+        },
+        {
+          "endMs": 23760,
+          "startMs": 23680,
+          "text": "The"
+        },
+        {
+          "endMs": 24360,
+          "startMs": 23800,
+          "text": "illustration"
+        },
+        {
+          "endMs": 24480,
+          "startMs": 24400,
+          "text": "on"
+        },
+        {
+          "endMs": 24600,
+          "startMs": 24520,
+          "text": "the"
+        },
+        {
+          "endMs": 25020,
+          "startMs": 24660,
+          "text": "video"
+        },
+        {
+          "endMs": 25680,
+          "startMs": 25400,
+          "text": "show"
+        },
+        {
+          "endMs": 25960,
+          "startMs": 25800,
+          "text": "how"
+        },
+        {
+          "endMs": 26060,
+          "startMs": 26000,
+          "text": "the"
+        },
+        {
+          "endMs": 26600,
+          "startMs": 26120,
+          "text": "mechanics"
+        },
+        {
+          "endMs": 26720,
+          "startMs": 26620,
+          "text": "and"
+        },
+        {
+          "endMs": 26840,
+          "startMs": 26760,
+          "text": "the"
+        },
+        {
+          "endMs": 27180,
+          "startMs": 26900,
+          "text": "lighting"
+        },
+        {
+          "endMs": 27560,
+          "startMs": 27260,
+          "text": "scheme"
+        },
+        {
+          "endMs": 27820,
+          "startMs": 27640,
+          "text": "work"
+        },
+        {
+          "endMs": 28280,
+          "startMs": 27860,
+          "text": "together"
+        },
+        {
+          "endMs": 28840,
+          "startMs": 28720,
+          "text": "in"
+        },
+        {
+          "endMs": 29320,
+          "startMs": 28940,
+          "text": "step"
+        },
+        {
+          "endMs": 29500,
+          "startMs": 29360,
+          "text": "and"
+        },
+        {
+          "endMs": 30080,
+          "startMs": 29560,
+          "text": "continuous"
+        },
+        {
+          "endMs": 30440,
+          "startMs": 30180,
+          "text": "modes,"
+        },
+        {
+          "endMs": 31080,
+          "startMs": 30840,
+          "text": "giving"
+        },
+        {
+          "endMs": 31380,
+          "startMs": 31160,
+          "text": "clean"
+        },
+        {
+          "endMs": 31820,
+          "startMs": 31460,
+          "text": "masks"
+        },
+        {
+          "endMs": 32240,
+          "startMs": 32119,
+          "text": "and"
+        },
+        {
+          "endMs": 32680,
+          "startMs": 32340,
+          "text": "stable"
+        },
+        {
+          "endMs": 33220,
+          "startMs": 32759,
+          "text": "geometry"
+        },
+        {
+          "endMs": 33840,
+          "startMs": 33360,
+          "text": "already"
+        },
+        {
+          "endMs": 33960,
+          "startMs": 33880,
+          "text": "at"
+        },
+        {
+          "endMs": 34100,
+          "startMs": 34020,
+          "text": "the"
+        },
+        {
+          "endMs": 34480,
+          "startMs": 34160,
+          "text": "capture"
+        },
+        {
+          "endMs": 34900,
+          "startMs": 34580,
+          "text": "stage."
+        },
+        {
+          "endMs": 35420,
+          "startMs": 35340,
+          "text": "I"
+        },
+        {
+          "endMs": 35620,
+          "startMs": 35460,
+          "text": "took"
+        },
+        {
+          "endMs": 35840,
+          "startMs": 35640,
+          "text": "this"
+        },
+        {
+          "endMs": 36200,
+          "startMs": 35880,
+          "text": "product"
+        },
+        {
+          "endMs": 36400,
+          "startMs": 36240,
+          "text": "through"
+        },
+        {
+          "endMs": 36540,
+          "startMs": 36440,
+          "text": "the"
+        },
+        {
+          "endMs": 36800,
+          "startMs": 36600,
+          "text": "full"
+        },
+        {
+          "endMs": 37300,
+          "startMs": 36900,
+          "text": "cycle,"
+        },
+        {
+          "endMs": 37980,
+          "startMs": 37760,
+          "text": "from"
+        },
+        {
+          "endMs": 38660,
+          "startMs": 38120,
+          "text": "R&D"
+        },
+        {
+          "endMs": 39380,
+          "startMs": 38820,
+          "text": "prototypes"
+        },
+        {
+          "endMs": 39680,
+          "startMs": 39600,
+          "text": "and"
+        },
+        {
+          "endMs": 40320,
+          "startMs": 39760,
+          "text": "coordinating"
+        },
+        {
+          "endMs": 41000,
+          "startMs": 40380,
+          "text": "contractors"
+        },
+        {
+          "endMs": 41140,
+          "startMs": 41060,
+          "text": "to"
+        },
+        {
+          "endMs": 41520,
+          "startMs": 41240,
+          "text": "final"
+        },
+        {
+          "endMs": 42020,
+          "startMs": 41580,
+          "text": "assembly,"
+        },
+        {
+          "endMs": 42760,
+          "startMs": 42320,
+          "text": "protective"
+        },
+        {
+          "endMs": 43280,
+          "startMs": 42860,
+          "text": "packaging,"
+        },
+        {
+          "endMs": 43660,
+          "startMs": 43580,
+          "text": "and"
+        },
+        {
+          "endMs": 44320,
+          "startMs": 43720,
+          "text": "international"
+        },
+        {
+          "endMs": 44720,
+          "startMs": 44380,
+          "text": "shipping"
+        },
+        {
+          "endMs": 44840,
+          "startMs": 44780,
+          "text": "to"
+        },
+        {
+          "endMs": 45320,
+          "startMs": 44880,
+          "text": "customers"
+        },
+        {
+          "endMs": 45480,
+          "startMs": 45380,
+          "text": "in"
+        },
+        {
+          "endMs": 45840,
+          "startMs": 45560,
+          "text": "different"
+        },
+        {
+          "endMs": 46300,
+          "startMs": 45920,
+          "text": "countries."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-9eMjhX/eg1fjPt1P61OAO6sla7loJ9S1YMbfHSj8Meo="
+}

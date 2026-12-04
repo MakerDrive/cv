@@ -1,0 +1,567 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 38949,
+    "hash": "sha256:30046d9a2cd3df59c8b32da5f0aa2d34bcdd6e7c527cf4cc10a5aa8cf905ec8f",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-NyZF+fQwzJqavw5s4SCzenMRm/E0dSVBd1XpxcDm7yI=",
+  "turns": [
+    {
+      "endMs": 38949,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Cuando en un trabajo participan varios modelos y suscripciones distintas, manejarlos a mano se vuelve imposible muy rápido. Agent Pool MCP es una capa de ejecución independiente que reparte tareas entre agentes según los modelos, las cuentas y los límites disponibles. Acá en el esquema se ve la lógica del pool. El sistema lanza workers en segundo plano, sigue el estado de los procesos y permite separar la ejecución de una revisión independiente con otro modelo. Al final, los modelos más potentes se concentran en las decisiones y los rápidos se encargan de la rutina. Y este mismo pool pasa a ser la base de ejecución de Agent Portal",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 340,
+          "startMs": 140,
+          "text": "Cuando"
+        },
+        {
+          "endMs": 460,
+          "startMs": 380,
+          "text": "en"
+        },
+        {
+          "endMs": 600,
+          "startMs": 500,
+          "text": "un"
+        },
+        {
+          "endMs": 960,
+          "startMs": 620,
+          "text": "trabajo"
+        },
+        {
+          "endMs": 1600,
+          "startMs": 1040,
+          "text": "participan"
+        },
+        {
+          "endMs": 1900,
+          "startMs": 1640,
+          "text": "varios"
+        },
+        {
+          "endMs": 2340,
+          "startMs": 1960,
+          "text": "modelos"
+        },
+        {
+          "endMs": 2440,
+          "startMs": 2400,
+          "text": "y"
+        },
+        {
+          "endMs": 3120,
+          "startMs": 2500,
+          "text": "suscripciones"
+        },
+        {
+          "endMs": 3820,
+          "startMs": 3200,
+          "text": "distintas,"
+        },
+        {
+          "endMs": 4680,
+          "startMs": 4160,
+          "text": "manejarlos"
+        },
+        {
+          "endMs": 4760,
+          "startMs": 4720,
+          "text": "a"
+        },
+        {
+          "endMs": 5100,
+          "startMs": 4840,
+          "text": "mano"
+        },
+        {
+          "endMs": 5240,
+          "startMs": 5160,
+          "text": "se"
+        },
+        {
+          "endMs": 5480,
+          "startMs": 5280,
+          "text": "vuelve"
+        },
+        {
+          "endMs": 6000,
+          "startMs": 5520,
+          "text": "imposible"
+        },
+        {
+          "endMs": 6220,
+          "startMs": 6080,
+          "text": "muy"
+        },
+        {
+          "endMs": 6720,
+          "startMs": 6280,
+          "text": "rápido."
+        },
+        {
+          "endMs": 7460,
+          "startMs": 7140,
+          "text": "Agent"
+        },
+        {
+          "endMs": 7680,
+          "startMs": 7500,
+          "text": "Pool"
+        },
+        {
+          "endMs": 8300,
+          "startMs": 7840,
+          "text": "MCP"
+        },
+        {
+          "endMs": 8500,
+          "startMs": 8400,
+          "text": "es"
+        },
+        {
+          "endMs": 8680,
+          "startMs": 8560,
+          "text": "una"
+        },
+        {
+          "endMs": 9000,
+          "startMs": 8760,
+          "text": "capa"
+        },
+        {
+          "endMs": 9100,
+          "startMs": 9040,
+          "text": "de"
+        },
+        {
+          "endMs": 9600,
+          "startMs": 9140,
+          "text": "ejecución"
+        },
+        {
+          "endMs": 10340,
+          "startMs": 9640,
+          "text": "independiente"
+        },
+        {
+          "endMs": 10480,
+          "startMs": 10400,
+          "text": "que"
+        },
+        {
+          "endMs": 10880,
+          "startMs": 10520,
+          "text": "reparte"
+        },
+        {
+          "endMs": 11340,
+          "startMs": 10940,
+          "text": "tareas"
+        },
+        {
+          "endMs": 11600,
+          "startMs": 11380,
+          "text": "entre"
+        },
+        {
+          "endMs": 12100,
+          "startMs": 11660,
+          "text": "agentes"
+        },
+        {
+          "endMs": 12700,
+          "startMs": 12420,
+          "text": "según"
+        },
+        {
+          "endMs": 12860,
+          "startMs": 12740,
+          "text": "los"
+        },
+        {
+          "endMs": 13400,
+          "startMs": 12940,
+          "text": "modelos,"
+        },
+        {
+          "endMs": 13820,
+          "startMs": 13700,
+          "text": "las"
+        },
+        {
+          "endMs": 14260,
+          "startMs": 13880,
+          "text": "cuentas"
+        },
+        {
+          "endMs": 14380,
+          "startMs": 14320,
+          "text": "y"
+        },
+        {
+          "endMs": 14560,
+          "startMs": 14440,
+          "text": "los"
+        },
+        {
+          "endMs": 15000,
+          "startMs": 14640,
+          "text": "límites"
+        },
+        {
+          "endMs": 15760,
+          "startMs": 15060,
+          "text": "disponibles."
+        },
+        {
+          "endMs": 16760,
+          "startMs": 16600,
+          "text": "Acá"
+        },
+        {
+          "endMs": 16880,
+          "startMs": 16820,
+          "text": "en"
+        },
+        {
+          "endMs": 17000,
+          "startMs": 16920,
+          "text": "el"
+        },
+        {
+          "endMs": 17460,
+          "startMs": 17060,
+          "text": "esquema"
+        },
+        {
+          "endMs": 17620,
+          "startMs": 17540,
+          "text": "se"
+        },
+        {
+          "endMs": 17740,
+          "startMs": 17660,
+          "text": "ve"
+        },
+        {
+          "endMs": 17880,
+          "startMs": 17800,
+          "text": "la"
+        },
+        {
+          "endMs": 18280,
+          "startMs": 17940,
+          "text": "lógica"
+        },
+        {
+          "endMs": 18460,
+          "startMs": 18340,
+          "text": "del"
+        },
+        {
+          "endMs": 18860,
+          "startMs": 18600,
+          "text": "pool."
+        },
+        {
+          "endMs": 19240,
+          "startMs": 19160,
+          "text": "El"
+        },
+        {
+          "endMs": 19700,
+          "startMs": 19280,
+          "text": "sistema"
+        },
+        {
+          "endMs": 20040,
+          "startMs": 19760,
+          "text": "lanza"
+        },
+        {
+          "endMs": 20480,
+          "startMs": 20120,
+          "text": "workers"
+        },
+        {
+          "endMs": 20620,
+          "startMs": 20540,
+          "text": "en"
+        },
+        {
+          "endMs": 20980,
+          "startMs": 20680,
+          "text": "segundo"
+        },
+        {
+          "endMs": 21420,
+          "startMs": 21080,
+          "text": "plano,"
+        },
+        {
+          "endMs": 21880,
+          "startMs": 21660,
+          "text": "sigue"
+        },
+        {
+          "endMs": 22120,
+          "startMs": 22040,
+          "text": "el"
+        },
+        {
+          "endMs": 22460,
+          "startMs": 22160,
+          "text": "estado"
+        },
+        {
+          "endMs": 22580,
+          "startMs": 22520,
+          "text": "de"
+        },
+        {
+          "endMs": 22740,
+          "startMs": 22620,
+          "text": "los"
+        },
+        {
+          "endMs": 23340,
+          "startMs": 22820,
+          "text": "procesos"
+        },
+        {
+          "endMs": 23660,
+          "startMs": 23620,
+          "text": "y"
+        },
+        {
+          "endMs": 24060,
+          "startMs": 23740,
+          "text": "permite"
+        },
+        {
+          "endMs": 24500,
+          "startMs": 24120,
+          "text": "separar"
+        },
+        {
+          "endMs": 24620,
+          "startMs": 24560,
+          "text": "la"
+        },
+        {
+          "endMs": 25220,
+          "startMs": 24660,
+          "text": "ejecución"
+        },
+        {
+          "endMs": 25380,
+          "startMs": 25280,
+          "text": "de"
+        },
+        {
+          "endMs": 25600,
+          "startMs": 25460,
+          "text": "una"
+        },
+        {
+          "endMs": 26040,
+          "startMs": 25660,
+          "text": "revisión"
+        },
+        {
+          "endMs": 26720,
+          "startMs": 26080,
+          "text": "independiente"
+        },
+        {
+          "endMs": 26920,
+          "startMs": 26800,
+          "text": "con"
+        },
+        {
+          "endMs": 27140,
+          "startMs": 26980,
+          "text": "otro"
+        },
+        {
+          "endMs": 27640,
+          "startMs": 27220,
+          "text": "modelo."
+        },
+        {
+          "endMs": 28520,
+          "startMs": 28420,
+          "text": "Al"
+        },
+        {
+          "endMs": 28940,
+          "startMs": 28580,
+          "text": "final,"
+        },
+        {
+          "endMs": 29340,
+          "startMs": 29220,
+          "text": "los"
+        },
+        {
+          "endMs": 29720,
+          "startMs": 29400,
+          "text": "modelos"
+        },
+        {
+          "endMs": 29920,
+          "startMs": 29780,
+          "text": "más"
+        },
+        {
+          "endMs": 30480,
+          "startMs": 29980,
+          "text": "potentes"
+        },
+        {
+          "endMs": 30600,
+          "startMs": 30520,
+          "text": "se"
+        },
+        {
+          "endMs": 31200,
+          "startMs": 30660,
+          "text": "concentran"
+        },
+        {
+          "endMs": 31320,
+          "startMs": 31260,
+          "text": "en"
+        },
+        {
+          "endMs": 31480,
+          "startMs": 31360,
+          "text": "las"
+        },
+        {
+          "endMs": 32180,
+          "startMs": 31540,
+          "text": "decisiones"
+        },
+        {
+          "endMs": 32500,
+          "startMs": 32460,
+          "text": "y"
+        },
+        {
+          "endMs": 32680,
+          "startMs": 32540,
+          "text": "los"
+        },
+        {
+          "endMs": 33200,
+          "startMs": 32780,
+          "text": "rápidos"
+        },
+        {
+          "endMs": 33260,
+          "startMs": 33220,
+          "text": "se"
+        },
+        {
+          "endMs": 33740,
+          "startMs": 33300,
+          "text": "encargan"
+        },
+        {
+          "endMs": 33840,
+          "startMs": 33780,
+          "text": "de"
+        },
+        {
+          "endMs": 33940,
+          "startMs": 33880,
+          "text": "la"
+        },
+        {
+          "endMs": 34440,
+          "startMs": 34000,
+          "text": "rutina."
+        },
+        {
+          "endMs": 34980,
+          "startMs": 34920,
+          "text": "Y"
+        },
+        {
+          "endMs": 35220,
+          "startMs": 35040,
+          "text": "este"
+        },
+        {
+          "endMs": 35560,
+          "startMs": 35260,
+          "text": "mismo"
+        },
+        {
+          "endMs": 35780,
+          "startMs": 35620,
+          "text": "pool"
+        },
+        {
+          "endMs": 36080,
+          "startMs": 35900,
+          "text": "pasa"
+        },
+        {
+          "endMs": 36140,
+          "startMs": 36120,
+          "text": "a"
+        },
+        {
+          "endMs": 36420,
+          "startMs": 36220,
+          "text": "ser"
+        },
+        {
+          "endMs": 36800,
+          "startMs": 36720,
+          "text": "la"
+        },
+        {
+          "endMs": 37060,
+          "startMs": 36840,
+          "text": "base"
+        },
+        {
+          "endMs": 37160,
+          "startMs": 37100,
+          "text": "de"
+        },
+        {
+          "endMs": 37700,
+          "startMs": 37200,
+          "text": "ejecución"
+        },
+        {
+          "endMs": 37880,
+          "startMs": 37740,
+          "text": "de"
+        },
+        {
+          "endMs": 38200,
+          "startMs": 37940,
+          "text": "Agent"
+        },
+        {
+          "endMs": 38680,
+          "startMs": 38300,
+          "text": "Portal"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-ixVGF3hpXp/cwUP9/uABU3T/cy6ZRpe7YsqUzQXEtt4="
+}

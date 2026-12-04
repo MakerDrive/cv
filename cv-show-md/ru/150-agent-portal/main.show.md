@@ -17,6 +17,6 @@ chat: Показываю Agent Portal: исполняемый канбан, гр
 Так появился открытый проект — «харнес над харнесами», объединяющий Project Graph, Agent Pool и долговременную память в <!-- @show article.agent-portal.workspace -->единый рабочий контур.
 В центре системы — <!-- @select article.agent-portal.kanban-board text:"исполняемая канбан-доска" -->исполняемый канбан:<!-- /select --> каждая колонка связана со своим агентом, моделью, скиллами и харнесом.
 По мере выполнения задачи система автоматически переключает исполнителей и гибко задействует доступные подписки.
-На этой <!-- @show media/agent-portal/image/process-illustration -->схеме показан весь цикл — изолированная ветка кода, проверка другим агентом и <!-- @mark article.agent-portal.human-decision marker:oval series:agent-portal-hitl -->передача человеку при спорном вопросе.
+На этой <!-- @show media/agent-portal/image/process-illustration -->схеме показан весь цикл — изолированная ветка кода, проверка другим агентом и <!-- @select article.agent-portal.human-decision text:"Конфликт возвращает карточку к решению человека" -->передача человеку при спорном вопросе.<!-- /select -->
 А в <!-- @do media/agent-portal/ims/gallery click final:3 hold:1000 frames:1,2,3 mode:short-muted-montage safe:agent-portal-three-frame-gallery-sequence -->галерее интерфейса видны реальные экраны портала: настройка ресурсов, колонки и движение карточек.
 Постепенно портал переходит в формат конфигурации Symbiote Workspace.

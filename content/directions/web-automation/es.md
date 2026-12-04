@@ -1,7 +1,7 @@
 :::article-block intro
 ## Ejemplo: formulario de varios pasos
 
-Cuando se abre un cupo, el proceso puede iniciar una sesión autorizada, completar campos dependientes y adjuntar los documentos requeridos. Antes de registrar el resultado, verifica la respuesta del servicio.
+Cuando se libera un turno, el proceso puede abrir una sesión autorizada, completar campos dependientes y adjuntar los documentos requeridos. Antes de registrar el resultado, verifica la respuesta del servicio.
 
 :::article-block diagram
 ![Ejemplo: formulario de varios pasos](illustrations/web-automation-route.webp)

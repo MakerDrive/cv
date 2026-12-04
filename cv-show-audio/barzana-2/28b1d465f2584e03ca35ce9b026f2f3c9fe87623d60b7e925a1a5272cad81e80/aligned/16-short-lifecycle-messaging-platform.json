@@ -1,0 +1,507 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 41979,
+    "hash": "sha256:793da33613c8f43f041cb07e17ef68194fb8eb7435d785f5177614344af91065",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-I2LXDp6Y5Ylg7+ZQdQVnCDdMu6TzB42G79/pINdrnLU=",
+  "turns": [
+    {
+      "endMs": 41979,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Beyond agent tooling, a large part of my work is systems engineering, where the web interface, backend queues, and physical hardware work as one system. A vivid example is Lifecycle Messaging Platform, a commercial platform for coordinated customer communications, campaigns, and SMS delivery through GSM modem pools. This illustration shows the whole route from web panels, the API, Postgres, and WebSocket synchronization to remote nodes that control the modems with AT commands. And to test delivery logic without constant access to the physical devices, I made a local digital twin with virtual modems and repeatable traffic scenarios",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 480,
+          "startMs": 160,
+          "text": "Beyond"
+        },
+        {
+          "endMs": 860,
+          "startMs": 560,
+          "text": "agent"
+        },
+        {
+          "endMs": 1300,
+          "startMs": 900,
+          "text": "tooling,"
+        },
+        {
+          "endMs": 1700,
+          "startMs": 1660,
+          "text": "a"
+        },
+        {
+          "endMs": 1980,
+          "startMs": 1760,
+          "text": "large"
+        },
+        {
+          "endMs": 2260,
+          "startMs": 2060,
+          "text": "part"
+        },
+        {
+          "endMs": 2380,
+          "startMs": 2300,
+          "text": "of"
+        },
+        {
+          "endMs": 2580,
+          "startMs": 2440,
+          "text": "my"
+        },
+        {
+          "endMs": 2880,
+          "startMs": 2660,
+          "text": "work"
+        },
+        {
+          "endMs": 3140,
+          "startMs": 3020,
+          "text": "is"
+        },
+        {
+          "endMs": 3580,
+          "startMs": 3200,
+          "text": "systems"
+        },
+        {
+          "endMs": 4200,
+          "startMs": 3620,
+          "text": "engineering,"
+        },
+        {
+          "endMs": 4880,
+          "startMs": 4700,
+          "text": "where"
+        },
+        {
+          "endMs": 5000,
+          "startMs": 4920,
+          "text": "the"
+        },
+        {
+          "endMs": 5280,
+          "startMs": 5060,
+          "text": "web"
+        },
+        {
+          "endMs": 5920,
+          "startMs": 5360,
+          "text": "interface,"
+        },
+        {
+          "endMs": 6640,
+          "startMs": 6240,
+          "text": "backend"
+        },
+        {
+          "endMs": 7040,
+          "startMs": 6720,
+          "text": "queues,"
+        },
+        {
+          "endMs": 7360,
+          "startMs": 7260,
+          "text": "and"
+        },
+        {
+          "endMs": 7800,
+          "startMs": 7420,
+          "text": "physical"
+        },
+        {
+          "endMs": 8300,
+          "startMs": 7880,
+          "text": "hardware"
+        },
+        {
+          "endMs": 8660,
+          "startMs": 8380,
+          "text": "work"
+        },
+        {
+          "endMs": 8860,
+          "startMs": 8740,
+          "text": "as"
+        },
+        {
+          "endMs": 9100,
+          "startMs": 8940,
+          "text": "one"
+        },
+        {
+          "endMs": 9580,
+          "startMs": 9180,
+          "text": "system."
+        },
+        {
+          "endMs": 10240,
+          "startMs": 10180,
+          "text": "A"
+        },
+        {
+          "endMs": 10620,
+          "startMs": 10300,
+          "text": "vivid"
+        },
+        {
+          "endMs": 11240,
+          "startMs": 10720,
+          "text": "example"
+        },
+        {
+          "endMs": 11560,
+          "startMs": 11400,
+          "text": "is"
+        },
+        {
+          "endMs": 12420,
+          "startMs": 11840,
+          "text": "Lifecycle"
+        },
+        {
+          "endMs": 12900,
+          "startMs": 12500,
+          "text": "Messaging"
+        },
+        {
+          "endMs": 13520,
+          "startMs": 12980,
+          "text": "Platform,"
+        },
+        {
+          "endMs": 14040,
+          "startMs": 14000,
+          "text": "a"
+        },
+        {
+          "endMs": 14500,
+          "startMs": 14120,
+          "text": "commercial"
+        },
+        {
+          "endMs": 15060,
+          "startMs": 14600,
+          "text": "platform"
+        },
+        {
+          "endMs": 15320,
+          "startMs": 15160,
+          "text": "for"
+        },
+        {
+          "endMs": 16059,
+          "startMs": 15420,
+          "text": "coordinated"
+        },
+        {
+          "endMs": 16500,
+          "startMs": 16140,
+          "text": "customer"
+        },
+        {
+          "endMs": 17320,
+          "startMs": 16560,
+          "text": "communications,"
+        },
+        {
+          "endMs": 18100,
+          "startMs": 17600,
+          "text": "campaigns,"
+        },
+        {
+          "endMs": 18480,
+          "startMs": 18380,
+          "text": "and"
+        },
+        {
+          "endMs": 18960,
+          "startMs": 18580,
+          "text": "SMS"
+        },
+        {
+          "endMs": 19500,
+          "startMs": 19020,
+          "text": "delivery"
+        },
+        {
+          "endMs": 20060,
+          "startMs": 19880,
+          "text": "through"
+        },
+        {
+          "endMs": 20600,
+          "startMs": 20140,
+          "text": "GSM"
+        },
+        {
+          "endMs": 20940,
+          "startMs": 20680,
+          "text": "modem"
+        },
+        {
+          "endMs": 21400,
+          "startMs": 21060,
+          "text": "pools."
+        },
+        {
+          "endMs": 22160,
+          "startMs": 21940,
+          "text": "This"
+        },
+        {
+          "endMs": 22800,
+          "startMs": 22220,
+          "text": "illustration"
+        },
+        {
+          "endMs": 23120,
+          "startMs": 22860,
+          "text": "shows"
+        },
+        {
+          "endMs": 23260,
+          "startMs": 23180,
+          "text": "the"
+        },
+        {
+          "endMs": 23540,
+          "startMs": 23340,
+          "text": "whole"
+        },
+        {
+          "endMs": 23900,
+          "startMs": 23620,
+          "text": "route"
+        },
+        {
+          "endMs": 24340,
+          "startMs": 24200,
+          "text": "from"
+        },
+        {
+          "endMs": 24620,
+          "startMs": 24400,
+          "text": "web"
+        },
+        {
+          "endMs": 25120,
+          "startMs": 24700,
+          "text": "panels,"
+        },
+        {
+          "endMs": 25520,
+          "startMs": 25420,
+          "text": "the"
+        },
+        {
+          "endMs": 26080,
+          "startMs": 25600,
+          "text": "API,"
+        },
+        {
+          "endMs": 26880,
+          "startMs": 26400,
+          "text": "Postgres,"
+        },
+        {
+          "endMs": 27200,
+          "startMs": 27120,
+          "text": "and"
+        },
+        {
+          "endMs": 27780,
+          "startMs": 27280,
+          "text": "WebSocket"
+        },
+        {
+          "endMs": 28620,
+          "startMs": 27840,
+          "text": "synchronization"
+        },
+        {
+          "endMs": 29040,
+          "startMs": 28960,
+          "text": "to"
+        },
+        {
+          "endMs": 29420,
+          "startMs": 29080,
+          "text": "remote"
+        },
+        {
+          "endMs": 29760,
+          "startMs": 29500,
+          "text": "nodes"
+        },
+        {
+          "endMs": 30080,
+          "startMs": 29980,
+          "text": "that"
+        },
+        {
+          "endMs": 30480,
+          "startMs": 30140,
+          "text": "control"
+        },
+        {
+          "endMs": 30640,
+          "startMs": 30540,
+          "text": "the"
+        },
+        {
+          "endMs": 31120,
+          "startMs": 30700,
+          "text": "modems"
+        },
+        {
+          "endMs": 31480,
+          "startMs": 31340,
+          "text": "with"
+        },
+        {
+          "endMs": 31780,
+          "startMs": 31540,
+          "text": "AT"
+        },
+        {
+          "endMs": 32320,
+          "startMs": 31860,
+          "text": "commands."
+        },
+        {
+          "endMs": 32860,
+          "startMs": 32740,
+          "text": "And"
+        },
+        {
+          "endMs": 32980,
+          "startMs": 32900,
+          "text": "to"
+        },
+        {
+          "endMs": 33320,
+          "startMs": 33080,
+          "text": "test"
+        },
+        {
+          "endMs": 33760,
+          "startMs": 33380,
+          "text": "delivery"
+        },
+        {
+          "endMs": 34180,
+          "startMs": 33840,
+          "text": "logic"
+        },
+        {
+          "endMs": 34560,
+          "startMs": 34260,
+          "text": "without"
+        },
+        {
+          "endMs": 35000,
+          "startMs": 34620,
+          "text": "constant"
+        },
+        {
+          "endMs": 35420,
+          "startMs": 35120,
+          "text": "access"
+        },
+        {
+          "endMs": 35560,
+          "startMs": 35480,
+          "text": "to"
+        },
+        {
+          "endMs": 35680,
+          "startMs": 35600,
+          "text": "the"
+        },
+        {
+          "endMs": 36040,
+          "startMs": 35720,
+          "text": "physical"
+        },
+        {
+          "endMs": 36640,
+          "startMs": 36100,
+          "text": "devices,"
+        },
+        {
+          "endMs": 37120,
+          "startMs": 37060,
+          "text": "I"
+        },
+        {
+          "endMs": 37420,
+          "startMs": 37180,
+          "text": "made"
+        },
+        {
+          "endMs": 37540,
+          "startMs": 37480,
+          "text": "a"
+        },
+        {
+          "endMs": 37840,
+          "startMs": 37580,
+          "text": "local"
+        },
+        {
+          "endMs": 38280,
+          "startMs": 37920,
+          "text": "digital"
+        },
+        {
+          "endMs": 38660,
+          "startMs": 38360,
+          "text": "twin"
+        },
+        {
+          "endMs": 39120,
+          "startMs": 39000,
+          "text": "with"
+        },
+        {
+          "endMs": 39500,
+          "startMs": 39180,
+          "text": "virtual"
+        },
+        {
+          "endMs": 39960,
+          "startMs": 39600,
+          "text": "modems"
+        },
+        {
+          "endMs": 40200,
+          "startMs": 40100,
+          "text": "and"
+        },
+        {
+          "endMs": 40720,
+          "startMs": 40260,
+          "text": "repeatable"
+        },
+        {
+          "endMs": 41160,
+          "startMs": 40800,
+          "text": "traffic"
+        },
+        {
+          "endMs": 41800,
+          "startMs": 41220,
+          "text": "scenarios"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-faE3afNjTtBmKybIJMBtDSNK6zOf7su8uyli46U5NMk="
+}

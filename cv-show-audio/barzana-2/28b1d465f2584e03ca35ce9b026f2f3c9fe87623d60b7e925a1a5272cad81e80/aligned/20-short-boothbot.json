@@ -1,0 +1,632 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 40856,
+    "hash": "sha256:a3f8065d70d89de74db0c13317ccc56e371be774a03126c47e4227c8d4207383",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-xz3SAj7D6BdT+3zmvEsOey1NDS/Het82rG8PRLQxzsw=",
+  "turns": [
+    {
+      "endMs": 40856,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "A separate applied branch of this hardware line was BoothBot, automated catalog photography of wine bottles right in the client's warehouse. Glass and reflections usually call for a full photo studio. But here, the task was different: not to haul thousands of bottles to a studio, but to bring the studio process right to the product. The diagram in the gallery show how this compact, enclosed booth works. Controlled light panels set a precise pattern of highlights, a motorized camera adjusts to the height of the bottle, and the software automatically separates it from the background. All a warehouse worker had to do was put a bottle inside. The system did everything else by itself and delivered ready images for the catalog",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 200,
+          "startMs": 140,
+          "text": "A"
+        },
+        {
+          "endMs": 620,
+          "startMs": 260,
+          "text": "separate"
+        },
+        {
+          "endMs": 1060,
+          "startMs": 680,
+          "text": "applied"
+        },
+        {
+          "endMs": 1440,
+          "startMs": 1140,
+          "text": "branch"
+        },
+        {
+          "endMs": 1560,
+          "startMs": 1500,
+          "text": "of"
+        },
+        {
+          "endMs": 1780,
+          "startMs": 1600,
+          "text": "this"
+        },
+        {
+          "endMs": 2220,
+          "startMs": 1840,
+          "text": "hardware"
+        },
+        {
+          "endMs": 2600,
+          "startMs": 2280,
+          "text": "line"
+        },
+        {
+          "endMs": 3000,
+          "startMs": 2860,
+          "text": "was"
+        },
+        {
+          "endMs": 3640,
+          "startMs": 3080,
+          "text": "BoothBot,"
+        },
+        {
+          "endMs": 4480,
+          "startMs": 4000,
+          "text": "automated"
+        },
+        {
+          "endMs": 4940,
+          "startMs": 4560,
+          "text": "catalog"
+        },
+        {
+          "endMs": 5540,
+          "startMs": 4980,
+          "text": "photography"
+        },
+        {
+          "endMs": 5660,
+          "startMs": 5580,
+          "text": "of"
+        },
+        {
+          "endMs": 5920,
+          "startMs": 5720,
+          "text": "wine"
+        },
+        {
+          "endMs": 6360,
+          "startMs": 5980,
+          "text": "bottles"
+        },
+        {
+          "endMs": 6920,
+          "startMs": 6720,
+          "text": "right"
+        },
+        {
+          "endMs": 7020,
+          "startMs": 6960,
+          "text": "in"
+        },
+        {
+          "endMs": 7120,
+          "startMs": 7060,
+          "text": "the"
+        },
+        {
+          "endMs": 7540,
+          "startMs": 7180,
+          "text": "client's"
+        },
+        {
+          "endMs": 8100,
+          "startMs": 7580,
+          "text": "warehouse."
+        },
+        {
+          "endMs": 8860,
+          "startMs": 8520,
+          "text": "Glass"
+        },
+        {
+          "endMs": 8980,
+          "startMs": 8900,
+          "text": "and"
+        },
+        {
+          "endMs": 9580,
+          "startMs": 9040,
+          "text": "reflections"
+        },
+        {
+          "endMs": 9980,
+          "startMs": 9680,
+          "text": "usually"
+        },
+        {
+          "endMs": 10240,
+          "startMs": 10060,
+          "text": "call"
+        },
+        {
+          "endMs": 10400,
+          "startMs": 10300,
+          "text": "for"
+        },
+        {
+          "endMs": 10520,
+          "startMs": 10440,
+          "text": "a"
+        },
+        {
+          "endMs": 10760,
+          "startMs": 10580,
+          "text": "full"
+        },
+        {
+          "endMs": 11100,
+          "startMs": 10820,
+          "text": "photo"
+        },
+        {
+          "endMs": 11620,
+          "startMs": 11200,
+          "text": "studio."
+        },
+        {
+          "endMs": 12160,
+          "startMs": 12040,
+          "text": "But"
+        },
+        {
+          "endMs": 12420,
+          "startMs": 12220,
+          "text": "here,"
+        },
+        {
+          "endMs": 12620,
+          "startMs": 12520,
+          "text": "the"
+        },
+        {
+          "endMs": 12920,
+          "startMs": 12680,
+          "text": "task"
+        },
+        {
+          "endMs": 13100,
+          "startMs": 12960,
+          "text": "was"
+        },
+        {
+          "endMs": 13640,
+          "startMs": 13180,
+          "text": "different:"
+        },
+        {
+          "endMs": 14200,
+          "startMs": 14080,
+          "text": "not"
+        },
+        {
+          "endMs": 14320,
+          "startMs": 14240,
+          "text": "to"
+        },
+        {
+          "endMs": 14560,
+          "startMs": 14380,
+          "text": "haul"
+        },
+        {
+          "endMs": 14980,
+          "startMs": 14620,
+          "text": "thousands"
+        },
+        {
+          "endMs": 15100,
+          "startMs": 15020,
+          "text": "of"
+        },
+        {
+          "endMs": 15500,
+          "startMs": 15180,
+          "text": "bottles"
+        },
+        {
+          "endMs": 15600,
+          "startMs": 15540,
+          "text": "to"
+        },
+        {
+          "endMs": 15680,
+          "startMs": 15640,
+          "text": "a"
+        },
+        {
+          "endMs": 16180,
+          "startMs": 15760,
+          "text": "studio,"
+        },
+        {
+          "endMs": 16640,
+          "startMs": 16560,
+          "text": "but"
+        },
+        {
+          "endMs": 16760,
+          "startMs": 16680,
+          "text": "to"
+        },
+        {
+          "endMs": 16980,
+          "startMs": 16800,
+          "text": "bring"
+        },
+        {
+          "endMs": 17080,
+          "startMs": 17020,
+          "text": "the"
+        },
+        {
+          "endMs": 17420,
+          "startMs": 17140,
+          "text": "studio"
+        },
+        {
+          "endMs": 17860,
+          "startMs": 17500,
+          "text": "process"
+        },
+        {
+          "endMs": 18100,
+          "startMs": 17960,
+          "text": "right"
+        },
+        {
+          "endMs": 18200,
+          "startMs": 18140,
+          "text": "to"
+        },
+        {
+          "endMs": 18320,
+          "startMs": 18240,
+          "text": "the"
+        },
+        {
+          "endMs": 18780,
+          "startMs": 18360,
+          "text": "product."
+        },
+        {
+          "endMs": 19440,
+          "startMs": 19340,
+          "text": "The"
+        },
+        {
+          "endMs": 19860,
+          "startMs": 19480,
+          "text": "diagram"
+        },
+        {
+          "endMs": 19960,
+          "startMs": 19900,
+          "text": "in"
+        },
+        {
+          "endMs": 20060,
+          "startMs": 20000,
+          "text": "the"
+        },
+        {
+          "endMs": 20440,
+          "startMs": 20120,
+          "text": "gallery"
+        },
+        {
+          "endMs": 20700,
+          "startMs": 20500,
+          "text": "show"
+        },
+        {
+          "endMs": 20900,
+          "startMs": 20780,
+          "text": "how"
+        },
+        {
+          "endMs": 21080,
+          "startMs": 20940,
+          "text": "this"
+        },
+        {
+          "endMs": 21540,
+          "startMs": 21140,
+          "text": "compact,"
+        },
+        {
+          "endMs": 22060,
+          "startMs": 21640,
+          "text": "enclosed"
+        },
+        {
+          "endMs": 22320,
+          "startMs": 22120,
+          "text": "booth"
+        },
+        {
+          "endMs": 22720,
+          "startMs": 22400,
+          "text": "works."
+        },
+        {
+          "endMs": 23580,
+          "startMs": 23200,
+          "text": "Controlled"
+        },
+        {
+          "endMs": 23820,
+          "startMs": 23640,
+          "text": "light"
+        },
+        {
+          "endMs": 24300,
+          "startMs": 23900,
+          "text": "panels"
+        },
+        {
+          "endMs": 24760,
+          "startMs": 24600,
+          "text": "set"
+        },
+        {
+          "endMs": 24860,
+          "startMs": 24820,
+          "text": "a"
+        },
+        {
+          "endMs": 25260,
+          "startMs": 24900,
+          "text": "precise"
+        },
+        {
+          "endMs": 25640,
+          "startMs": 25340,
+          "text": "pattern"
+        },
+        {
+          "endMs": 25760,
+          "startMs": 25680,
+          "text": "of"
+        },
+        {
+          "endMs": 26280,
+          "startMs": 25820,
+          "text": "highlights,"
+        },
+        {
+          "endMs": 26680,
+          "startMs": 26640,
+          "text": "a"
+        },
+        {
+          "endMs": 27160,
+          "startMs": 26740,
+          "text": "motorized"
+        },
+        {
+          "endMs": 27500,
+          "startMs": 27240,
+          "text": "camera"
+        },
+        {
+          "endMs": 27820,
+          "startMs": 27560,
+          "text": "adjusts"
+        },
+        {
+          "endMs": 27920,
+          "startMs": 27860,
+          "text": "to"
+        },
+        {
+          "endMs": 28020,
+          "startMs": 27960,
+          "text": "the"
+        },
+        {
+          "endMs": 28280,
+          "startMs": 28080,
+          "text": "height"
+        },
+        {
+          "endMs": 28360,
+          "startMs": 28320,
+          "text": "of"
+        },
+        {
+          "endMs": 28460,
+          "startMs": 28420,
+          "text": "the"
+        },
+        {
+          "endMs": 28900,
+          "startMs": 28540,
+          "text": "bottle,"
+        },
+        {
+          "endMs": 29460,
+          "startMs": 29360,
+          "text": "and"
+        },
+        {
+          "endMs": 29560,
+          "startMs": 29480,
+          "text": "the"
+        },
+        {
+          "endMs": 30000,
+          "startMs": 29620,
+          "text": "software"
+        },
+        {
+          "endMs": 30640,
+          "startMs": 30040,
+          "text": "automatically"
+        },
+        {
+          "endMs": 31120,
+          "startMs": 30700,
+          "text": "separates"
+        },
+        {
+          "endMs": 31240,
+          "startMs": 31160,
+          "text": "it"
+        },
+        {
+          "endMs": 31400,
+          "startMs": 31280,
+          "text": "from"
+        },
+        {
+          "endMs": 31500,
+          "startMs": 31440,
+          "text": "the"
+        },
+        {
+          "endMs": 32060,
+          "startMs": 31540,
+          "text": "background."
+        },
+        {
+          "endMs": 32840,
+          "startMs": 32740,
+          "text": "All"
+        },
+        {
+          "endMs": 32940,
+          "startMs": 32880,
+          "text": "a"
+        },
+        {
+          "endMs": 33500,
+          "startMs": 33000,
+          "text": "warehouse"
+        },
+        {
+          "endMs": 33840,
+          "startMs": 33560,
+          "text": "worker"
+        },
+        {
+          "endMs": 34020,
+          "startMs": 33900,
+          "text": "had"
+        },
+        {
+          "endMs": 34140,
+          "startMs": 34060,
+          "text": "to"
+        },
+        {
+          "endMs": 34360,
+          "startMs": 34200,
+          "text": "do"
+        },
+        {
+          "endMs": 34840,
+          "startMs": 34700,
+          "text": "was"
+        },
+        {
+          "endMs": 35020,
+          "startMs": 34880,
+          "text": "put"
+        },
+        {
+          "endMs": 35100,
+          "startMs": 35060,
+          "text": "a"
+        },
+        {
+          "endMs": 35380,
+          "startMs": 35140,
+          "text": "bottle"
+        },
+        {
+          "endMs": 35940,
+          "startMs": 35420,
+          "text": "inside."
+        },
+        {
+          "endMs": 36340,
+          "startMs": 36260,
+          "text": "The"
+        },
+        {
+          "endMs": 36720,
+          "startMs": 36400,
+          "text": "system"
+        },
+        {
+          "endMs": 36940,
+          "startMs": 36780,
+          "text": "did"
+        },
+        {
+          "endMs": 37400,
+          "startMs": 37080,
+          "text": "everything"
+        },
+        {
+          "endMs": 37640,
+          "startMs": 37460,
+          "text": "else"
+        },
+        {
+          "endMs": 37800,
+          "startMs": 37700,
+          "text": "by"
+        },
+        {
+          "endMs": 38220,
+          "startMs": 37820,
+          "text": "itself"
+        },
+        {
+          "endMs": 38580,
+          "startMs": 38500,
+          "text": "and"
+        },
+        {
+          "endMs": 39080,
+          "startMs": 38620,
+          "text": "delivered"
+        },
+        {
+          "endMs": 39540,
+          "startMs": 39260,
+          "text": "ready"
+        },
+        {
+          "endMs": 39940,
+          "startMs": 39600,
+          "text": "images"
+        },
+        {
+          "endMs": 40080,
+          "startMs": 39980,
+          "text": "for"
+        },
+        {
+          "endMs": 40200,
+          "startMs": 40120,
+          "text": "the"
+        },
+        {
+          "endMs": 40700,
+          "startMs": 40240,
+          "text": "catalog"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-GrWz2CA4PDszlPEw2pksp7uslPLMisCw9H6dps+vgUw="
+}

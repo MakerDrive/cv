@@ -1,6 +1,6 @@
 :::article-block product-origin
 :::article-block product-line
-Inventé ComplexScan como producto comercial después de la línea open-source PhotoPizza: equipo profesional para escaneo 3D fotogramétrico, fotografía 360 e industrial product shooting.
+Inventé ComplexScan como producto comercial después de la línea open-source PhotoPizza: equipo profesional para escaneo 3D fotogramétrico, fotografía 360 y fotografía industrial de producto.
 
 :::article-block transparent-system
 El producto reducía retoque y tiempo de producción desde la captura original y mantenía compatibilidad con flujos de estudio.
@@ -29,4 +29,4 @@ Diseñé embalaje protector complejo, preparé documentos de exportación y orga
 :::article-block transition
 :::article-block autobox
 :::article-block autobox-museum-link
-ComplexScan siguió activo en paralelo con PhotoPizza y el posterior estudio F360 hasta mi traslado de Rusia a Argentina en 2022. La línea de producción tuvo que cerrarse en una etapa temprana de crecimiento, después de que su I+D ya se hubiera convertido en parte de la base técnica de sistemas de nivel museo como AUTOBOX.
+ComplexScan siguió activo en paralelo con PhotoPizza y el posterior estudio F360 hasta mi mudanza de Rusia a la Argentina en 2022. La línea de producción tuvo que cerrarse en una etapa temprana de crecimiento, después de que su I+D ya se hubiera convertido en parte de la base técnica de sistemas de nivel museo como AUTOBOX.

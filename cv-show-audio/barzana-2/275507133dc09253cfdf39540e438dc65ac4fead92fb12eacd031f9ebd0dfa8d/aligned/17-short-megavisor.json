@@ -1,0 +1,747 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 57574,
+    "hash": "sha256:79c941110075099f5aa4b1fb312d647e8d8b069bb29a4b59fc31cce6cca1a003",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-p7F727Puz4deJDyxRsrj1Q9dRZvF3Caajx+mL74uRM0=",
+  "turns": [
+    {
+      "endMs": 57574,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Mi experiencia en ingeniería empezó mucho antes de la era del vibe coding. No solo escribía software, también creaba el hardware que ese software controlaba. Uno de los principales puntos de partida fue Megavisor, una plataforma en la nube para fotos en 360 grados, panoramas esféricos y tours virtuales. Como cofundador y director técnico, dirigí el estudio de fotografía 3D Gate 9. Estuve a cargo de la I más D de captura y creé equipos para fotografiar de forma rápida y automatizada. En este esquema y en el vídeo de presentación se ve cómo los formatos se conectaban en un único reproductor interactivo. Desde el panorama de un ambiente podías abrir un objeto y girarlo para verlo de todos lados. Y cuando creció el volumen de las sesiones en terreno, hubo que llevar el proceso a escala de producción. Así nació PhotoPizza dentro de Megavisor",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 220,
+          "startMs": 140,
+          "text": "Mi"
+        },
+        {
+          "endMs": 880,
+          "startMs": 240,
+          "text": "experiencia"
+        },
+        {
+          "endMs": 980,
+          "startMs": 900,
+          "text": "en"
+        },
+        {
+          "endMs": 1560,
+          "startMs": 1020,
+          "text": "ingeniería"
+        },
+        {
+          "endMs": 2040,
+          "startMs": 1600,
+          "text": "empezó"
+        },
+        {
+          "endMs": 2440,
+          "startMs": 2180,
+          "text": "mucho"
+        },
+        {
+          "endMs": 2820,
+          "startMs": 2520,
+          "text": "antes"
+        },
+        {
+          "endMs": 3020,
+          "startMs": 2900,
+          "text": "de"
+        },
+        {
+          "endMs": 3160,
+          "startMs": 3060,
+          "text": "la"
+        },
+        {
+          "endMs": 3460,
+          "startMs": 3260,
+          "text": "era"
+        },
+        {
+          "endMs": 3720,
+          "startMs": 3520,
+          "text": "del"
+        },
+        {
+          "endMs": 4019,
+          "startMs": 3780,
+          "text": "vibe"
+        },
+        {
+          "endMs": 4520,
+          "startMs": 4080,
+          "text": "coding."
+        },
+        {
+          "endMs": 5140,
+          "startMs": 5040,
+          "text": "No"
+        },
+        {
+          "endMs": 5460,
+          "startMs": 5220,
+          "text": "solo"
+        },
+        {
+          "endMs": 5980,
+          "startMs": 5520,
+          "text": "escribía"
+        },
+        {
+          "endMs": 6540,
+          "startMs": 6060,
+          "text": "software,"
+        },
+        {
+          "endMs": 7200,
+          "startMs": 6960,
+          "text": "también"
+        },
+        {
+          "endMs": 7700,
+          "startMs": 7240,
+          "text": "creaba"
+        },
+        {
+          "endMs": 8100,
+          "startMs": 7960,
+          "text": "el"
+        },
+        {
+          "endMs": 8600,
+          "startMs": 8160,
+          "text": "hardware"
+        },
+        {
+          "endMs": 8720,
+          "startMs": 8660,
+          "text": "que"
+        },
+        {
+          "endMs": 8920,
+          "startMs": 8760,
+          "text": "ese"
+        },
+        {
+          "endMs": 9340,
+          "startMs": 9000,
+          "text": "software"
+        },
+        {
+          "endMs": 10000,
+          "startMs": 9380,
+          "text": "controlaba."
+        },
+        {
+          "endMs": 10760,
+          "startMs": 10580,
+          "text": "Uno"
+        },
+        {
+          "endMs": 10880,
+          "startMs": 10820,
+          "text": "de"
+        },
+        {
+          "endMs": 11060,
+          "startMs": 10940,
+          "text": "los"
+        },
+        {
+          "endMs": 11700,
+          "startMs": 11140,
+          "text": "principales"
+        },
+        {
+          "endMs": 12040,
+          "startMs": 11780,
+          "text": "puntos"
+        },
+        {
+          "endMs": 12180,
+          "startMs": 12080,
+          "text": "de"
+        },
+        {
+          "endMs": 12680,
+          "startMs": 12220,
+          "text": "partida"
+        },
+        {
+          "endMs": 13080,
+          "startMs": 12880,
+          "text": "fue"
+        },
+        {
+          "endMs": 13860,
+          "startMs": 13140,
+          "text": "Megavisor,"
+        },
+        {
+          "endMs": 14480,
+          "startMs": 14340,
+          "text": "una"
+        },
+        {
+          "endMs": 15120,
+          "startMs": 14540,
+          "text": "plataforma"
+        },
+        {
+          "endMs": 15220,
+          "startMs": 15160,
+          "text": "en"
+        },
+        {
+          "endMs": 15340,
+          "startMs": 15280,
+          "text": "la"
+        },
+        {
+          "endMs": 15720,
+          "startMs": 15420,
+          "text": "nube"
+        },
+        {
+          "endMs": 16280,
+          "startMs": 16100,
+          "text": "para"
+        },
+        {
+          "endMs": 16740,
+          "startMs": 16360,
+          "text": "fotos"
+        },
+        {
+          "endMs": 16880,
+          "startMs": 16800,
+          "text": "en"
+        },
+        {
+          "endMs": 17860,
+          "startMs": 16940,
+          "text": "360"
+        },
+        {
+          "endMs": 18300,
+          "startMs": 17920,
+          "text": "grados,"
+        },
+        {
+          "endMs": 19180,
+          "startMs": 18720,
+          "text": "panoramas"
+        },
+        {
+          "endMs": 19880,
+          "startMs": 19260,
+          "text": "esféricos"
+        },
+        {
+          "endMs": 20080,
+          "startMs": 20040,
+          "text": "y"
+        },
+        {
+          "endMs": 20420,
+          "startMs": 20180,
+          "text": "tours"
+        },
+        {
+          "endMs": 21100,
+          "startMs": 20480,
+          "text": "virtuales."
+        },
+        {
+          "endMs": 21680,
+          "startMs": 21520,
+          "text": "Como"
+        },
+        {
+          "endMs": 22320,
+          "startMs": 21740,
+          "text": "cofundador"
+        },
+        {
+          "endMs": 22560,
+          "startMs": 22520,
+          "text": "y"
+        },
+        {
+          "endMs": 22980,
+          "startMs": 22600,
+          "text": "director"
+        },
+        {
+          "endMs": 23560,
+          "startMs": 23080,
+          "text": "técnico,"
+        },
+        {
+          "endMs": 24340,
+          "startMs": 24020,
+          "text": "dirigí"
+        },
+        {
+          "endMs": 24460,
+          "startMs": 24380,
+          "text": "el"
+        },
+        {
+          "endMs": 24920,
+          "startMs": 24520,
+          "text": "estudio"
+        },
+        {
+          "endMs": 25060,
+          "startMs": 24980,
+          "text": "de"
+        },
+        {
+          "endMs": 25800,
+          "startMs": 25140,
+          "text": "fotografía"
+        },
+        {
+          "endMs": 26320,
+          "startMs": 25920,
+          "text": "3D"
+        },
+        {
+          "endMs": 26640,
+          "startMs": 26420,
+          "text": "Gate"
+        },
+        {
+          "endMs": 27080,
+          "startMs": 26720,
+          "text": "9."
+        },
+        {
+          "endMs": 27800,
+          "startMs": 27500,
+          "text": "Estuve"
+        },
+        {
+          "endMs": 27880,
+          "startMs": 27840,
+          "text": "a"
+        },
+        {
+          "endMs": 28340,
+          "startMs": 28000,
+          "text": "cargo"
+        },
+        {
+          "endMs": 28520,
+          "startMs": 28420,
+          "text": "de"
+        },
+        {
+          "endMs": 28680,
+          "startMs": 28600,
+          "text": "la"
+        },
+        {
+          "endMs": 28940,
+          "startMs": 28840,
+          "text": "I"
+        },
+        {
+          "endMs": 29220,
+          "startMs": 29040,
+          "text": "más"
+        },
+        {
+          "endMs": 29460,
+          "startMs": 29300,
+          "text": "D"
+        },
+        {
+          "endMs": 29600,
+          "startMs": 29520,
+          "text": "de"
+        },
+        {
+          "endMs": 30120,
+          "startMs": 29680,
+          "text": "captura"
+        },
+        {
+          "endMs": 30620,
+          "startMs": 30560,
+          "text": "y"
+        },
+        {
+          "endMs": 30980,
+          "startMs": 30680,
+          "text": "creé"
+        },
+        {
+          "endMs": 31500,
+          "startMs": 31040,
+          "text": "equipos"
+        },
+        {
+          "endMs": 31720,
+          "startMs": 31560,
+          "text": "para"
+        },
+        {
+          "endMs": 32420,
+          "startMs": 31780,
+          "text": "fotografiar"
+        },
+        {
+          "endMs": 32560,
+          "startMs": 32479,
+          "text": "de"
+        },
+        {
+          "endMs": 32840,
+          "startMs": 32619,
+          "text": "forma"
+        },
+        {
+          "endMs": 33340,
+          "startMs": 32920,
+          "text": "rápida"
+        },
+        {
+          "endMs": 33680,
+          "startMs": 33660,
+          "text": "y"
+        },
+        {
+          "endMs": 34580,
+          "startMs": 33740,
+          "text": "automatizada."
+        },
+        {
+          "endMs": 35340,
+          "startMs": 35280,
+          "text": "En"
+        },
+        {
+          "endMs": 35620,
+          "startMs": 35420,
+          "text": "este"
+        },
+        {
+          "endMs": 36160,
+          "startMs": 35660,
+          "text": "esquema"
+        },
+        {
+          "endMs": 36320,
+          "startMs": 36300,
+          "text": "y"
+        },
+        {
+          "endMs": 36440,
+          "startMs": 36360,
+          "text": "en"
+        },
+        {
+          "endMs": 36560,
+          "startMs": 36480,
+          "text": "el"
+        },
+        {
+          "endMs": 36880,
+          "startMs": 36640,
+          "text": "vídeo"
+        },
+        {
+          "endMs": 36980,
+          "startMs": 36920,
+          "text": "de"
+        },
+        {
+          "endMs": 37660,
+          "startMs": 37040,
+          "text": "presentación"
+        },
+        {
+          "endMs": 37820,
+          "startMs": 37740,
+          "text": "se"
+        },
+        {
+          "endMs": 37960,
+          "startMs": 37860,
+          "text": "ve"
+        },
+        {
+          "endMs": 38200,
+          "startMs": 38040,
+          "text": "cómo"
+        },
+        {
+          "endMs": 38360,
+          "startMs": 38240,
+          "text": "los"
+        },
+        {
+          "endMs": 38880,
+          "startMs": 38420,
+          "text": "formatos"
+        },
+        {
+          "endMs": 39000,
+          "startMs": 38940,
+          "text": "se"
+        },
+        {
+          "endMs": 39660,
+          "startMs": 39060,
+          "text": "conectaban"
+        },
+        {
+          "endMs": 40080,
+          "startMs": 39980,
+          "text": "en"
+        },
+        {
+          "endMs": 40300,
+          "startMs": 40140,
+          "text": "un"
+        },
+        {
+          "endMs": 40700,
+          "startMs": 40380,
+          "text": "único"
+        },
+        {
+          "endMs": 41260,
+          "startMs": 40740,
+          "text": "reproductor"
+        },
+        {
+          "endMs": 41980,
+          "startMs": 41320,
+          "text": "interactivo."
+        },
+        {
+          "endMs": 42760,
+          "startMs": 42580,
+          "text": "Desde"
+        },
+        {
+          "endMs": 42880,
+          "startMs": 42780,
+          "text": "el"
+        },
+        {
+          "endMs": 43360,
+          "startMs": 42920,
+          "text": "panorama"
+        },
+        {
+          "endMs": 43460,
+          "startMs": 43400,
+          "text": "de"
+        },
+        {
+          "endMs": 43560,
+          "startMs": 43500,
+          "text": "un"
+        },
+        {
+          "endMs": 43980,
+          "startMs": 43600,
+          "text": "ambiente"
+        },
+        {
+          "endMs": 44400,
+          "startMs": 44060,
+          "text": "podías"
+        },
+        {
+          "endMs": 44800,
+          "startMs": 44480,
+          "text": "abrir"
+        },
+        {
+          "endMs": 44940,
+          "startMs": 44880,
+          "text": "un"
+        },
+        {
+          "endMs": 45500,
+          "startMs": 45000,
+          "text": "objeto"
+        },
+        {
+          "endMs": 45600,
+          "startMs": 45540,
+          "text": "y"
+        },
+        {
+          "endMs": 46100,
+          "startMs": 45660,
+          "text": "girarlo"
+        },
+        {
+          "endMs": 46320,
+          "startMs": 46140,
+          "text": "para"
+        },
+        {
+          "endMs": 46640,
+          "startMs": 46380,
+          "text": "verlo"
+        },
+        {
+          "endMs": 46800,
+          "startMs": 46700,
+          "text": "de"
+        },
+        {
+          "endMs": 47140,
+          "startMs": 46840,
+          "text": "todos"
+        },
+        {
+          "endMs": 47560,
+          "startMs": 47200,
+          "text": "lados."
+        },
+        {
+          "endMs": 48180,
+          "startMs": 48120,
+          "text": "Y"
+        },
+        {
+          "endMs": 48480,
+          "startMs": 48220,
+          "text": "cuando"
+        },
+        {
+          "endMs": 48800,
+          "startMs": 48520,
+          "text": "creció"
+        },
+        {
+          "endMs": 48900,
+          "startMs": 48840,
+          "text": "el"
+        },
+        {
+          "endMs": 49280,
+          "startMs": 48940,
+          "text": "volumen"
+        },
+        {
+          "endMs": 49380,
+          "startMs": 49320,
+          "text": "de"
+        },
+        {
+          "endMs": 49560,
+          "startMs": 49420,
+          "text": "las"
+        },
+        {
+          "endMs": 49960,
+          "startMs": 49580,
+          "text": "sesiones"
+        },
+        {
+          "endMs": 50100,
+          "startMs": 50000,
+          "text": "en"
+        },
+        {
+          "endMs": 50560,
+          "startMs": 50140,
+          "text": "terreno,"
+        },
+        {
+          "endMs": 51340,
+          "startMs": 51080,
+          "text": "hubo"
+        },
+        {
+          "endMs": 51520,
+          "startMs": 51380,
+          "text": "que"
+        },
+        {
+          "endMs": 51840,
+          "startMs": 51540,
+          "text": "llevar"
+        },
+        {
+          "endMs": 52000,
+          "startMs": 51900,
+          "text": "el"
+        },
+        {
+          "endMs": 52460,
+          "startMs": 52040,
+          "text": "proceso"
+        },
+        {
+          "endMs": 52540,
+          "startMs": 52500,
+          "text": "a"
+        },
+        {
+          "endMs": 52960,
+          "startMs": 52580,
+          "text": "escala"
+        },
+        {
+          "endMs": 53100,
+          "startMs": 53000,
+          "text": "de"
+        },
+        {
+          "endMs": 53780,
+          "startMs": 53140,
+          "text": "producción."
+        },
+        {
+          "endMs": 54560,
+          "startMs": 54360,
+          "text": "Así"
+        },
+        {
+          "endMs": 55080,
+          "startMs": 54620,
+          "text": "nació"
+        },
+        {
+          "endMs": 55880,
+          "startMs": 55140,
+          "text": "PhotoPizza"
+        },
+        {
+          "endMs": 56540,
+          "startMs": 56260,
+          "text": "dentro"
+        },
+        {
+          "endMs": 56660,
+          "startMs": 56580,
+          "text": "de"
+        },
+        {
+          "endMs": 57400,
+          "startMs": 56700,
+          "text": "Megavisor"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-V20MhcF/KOA0R5Qebas4/OEfm5ghjquEk6Wb5zIOvjA="
+}

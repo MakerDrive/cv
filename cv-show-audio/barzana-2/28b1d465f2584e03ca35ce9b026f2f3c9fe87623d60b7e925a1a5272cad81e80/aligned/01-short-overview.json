@@ -1,0 +1,687 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 49345,
+    "hash": "sha256:403af715f2d413731d9d007e89697d823ea93ddc05df79297c17ddd123254091",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-Rv+7Q0YqRXPuhJ7n9gpJzhbATzMJJRL5b5zJAgOFJVk=",
+  "turns": [
+    {
+      "endMs": 49345,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Hi, I'm Vladimir. I'm a product engineer. I design and build complex software products and systems from the idea to a working solution. My experience brings together full stack development, system architecture, automation, AI, and engineering research. Let's take a couple of seconds to run through what I'm about to show. We'll start with digital employees, complex process automation, and AI infrastructure. Then we'll look at expressive web interfaces and interactive content platform, dynamic workspaces, and tools for AI agents. And closer to the end, we'll look into my early engineering projects, where software came together with electronics, mechanics, and 3D scanning. I can both launch new products from scratch and work my way into existing systems and see the job through to a result. Back to the beginning, and here we go.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 340,
+          "startMs": 100,
+          "text": "Hi,"
+        },
+        {
+          "endMs": 880,
+          "startMs": 720,
+          "text": "I'm"
+        },
+        {
+          "endMs": 1400,
+          "startMs": 920,
+          "text": "Vladimir."
+        },
+        {
+          "endMs": 1840,
+          "startMs": 1760,
+          "text": "I'm"
+        },
+        {
+          "endMs": 1900,
+          "startMs": 1860,
+          "text": "a"
+        },
+        {
+          "endMs": 2240,
+          "startMs": 1940,
+          "text": "product"
+        },
+        {
+          "endMs": 2760,
+          "startMs": 2300,
+          "text": "engineer."
+        },
+        {
+          "endMs": 3160,
+          "startMs": 3100,
+          "text": "I"
+        },
+        {
+          "endMs": 3560,
+          "startMs": 3220,
+          "text": "design"
+        },
+        {
+          "endMs": 3640,
+          "startMs": 3580,
+          "text": "and"
+        },
+        {
+          "endMs": 3920,
+          "startMs": 3720,
+          "text": "build"
+        },
+        {
+          "endMs": 4380,
+          "startMs": 3980,
+          "text": "complex"
+        },
+        {
+          "endMs": 4740,
+          "startMs": 4440,
+          "text": "software"
+        },
+        {
+          "endMs": 5180,
+          "startMs": 4800,
+          "text": "products"
+        },
+        {
+          "endMs": 5320,
+          "startMs": 5220,
+          "text": "and"
+        },
+        {
+          "endMs": 5840,
+          "startMs": 5420,
+          "text": "systems"
+        },
+        {
+          "endMs": 6300,
+          "startMs": 6160,
+          "text": "from"
+        },
+        {
+          "endMs": 6460,
+          "startMs": 6360,
+          "text": "the"
+        },
+        {
+          "endMs": 6920,
+          "startMs": 6540,
+          "text": "idea"
+        },
+        {
+          "endMs": 7180,
+          "startMs": 7120,
+          "text": "to"
+        },
+        {
+          "endMs": 7260,
+          "startMs": 7220,
+          "text": "a"
+        },
+        {
+          "endMs": 7580,
+          "startMs": 7320,
+          "text": "working"
+        },
+        {
+          "endMs": 8080,
+          "startMs": 7660,
+          "text": "solution."
+        },
+        {
+          "endMs": 8500,
+          "startMs": 8420,
+          "text": "My"
+        },
+        {
+          "endMs": 9020,
+          "startMs": 8540,
+          "text": "experience"
+        },
+        {
+          "endMs": 9320,
+          "startMs": 9080,
+          "text": "brings"
+        },
+        {
+          "endMs": 9740,
+          "startMs": 9360,
+          "text": "together"
+        },
+        {
+          "endMs": 10020,
+          "startMs": 9840,
+          "text": "full"
+        },
+        {
+          "endMs": 10300,
+          "startMs": 10100,
+          "text": "stack"
+        },
+        {
+          "endMs": 10860,
+          "startMs": 10340,
+          "text": "development,"
+        },
+        {
+          "endMs": 11520,
+          "startMs": 11260,
+          "text": "system"
+        },
+        {
+          "endMs": 12160,
+          "startMs": 11580,
+          "text": "architecture,"
+        },
+        {
+          "endMs": 13020,
+          "startMs": 12480,
+          "text": "automation,"
+        },
+        {
+          "endMs": 13600,
+          "startMs": 13200,
+          "text": "AI,"
+        },
+        {
+          "endMs": 13880,
+          "startMs": 13740,
+          "text": "and"
+        },
+        {
+          "endMs": 14460,
+          "startMs": 14000,
+          "text": "engineering"
+        },
+        {
+          "endMs": 14960,
+          "startMs": 14540,
+          "text": "research."
+        },
+        {
+          "endMs": 15660,
+          "startMs": 15480,
+          "text": "Let's"
+        },
+        {
+          "endMs": 15860,
+          "startMs": 15720,
+          "text": "take"
+        },
+        {
+          "endMs": 15960,
+          "startMs": 15920,
+          "text": "a"
+        },
+        {
+          "endMs": 16200,
+          "startMs": 16000,
+          "text": "couple"
+        },
+        {
+          "endMs": 16320,
+          "startMs": 16239,
+          "text": "of"
+        },
+        {
+          "endMs": 16780,
+          "startMs": 16400,
+          "text": "seconds"
+        },
+        {
+          "endMs": 16920,
+          "startMs": 16840,
+          "text": "to"
+        },
+        {
+          "endMs": 17180,
+          "startMs": 17000,
+          "text": "run"
+        },
+        {
+          "endMs": 17440,
+          "startMs": 17220,
+          "text": "through"
+        },
+        {
+          "endMs": 17600,
+          "startMs": 17480,
+          "text": "what"
+        },
+        {
+          "endMs": 17720,
+          "startMs": 17640,
+          "text": "I'm"
+        },
+        {
+          "endMs": 17980,
+          "startMs": 17800,
+          "text": "about"
+        },
+        {
+          "endMs": 18120,
+          "startMs": 18020,
+          "text": "to"
+        },
+        {
+          "endMs": 18440,
+          "startMs": 18180,
+          "text": "show."
+        },
+        {
+          "endMs": 18980,
+          "startMs": 18820,
+          "text": "We'll"
+        },
+        {
+          "endMs": 19320,
+          "startMs": 19040,
+          "text": "start"
+        },
+        {
+          "endMs": 19500,
+          "startMs": 19380,
+          "text": "with"
+        },
+        {
+          "endMs": 19880,
+          "startMs": 19560,
+          "text": "digital"
+        },
+        {
+          "endMs": 20460,
+          "startMs": 19940,
+          "text": "employees,"
+        },
+        {
+          "endMs": 21120,
+          "startMs": 20740,
+          "text": "complex"
+        },
+        {
+          "endMs": 21520,
+          "startMs": 21200,
+          "text": "process"
+        },
+        {
+          "endMs": 22120,
+          "startMs": 21560,
+          "text": "automation,"
+        },
+        {
+          "endMs": 22420,
+          "startMs": 22280,
+          "text": "and"
+        },
+        {
+          "endMs": 22740,
+          "startMs": 22500,
+          "text": "AI"
+        },
+        {
+          "endMs": 23520,
+          "startMs": 22820,
+          "text": "infrastructure."
+        },
+        {
+          "endMs": 24020,
+          "startMs": 23900,
+          "text": "Then"
+        },
+        {
+          "endMs": 24200,
+          "startMs": 24080,
+          "text": "we'll"
+        },
+        {
+          "endMs": 24400,
+          "startMs": 24260,
+          "text": "look"
+        },
+        {
+          "endMs": 24560,
+          "startMs": 24440,
+          "text": "at"
+        },
+        {
+          "endMs": 25120,
+          "startMs": 24620,
+          "text": "expressive"
+        },
+        {
+          "endMs": 25360,
+          "startMs": 25200,
+          "text": "web"
+        },
+        {
+          "endMs": 26020,
+          "startMs": 25420,
+          "text": "interfaces"
+        },
+        {
+          "endMs": 26480,
+          "startMs": 26380,
+          "text": "and"
+        },
+        {
+          "endMs": 27060,
+          "startMs": 26560,
+          "text": "interactive"
+        },
+        {
+          "endMs": 27440,
+          "startMs": 27140,
+          "text": "content"
+        },
+        {
+          "endMs": 27940,
+          "startMs": 27520,
+          "text": "platform,"
+        },
+        {
+          "endMs": 28660,
+          "startMs": 28260,
+          "text": "dynamic"
+        },
+        {
+          "endMs": 29360,
+          "startMs": 28740,
+          "text": "workspaces,"
+        },
+        {
+          "endMs": 29720,
+          "startMs": 29620,
+          "text": "and"
+        },
+        {
+          "endMs": 30060,
+          "startMs": 29820,
+          "text": "tools"
+        },
+        {
+          "endMs": 30280,
+          "startMs": 30140,
+          "text": "for"
+        },
+        {
+          "endMs": 30580,
+          "startMs": 30360,
+          "text": "AI"
+        },
+        {
+          "endMs": 31080,
+          "startMs": 30700,
+          "text": "agents."
+        },
+        {
+          "endMs": 31660,
+          "startMs": 31540,
+          "text": "And"
+        },
+        {
+          "endMs": 32060,
+          "startMs": 31740,
+          "text": "closer"
+        },
+        {
+          "endMs": 32220,
+          "startMs": 32140,
+          "text": "to"
+        },
+        {
+          "endMs": 32380,
+          "startMs": 32280,
+          "text": "the"
+        },
+        {
+          "endMs": 32619,
+          "startMs": 32439,
+          "text": "end,"
+        },
+        {
+          "endMs": 32840,
+          "startMs": 32700,
+          "text": "we'll"
+        },
+        {
+          "endMs": 33040,
+          "startMs": 32880,
+          "text": "look"
+        },
+        {
+          "endMs": 33280,
+          "startMs": 33080,
+          "text": "into"
+        },
+        {
+          "endMs": 33540,
+          "startMs": 33360,
+          "text": "my"
+        },
+        {
+          "endMs": 33800,
+          "startMs": 33600,
+          "text": "early"
+        },
+        {
+          "endMs": 34320,
+          "startMs": 33860,
+          "text": "engineering"
+        },
+        {
+          "endMs": 34840,
+          "startMs": 34400,
+          "text": "projects,"
+        },
+        {
+          "endMs": 35280,
+          "startMs": 35140,
+          "text": "where"
+        },
+        {
+          "endMs": 35720,
+          "startMs": 35340,
+          "text": "software"
+        },
+        {
+          "endMs": 35940,
+          "startMs": 35780,
+          "text": "came"
+        },
+        {
+          "endMs": 36380,
+          "startMs": 36000,
+          "text": "together"
+        },
+        {
+          "endMs": 36560,
+          "startMs": 36420,
+          "text": "with"
+        },
+        {
+          "endMs": 37220,
+          "startMs": 36620,
+          "text": "electronics,"
+        },
+        {
+          "endMs": 38000,
+          "startMs": 37500,
+          "text": "mechanics,"
+        },
+        {
+          "endMs": 38380,
+          "startMs": 38260,
+          "text": "and"
+        },
+        {
+          "endMs": 38860,
+          "startMs": 38460,
+          "text": "3D"
+        },
+        {
+          "endMs": 39380,
+          "startMs": 38980,
+          "text": "scanning."
+        },
+        {
+          "endMs": 39920,
+          "startMs": 39900,
+          "text": "I"
+        },
+        {
+          "endMs": 40120,
+          "startMs": 39980,
+          "text": "can"
+        },
+        {
+          "endMs": 40380,
+          "startMs": 40180,
+          "text": "both"
+        },
+        {
+          "endMs": 40720,
+          "startMs": 40460,
+          "text": "launch"
+        },
+        {
+          "endMs": 40920,
+          "startMs": 40780,
+          "text": "new"
+        },
+        {
+          "endMs": 41300,
+          "startMs": 40960,
+          "text": "products"
+        },
+        {
+          "endMs": 41500,
+          "startMs": 41340,
+          "text": "from"
+        },
+        {
+          "endMs": 41920,
+          "startMs": 41580,
+          "text": "scratch"
+        },
+        {
+          "endMs": 42260,
+          "startMs": 42180,
+          "text": "and"
+        },
+        {
+          "endMs": 42520,
+          "startMs": 42340,
+          "text": "work"
+        },
+        {
+          "endMs": 42700,
+          "startMs": 42580,
+          "text": "my"
+        },
+        {
+          "endMs": 43000,
+          "startMs": 42760,
+          "text": "way"
+        },
+        {
+          "endMs": 43260,
+          "startMs": 43060,
+          "text": "into"
+        },
+        {
+          "endMs": 43680,
+          "startMs": 43300,
+          "text": "existing"
+        },
+        {
+          "endMs": 44200,
+          "startMs": 43780,
+          "text": "systems"
+        },
+        {
+          "endMs": 44580,
+          "startMs": 44460,
+          "text": "and"
+        },
+        {
+          "endMs": 44800,
+          "startMs": 44660,
+          "text": "see"
+        },
+        {
+          "endMs": 44960,
+          "startMs": 44860,
+          "text": "the"
+        },
+        {
+          "endMs": 45240,
+          "startMs": 45040,
+          "text": "job"
+        },
+        {
+          "endMs": 45480,
+          "startMs": 45280,
+          "text": "through"
+        },
+        {
+          "endMs": 45620,
+          "startMs": 45540,
+          "text": "to"
+        },
+        {
+          "endMs": 45740,
+          "startMs": 45660,
+          "text": "a"
+        },
+        {
+          "endMs": 46260,
+          "startMs": 45800,
+          "text": "result."
+        },
+        {
+          "endMs": 47160,
+          "startMs": 46880,
+          "text": "Back"
+        },
+        {
+          "endMs": 47300,
+          "startMs": 47220,
+          "text": "to"
+        },
+        {
+          "endMs": 47400,
+          "startMs": 47340,
+          "text": "the"
+        },
+        {
+          "endMs": 47860,
+          "startMs": 47460,
+          "text": "beginning,"
+        },
+        {
+          "endMs": 48160,
+          "startMs": 48000,
+          "text": "and"
+        },
+        {
+          "endMs": 48500,
+          "startMs": 48260,
+          "text": "here"
+        },
+        {
+          "endMs": 48700,
+          "startMs": 48580,
+          "text": "we"
+        },
+        {
+          "endMs": 49120,
+          "startMs": 48820,
+          "text": "go."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-1xy10f/gzzdHhHgvuCx+qMzuq8ORhNVxjrucWpoWVCo="
+}

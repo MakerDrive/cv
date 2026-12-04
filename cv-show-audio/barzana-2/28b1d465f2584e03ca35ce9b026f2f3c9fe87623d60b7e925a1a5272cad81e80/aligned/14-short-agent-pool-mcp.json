@@ -1,0 +1,477 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 39314,
+    "hash": "sha256:6a6af56b910ff516b4918047bdd6b7f2cfc2929feaffa82c9b19dd68c315a946",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-rnm6MVTjrzwoIvZVnVaHIMjfhm1n+E1VKrwwD5SsfNE=",
+  "turns": [
+    {
+      "endMs": 39314,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "When several different models and subscriptions are involved at once, managing them by hand quickly becomes impossible. Agent Pool MCP is an independent execution layer that distributes tasks between agents based on the available models, accounts, and limits. This diagram shows the logic of the pool. The system starts background workers, tracks the state of processes, and lets you separate execution from independent cross-model review. As a result, strong models focus on decisions, while fast ones take on the routine, and the same pool becomes the execution foundation for Agent Portal",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 340,
+          "startMs": 120,
+          "text": "When"
+        },
+        {
+          "endMs": 1040,
+          "startMs": 660,
+          "text": "several"
+        },
+        {
+          "endMs": 1460,
+          "startMs": 1140,
+          "text": "different"
+        },
+        {
+          "endMs": 1940,
+          "startMs": 1560,
+          "text": "models"
+        },
+        {
+          "endMs": 2100,
+          "startMs": 1980,
+          "text": "and"
+        },
+        {
+          "endMs": 2840,
+          "startMs": 2180,
+          "text": "subscriptions"
+        },
+        {
+          "endMs": 2960,
+          "startMs": 2880,
+          "text": "are"
+        },
+        {
+          "endMs": 3380,
+          "startMs": 3000,
+          "text": "involved"
+        },
+        {
+          "endMs": 3540,
+          "startMs": 3420,
+          "text": "at"
+        },
+        {
+          "endMs": 3860,
+          "startMs": 3640,
+          "text": "once,"
+        },
+        {
+          "endMs": 4740,
+          "startMs": 4340,
+          "text": "managing"
+        },
+        {
+          "endMs": 4940,
+          "startMs": 4780,
+          "text": "them"
+        },
+        {
+          "endMs": 5140,
+          "startMs": 4980,
+          "text": "by"
+        },
+        {
+          "endMs": 5460,
+          "startMs": 5200,
+          "text": "hand"
+        },
+        {
+          "endMs": 6100,
+          "startMs": 5820,
+          "text": "quickly"
+        },
+        {
+          "endMs": 6540,
+          "startMs": 6140,
+          "text": "becomes"
+        },
+        {
+          "endMs": 7300,
+          "startMs": 6600,
+          "text": "impossible."
+        },
+        {
+          "endMs": 8280,
+          "startMs": 7980,
+          "text": "Agent"
+        },
+        {
+          "endMs": 8600,
+          "startMs": 8380,
+          "text": "Pool"
+        },
+        {
+          "endMs": 9280,
+          "startMs": 8720,
+          "text": "MCP"
+        },
+        {
+          "endMs": 9780,
+          "startMs": 9680,
+          "text": "is"
+        },
+        {
+          "endMs": 10000,
+          "startMs": 9820,
+          "text": "an"
+        },
+        {
+          "endMs": 10740,
+          "startMs": 10060,
+          "text": "independent"
+        },
+        {
+          "endMs": 11420,
+          "startMs": 10880,
+          "text": "execution"
+        },
+        {
+          "endMs": 11760,
+          "startMs": 11500,
+          "text": "layer"
+        },
+        {
+          "endMs": 12200,
+          "startMs": 12080,
+          "text": "that"
+        },
+        {
+          "endMs": 12880,
+          "startMs": 12260,
+          "text": "distributes"
+        },
+        {
+          "endMs": 13360,
+          "startMs": 12980,
+          "text": "tasks"
+        },
+        {
+          "endMs": 13680,
+          "startMs": 13400,
+          "text": "between"
+        },
+        {
+          "endMs": 14160,
+          "startMs": 13760,
+          "text": "agents"
+        },
+        {
+          "endMs": 14600,
+          "startMs": 14320,
+          "text": "based"
+        },
+        {
+          "endMs": 14780,
+          "startMs": 14680,
+          "text": "on"
+        },
+        {
+          "endMs": 14940,
+          "startMs": 14820,
+          "text": "the"
+        },
+        {
+          "endMs": 15440,
+          "startMs": 15000,
+          "text": "available"
+        },
+        {
+          "endMs": 15940,
+          "startMs": 15540,
+          "text": "models,"
+        },
+        {
+          "endMs": 16660,
+          "startMs": 16260,
+          "text": "accounts,"
+        },
+        {
+          "endMs": 16980,
+          "startMs": 16840,
+          "text": "and"
+        },
+        {
+          "endMs": 17480,
+          "startMs": 17080,
+          "text": "limits."
+        },
+        {
+          "endMs": 18820,
+          "startMs": 18660,
+          "text": "This"
+        },
+        {
+          "endMs": 19280,
+          "startMs": 18860,
+          "text": "diagram"
+        },
+        {
+          "endMs": 19680,
+          "startMs": 19360,
+          "text": "shows"
+        },
+        {
+          "endMs": 19840,
+          "startMs": 19740,
+          "text": "the"
+        },
+        {
+          "endMs": 20260,
+          "startMs": 19900,
+          "text": "logic"
+        },
+        {
+          "endMs": 20400,
+          "startMs": 20320,
+          "text": "of"
+        },
+        {
+          "endMs": 20500,
+          "startMs": 20440,
+          "text": "the"
+        },
+        {
+          "endMs": 20900,
+          "startMs": 20600,
+          "text": "pool."
+        },
+        {
+          "endMs": 21320,
+          "startMs": 21220,
+          "text": "The"
+        },
+        {
+          "endMs": 21700,
+          "startMs": 21380,
+          "text": "system"
+        },
+        {
+          "endMs": 22100,
+          "startMs": 21800,
+          "text": "starts"
+        },
+        {
+          "endMs": 22580,
+          "startMs": 22200,
+          "text": "background"
+        },
+        {
+          "endMs": 23040,
+          "startMs": 22660,
+          "text": "workers,"
+        },
+        {
+          "endMs": 23600,
+          "startMs": 23340,
+          "text": "tracks"
+        },
+        {
+          "endMs": 23740,
+          "startMs": 23660,
+          "text": "the"
+        },
+        {
+          "endMs": 24040,
+          "startMs": 23800,
+          "text": "state"
+        },
+        {
+          "endMs": 24180,
+          "startMs": 24100,
+          "text": "of"
+        },
+        {
+          "endMs": 24800,
+          "startMs": 24260,
+          "text": "processes,"
+        },
+        {
+          "endMs": 25220,
+          "startMs": 25100,
+          "text": "and"
+        },
+        {
+          "endMs": 25500,
+          "startMs": 25300,
+          "text": "lets"
+        },
+        {
+          "endMs": 25680,
+          "startMs": 25580,
+          "text": "you"
+        },
+        {
+          "endMs": 26160,
+          "startMs": 25760,
+          "text": "separate"
+        },
+        {
+          "endMs": 26820,
+          "startMs": 26260,
+          "text": "execution"
+        },
+        {
+          "endMs": 27140,
+          "startMs": 26880,
+          "text": "from"
+        },
+        {
+          "endMs": 27840,
+          "startMs": 27200,
+          "text": "independent"
+        },
+        {
+          "endMs": 28540,
+          "startMs": 27940,
+          "text": "cross-model"
+        },
+        {
+          "endMs": 29120,
+          "startMs": 28660,
+          "text": "review."
+        },
+        {
+          "endMs": 29700,
+          "startMs": 29600,
+          "text": "As"
+        },
+        {
+          "endMs": 29780,
+          "startMs": 29740,
+          "text": "a"
+        },
+        {
+          "endMs": 30220,
+          "startMs": 29820,
+          "text": "result,"
+        },
+        {
+          "endMs": 30820,
+          "startMs": 30540,
+          "text": "strong"
+        },
+        {
+          "endMs": 31260,
+          "startMs": 30900,
+          "text": "models"
+        },
+        {
+          "endMs": 31700,
+          "startMs": 31340,
+          "text": "focus"
+        },
+        {
+          "endMs": 31860,
+          "startMs": 31760,
+          "text": "on"
+        },
+        {
+          "endMs": 32439,
+          "startMs": 31920,
+          "text": "decisions,"
+        },
+        {
+          "endMs": 32940,
+          "startMs": 32759,
+          "text": "while"
+        },
+        {
+          "endMs": 33300,
+          "startMs": 33040,
+          "text": "fast"
+        },
+        {
+          "endMs": 33620,
+          "startMs": 33400,
+          "text": "ones"
+        },
+        {
+          "endMs": 33880,
+          "startMs": 33700,
+          "text": "take"
+        },
+        {
+          "endMs": 34000,
+          "startMs": 33920,
+          "text": "on"
+        },
+        {
+          "endMs": 34100,
+          "startMs": 34040,
+          "text": "the"
+        },
+        {
+          "endMs": 34520,
+          "startMs": 34120,
+          "text": "routine,"
+        },
+        {
+          "endMs": 34960,
+          "startMs": 34860,
+          "text": "and"
+        },
+        {
+          "endMs": 35100,
+          "startMs": 35020,
+          "text": "the"
+        },
+        {
+          "endMs": 35440,
+          "startMs": 35200,
+          "text": "same"
+        },
+        {
+          "endMs": 35800,
+          "startMs": 35560,
+          "text": "pool"
+        },
+        {
+          "endMs": 36520,
+          "startMs": 36120,
+          "text": "becomes"
+        },
+        {
+          "endMs": 36660,
+          "startMs": 36560,
+          "text": "the"
+        },
+        {
+          "endMs": 37240,
+          "startMs": 36720,
+          "text": "execution"
+        },
+        {
+          "endMs": 37840,
+          "startMs": 37320,
+          "text": "foundation"
+        },
+        {
+          "endMs": 38060,
+          "startMs": 37920,
+          "text": "for"
+        },
+        {
+          "endMs": 38520,
+          "startMs": 38200,
+          "text": "Agent"
+        },
+        {
+          "endMs": 39040,
+          "startMs": 38600,
+          "text": "Portal"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-m96pvrAGyxvg3UJFHf6NXDRBAq8XEjy22WoL9iB+7ps="
+}

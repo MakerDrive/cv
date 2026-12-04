@@ -1,0 +1,642 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 46211,
+    "hash": "sha256:118d922eb15f59a591bb1911b637483f98b75dd04322214f5ae1fb7df5c5340e",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-KqZxNaT8+r6M8GGUC5Rx510N2yHANYMTAVgP6YvGDeU=",
+  "turns": [
+    {
+      "endMs": 46211,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Un solo guion y varias versiones de vídeo para distintas plataformas. Por ejemplo, un vídeo corto vertical para redes sociales o una versión horizontal para una presentación. En Symbiot Video Studio, los materiales, el grafo de escenas, la animación, la voz, los subtítulos y la línea de tiempo están reunidos en un único proceso que se muestra en este esquema. El agente no trabaja a ciegas con un editor opaco, sino a través de un modelo semántico claro del proyecto. En la pantalla de la interfaz del estudio es cómodo revisar la vista previa en vivo, ajustar el ritmo y mandar el vídeo a exportar. El núcleo de vídeo ya funciona y el estudio en sí se desarrolla como una configuración de Symbiot Workspace",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 220,
+          "startMs": 120,
+          "text": "Un"
+        },
+        {
+          "endMs": 680,
+          "startMs": 320,
+          "text": "solo"
+        },
+        {
+          "endMs": 1260,
+          "startMs": 820,
+          "text": "guion"
+        },
+        {
+          "endMs": 1560,
+          "startMs": 1520,
+          "text": "y"
+        },
+        {
+          "endMs": 2120,
+          "startMs": 1780,
+          "text": "varias"
+        },
+        {
+          "endMs": 2660,
+          "startMs": 2160,
+          "text": "versiones"
+        },
+        {
+          "endMs": 2780,
+          "startMs": 2700,
+          "text": "de"
+        },
+        {
+          "endMs": 3240,
+          "startMs": 2860,
+          "text": "vídeo"
+        },
+        {
+          "endMs": 3480,
+          "startMs": 3340,
+          "text": "para"
+        },
+        {
+          "endMs": 4040,
+          "startMs": 3540,
+          "text": "distintas"
+        },
+        {
+          "endMs": 4820,
+          "startMs": 4100,
+          "text": "plataformas."
+        },
+        {
+          "endMs": 5260,
+          "startMs": 5180,
+          "text": "Por"
+        },
+        {
+          "endMs": 5780,
+          "startMs": 5300,
+          "text": "ejemplo,"
+        },
+        {
+          "endMs": 6280,
+          "startMs": 6160,
+          "text": "un"
+        },
+        {
+          "endMs": 6640,
+          "startMs": 6340,
+          "text": "vídeo"
+        },
+        {
+          "endMs": 7020,
+          "startMs": 6760,
+          "text": "corto"
+        },
+        {
+          "endMs": 7580,
+          "startMs": 7080,
+          "text": "vertical"
+        },
+        {
+          "endMs": 7860,
+          "startMs": 7680,
+          "text": "para"
+        },
+        {
+          "endMs": 8160,
+          "startMs": 7920,
+          "text": "redes"
+        },
+        {
+          "endMs": 8760,
+          "startMs": 8200,
+          "text": "sociales"
+        },
+        {
+          "endMs": 9260,
+          "startMs": 9180,
+          "text": "o"
+        },
+        {
+          "endMs": 9500,
+          "startMs": 9340,
+          "text": "una"
+        },
+        {
+          "endMs": 9880,
+          "startMs": 9540,
+          "text": "versión"
+        },
+        {
+          "endMs": 10520,
+          "startMs": 9920,
+          "text": "horizontal"
+        },
+        {
+          "endMs": 10800,
+          "startMs": 10600,
+          "text": "para"
+        },
+        {
+          "endMs": 11020,
+          "startMs": 10880,
+          "text": "una"
+        },
+        {
+          "endMs": 11920,
+          "startMs": 11100,
+          "text": "presentación."
+        },
+        {
+          "endMs": 12680,
+          "startMs": 12560,
+          "text": "En"
+        },
+        {
+          "endMs": 13260,
+          "startMs": 12780,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 13600,
+          "startMs": 13340,
+          "text": "Video"
+        },
+        {
+          "endMs": 13980,
+          "startMs": 13680,
+          "text": "Studio,"
+        },
+        {
+          "endMs": 14160,
+          "startMs": 14040,
+          "text": "los"
+        },
+        {
+          "endMs": 14800,
+          "startMs": 14200,
+          "text": "materiales,"
+        },
+        {
+          "endMs": 15200,
+          "startMs": 15120,
+          "text": "el"
+        },
+        {
+          "endMs": 15560,
+          "startMs": 15260,
+          "text": "grafo"
+        },
+        {
+          "endMs": 15640,
+          "startMs": 15600,
+          "text": "de"
+        },
+        {
+          "endMs": 16140,
+          "startMs": 15680,
+          "text": "escenas,"
+        },
+        {
+          "endMs": 16520,
+          "startMs": 16480,
+          "text": "la"
+        },
+        {
+          "endMs": 17220,
+          "startMs": 16580,
+          "text": "animación,"
+        },
+        {
+          "endMs": 17680,
+          "startMs": 17600,
+          "text": "la"
+        },
+        {
+          "endMs": 18020,
+          "startMs": 17740,
+          "text": "voz,"
+        },
+        {
+          "endMs": 18440,
+          "startMs": 18340,
+          "text": "los"
+        },
+        {
+          "endMs": 19140,
+          "startMs": 18480,
+          "text": "subtítulos"
+        },
+        {
+          "endMs": 19420,
+          "startMs": 19380,
+          "text": "y"
+        },
+        {
+          "endMs": 19540,
+          "startMs": 19480,
+          "text": "la"
+        },
+        {
+          "endMs": 19840,
+          "startMs": 19600,
+          "text": "línea"
+        },
+        {
+          "endMs": 19960,
+          "startMs": 19880,
+          "text": "de"
+        },
+        {
+          "endMs": 20420,
+          "startMs": 20040,
+          "text": "tiempo"
+        },
+        {
+          "endMs": 21020,
+          "startMs": 20760,
+          "text": "están"
+        },
+        {
+          "endMs": 21600,
+          "startMs": 21080,
+          "text": "reunidos"
+        },
+        {
+          "endMs": 21800,
+          "startMs": 21700,
+          "text": "en"
+        },
+        {
+          "endMs": 21980,
+          "startMs": 21860,
+          "text": "un"
+        },
+        {
+          "endMs": 22320,
+          "startMs": 22040,
+          "text": "único"
+        },
+        {
+          "endMs": 22920,
+          "startMs": 22400,
+          "text": "proceso"
+        },
+        {
+          "endMs": 23280,
+          "startMs": 23200,
+          "text": "que"
+        },
+        {
+          "endMs": 23420,
+          "startMs": 23320,
+          "text": "se"
+        },
+        {
+          "endMs": 23760,
+          "startMs": 23480,
+          "text": "muestra"
+        },
+        {
+          "endMs": 23860,
+          "startMs": 23780,
+          "text": "en"
+        },
+        {
+          "endMs": 24060,
+          "startMs": 23900,
+          "text": "este"
+        },
+        {
+          "endMs": 24540,
+          "startMs": 24100,
+          "text": "esquema."
+        },
+        {
+          "endMs": 25160,
+          "startMs": 25080,
+          "text": "El"
+        },
+        {
+          "endMs": 25580,
+          "startMs": 25220,
+          "text": "agente"
+        },
+        {
+          "endMs": 25720,
+          "startMs": 25620,
+          "text": "no"
+        },
+        {
+          "endMs": 26120,
+          "startMs": 25760,
+          "text": "trabaja"
+        },
+        {
+          "endMs": 26200,
+          "startMs": 26140,
+          "text": "a"
+        },
+        {
+          "endMs": 26580,
+          "startMs": 26260,
+          "text": "ciegas"
+        },
+        {
+          "endMs": 26780,
+          "startMs": 26640,
+          "text": "con"
+        },
+        {
+          "endMs": 26900,
+          "startMs": 26820,
+          "text": "un"
+        },
+        {
+          "endMs": 27280,
+          "startMs": 26960,
+          "text": "editor"
+        },
+        {
+          "endMs": 27800,
+          "startMs": 27340,
+          "text": "opaco,"
+        },
+        {
+          "endMs": 28340,
+          "startMs": 28160,
+          "text": "sino"
+        },
+        {
+          "endMs": 28380,
+          "startMs": 28360,
+          "text": "a"
+        },
+        {
+          "endMs": 28720,
+          "startMs": 28440,
+          "text": "través"
+        },
+        {
+          "endMs": 28840,
+          "startMs": 28760,
+          "text": "de"
+        },
+        {
+          "endMs": 28960,
+          "startMs": 28860,
+          "text": "un"
+        },
+        {
+          "endMs": 29340,
+          "startMs": 29000,
+          "text": "modelo"
+        },
+        {
+          "endMs": 29920,
+          "startMs": 29420,
+          "text": "semántico"
+        },
+        {
+          "endMs": 30320,
+          "startMs": 30000,
+          "text": "claro"
+        },
+        {
+          "endMs": 30480,
+          "startMs": 30360,
+          "text": "del"
+        },
+        {
+          "endMs": 31180,
+          "startMs": 30560,
+          "text": "proyecto."
+        },
+        {
+          "endMs": 31760,
+          "startMs": 31700,
+          "text": "En"
+        },
+        {
+          "endMs": 31880,
+          "startMs": 31800,
+          "text": "la"
+        },
+        {
+          "endMs": 32360,
+          "startMs": 31920,
+          "text": "pantalla"
+        },
+        {
+          "endMs": 32460,
+          "startMs": 32400,
+          "text": "de"
+        },
+        {
+          "endMs": 32560,
+          "startMs": 32500,
+          "text": "la"
+        },
+        {
+          "endMs": 33040,
+          "startMs": 32600,
+          "text": "interfaz"
+        },
+        {
+          "endMs": 33200,
+          "startMs": 33100,
+          "text": "del"
+        },
+        {
+          "endMs": 33740,
+          "startMs": 33260,
+          "text": "estudio"
+        },
+        {
+          "endMs": 34180,
+          "startMs": 34080,
+          "text": "es"
+        },
+        {
+          "endMs": 34520,
+          "startMs": 34220,
+          "text": "cómodo"
+        },
+        {
+          "endMs": 35000,
+          "startMs": 34560,
+          "text": "revisar"
+        },
+        {
+          "endMs": 35140,
+          "startMs": 35060,
+          "text": "la"
+        },
+        {
+          "endMs": 35420,
+          "startMs": 35180,
+          "text": "vista"
+        },
+        {
+          "endMs": 35760,
+          "startMs": 35500,
+          "text": "previa"
+        },
+        {
+          "endMs": 35880,
+          "startMs": 35780,
+          "text": "en"
+        },
+        {
+          "endMs": 36240,
+          "startMs": 35940,
+          "text": "vivo,"
+        },
+        {
+          "endMs": 36940,
+          "startMs": 36580,
+          "text": "ajustar"
+        },
+        {
+          "endMs": 37100,
+          "startMs": 37000,
+          "text": "el"
+        },
+        {
+          "endMs": 37520,
+          "startMs": 37180,
+          "text": "ritmo"
+        },
+        {
+          "endMs": 37820,
+          "startMs": 37780,
+          "text": "y"
+        },
+        {
+          "endMs": 38180,
+          "startMs": 37880,
+          "text": "mandar"
+        },
+        {
+          "endMs": 38320,
+          "startMs": 38220,
+          "text": "el"
+        },
+        {
+          "endMs": 38600,
+          "startMs": 38360,
+          "text": "vídeo"
+        },
+        {
+          "endMs": 38660,
+          "startMs": 38640,
+          "text": "a"
+        },
+        {
+          "endMs": 39320,
+          "startMs": 38680,
+          "text": "exportar."
+        },
+        {
+          "endMs": 39880,
+          "startMs": 39800,
+          "text": "El"
+        },
+        {
+          "endMs": 40220,
+          "startMs": 39920,
+          "text": "núcleo"
+        },
+        {
+          "endMs": 40360,
+          "startMs": 40280,
+          "text": "de"
+        },
+        {
+          "endMs": 40660,
+          "startMs": 40400,
+          "text": "vídeo"
+        },
+        {
+          "endMs": 40940,
+          "startMs": 40780,
+          "text": "ya"
+        },
+        {
+          "endMs": 41540,
+          "startMs": 40980,
+          "text": "funciona"
+        },
+        {
+          "endMs": 42040,
+          "startMs": 41980,
+          "text": "y"
+        },
+        {
+          "endMs": 42160,
+          "startMs": 42080,
+          "text": "el"
+        },
+        {
+          "endMs": 42620,
+          "startMs": 42220,
+          "text": "estudio"
+        },
+        {
+          "endMs": 42780,
+          "startMs": 42660,
+          "text": "en"
+        },
+        {
+          "endMs": 43020,
+          "startMs": 42860,
+          "text": "sí"
+        },
+        {
+          "endMs": 43180,
+          "startMs": 43080,
+          "text": "se"
+        },
+        {
+          "endMs": 43780,
+          "startMs": 43220,
+          "text": "desarrolla"
+        },
+        {
+          "endMs": 44020,
+          "startMs": 43840,
+          "text": "como"
+        },
+        {
+          "endMs": 44220,
+          "startMs": 44080,
+          "text": "una"
+        },
+        {
+          "endMs": 44920,
+          "startMs": 44280,
+          "text": "configuración"
+        },
+        {
+          "endMs": 45020,
+          "startMs": 44940,
+          "text": "de"
+        },
+        {
+          "endMs": 45400,
+          "startMs": 45060,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 46020,
+          "startMs": 45460,
+          "text": "Workspace"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-al0C2teOBp6yOBAQc4z23p236fuMNPF4UxBGQTf8QnE="
+}

@@ -1,5 +1,5 @@
 :::article-block overview
-Entorno de producción de video guiado por prototipos para convertir procesos multimedia desordenados en herramientas de edición más rápidas y estructuradas con asistencia práctica de IA.
+Entorno de producción de video en etapa de prototipo que convierte procesos multimedia dispersos en herramientas de edición más rápidas y estructuradas, con asistencia práctica de IA.
 
 :::article-block visible-process
 Los materiales permanecen juntos en un único proceso visible de producción de video.

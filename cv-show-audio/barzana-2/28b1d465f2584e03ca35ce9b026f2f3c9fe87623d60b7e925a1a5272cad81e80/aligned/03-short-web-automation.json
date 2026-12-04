@@ -1,0 +1,487 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 38792,
+    "hash": "sha256:b16ca012c155bafad81ba41bf82152931b18502139f472bb5ada14ac2df5cd4e",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-6RvxqvV+7btKdmuslA2TyQhW0G5y+YjdoCcO6GqxqM8=",
+  "turns": [
+    {
+      "endMs": 38792,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Sometimes seconds decide everything. For example, when registration opens for a limited number of places and you need to quickly get through a long online form with sign-in, dependent fields, and documents. Here you can see the whole automation route. The system watches for available slots, goes through every step by the rules you set, checks the conditions, and confirms the result. The scenario remembers its state, keeps an action log, and can recover safely if the session breaks or the interface changes. This approach works wherever speed, accuracy, and reliability are critical.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 660,
+          "startMs": 100,
+          "text": "Sometimes"
+        },
+        {
+          "endMs": 1280,
+          "startMs": 880,
+          "text": "seconds"
+        },
+        {
+          "endMs": 1740,
+          "startMs": 1320,
+          "text": "decide"
+        },
+        {
+          "endMs": 2420,
+          "startMs": 1920,
+          "text": "everything."
+        },
+        {
+          "endMs": 2960,
+          "startMs": 2860,
+          "text": "For"
+        },
+        {
+          "endMs": 3540,
+          "startMs": 3000,
+          "text": "example,"
+        },
+        {
+          "endMs": 4059,
+          "startMs": 3920,
+          "text": "when"
+        },
+        {
+          "endMs": 4800,
+          "startMs": 4160,
+          "text": "registration"
+        },
+        {
+          "endMs": 5300,
+          "startMs": 4980,
+          "text": "opens"
+        },
+        {
+          "endMs": 5480,
+          "startMs": 5360,
+          "text": "for"
+        },
+        {
+          "endMs": 5600,
+          "startMs": 5540,
+          "text": "a"
+        },
+        {
+          "endMs": 6020,
+          "startMs": 5660,
+          "text": "limited"
+        },
+        {
+          "endMs": 6300,
+          "startMs": 6080,
+          "text": "number"
+        },
+        {
+          "endMs": 6440,
+          "startMs": 6360,
+          "text": "of"
+        },
+        {
+          "endMs": 7000,
+          "startMs": 6520,
+          "text": "places"
+        },
+        {
+          "endMs": 7420,
+          "startMs": 7300,
+          "text": "and"
+        },
+        {
+          "endMs": 7520,
+          "startMs": 7440,
+          "text": "you"
+        },
+        {
+          "endMs": 7720,
+          "startMs": 7560,
+          "text": "need"
+        },
+        {
+          "endMs": 7880,
+          "startMs": 7760,
+          "text": "to"
+        },
+        {
+          "endMs": 8280,
+          "startMs": 7940,
+          "text": "quickly"
+        },
+        {
+          "endMs": 8460,
+          "startMs": 8320,
+          "text": "get"
+        },
+        {
+          "endMs": 8740,
+          "startMs": 8500,
+          "text": "through"
+        },
+        {
+          "endMs": 8880,
+          "startMs": 8820,
+          "text": "a"
+        },
+        {
+          "endMs": 9240,
+          "startMs": 8960,
+          "text": "long"
+        },
+        {
+          "endMs": 9780,
+          "startMs": 9400,
+          "text": "online"
+        },
+        {
+          "endMs": 10200,
+          "startMs": 9880,
+          "text": "form"
+        },
+        {
+          "endMs": 10840,
+          "startMs": 10660,
+          "text": "with"
+        },
+        {
+          "endMs": 11560,
+          "startMs": 10920,
+          "text": "sign-in,"
+        },
+        {
+          "endMs": 12360,
+          "startMs": 11900,
+          "text": "dependent"
+        },
+        {
+          "endMs": 12820,
+          "startMs": 12440,
+          "text": "fields,"
+        },
+        {
+          "endMs": 13200,
+          "startMs": 13080,
+          "text": "and"
+        },
+        {
+          "endMs": 13840,
+          "startMs": 13280,
+          "text": "documents."
+        },
+        {
+          "endMs": 14600,
+          "startMs": 14400,
+          "text": "Here"
+        },
+        {
+          "endMs": 14720,
+          "startMs": 14660,
+          "text": "you"
+        },
+        {
+          "endMs": 14920,
+          "startMs": 14780,
+          "text": "can"
+        },
+        {
+          "endMs": 15160,
+          "startMs": 14980,
+          "text": "see"
+        },
+        {
+          "endMs": 15320,
+          "startMs": 15220,
+          "text": "the"
+        },
+        {
+          "endMs": 15660,
+          "startMs": 15400,
+          "text": "whole"
+        },
+        {
+          "endMs": 16239,
+          "startMs": 15760,
+          "text": "automation"
+        },
+        {
+          "endMs": 16600,
+          "startMs": 16340,
+          "text": "route."
+        },
+        {
+          "endMs": 17000,
+          "startMs": 16920,
+          "text": "The"
+        },
+        {
+          "endMs": 17420,
+          "startMs": 17080,
+          "text": "system"
+        },
+        {
+          "endMs": 17820,
+          "startMs": 17500,
+          "text": "watches"
+        },
+        {
+          "endMs": 18000,
+          "startMs": 17880,
+          "text": "for"
+        },
+        {
+          "endMs": 18520,
+          "startMs": 18060,
+          "text": "available"
+        },
+        {
+          "endMs": 18960,
+          "startMs": 18600,
+          "text": "slots,"
+        },
+        {
+          "endMs": 19460,
+          "startMs": 19260,
+          "text": "goes"
+        },
+        {
+          "endMs": 19700,
+          "startMs": 19480,
+          "text": "through"
+        },
+        {
+          "endMs": 19980,
+          "startMs": 19780,
+          "text": "every"
+        },
+        {
+          "endMs": 20360,
+          "startMs": 20100,
+          "text": "step"
+        },
+        {
+          "endMs": 20540,
+          "startMs": 20420,
+          "text": "by"
+        },
+        {
+          "endMs": 20660,
+          "startMs": 20580,
+          "text": "the"
+        },
+        {
+          "endMs": 20980,
+          "startMs": 20700,
+          "text": "rules"
+        },
+        {
+          "endMs": 21120,
+          "startMs": 21040,
+          "text": "you"
+        },
+        {
+          "endMs": 21480,
+          "startMs": 21220,
+          "text": "set,"
+        },
+        {
+          "endMs": 22200,
+          "startMs": 21940,
+          "text": "checks"
+        },
+        {
+          "endMs": 22320,
+          "startMs": 22260,
+          "text": "the"
+        },
+        {
+          "endMs": 22960,
+          "startMs": 22380,
+          "text": "conditions,"
+        },
+        {
+          "endMs": 23300,
+          "startMs": 23200,
+          "text": "and"
+        },
+        {
+          "endMs": 23840,
+          "startMs": 23360,
+          "text": "confirms"
+        },
+        {
+          "endMs": 23980,
+          "startMs": 23900,
+          "text": "the"
+        },
+        {
+          "endMs": 24480,
+          "startMs": 24020,
+          "text": "result."
+        },
+        {
+          "endMs": 25020,
+          "startMs": 24940,
+          "text": "The"
+        },
+        {
+          "endMs": 25500,
+          "startMs": 25080,
+          "text": "scenario"
+        },
+        {
+          "endMs": 26100,
+          "startMs": 25560,
+          "text": "remembers"
+        },
+        {
+          "endMs": 26340,
+          "startMs": 26180,
+          "text": "its"
+        },
+        {
+          "endMs": 26760,
+          "startMs": 26400,
+          "text": "state,"
+        },
+        {
+          "endMs": 27480,
+          "startMs": 27080,
+          "text": "keeps"
+        },
+        {
+          "endMs": 27700,
+          "startMs": 27540,
+          "text": "an"
+        },
+        {
+          "endMs": 28100,
+          "startMs": 27800,
+          "text": "action"
+        },
+        {
+          "endMs": 28440,
+          "startMs": 28180,
+          "text": "log,"
+        },
+        {
+          "endMs": 28800,
+          "startMs": 28700,
+          "text": "and"
+        },
+        {
+          "endMs": 29040,
+          "startMs": 28880,
+          "text": "can"
+        },
+        {
+          "endMs": 29520,
+          "startMs": 29120,
+          "text": "recover"
+        },
+        {
+          "endMs": 30080,
+          "startMs": 29620,
+          "text": "safely"
+        },
+        {
+          "endMs": 30340,
+          "startMs": 30200,
+          "text": "if"
+        },
+        {
+          "endMs": 30500,
+          "startMs": 30400,
+          "text": "the"
+        },
+        {
+          "endMs": 30880,
+          "startMs": 30560,
+          "text": "session"
+        },
+        {
+          "endMs": 31280,
+          "startMs": 30940,
+          "text": "breaks"
+        },
+        {
+          "endMs": 31700,
+          "startMs": 31600,
+          "text": "or"
+        },
+        {
+          "endMs": 31860,
+          "startMs": 31760,
+          "text": "the"
+        },
+        {
+          "endMs": 32420,
+          "startMs": 31920,
+          "text": "interface"
+        },
+        {
+          "endMs": 32960,
+          "startMs": 32500,
+          "text": "changes."
+        },
+        {
+          "endMs": 33600,
+          "startMs": 33440,
+          "text": "This"
+        },
+        {
+          "endMs": 34080,
+          "startMs": 33660,
+          "text": "approach"
+        },
+        {
+          "endMs": 34700,
+          "startMs": 34420,
+          "text": "works"
+        },
+        {
+          "endMs": 35340,
+          "startMs": 34960,
+          "text": "wherever"
+        },
+        {
+          "endMs": 35820,
+          "startMs": 35440,
+          "text": "speed,"
+        },
+        {
+          "endMs": 36620,
+          "startMs": 36120,
+          "text": "accuracy,"
+        },
+        {
+          "endMs": 36960,
+          "startMs": 36820,
+          "text": "and"
+        },
+        {
+          "endMs": 37760,
+          "startMs": 37040,
+          "text": "reliability"
+        },
+        {
+          "endMs": 38040,
+          "startMs": 37900,
+          "text": "are"
+        },
+        {
+          "endMs": 38600,
+          "startMs": 38100,
+          "text": "critical."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-H8IyzFoRLfr7xqljQ1FYSRIfIGemxux5oGQFDBzUWW0="
+}

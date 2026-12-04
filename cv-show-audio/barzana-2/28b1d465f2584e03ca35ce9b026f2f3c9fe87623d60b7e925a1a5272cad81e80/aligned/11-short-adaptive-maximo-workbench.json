@@ -1,0 +1,607 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 43807,
+    "hash": "sha256:55be0478243110e273e326e39d67d8f8ab393dcba8e7fa92750966093b8ffa60",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-SCQJ6rja0Tb+Y0h7vZWGX3NPg0mb7BzBZUkiHy1COgI=",
+  "turns": [
+    {
+      "endMs": 43807,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "How this approach works on a real complex task is shown by the experimental project Adaptive Maximo Workbench, a workspace configuration for equipment maintenance. In large enterprise systems, work orders, assets, locations, and crews are scattered across dozens of screens. This diagram shows how everything you need is gathered around one specific task. In the first demo video, the agent sets up a workspace for a work order and immediately guides the person through it. And in the second video, the same idea moves into XR. The interface surrounds the user, and you can literally take a 3D gearbox in your hands, turn it, and examine a part without losing the link to the task at hand",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 280,
+          "startMs": 140,
+          "text": "How"
+        },
+        {
+          "endMs": 500,
+          "startMs": 340,
+          "text": "this"
+        },
+        {
+          "endMs": 880,
+          "startMs": 540,
+          "text": "approach"
+        },
+        {
+          "endMs": 1240,
+          "startMs": 960,
+          "text": "works"
+        },
+        {
+          "endMs": 1440,
+          "startMs": 1360,
+          "text": "on"
+        },
+        {
+          "endMs": 1600,
+          "startMs": 1500,
+          "text": "a"
+        },
+        {
+          "endMs": 1980,
+          "startMs": 1700,
+          "text": "real"
+        },
+        {
+          "endMs": 2520,
+          "startMs": 2060,
+          "text": "complex"
+        },
+        {
+          "endMs": 2940,
+          "startMs": 2640,
+          "text": "task"
+        },
+        {
+          "endMs": 3100,
+          "startMs": 2980,
+          "text": "is"
+        },
+        {
+          "endMs": 3420,
+          "startMs": 3140,
+          "text": "shown"
+        },
+        {
+          "endMs": 3600,
+          "startMs": 3480,
+          "text": "by"
+        },
+        {
+          "endMs": 3700,
+          "startMs": 3640,
+          "text": "the"
+        },
+        {
+          "endMs": 4400,
+          "startMs": 3760,
+          "text": "experimental"
+        },
+        {
+          "endMs": 4920,
+          "startMs": 4500,
+          "text": "project"
+        },
+        {
+          "endMs": 5460,
+          "startMs": 5000,
+          "text": "Adaptive"
+        },
+        {
+          "endMs": 5960,
+          "startMs": 5560,
+          "text": "Maximo"
+        },
+        {
+          "endMs": 6600,
+          "startMs": 6040,
+          "text": "Workbench,"
+        },
+        {
+          "endMs": 7100,
+          "startMs": 7040,
+          "text": "a"
+        },
+        {
+          "endMs": 7640,
+          "startMs": 7160,
+          "text": "workspace"
+        },
+        {
+          "endMs": 8400,
+          "startMs": 7700,
+          "text": "configuration"
+        },
+        {
+          "endMs": 8580,
+          "startMs": 8480,
+          "text": "for"
+        },
+        {
+          "endMs": 9120,
+          "startMs": 8640,
+          "text": "equipment"
+        },
+        {
+          "endMs": 9780,
+          "startMs": 9200,
+          "text": "maintenance."
+        },
+        {
+          "endMs": 10360,
+          "startMs": 10260,
+          "text": "In"
+        },
+        {
+          "endMs": 10660,
+          "startMs": 10420,
+          "text": "large"
+        },
+        {
+          "endMs": 11240,
+          "startMs": 10740,
+          "text": "enterprise"
+        },
+        {
+          "endMs": 11740,
+          "startMs": 11300,
+          "text": "systems,"
+        },
+        {
+          "endMs": 12320,
+          "startMs": 12120,
+          "text": "work"
+        },
+        {
+          "endMs": 12800,
+          "startMs": 12440,
+          "text": "orders,"
+        },
+        {
+          "endMs": 13380,
+          "startMs": 13000,
+          "text": "assets,"
+        },
+        {
+          "endMs": 14240,
+          "startMs": 13680,
+          "text": "locations,"
+        },
+        {
+          "endMs": 14460,
+          "startMs": 14360,
+          "text": "and"
+        },
+        {
+          "endMs": 14980,
+          "startMs": 14560,
+          "text": "crews"
+        },
+        {
+          "endMs": 15220,
+          "startMs": 15060,
+          "text": "are"
+        },
+        {
+          "endMs": 15740,
+          "startMs": 15300,
+          "text": "scattered"
+        },
+        {
+          "endMs": 16180,
+          "startMs": 15820,
+          "text": "across"
+        },
+        {
+          "endMs": 16660,
+          "startMs": 16320,
+          "text": "dozens"
+        },
+        {
+          "endMs": 16800,
+          "startMs": 16720,
+          "text": "of"
+        },
+        {
+          "endMs": 17300,
+          "startMs": 16860,
+          "text": "screens."
+        },
+        {
+          "endMs": 18400,
+          "startMs": 18240,
+          "text": "This"
+        },
+        {
+          "endMs": 18860,
+          "startMs": 18460,
+          "text": "diagram"
+        },
+        {
+          "endMs": 19240,
+          "startMs": 18920,
+          "text": "shows"
+        },
+        {
+          "endMs": 19520,
+          "startMs": 19320,
+          "text": "how"
+        },
+        {
+          "endMs": 20000,
+          "startMs": 19600,
+          "text": "everything"
+        },
+        {
+          "endMs": 20160,
+          "startMs": 20060,
+          "text": "you"
+        },
+        {
+          "endMs": 20520,
+          "startMs": 20260,
+          "text": "need"
+        },
+        {
+          "endMs": 20740,
+          "startMs": 20600,
+          "text": "is"
+        },
+        {
+          "endMs": 21160,
+          "startMs": 20840,
+          "text": "gathered"
+        },
+        {
+          "endMs": 21560,
+          "startMs": 21260,
+          "text": "around"
+        },
+        {
+          "endMs": 21800,
+          "startMs": 21680,
+          "text": "one"
+        },
+        {
+          "endMs": 22280,
+          "startMs": 21880,
+          "text": "specific"
+        },
+        {
+          "endMs": 22660,
+          "startMs": 22380,
+          "text": "task."
+        },
+        {
+          "endMs": 23200,
+          "startMs": 23140,
+          "text": "In"
+        },
+        {
+          "endMs": 23320,
+          "startMs": 23240,
+          "text": "the"
+        },
+        {
+          "endMs": 23600,
+          "startMs": 23400,
+          "text": "first"
+        },
+        {
+          "endMs": 23920,
+          "startMs": 23680,
+          "text": "demo"
+        },
+        {
+          "endMs": 24340,
+          "startMs": 24000,
+          "text": "video,"
+        },
+        {
+          "endMs": 24860,
+          "startMs": 24760,
+          "text": "the"
+        },
+        {
+          "endMs": 25220,
+          "startMs": 24940,
+          "text": "agent"
+        },
+        {
+          "endMs": 25500,
+          "startMs": 25280,
+          "text": "sets"
+        },
+        {
+          "endMs": 25660,
+          "startMs": 25580,
+          "text": "up"
+        },
+        {
+          "endMs": 25740,
+          "startMs": 25720,
+          "text": "a"
+        },
+        {
+          "endMs": 26280,
+          "startMs": 25800,
+          "text": "workspace"
+        },
+        {
+          "endMs": 26440,
+          "startMs": 26340,
+          "text": "for"
+        },
+        {
+          "endMs": 26540,
+          "startMs": 26480,
+          "text": "a"
+        },
+        {
+          "endMs": 26800,
+          "startMs": 26600,
+          "text": "work"
+        },
+        {
+          "endMs": 27200,
+          "startMs": 26920,
+          "text": "order"
+        },
+        {
+          "endMs": 27720,
+          "startMs": 27620,
+          "text": "and"
+        },
+        {
+          "endMs": 28300,
+          "startMs": 27780,
+          "text": "immediately"
+        },
+        {
+          "endMs": 28680,
+          "startMs": 28380,
+          "text": "guides"
+        },
+        {
+          "endMs": 28840,
+          "startMs": 28740,
+          "text": "the"
+        },
+        {
+          "endMs": 29200,
+          "startMs": 28880,
+          "text": "person"
+        },
+        {
+          "endMs": 29500,
+          "startMs": 29280,
+          "text": "through"
+        },
+        {
+          "endMs": 29700,
+          "startMs": 29560,
+          "text": "it."
+        },
+        {
+          "endMs": 30540,
+          "startMs": 30440,
+          "text": "And"
+        },
+        {
+          "endMs": 30660,
+          "startMs": 30580,
+          "text": "in"
+        },
+        {
+          "endMs": 30820,
+          "startMs": 30700,
+          "text": "the"
+        },
+        {
+          "endMs": 31200,
+          "startMs": 30920,
+          "text": "second"
+        },
+        {
+          "endMs": 31580,
+          "startMs": 31280,
+          "text": "video,"
+        },
+        {
+          "endMs": 31760,
+          "startMs": 31680,
+          "text": "the"
+        },
+        {
+          "endMs": 32080,
+          "startMs": 31840,
+          "text": "same"
+        },
+        {
+          "endMs": 32479,
+          "startMs": 32159,
+          "text": "idea"
+        },
+        {
+          "endMs": 32840,
+          "startMs": 32580,
+          "text": "moves"
+        },
+        {
+          "endMs": 33200,
+          "startMs": 32920,
+          "text": "into"
+        },
+        {
+          "endMs": 33760,
+          "startMs": 33400,
+          "text": "XR."
+        },
+        {
+          "endMs": 34240,
+          "startMs": 34160,
+          "text": "The"
+        },
+        {
+          "endMs": 34820,
+          "startMs": 34300,
+          "text": "interface"
+        },
+        {
+          "endMs": 35280,
+          "startMs": 34900,
+          "text": "surrounds"
+        },
+        {
+          "endMs": 35420,
+          "startMs": 35340,
+          "text": "the"
+        },
+        {
+          "endMs": 35840,
+          "startMs": 35560,
+          "text": "user,"
+        },
+        {
+          "endMs": 36300,
+          "startMs": 36200,
+          "text": "and"
+        },
+        {
+          "endMs": 36440,
+          "startMs": 36360,
+          "text": "you"
+        },
+        {
+          "endMs": 36620,
+          "startMs": 36480,
+          "text": "can"
+        },
+        {
+          "endMs": 37140,
+          "startMs": 36680,
+          "text": "literally"
+        },
+        {
+          "endMs": 37380,
+          "startMs": 37200,
+          "text": "take"
+        },
+        {
+          "endMs": 37520,
+          "startMs": 37440,
+          "text": "a"
+        },
+        {
+          "endMs": 37940,
+          "startMs": 37580,
+          "text": "3D"
+        },
+        {
+          "endMs": 38460,
+          "startMs": 38020,
+          "text": "gearbox"
+        },
+        {
+          "endMs": 38620,
+          "startMs": 38520,
+          "text": "in"
+        },
+        {
+          "endMs": 38780,
+          "startMs": 38660,
+          "text": "your"
+        },
+        {
+          "endMs": 39120,
+          "startMs": 38840,
+          "text": "hands,"
+        },
+        {
+          "endMs": 39720,
+          "startMs": 39480,
+          "text": "turn"
+        },
+        {
+          "endMs": 39900,
+          "startMs": 39780,
+          "text": "it,"
+        },
+        {
+          "endMs": 40260,
+          "startMs": 40140,
+          "text": "and"
+        },
+        {
+          "endMs": 40700,
+          "startMs": 40300,
+          "text": "examine"
+        },
+        {
+          "endMs": 40840,
+          "startMs": 40740,
+          "text": "a"
+        },
+        {
+          "endMs": 41160,
+          "startMs": 40880,
+          "text": "part"
+        },
+        {
+          "endMs": 41820,
+          "startMs": 41500,
+          "text": "without"
+        },
+        {
+          "endMs": 42180,
+          "startMs": 41880,
+          "text": "losing"
+        },
+        {
+          "endMs": 42320,
+          "startMs": 42240,
+          "text": "the"
+        },
+        {
+          "endMs": 42600,
+          "startMs": 42380,
+          "text": "link"
+        },
+        {
+          "endMs": 42740,
+          "startMs": 42660,
+          "text": "to"
+        },
+        {
+          "endMs": 42860,
+          "startMs": 42780,
+          "text": "the"
+        },
+        {
+          "endMs": 43160,
+          "startMs": 42920,
+          "text": "task"
+        },
+        {
+          "endMs": 43300,
+          "startMs": 43200,
+          "text": "at"
+        },
+        {
+          "endMs": 43600,
+          "startMs": 43360,
+          "text": "hand"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-i0UIpg7SkNBQ8qO7smDKHOIun8r2oSnp760iceEVM1w="
+}

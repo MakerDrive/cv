@@ -1,0 +1,397 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 28212,
+    "hash": "sha256:e76d1daea0f404279f593bfc48b56a471fd7f78b94e472c6203a2f0e9ed3a5a6",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-DmXutrKq3jgQ3shq+6hlN1S6Rsrtx/VBOxcrG8Cgk2g=",
+  "turns": [
+    {
+      "endMs": 28212,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "En las redes sociales no alcanza con publicar contenido. También importa aparecer a tiempo en la conversación correcta. En este esquema se muestra todo el circuito de trabajo: perfiles, una cola con límites, el registro de acciones y el funcionamiento de las aplicaciones móviles en dispositivos Android. Si la interfaz de una aplicación cambia de golpe, la ejecución se detiene. Qué acciones se hacen en automático y cuáles se mandan a aprobación lo decidís vos",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 240,
+          "startMs": 160,
+          "text": "En"
+        },
+        {
+          "endMs": 360,
+          "startMs": 280,
+          "text": "las"
+        },
+        {
+          "endMs": 640,
+          "startMs": 420,
+          "text": "redes"
+        },
+        {
+          "endMs": 1320,
+          "startMs": 680,
+          "text": "sociales"
+        },
+        {
+          "endMs": 1820,
+          "startMs": 1700,
+          "text": "no"
+        },
+        {
+          "endMs": 2340,
+          "startMs": 1860,
+          "text": "alcanza"
+        },
+        {
+          "endMs": 2500,
+          "startMs": 2400,
+          "text": "con"
+        },
+        {
+          "endMs": 2960,
+          "startMs": 2600,
+          "text": "publicar"
+        },
+        {
+          "endMs": 3580,
+          "startMs": 3020,
+          "text": "contenido."
+        },
+        {
+          "endMs": 4260,
+          "startMs": 4040,
+          "text": "También"
+        },
+        {
+          "endMs": 4660,
+          "startMs": 4320,
+          "text": "importa"
+        },
+        {
+          "endMs": 5140,
+          "startMs": 4680,
+          "text": "aparecer"
+        },
+        {
+          "endMs": 5320,
+          "startMs": 5280,
+          "text": "a"
+        },
+        {
+          "endMs": 5660,
+          "startMs": 5400,
+          "text": "tiempo"
+        },
+        {
+          "endMs": 5740,
+          "startMs": 5680,
+          "text": "en"
+        },
+        {
+          "endMs": 5840,
+          "startMs": 5760,
+          "text": "la"
+        },
+        {
+          "endMs": 6400,
+          "startMs": 5880,
+          "text": "conversación"
+        },
+        {
+          "endMs": 6980,
+          "startMs": 6500,
+          "text": "correcta."
+        },
+        {
+          "endMs": 7560,
+          "startMs": 7480,
+          "text": "En"
+        },
+        {
+          "endMs": 7820,
+          "startMs": 7660,
+          "text": "este"
+        },
+        {
+          "endMs": 8220,
+          "startMs": 7840,
+          "text": "esquema"
+        },
+        {
+          "endMs": 8360,
+          "startMs": 8300,
+          "text": "se"
+        },
+        {
+          "endMs": 8700,
+          "startMs": 8420,
+          "text": "muestra"
+        },
+        {
+          "endMs": 8980,
+          "startMs": 8840,
+          "text": "todo"
+        },
+        {
+          "endMs": 9080,
+          "startMs": 9020,
+          "text": "el"
+        },
+        {
+          "endMs": 9480,
+          "startMs": 9140,
+          "text": "circuito"
+        },
+        {
+          "endMs": 9560,
+          "startMs": 9520,
+          "text": "de"
+        },
+        {
+          "endMs": 10080,
+          "startMs": 9640,
+          "text": "trabajo:"
+        },
+        {
+          "endMs": 11160,
+          "startMs": 10580,
+          "text": "perfiles,"
+        },
+        {
+          "endMs": 11700,
+          "startMs": 11580,
+          "text": "una"
+        },
+        {
+          "endMs": 11980,
+          "startMs": 11800,
+          "text": "cola"
+        },
+        {
+          "endMs": 12140,
+          "startMs": 12040,
+          "text": "con"
+        },
+        {
+          "endMs": 12660,
+          "startMs": 12200,
+          "text": "límites,"
+        },
+        {
+          "endMs": 13160,
+          "startMs": 13080,
+          "text": "el"
+        },
+        {
+          "endMs": 13600,
+          "startMs": 13220,
+          "text": "registro"
+        },
+        {
+          "endMs": 13680,
+          "startMs": 13620,
+          "text": "de"
+        },
+        {
+          "endMs": 14300,
+          "startMs": 13720,
+          "text": "acciones"
+        },
+        {
+          "endMs": 14440,
+          "startMs": 14420,
+          "text": "y"
+        },
+        {
+          "endMs": 14580,
+          "startMs": 14480,
+          "text": "el"
+        },
+        {
+          "endMs": 15300,
+          "startMs": 14640,
+          "text": "funcionamiento"
+        },
+        {
+          "endMs": 15420,
+          "startMs": 15360,
+          "text": "de"
+        },
+        {
+          "endMs": 15600,
+          "startMs": 15480,
+          "text": "las"
+        },
+        {
+          "endMs": 16239,
+          "startMs": 15660,
+          "text": "aplicaciones"
+        },
+        {
+          "endMs": 16760,
+          "startMs": 16360,
+          "text": "móviles"
+        },
+        {
+          "endMs": 16920,
+          "startMs": 16840,
+          "text": "en"
+        },
+        {
+          "endMs": 17680,
+          "startMs": 16960,
+          "text": "dispositivos"
+        },
+        {
+          "endMs": 18260,
+          "startMs": 17840,
+          "text": "Android."
+        },
+        {
+          "endMs": 18700,
+          "startMs": 18660,
+          "text": "Si"
+        },
+        {
+          "endMs": 18780,
+          "startMs": 18740,
+          "text": "la"
+        },
+        {
+          "endMs": 19300,
+          "startMs": 18820,
+          "text": "interfaz"
+        },
+        {
+          "endMs": 19400,
+          "startMs": 19340,
+          "text": "de"
+        },
+        {
+          "endMs": 19540,
+          "startMs": 19440,
+          "text": "una"
+        },
+        {
+          "endMs": 20080,
+          "startMs": 19620,
+          "text": "aplicación"
+        },
+        {
+          "endMs": 20400,
+          "startMs": 20160,
+          "text": "cambia"
+        },
+        {
+          "endMs": 20500,
+          "startMs": 20440,
+          "text": "de"
+        },
+        {
+          "endMs": 20940,
+          "startMs": 20600,
+          "text": "golpe,"
+        },
+        {
+          "endMs": 21380,
+          "startMs": 21320,
+          "text": "la"
+        },
+        {
+          "endMs": 21940,
+          "startMs": 21400,
+          "text": "ejecución"
+        },
+        {
+          "endMs": 22060,
+          "startMs": 22000,
+          "text": "se"
+        },
+        {
+          "endMs": 22600,
+          "startMs": 22100,
+          "text": "detiene."
+        },
+        {
+          "endMs": 23320,
+          "startMs": 23220,
+          "text": "Qué"
+        },
+        {
+          "endMs": 23860,
+          "startMs": 23380,
+          "text": "acciones"
+        },
+        {
+          "endMs": 24000,
+          "startMs": 23900,
+          "text": "se"
+        },
+        {
+          "endMs": 24300,
+          "startMs": 24060,
+          "text": "hacen"
+        },
+        {
+          "endMs": 24420,
+          "startMs": 24340,
+          "text": "en"
+        },
+        {
+          "endMs": 25160,
+          "startMs": 24480,
+          "text": "automático"
+        },
+        {
+          "endMs": 25420,
+          "startMs": 25400,
+          "text": "y"
+        },
+        {
+          "endMs": 25780,
+          "startMs": 25500,
+          "text": "cuáles"
+        },
+        {
+          "endMs": 25860,
+          "startMs": 25800,
+          "text": "se"
+        },
+        {
+          "endMs": 26180,
+          "startMs": 25940,
+          "text": "mandan"
+        },
+        {
+          "endMs": 26260,
+          "startMs": 26220,
+          "text": "a"
+        },
+        {
+          "endMs": 26860,
+          "startMs": 26260,
+          "text": "aprobación"
+        },
+        {
+          "endMs": 27200,
+          "startMs": 27120,
+          "text": "lo"
+        },
+        {
+          "endMs": 27700,
+          "startMs": 27260,
+          "text": "decidís"
+        },
+        {
+          "endMs": 28040,
+          "startMs": 27800,
+          "text": "vos"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-sjApvi31BW8x8zP8xm0R+vXMI825qxZdOpsXuGPy1EM="
+}

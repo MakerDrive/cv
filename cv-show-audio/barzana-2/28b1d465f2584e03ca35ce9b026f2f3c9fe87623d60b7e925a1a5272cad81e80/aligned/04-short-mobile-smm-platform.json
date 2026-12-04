@@ -1,0 +1,342 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 25365,
+    "hash": "sha256:faac4b7661c35b1110b0ef144bf03e76e1fd1ef347a4a9896921a9b7f6520bda",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-DY6ngriRhxTQuzzf/vLj0d/Nob1MzPFniIlOCdYxkl4=",
+  "turns": [
+    {
+      "endMs": 25365,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "On social media, it's not only about publishing content, but also about showing up in the right conversation at the right time. This diagram shows the whole working loop. Profiles are queued with limits, an action log, and mobile apps running on Android devices. If an app's interface changes unexpectedly, execution stops. You decide which actions run automatically and which ones go for approval",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 200,
+          "startMs": 100,
+          "text": "On"
+        },
+        {
+          "endMs": 520,
+          "startMs": 260,
+          "text": "social"
+        },
+        {
+          "endMs": 900,
+          "startMs": 600,
+          "text": "media,"
+        },
+        {
+          "endMs": 1180,
+          "startMs": 1020,
+          "text": "it's"
+        },
+        {
+          "endMs": 1420,
+          "startMs": 1220,
+          "text": "not"
+        },
+        {
+          "endMs": 1720,
+          "startMs": 1500,
+          "text": "only"
+        },
+        {
+          "endMs": 2020,
+          "startMs": 1780,
+          "text": "about"
+        },
+        {
+          "endMs": 2520,
+          "startMs": 2100,
+          "text": "publishing"
+        },
+        {
+          "endMs": 3060,
+          "startMs": 2600,
+          "text": "content,"
+        },
+        {
+          "endMs": 3420,
+          "startMs": 3220,
+          "text": "but"
+        },
+        {
+          "endMs": 3740,
+          "startMs": 3520,
+          "text": "also"
+        },
+        {
+          "endMs": 4040,
+          "startMs": 3800,
+          "text": "about"
+        },
+        {
+          "endMs": 4400,
+          "startMs": 4100,
+          "text": "showing"
+        },
+        {
+          "endMs": 4640,
+          "startMs": 4500,
+          "text": "up"
+        },
+        {
+          "endMs": 4800,
+          "startMs": 4720,
+          "text": "in"
+        },
+        {
+          "endMs": 4880,
+          "startMs": 4820,
+          "text": "the"
+        },
+        {
+          "endMs": 5120,
+          "startMs": 4920,
+          "text": "right"
+        },
+        {
+          "endMs": 5900,
+          "startMs": 5200,
+          "text": "conversation"
+        },
+        {
+          "endMs": 6120,
+          "startMs": 6000,
+          "text": "at"
+        },
+        {
+          "endMs": 6220,
+          "startMs": 6160,
+          "text": "the"
+        },
+        {
+          "endMs": 6540,
+          "startMs": 6300,
+          "text": "right"
+        },
+        {
+          "endMs": 7000,
+          "startMs": 6660,
+          "text": "time."
+        },
+        {
+          "endMs": 7760,
+          "startMs": 7600,
+          "text": "This"
+        },
+        {
+          "endMs": 8200,
+          "startMs": 7820,
+          "text": "diagram"
+        },
+        {
+          "endMs": 8580,
+          "startMs": 8280,
+          "text": "shows"
+        },
+        {
+          "endMs": 8840,
+          "startMs": 8740,
+          "text": "the"
+        },
+        {
+          "endMs": 9180,
+          "startMs": 8900,
+          "text": "whole"
+        },
+        {
+          "endMs": 9660,
+          "startMs": 9340,
+          "text": "working"
+        },
+        {
+          "endMs": 9980,
+          "startMs": 9740,
+          "text": "loop."
+        },
+        {
+          "endMs": 11000,
+          "startMs": 10400,
+          "text": "Profiles"
+        },
+        {
+          "endMs": 11220,
+          "startMs": 11120,
+          "text": "are"
+        },
+        {
+          "endMs": 11500,
+          "startMs": 11300,
+          "text": "queued"
+        },
+        {
+          "endMs": 11660,
+          "startMs": 11540,
+          "text": "with"
+        },
+        {
+          "endMs": 12080,
+          "startMs": 11760,
+          "text": "limits,"
+        },
+        {
+          "endMs": 12540,
+          "startMs": 12420,
+          "text": "an"
+        },
+        {
+          "endMs": 12920,
+          "startMs": 12640,
+          "text": "action"
+        },
+        {
+          "endMs": 13200,
+          "startMs": 12980,
+          "text": "log,"
+        },
+        {
+          "endMs": 13440,
+          "startMs": 13340,
+          "text": "and"
+        },
+        {
+          "endMs": 13800,
+          "startMs": 13520,
+          "text": "mobile"
+        },
+        {
+          "endMs": 14160,
+          "startMs": 13920,
+          "text": "apps"
+        },
+        {
+          "endMs": 14580,
+          "startMs": 14280,
+          "text": "running"
+        },
+        {
+          "endMs": 14900,
+          "startMs": 14700,
+          "text": "on"
+        },
+        {
+          "endMs": 15340,
+          "startMs": 14980,
+          "text": "Android"
+        },
+        {
+          "endMs": 15960,
+          "startMs": 15400,
+          "text": "devices."
+        },
+        {
+          "endMs": 16740,
+          "startMs": 16660,
+          "text": "If"
+        },
+        {
+          "endMs": 16900,
+          "startMs": 16780,
+          "text": "an"
+        },
+        {
+          "endMs": 17200,
+          "startMs": 16980,
+          "text": "app's"
+        },
+        {
+          "endMs": 17740,
+          "startMs": 17260,
+          "text": "interface"
+        },
+        {
+          "endMs": 18160,
+          "startMs": 17820,
+          "text": "changes"
+        },
+        {
+          "endMs": 19020,
+          "startMs": 18240,
+          "text": "unexpectedly,"
+        },
+        {
+          "endMs": 19980,
+          "startMs": 19420,
+          "text": "execution"
+        },
+        {
+          "endMs": 20460,
+          "startMs": 20100,
+          "text": "stops."
+        },
+        {
+          "endMs": 20940,
+          "startMs": 20880,
+          "text": "You"
+        },
+        {
+          "endMs": 21460,
+          "startMs": 21000,
+          "text": "decide"
+        },
+        {
+          "endMs": 21800,
+          "startMs": 21600,
+          "text": "which"
+        },
+        {
+          "endMs": 22220,
+          "startMs": 21880,
+          "text": "actions"
+        },
+        {
+          "endMs": 22500,
+          "startMs": 22320,
+          "text": "run"
+        },
+        {
+          "endMs": 23220,
+          "startMs": 22540,
+          "text": "automatically"
+        },
+        {
+          "endMs": 23640,
+          "startMs": 23520,
+          "text": "and"
+        },
+        {
+          "endMs": 23880,
+          "startMs": 23700,
+          "text": "which"
+        },
+        {
+          "endMs": 24160,
+          "startMs": 23960,
+          "text": "ones"
+        },
+        {
+          "endMs": 24420,
+          "startMs": 24260,
+          "text": "go"
+        },
+        {
+          "endMs": 24600,
+          "startMs": 24480,
+          "text": "for"
+        },
+        {
+          "endMs": 25180,
+          "startMs": 24680,
+          "text": "approval"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-+7X2vBfKnWKgx1PmgXSCrxqSnOhqxZGTYLYbaeZun9c="
+}

@@ -1,0 +1,677 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 45322,
+    "hash": "sha256:2724b872535be07b48ceb8d1565dd0cc1b8b251b7747ea5721c46126835368e5",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-cmM7cNWduhg3IrrUZMpck2kSCH3z+JQPybyZi2inEMo=",
+  "turns": [
+    {
+      "endMs": 45322,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Una rama aplicada aparte de esta línea de hardware fue BoothBot, la automatización de fotos de catálogo de botellas de vino directamente en el depósito del cliente. El vidrio y los reflejos suelen exigir un estudio fotográfico completo, pero acá el planteo era otro. En vez de llevar miles de botellas al estudio, llevar el proceso de estudio hasta la mercadería. En el esquema y en la galería se ve cómo está armada esta cabina compacta y cerrada. Paneles de luz controlados dibujan los reflejos con precisión. Una cámara motorizada se ajusta a la altura de la botella y el software la separa del fondo automáticamente. El personal del depósito solo tenía que poner la botella adentro. El sistema hacía todo el resto y entregaba las fotos listas para el catálogo",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 220,
+          "startMs": 80,
+          "text": "Una"
+        },
+        {
+          "endMs": 480,
+          "startMs": 260,
+          "text": "rama"
+        },
+        {
+          "endMs": 920,
+          "startMs": 500,
+          "text": "aplicada"
+        },
+        {
+          "endMs": 1300,
+          "startMs": 960,
+          "text": "aparte"
+        },
+        {
+          "endMs": 1400,
+          "startMs": 1320,
+          "text": "de"
+        },
+        {
+          "endMs": 1600,
+          "startMs": 1420,
+          "text": "esta"
+        },
+        {
+          "endMs": 1820,
+          "startMs": 1620,
+          "text": "línea"
+        },
+        {
+          "endMs": 1940,
+          "startMs": 1860,
+          "text": "de"
+        },
+        {
+          "endMs": 2420,
+          "startMs": 1980,
+          "text": "hardware"
+        },
+        {
+          "endMs": 2700,
+          "startMs": 2540,
+          "text": "fue"
+        },
+        {
+          "endMs": 3400,
+          "startMs": 2800,
+          "text": "BoothBot,"
+        },
+        {
+          "endMs": 3860,
+          "startMs": 3800,
+          "text": "la"
+        },
+        {
+          "endMs": 4540,
+          "startMs": 3880,
+          "text": "automatización"
+        },
+        {
+          "endMs": 4640,
+          "startMs": 4580,
+          "text": "de"
+        },
+        {
+          "endMs": 4980,
+          "startMs": 4700,
+          "text": "fotos"
+        },
+        {
+          "endMs": 5100,
+          "startMs": 5020,
+          "text": "de"
+        },
+        {
+          "endMs": 5640,
+          "startMs": 5160,
+          "text": "catálogo"
+        },
+        {
+          "endMs": 5760,
+          "startMs": 5680,
+          "text": "de"
+        },
+        {
+          "endMs": 6260,
+          "startMs": 5800,
+          "text": "botellas"
+        },
+        {
+          "endMs": 6400,
+          "startMs": 6320,
+          "text": "de"
+        },
+        {
+          "endMs": 6740,
+          "startMs": 6460,
+          "text": "vino"
+        },
+        {
+          "endMs": 7680,
+          "startMs": 7160,
+          "text": "directamente"
+        },
+        {
+          "endMs": 7800,
+          "startMs": 7720,
+          "text": "en"
+        },
+        {
+          "endMs": 7920,
+          "startMs": 7840,
+          "text": "el"
+        },
+        {
+          "endMs": 8460,
+          "startMs": 7980,
+          "text": "depósito"
+        },
+        {
+          "endMs": 8640,
+          "startMs": 8520,
+          "text": "del"
+        },
+        {
+          "endMs": 9200,
+          "startMs": 8720,
+          "text": "cliente."
+        },
+        {
+          "endMs": 9940,
+          "startMs": 9820,
+          "text": "El"
+        },
+        {
+          "endMs": 10380,
+          "startMs": 10040,
+          "text": "vidrio"
+        },
+        {
+          "endMs": 10460,
+          "startMs": 10420,
+          "text": "y"
+        },
+        {
+          "endMs": 10680,
+          "startMs": 10520,
+          "text": "los"
+        },
+        {
+          "endMs": 11220,
+          "startMs": 10780,
+          "text": "reflejos"
+        },
+        {
+          "endMs": 11580,
+          "startMs": 11300,
+          "text": "suelen"
+        },
+        {
+          "endMs": 12040,
+          "startMs": 11640,
+          "text": "exigir"
+        },
+        {
+          "endMs": 12140,
+          "startMs": 12080,
+          "text": "un"
+        },
+        {
+          "endMs": 12540,
+          "startMs": 12200,
+          "text": "estudio"
+        },
+        {
+          "endMs": 13140,
+          "startMs": 12600,
+          "text": "fotográfico"
+        },
+        {
+          "endMs": 13680,
+          "startMs": 13220,
+          "text": "completo,"
+        },
+        {
+          "endMs": 14040,
+          "startMs": 13840,
+          "text": "pero"
+        },
+        {
+          "endMs": 14600,
+          "startMs": 14440,
+          "text": "acá"
+        },
+        {
+          "endMs": 14700,
+          "startMs": 14620,
+          "text": "el"
+        },
+        {
+          "endMs": 15120,
+          "startMs": 14760,
+          "text": "planteo"
+        },
+        {
+          "endMs": 15340,
+          "startMs": 15160,
+          "text": "era"
+        },
+        {
+          "endMs": 15700,
+          "startMs": 15420,
+          "text": "otro."
+        },
+        {
+          "endMs": 16100,
+          "startMs": 16020,
+          "text": "En"
+        },
+        {
+          "endMs": 16300,
+          "startMs": 16160,
+          "text": "vez"
+        },
+        {
+          "endMs": 16400,
+          "startMs": 16340,
+          "text": "de"
+        },
+        {
+          "endMs": 16760,
+          "startMs": 16440,
+          "text": "llevar"
+        },
+        {
+          "endMs": 17160,
+          "startMs": 16880,
+          "text": "miles"
+        },
+        {
+          "endMs": 17280,
+          "startMs": 17220,
+          "text": "de"
+        },
+        {
+          "endMs": 17780,
+          "startMs": 17360,
+          "text": "botellas"
+        },
+        {
+          "endMs": 17900,
+          "startMs": 17840,
+          "text": "al"
+        },
+        {
+          "endMs": 18380,
+          "startMs": 17940,
+          "text": "estudio,"
+        },
+        {
+          "endMs": 18960,
+          "startMs": 18700,
+          "text": "llevar"
+        },
+        {
+          "endMs": 19100,
+          "startMs": 19000,
+          "text": "el"
+        },
+        {
+          "endMs": 19520,
+          "startMs": 19160,
+          "text": "proceso"
+        },
+        {
+          "endMs": 19620,
+          "startMs": 19560,
+          "text": "de"
+        },
+        {
+          "endMs": 20000,
+          "startMs": 19660,
+          "text": "estudio"
+        },
+        {
+          "endMs": 20460,
+          "startMs": 20080,
+          "text": "hasta"
+        },
+        {
+          "endMs": 20840,
+          "startMs": 20780,
+          "text": "la"
+        },
+        {
+          "endMs": 21580,
+          "startMs": 20900,
+          "text": "mercadería."
+        },
+        {
+          "endMs": 22240,
+          "startMs": 22180,
+          "text": "En"
+        },
+        {
+          "endMs": 22360,
+          "startMs": 22280,
+          "text": "el"
+        },
+        {
+          "endMs": 22840,
+          "startMs": 22420,
+          "text": "esquema"
+        },
+        {
+          "endMs": 22940,
+          "startMs": 22900,
+          "text": "y"
+        },
+        {
+          "endMs": 23040,
+          "startMs": 22960,
+          "text": "en"
+        },
+        {
+          "endMs": 23140,
+          "startMs": 23080,
+          "text": "la"
+        },
+        {
+          "endMs": 23600,
+          "startMs": 23200,
+          "text": "galería"
+        },
+        {
+          "endMs": 23760,
+          "startMs": 23680,
+          "text": "se"
+        },
+        {
+          "endMs": 23900,
+          "startMs": 23820,
+          "text": "ve"
+        },
+        {
+          "endMs": 24100,
+          "startMs": 23960,
+          "text": "cómo"
+        },
+        {
+          "endMs": 24320,
+          "startMs": 24140,
+          "text": "está"
+        },
+        {
+          "endMs": 24740,
+          "startMs": 24380,
+          "text": "armada"
+        },
+        {
+          "endMs": 24960,
+          "startMs": 24780,
+          "text": "esta"
+        },
+        {
+          "endMs": 25400,
+          "startMs": 25040,
+          "text": "cabina"
+        },
+        {
+          "endMs": 25920,
+          "startMs": 25480,
+          "text": "compacta"
+        },
+        {
+          "endMs": 26000,
+          "startMs": 25960,
+          "text": "y"
+        },
+        {
+          "endMs": 26480,
+          "startMs": 26080,
+          "text": "cerrada."
+        },
+        {
+          "endMs": 27380,
+          "startMs": 27020,
+          "text": "Paneles"
+        },
+        {
+          "endMs": 27480,
+          "startMs": 27420,
+          "text": "de"
+        },
+        {
+          "endMs": 27700,
+          "startMs": 27540,
+          "text": "luz"
+        },
+        {
+          "endMs": 28380,
+          "startMs": 27780,
+          "text": "controlados"
+        },
+        {
+          "endMs": 28840,
+          "startMs": 28440,
+          "text": "dibujan"
+        },
+        {
+          "endMs": 29000,
+          "startMs": 28880,
+          "text": "los"
+        },
+        {
+          "endMs": 29560,
+          "startMs": 29100,
+          "text": "reflejos"
+        },
+        {
+          "endMs": 29700,
+          "startMs": 29620,
+          "text": "con"
+        },
+        {
+          "endMs": 30300,
+          "startMs": 29760,
+          "text": "precisión."
+        },
+        {
+          "endMs": 30860,
+          "startMs": 30740,
+          "text": "Una"
+        },
+        {
+          "endMs": 31220,
+          "startMs": 30940,
+          "text": "cámara"
+        },
+        {
+          "endMs": 31840,
+          "startMs": 31260,
+          "text": "motorizada"
+        },
+        {
+          "endMs": 31960,
+          "startMs": 31900,
+          "text": "se"
+        },
+        {
+          "endMs": 32460,
+          "startMs": 32020,
+          "text": "ajusta"
+        },
+        {
+          "endMs": 32780,
+          "startMs": 32740,
+          "text": "a"
+        },
+        {
+          "endMs": 32860,
+          "startMs": 32800,
+          "text": "la"
+        },
+        {
+          "endMs": 33240,
+          "startMs": 32900,
+          "text": "altura"
+        },
+        {
+          "endMs": 33360,
+          "startMs": 33300,
+          "text": "de"
+        },
+        {
+          "endMs": 33460,
+          "startMs": 33400,
+          "text": "la"
+        },
+        {
+          "endMs": 33960,
+          "startMs": 33520,
+          "text": "botella"
+        },
+        {
+          "endMs": 34300,
+          "startMs": 34280,
+          "text": "y"
+        },
+        {
+          "endMs": 34420,
+          "startMs": 34340,
+          "text": "el"
+        },
+        {
+          "endMs": 34900,
+          "startMs": 34500,
+          "text": "software"
+        },
+        {
+          "endMs": 35020,
+          "startMs": 34960,
+          "text": "la"
+        },
+        {
+          "endMs": 35400,
+          "startMs": 35100,
+          "text": "separa"
+        },
+        {
+          "endMs": 35560,
+          "startMs": 35460,
+          "text": "del"
+        },
+        {
+          "endMs": 35880,
+          "startMs": 35680,
+          "text": "fondo"
+        },
+        {
+          "endMs": 36860,
+          "startMs": 35920,
+          "text": "automáticamente."
+        },
+        {
+          "endMs": 37500,
+          "startMs": 37420,
+          "text": "El"
+        },
+        {
+          "endMs": 37900,
+          "startMs": 37540,
+          "text": "personal"
+        },
+        {
+          "endMs": 38040,
+          "startMs": 37940,
+          "text": "del"
+        },
+        {
+          "endMs": 38560,
+          "startMs": 38080,
+          "text": "depósito"
+        },
+        {
+          "endMs": 38800,
+          "startMs": 38620,
+          "text": "solo"
+        },
+        {
+          "endMs": 39100,
+          "startMs": 38860,
+          "text": "tenía"
+        },
+        {
+          "endMs": 39240,
+          "startMs": 39140,
+          "text": "que"
+        },
+        {
+          "endMs": 39520,
+          "startMs": 39280,
+          "text": "poner"
+        },
+        {
+          "endMs": 39700,
+          "startMs": 39600,
+          "text": "la"
+        },
+        {
+          "endMs": 40140,
+          "startMs": 39760,
+          "text": "botella"
+        },
+        {
+          "endMs": 40720,
+          "startMs": 40220,
+          "text": "adentro."
+        },
+        {
+          "endMs": 41200,
+          "startMs": 41120,
+          "text": "El"
+        },
+        {
+          "endMs": 41620,
+          "startMs": 41240,
+          "text": "sistema"
+        },
+        {
+          "endMs": 41920,
+          "startMs": 41660,
+          "text": "hacía"
+        },
+        {
+          "endMs": 42160,
+          "startMs": 42000,
+          "text": "todo"
+        },
+        {
+          "endMs": 42280,
+          "startMs": 42200,
+          "text": "el"
+        },
+        {
+          "endMs": 42660,
+          "startMs": 42360,
+          "text": "resto"
+        },
+        {
+          "endMs": 42720,
+          "startMs": 42680,
+          "text": "y"
+        },
+        {
+          "endMs": 43180,
+          "startMs": 42740,
+          "text": "entregaba"
+        },
+        {
+          "endMs": 43380,
+          "startMs": 43220,
+          "text": "las"
+        },
+        {
+          "endMs": 43700,
+          "startMs": 43420,
+          "text": "fotos"
+        },
+        {
+          "endMs": 44140,
+          "startMs": 43820,
+          "text": "listas"
+        },
+        {
+          "endMs": 44320,
+          "startMs": 44200,
+          "text": "para"
+        },
+        {
+          "endMs": 44420,
+          "startMs": 44360,
+          "text": "el"
+        },
+        {
+          "endMs": 45040,
+          "startMs": 44460,
+          "text": "catálogo"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-t8khDwuCkNZoTc2I6HOreKTJlUNmP4IXcp37Fuzwkmc="
+}

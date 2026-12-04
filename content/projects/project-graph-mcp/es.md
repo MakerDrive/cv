@@ -17,4 +17,4 @@ Este es un contexto de ingeniería compacto y estructurado: el foco I+D es conte
 La evidencia de pruebas en navegador añade hechos verificables a ese contexto.
 
 :::article-block focus-zone
-Un modelo más fuerte trabaja con esos datos destilados en vez de releer todo el repositorio. En la práctica esto se traduce en skeletons compactos y una reducción de contexto estructural de 10-50x.
+Un modelo más fuerte trabaja con esos datos destilados en vez de releer todo el repositorio. En la práctica esto se traduce en skeletons compactos y una reducción de 10-50x del contexto estructural del proyecto.

@@ -14,6 +14,6 @@ Como Product Engineer, desarrollo sistemas de automatización para procesos que 
 
 ## Proyectos y ejemplos
 
-[Proyectos](../projects/) describen el problema, mi papel y el resultado. [Pulse](../pulse/) reúne artículos sobre soluciones concretas y enfoques de ingeniería. Las páginas de [habilidades](../skills/) describen los métodos de trabajo que sustentan estas áreas.
+En [Proyectos](../projects/) se describen el problema, mi rol y el resultado. [Pulse](../pulse/) reúne artículos sobre soluciones concretas y enfoques de ingeniería. Las páginas de [habilidades](../skills/) describen los métodos de trabajo que sustentan estas áreas.
 
 Contacto: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).

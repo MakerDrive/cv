@@ -1,0 +1,727 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 47229,
+    "hash": "sha256:c487e9164eacf651e9866afb314434c429fab137cd85fe718088937ffd51c568",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-b1UBf1YdHifjlcg8mAI0ZwDh3jsQERBUH6AShD9C2R8=",
+  "turns": [
+    {
+      "endMs": 47229,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "When I started Agent Portal, there was no suitable solution yet for orchestrating different agent harnesses in a single process. That's how the open project appeared, a harness over harnesses that combines project graph, agent pool, and long-term memory into a single working loop. At the center of the system is an executable Kanban. Every column is tied to its own agent, model, skills, and harness. As a task moves forward, the system switches executors automatically and makes flexible use of the available subscriptions. This diagram shows the whole cycle, an isolated code branch, review by another agent, and hand off to a person when something is in dispute. And in the interface gallery, you can see real screens of the portal, resource setup, columns, and cards moving. Gradually, the portal is moving to the format of a symbiote workspace configuration.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 240,
+          "startMs": 120,
+          "text": "When"
+        },
+        {
+          "endMs": 360,
+          "startMs": 280,
+          "text": "I"
+        },
+        {
+          "endMs": 760,
+          "startMs": 420,
+          "text": "started"
+        },
+        {
+          "endMs": 1100,
+          "startMs": 860,
+          "text": "Agent"
+        },
+        {
+          "endMs": 1520,
+          "startMs": 1200,
+          "text": "Portal,"
+        },
+        {
+          "endMs": 1980,
+          "startMs": 1880,
+          "text": "there"
+        },
+        {
+          "endMs": 2160,
+          "startMs": 2020,
+          "text": "was"
+        },
+        {
+          "endMs": 2360,
+          "startMs": 2220,
+          "text": "no"
+        },
+        {
+          "endMs": 2800,
+          "startMs": 2460,
+          "text": "suitable"
+        },
+        {
+          "endMs": 3280,
+          "startMs": 2880,
+          "text": "solution"
+        },
+        {
+          "endMs": 3560,
+          "startMs": 3380,
+          "text": "yet"
+        },
+        {
+          "endMs": 3720,
+          "startMs": 3620,
+          "text": "for"
+        },
+        {
+          "endMs": 4420,
+          "startMs": 3840,
+          "text": "orchestrating"
+        },
+        {
+          "endMs": 4800,
+          "startMs": 4500,
+          "text": "different"
+        },
+        {
+          "endMs": 5180,
+          "startMs": 4900,
+          "text": "agent"
+        },
+        {
+          "endMs": 5680,
+          "startMs": 5260,
+          "text": "harnesses"
+        },
+        {
+          "endMs": 5820,
+          "startMs": 5740,
+          "text": "in"
+        },
+        {
+          "endMs": 5900,
+          "startMs": 5840,
+          "text": "a"
+        },
+        {
+          "endMs": 6180,
+          "startMs": 5960,
+          "text": "single"
+        },
+        {
+          "endMs": 6620,
+          "startMs": 6260,
+          "text": "process."
+        },
+        {
+          "endMs": 7240,
+          "startMs": 7080,
+          "text": "That's"
+        },
+        {
+          "endMs": 7380,
+          "startMs": 7280,
+          "text": "how"
+        },
+        {
+          "endMs": 7520,
+          "startMs": 7440,
+          "text": "the"
+        },
+        {
+          "endMs": 7780,
+          "startMs": 7580,
+          "text": "open"
+        },
+        {
+          "endMs": 8200,
+          "startMs": 7860,
+          "text": "project"
+        },
+        {
+          "endMs": 8640,
+          "startMs": 8260,
+          "text": "appeared,"
+        },
+        {
+          "endMs": 9120,
+          "startMs": 9040,
+          "text": "a"
+        },
+        {
+          "endMs": 9600,
+          "startMs": 9240,
+          "text": "harness"
+        },
+        {
+          "endMs": 9840,
+          "startMs": 9660,
+          "text": "over"
+        },
+        {
+          "endMs": 10380,
+          "startMs": 9900,
+          "text": "harnesses"
+        },
+        {
+          "endMs": 10780,
+          "startMs": 10660,
+          "text": "that"
+        },
+        {
+          "endMs": 11220,
+          "startMs": 10820,
+          "text": "combines"
+        },
+        {
+          "endMs": 11620,
+          "startMs": 11300,
+          "text": "project"
+        },
+        {
+          "endMs": 12020,
+          "startMs": 11700,
+          "text": "graph,"
+        },
+        {
+          "endMs": 12560,
+          "startMs": 12300,
+          "text": "agent"
+        },
+        {
+          "endMs": 12880,
+          "startMs": 12660,
+          "text": "pool,"
+        },
+        {
+          "endMs": 13240,
+          "startMs": 13160,
+          "text": "and"
+        },
+        {
+          "endMs": 13680,
+          "startMs": 13320,
+          "text": "long-term"
+        },
+        {
+          "endMs": 14060,
+          "startMs": 13740,
+          "text": "memory"
+        },
+        {
+          "endMs": 14360,
+          "startMs": 14180,
+          "text": "into"
+        },
+        {
+          "endMs": 14440,
+          "startMs": 14400,
+          "text": "a"
+        },
+        {
+          "endMs": 14740,
+          "startMs": 14500,
+          "text": "single"
+        },
+        {
+          "endMs": 15100,
+          "startMs": 14800,
+          "text": "working"
+        },
+        {
+          "endMs": 15380,
+          "startMs": 15180,
+          "text": "loop."
+        },
+        {
+          "endMs": 16040,
+          "startMs": 15960,
+          "text": "At"
+        },
+        {
+          "endMs": 16140,
+          "startMs": 16079,
+          "text": "the"
+        },
+        {
+          "endMs": 16520,
+          "startMs": 16219,
+          "text": "center"
+        },
+        {
+          "endMs": 16640,
+          "startMs": 16580,
+          "text": "of"
+        },
+        {
+          "endMs": 16740,
+          "startMs": 16680,
+          "text": "the"
+        },
+        {
+          "endMs": 17140,
+          "startMs": 16820,
+          "text": "system"
+        },
+        {
+          "endMs": 17300,
+          "startMs": 17220,
+          "text": "is"
+        },
+        {
+          "endMs": 17420,
+          "startMs": 17340,
+          "text": "an"
+        },
+        {
+          "endMs": 18020,
+          "startMs": 17500,
+          "text": "executable"
+        },
+        {
+          "endMs": 18560,
+          "startMs": 18080,
+          "text": "Kanban."
+        },
+        {
+          "endMs": 19120,
+          "startMs": 18940,
+          "text": "Every"
+        },
+        {
+          "endMs": 19460,
+          "startMs": 19200,
+          "text": "column"
+        },
+        {
+          "endMs": 19600,
+          "startMs": 19500,
+          "text": "is"
+        },
+        {
+          "endMs": 19880,
+          "startMs": 19660,
+          "text": "tied"
+        },
+        {
+          "endMs": 20000,
+          "startMs": 19920,
+          "text": "to"
+        },
+        {
+          "endMs": 20180,
+          "startMs": 20040,
+          "text": "its"
+        },
+        {
+          "endMs": 20420,
+          "startMs": 20240,
+          "text": "own"
+        },
+        {
+          "endMs": 20820,
+          "startMs": 20500,
+          "text": "agent,"
+        },
+        {
+          "endMs": 21280,
+          "startMs": 21000,
+          "text": "model,"
+        },
+        {
+          "endMs": 21760,
+          "startMs": 21420,
+          "text": "skills,"
+        },
+        {
+          "endMs": 21960,
+          "startMs": 21820,
+          "text": "and"
+        },
+        {
+          "endMs": 22400,
+          "startMs": 22040,
+          "text": "harness."
+        },
+        {
+          "endMs": 22900,
+          "startMs": 22820,
+          "text": "As"
+        },
+        {
+          "endMs": 22980,
+          "startMs": 22940,
+          "text": "a"
+        },
+        {
+          "endMs": 23280,
+          "startMs": 23060,
+          "text": "task"
+        },
+        {
+          "endMs": 23520,
+          "startMs": 23340,
+          "text": "moves"
+        },
+        {
+          "endMs": 23880,
+          "startMs": 23600,
+          "text": "forward,"
+        },
+        {
+          "endMs": 24040,
+          "startMs": 23960,
+          "text": "the"
+        },
+        {
+          "endMs": 24360,
+          "startMs": 24100,
+          "text": "system"
+        },
+        {
+          "endMs": 24760,
+          "startMs": 24460,
+          "text": "switches"
+        },
+        {
+          "endMs": 25380,
+          "startMs": 24840,
+          "text": "executors"
+        },
+        {
+          "endMs": 26040,
+          "startMs": 25440,
+          "text": "automatically"
+        },
+        {
+          "endMs": 26420,
+          "startMs": 26340,
+          "text": "and"
+        },
+        {
+          "endMs": 26660,
+          "startMs": 26480,
+          "text": "makes"
+        },
+        {
+          "endMs": 27120,
+          "startMs": 26720,
+          "text": "flexible"
+        },
+        {
+          "endMs": 27380,
+          "startMs": 27240,
+          "text": "use"
+        },
+        {
+          "endMs": 27520,
+          "startMs": 27460,
+          "text": "of"
+        },
+        {
+          "endMs": 27640,
+          "startMs": 27560,
+          "text": "the"
+        },
+        {
+          "endMs": 28080,
+          "startMs": 27680,
+          "text": "available"
+        },
+        {
+          "endMs": 28780,
+          "startMs": 28140,
+          "text": "subscriptions."
+        },
+        {
+          "endMs": 29480,
+          "startMs": 29360,
+          "text": "This"
+        },
+        {
+          "endMs": 29920,
+          "startMs": 29520,
+          "text": "diagram"
+        },
+        {
+          "endMs": 30180,
+          "startMs": 29980,
+          "text": "shows"
+        },
+        {
+          "endMs": 30300,
+          "startMs": 30220,
+          "text": "the"
+        },
+        {
+          "endMs": 30480,
+          "startMs": 30340,
+          "text": "whole"
+        },
+        {
+          "endMs": 30920,
+          "startMs": 30560,
+          "text": "cycle,"
+        },
+        {
+          "endMs": 31280,
+          "startMs": 31220,
+          "text": "an"
+        },
+        {
+          "endMs": 31860,
+          "startMs": 31400,
+          "text": "isolated"
+        },
+        {
+          "endMs": 32159,
+          "startMs": 31960,
+          "text": "code"
+        },
+        {
+          "endMs": 32540,
+          "startMs": 32220,
+          "text": "branch,"
+        },
+        {
+          "endMs": 33140,
+          "startMs": 32900,
+          "text": "review"
+        },
+        {
+          "endMs": 33300,
+          "startMs": 33220,
+          "text": "by"
+        },
+        {
+          "endMs": 33620,
+          "startMs": 33340,
+          "text": "another"
+        },
+        {
+          "endMs": 34080,
+          "startMs": 33740,
+          "text": "agent,"
+        },
+        {
+          "endMs": 34280,
+          "startMs": 34160,
+          "text": "and"
+        },
+        {
+          "endMs": 34520,
+          "startMs": 34340,
+          "text": "hand"
+        },
+        {
+          "endMs": 34680,
+          "startMs": 34580,
+          "text": "off"
+        },
+        {
+          "endMs": 34800,
+          "startMs": 34740,
+          "text": "to"
+        },
+        {
+          "endMs": 34900,
+          "startMs": 34840,
+          "text": "a"
+        },
+        {
+          "endMs": 35300,
+          "startMs": 34960,
+          "text": "person"
+        },
+        {
+          "endMs": 35520,
+          "startMs": 35380,
+          "text": "when"
+        },
+        {
+          "endMs": 35880,
+          "startMs": 35580,
+          "text": "something"
+        },
+        {
+          "endMs": 36000,
+          "startMs": 35920,
+          "text": "is"
+        },
+        {
+          "endMs": 36120,
+          "startMs": 36040,
+          "text": "in"
+        },
+        {
+          "endMs": 36580,
+          "startMs": 36160,
+          "text": "dispute."
+        },
+        {
+          "endMs": 37060,
+          "startMs": 36980,
+          "text": "And"
+        },
+        {
+          "endMs": 37200,
+          "startMs": 37120,
+          "text": "in"
+        },
+        {
+          "endMs": 37340,
+          "startMs": 37240,
+          "text": "the"
+        },
+        {
+          "endMs": 37780,
+          "startMs": 37400,
+          "text": "interface"
+        },
+        {
+          "endMs": 38180,
+          "startMs": 37860,
+          "text": "gallery,"
+        },
+        {
+          "endMs": 38320,
+          "startMs": 38260,
+          "text": "you"
+        },
+        {
+          "endMs": 38460,
+          "startMs": 38360,
+          "text": "can"
+        },
+        {
+          "endMs": 38680,
+          "startMs": 38520,
+          "text": "see"
+        },
+        {
+          "endMs": 38920,
+          "startMs": 38740,
+          "text": "real"
+        },
+        {
+          "endMs": 39320,
+          "startMs": 39000,
+          "text": "screens"
+        },
+        {
+          "endMs": 39460,
+          "startMs": 39380,
+          "text": "of"
+        },
+        {
+          "endMs": 39580,
+          "startMs": 39500,
+          "text": "the"
+        },
+        {
+          "endMs": 39940,
+          "startMs": 39620,
+          "text": "portal,"
+        },
+        {
+          "endMs": 40700,
+          "startMs": 40360,
+          "text": "resource"
+        },
+        {
+          "endMs": 41100,
+          "startMs": 40760,
+          "text": "setup,"
+        },
+        {
+          "endMs": 41520,
+          "startMs": 41200,
+          "text": "columns,"
+        },
+        {
+          "endMs": 41700,
+          "startMs": 41600,
+          "text": "and"
+        },
+        {
+          "endMs": 42040,
+          "startMs": 41780,
+          "text": "cards"
+        },
+        {
+          "endMs": 42420,
+          "startMs": 42100,
+          "text": "moving."
+        },
+        {
+          "endMs": 43400,
+          "startMs": 42980,
+          "text": "Gradually,"
+        },
+        {
+          "endMs": 43580,
+          "startMs": 43480,
+          "text": "the"
+        },
+        {
+          "endMs": 43920,
+          "startMs": 43620,
+          "text": "portal"
+        },
+        {
+          "endMs": 44120,
+          "startMs": 43980,
+          "text": "is"
+        },
+        {
+          "endMs": 44440,
+          "startMs": 44180,
+          "text": "moving"
+        },
+        {
+          "endMs": 44560,
+          "startMs": 44480,
+          "text": "to"
+        },
+        {
+          "endMs": 44680,
+          "startMs": 44600,
+          "text": "the"
+        },
+        {
+          "endMs": 45060,
+          "startMs": 44740,
+          "text": "format"
+        },
+        {
+          "endMs": 45180,
+          "startMs": 45120,
+          "text": "of"
+        },
+        {
+          "endMs": 45280,
+          "startMs": 45220,
+          "text": "a"
+        },
+        {
+          "endMs": 45680,
+          "startMs": 45340,
+          "text": "symbiote"
+        },
+        {
+          "endMs": 46220,
+          "startMs": 45740,
+          "text": "workspace"
+        },
+        {
+          "endMs": 47040,
+          "startMs": 46280,
+          "text": "configuration."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-3pmVonfckSABX7ztwsI9oaLqI4fnTBnu6xX2sFhy14U="
+}

@@ -2,10 +2,10 @@
 Fui cofundador y director técnico, responsable de la I+D de captura alrededor del producto en la nube.
 
 :::article-block capture-rnd
-Mi trabajo cubría el proceso de captura: inventar la tecnología de fotografía de producto en 360 grados, definir la lógica de automatización de la captura foto-360, crear dispositivos de iluminación y formar la tecnología práctica de producción. El primer software de control para el equipo Arduino fue implementado por un especialista contratado.
+Mi trabajo abarcaba el proceso de captura: yo desarrollaba la tecnología y el equipo para la fotografía 360 automatizada de objetos —desde teléfonos hasta motos—, incluidos los sistemas de iluminación y el proceso de producción en campo. También redactaba la especificación técnica del software de control; a partir de ella, un especialista contratado implementó la primera versión para Arduino.
 
 :::article-block gate9-production
-El estudio de captura dentro de MEGAVISOR se llamaba Gate9. Organicé sesiones de secuencias foto-360 y panoramas 3D esféricos en grandes almacenes de clientes y tiendas, busqué y coordiné fotógrafos y retocadores para procesar los materiales y convertí la configuración de captura en un proceso de campo que podía operar con inventario real y restricciones del cliente.
+El estudio de captura dentro de MEGAVISOR se llamaba Gate9. Organicé sesiones de secuencias foto-360 y panoramas 3D esféricos en grandes depósitos de clientes y en tiendas, busqué y coordiné fotógrafos y retocadores para procesar los materiales y convertí la configuración de captura en un proceso de campo que podía operar con inventario real y restricciones del cliente.
 
 :::article-block platform-context
 MEGAVISOR queda en la línea de plataformas de producto porque el hardware y el proceso de captura servían a un portal más amplio: publicación en la nube, medios interactivos para clientes y operaciones de producción.

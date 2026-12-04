@@ -1,0 +1,577 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 43050,
+    "hash": "sha256:81f2aa3794c43ba4f60eaf3321d0cdcf25f8e927a6b7ee4c0b0436e5895fd52d",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-BnFnZntUqatq14LYC6d8FL5ASX4fPXMoSQYgDcn0r9U=",
+  "turns": [
+    {
+      "endMs": 43050,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Digital employees built on AI agents fit into the processes you already have, so you don't have to adapt to them. You can call such an employee, write to them in a team chat, or put a task on a Kanban board. They work through server services, a browser, or right on an Android phone using ordinary applications. Digital employees can form a team with different roles, such as content, sales, and customer support, each with its own permissions and a natural voice. This diagram shows how communication channels, roles, and control over actions connect. Routine work can be delegated, and important decisions can be sent to a person for approval.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 640,
+          "startMs": 180,
+          "text": "Digital"
+        },
+        {
+          "endMs": 1340,
+          "startMs": 780,
+          "text": "employees"
+        },
+        {
+          "endMs": 1760,
+          "startMs": 1520,
+          "text": "built"
+        },
+        {
+          "endMs": 2060,
+          "startMs": 1900,
+          "text": "on"
+        },
+        {
+          "endMs": 2420,
+          "startMs": 2140,
+          "text": "AI"
+        },
+        {
+          "endMs": 3040,
+          "startMs": 2560,
+          "text": "agents"
+        },
+        {
+          "endMs": 3460,
+          "startMs": 3260,
+          "text": "fit"
+        },
+        {
+          "endMs": 3700,
+          "startMs": 3500,
+          "text": "into"
+        },
+        {
+          "endMs": 3800,
+          "startMs": 3740,
+          "text": "the"
+        },
+        {
+          "endMs": 4380,
+          "startMs": 3840,
+          "text": "processes"
+        },
+        {
+          "endMs": 4540,
+          "startMs": 4440,
+          "text": "you"
+        },
+        {
+          "endMs": 4980,
+          "startMs": 4620,
+          "text": "already"
+        },
+        {
+          "endMs": 5280,
+          "startMs": 5040,
+          "text": "have,"
+        },
+        {
+          "endMs": 5800,
+          "startMs": 5700,
+          "text": "so"
+        },
+        {
+          "endMs": 5960,
+          "startMs": 5880,
+          "text": "you"
+        },
+        {
+          "endMs": 6240,
+          "startMs": 6020,
+          "text": "don't"
+        },
+        {
+          "endMs": 6440,
+          "startMs": 6300,
+          "text": "have"
+        },
+        {
+          "endMs": 6620,
+          "startMs": 6500,
+          "text": "to"
+        },
+        {
+          "endMs": 6980,
+          "startMs": 6680,
+          "text": "adapt"
+        },
+        {
+          "endMs": 7080,
+          "startMs": 7020,
+          "text": "to"
+        },
+        {
+          "endMs": 7340,
+          "startMs": 7140,
+          "text": "them."
+        },
+        {
+          "endMs": 7820,
+          "startMs": 7760,
+          "text": "You"
+        },
+        {
+          "endMs": 8000,
+          "startMs": 7860,
+          "text": "can"
+        },
+        {
+          "endMs": 8340,
+          "startMs": 8100,
+          "text": "call"
+        },
+        {
+          "endMs": 8580,
+          "startMs": 8420,
+          "text": "such"
+        },
+        {
+          "endMs": 8700,
+          "startMs": 8620,
+          "text": "an"
+        },
+        {
+          "endMs": 9280,
+          "startMs": 8740,
+          "text": "employee,"
+        },
+        {
+          "endMs": 9940,
+          "startMs": 9720,
+          "text": "write"
+        },
+        {
+          "endMs": 10060,
+          "startMs": 9980,
+          "text": "to"
+        },
+        {
+          "endMs": 10260,
+          "startMs": 10100,
+          "text": "them"
+        },
+        {
+          "endMs": 10460,
+          "startMs": 10400,
+          "text": "in"
+        },
+        {
+          "endMs": 10560,
+          "startMs": 10500,
+          "text": "a"
+        },
+        {
+          "endMs": 10780,
+          "startMs": 10620,
+          "text": "team"
+        },
+        {
+          "endMs": 11180,
+          "startMs": 10880,
+          "text": "chat,"
+        },
+        {
+          "endMs": 11640,
+          "startMs": 11540,
+          "text": "or"
+        },
+        {
+          "endMs": 11860,
+          "startMs": 11720,
+          "text": "put"
+        },
+        {
+          "endMs": 11960,
+          "startMs": 11900,
+          "text": "a"
+        },
+        {
+          "endMs": 12380,
+          "startMs": 12040,
+          "text": "task"
+        },
+        {
+          "endMs": 12520,
+          "startMs": 12440,
+          "text": "on"
+        },
+        {
+          "endMs": 12620,
+          "startMs": 12560,
+          "text": "a"
+        },
+        {
+          "endMs": 13040,
+          "startMs": 12660,
+          "text": "Kanban"
+        },
+        {
+          "endMs": 13460,
+          "startMs": 13160,
+          "text": "board."
+        },
+        {
+          "endMs": 14220,
+          "startMs": 14080,
+          "text": "They"
+        },
+        {
+          "endMs": 14480,
+          "startMs": 14280,
+          "text": "work"
+        },
+        {
+          "endMs": 14740,
+          "startMs": 14520,
+          "text": "through"
+        },
+        {
+          "endMs": 15180,
+          "startMs": 14840,
+          "text": "server"
+        },
+        {
+          "endMs": 15820,
+          "startMs": 15300,
+          "text": "services,"
+        },
+        {
+          "endMs": 16280,
+          "startMs": 16239,
+          "text": "a"
+        },
+        {
+          "endMs": 16840,
+          "startMs": 16360,
+          "text": "browser,"
+        },
+        {
+          "endMs": 17320,
+          "startMs": 17220,
+          "text": "or"
+        },
+        {
+          "endMs": 17700,
+          "startMs": 17420,
+          "text": "right"
+        },
+        {
+          "endMs": 17840,
+          "startMs": 17760,
+          "text": "on"
+        },
+        {
+          "endMs": 18000,
+          "startMs": 17900,
+          "text": "an"
+        },
+        {
+          "endMs": 18440,
+          "startMs": 18080,
+          "text": "Android"
+        },
+        {
+          "endMs": 18840,
+          "startMs": 18520,
+          "text": "phone"
+        },
+        {
+          "endMs": 19560,
+          "startMs": 19300,
+          "text": "using"
+        },
+        {
+          "endMs": 20220,
+          "startMs": 19720,
+          "text": "ordinary"
+        },
+        {
+          "endMs": 21080,
+          "startMs": 20320,
+          "text": "applications."
+        },
+        {
+          "endMs": 22120,
+          "startMs": 21740,
+          "text": "Digital"
+        },
+        {
+          "endMs": 22700,
+          "startMs": 22220,
+          "text": "employees"
+        },
+        {
+          "endMs": 22940,
+          "startMs": 22780,
+          "text": "can"
+        },
+        {
+          "endMs": 23240,
+          "startMs": 23020,
+          "text": "form"
+        },
+        {
+          "endMs": 23380,
+          "startMs": 23320,
+          "text": "a"
+        },
+        {
+          "endMs": 23680,
+          "startMs": 23460,
+          "text": "team"
+        },
+        {
+          "endMs": 23960,
+          "startMs": 23820,
+          "text": "with"
+        },
+        {
+          "endMs": 24360,
+          "startMs": 24020,
+          "text": "different"
+        },
+        {
+          "endMs": 24780,
+          "startMs": 24480,
+          "text": "roles,"
+        },
+        {
+          "endMs": 25300,
+          "startMs": 25120,
+          "text": "such"
+        },
+        {
+          "endMs": 25440,
+          "startMs": 25340,
+          "text": "as"
+        },
+        {
+          "endMs": 26040,
+          "startMs": 25560,
+          "text": "content,"
+        },
+        {
+          "endMs": 26820,
+          "startMs": 26400,
+          "text": "sales,"
+        },
+        {
+          "endMs": 27080,
+          "startMs": 26980,
+          "text": "and"
+        },
+        {
+          "endMs": 27580,
+          "startMs": 27180,
+          "text": "customer"
+        },
+        {
+          "endMs": 28060,
+          "startMs": 27640,
+          "text": "support,"
+        },
+        {
+          "endMs": 28620,
+          "startMs": 28440,
+          "text": "each"
+        },
+        {
+          "endMs": 28780,
+          "startMs": 28660,
+          "text": "with"
+        },
+        {
+          "endMs": 29020,
+          "startMs": 28820,
+          "text": "its"
+        },
+        {
+          "endMs": 29260,
+          "startMs": 29080,
+          "text": "own"
+        },
+        {
+          "endMs": 29880,
+          "startMs": 29300,
+          "text": "permissions"
+        },
+        {
+          "endMs": 30100,
+          "startMs": 30000,
+          "text": "and"
+        },
+        {
+          "endMs": 30200,
+          "startMs": 30160,
+          "text": "a"
+        },
+        {
+          "endMs": 30640,
+          "startMs": 30260,
+          "text": "natural"
+        },
+        {
+          "endMs": 31040,
+          "startMs": 30720,
+          "text": "voice."
+        },
+        {
+          "endMs": 31720,
+          "startMs": 31560,
+          "text": "This"
+        },
+        {
+          "endMs": 32299,
+          "startMs": 31800,
+          "text": "diagram"
+        },
+        {
+          "endMs": 32740,
+          "startMs": 32400,
+          "text": "shows"
+        },
+        {
+          "endMs": 32980,
+          "startMs": 32820,
+          "text": "how"
+        },
+        {
+          "endMs": 33620,
+          "startMs": 33040,
+          "text": "communication"
+        },
+        {
+          "endMs": 34180,
+          "startMs": 33720,
+          "text": "channels,"
+        },
+        {
+          "endMs": 34960,
+          "startMs": 34600,
+          "text": "roles,"
+        },
+        {
+          "endMs": 35180,
+          "startMs": 35060,
+          "text": "and"
+        },
+        {
+          "endMs": 35740,
+          "startMs": 35260,
+          "text": "control"
+        },
+        {
+          "endMs": 36080,
+          "startMs": 35880,
+          "text": "over"
+        },
+        {
+          "endMs": 36560,
+          "startMs": 36220,
+          "text": "actions"
+        },
+        {
+          "endMs": 37040,
+          "startMs": 36640,
+          "text": "connect."
+        },
+        {
+          "endMs": 37840,
+          "startMs": 37540,
+          "text": "Routine"
+        },
+        {
+          "endMs": 38220,
+          "startMs": 37960,
+          "text": "work"
+        },
+        {
+          "endMs": 38480,
+          "startMs": 38360,
+          "text": "can"
+        },
+        {
+          "endMs": 38620,
+          "startMs": 38540,
+          "text": "be"
+        },
+        {
+          "endMs": 39260,
+          "startMs": 38680,
+          "text": "delegated,"
+        },
+        {
+          "endMs": 39720,
+          "startMs": 39640,
+          "text": "and"
+        },
+        {
+          "endMs": 40200,
+          "startMs": 39760,
+          "text": "important"
+        },
+        {
+          "endMs": 40760,
+          "startMs": 40260,
+          "text": "decisions"
+        },
+        {
+          "endMs": 40940,
+          "startMs": 40820,
+          "text": "can"
+        },
+        {
+          "endMs": 41100,
+          "startMs": 41000,
+          "text": "be"
+        },
+        {
+          "endMs": 41360,
+          "startMs": 41160,
+          "text": "sent"
+        },
+        {
+          "endMs": 41500,
+          "startMs": 41420,
+          "text": "to"
+        },
+        {
+          "endMs": 41620,
+          "startMs": 41540,
+          "text": "a"
+        },
+        {
+          "endMs": 41980,
+          "startMs": 41660,
+          "text": "person"
+        },
+        {
+          "endMs": 42260,
+          "startMs": 42080,
+          "text": "for"
+        },
+        {
+          "endMs": 42820,
+          "startMs": 42320,
+          "text": "approval."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-Stj0du4rbR5aziV35tWOCU0j8SEZZmMuycNyo6xOCbA="
+}

@@ -1,0 +1,682 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 52846,
+    "hash": "sha256:c65669e02a732cc15e214583447781ab9f655af86aacc6bcb34bf1b630047502",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-3xLdGqjtFx5YPe8DRwid5eUJhszZOnHX5tgQlDCraSQ=",
+  "turns": [
+    {
+      "endMs": 52846,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Photo Pizza salió de una necesidad práctica: hacer que la fotografía giratoria de objetos fuera accesible, rápida y móvil para que un solo fotógrafo pudiera llevar la plataforma y armarla. Después de MegaVisor, lo continué como un proyecto abierto independiente de hardware y software. Escribí mi propio firmware en JavaScript y Espruino, con control de la cámara y del movimiento directamente desde el navegador por WiFi. En este esquema se ve la modularidad del sistema. Un mismo controlador movía plataformas giratorias de distintos tamaños, un slider de cámara y un cabezal panorámico. Y acá, en el ejemplo interactivo, podés girar una moto y verla desde todos los ángulos. Es el resultado de llevar la tecnología a objetos grandes y pesados. Esa experiencia fue la base de ingeniería de la línea comercial ComplexScan",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 300,
+          "startMs": 80,
+          "text": "Photo"
+        },
+        {
+          "endMs": 680,
+          "startMs": 380,
+          "text": "Pizza"
+        },
+        {
+          "endMs": 1040,
+          "startMs": 740,
+          "text": "salió"
+        },
+        {
+          "endMs": 1160,
+          "startMs": 1060,
+          "text": "de"
+        },
+        {
+          "endMs": 1340,
+          "startMs": 1200,
+          "text": "una"
+        },
+        {
+          "endMs": 1900,
+          "startMs": 1380,
+          "text": "necesidad"
+        },
+        {
+          "endMs": 2480,
+          "startMs": 1980,
+          "text": "práctica:"
+        },
+        {
+          "endMs": 3280,
+          "startMs": 2980,
+          "text": "hacer"
+        },
+        {
+          "endMs": 3400,
+          "startMs": 3320,
+          "text": "que"
+        },
+        {
+          "endMs": 3500,
+          "startMs": 3420,
+          "text": "la"
+        },
+        {
+          "endMs": 4040,
+          "startMs": 3520,
+          "text": "fotografía"
+        },
+        {
+          "endMs": 4600,
+          "startMs": 4100,
+          "text": "giratoria"
+        },
+        {
+          "endMs": 4720,
+          "startMs": 4660,
+          "text": "de"
+        },
+        {
+          "endMs": 5300,
+          "startMs": 4760,
+          "text": "objetos"
+        },
+        {
+          "endMs": 5860,
+          "startMs": 5620,
+          "text": "fuera"
+        },
+        {
+          "endMs": 6600,
+          "startMs": 5940,
+          "text": "accesible,"
+        },
+        {
+          "endMs": 7300,
+          "startMs": 6880,
+          "text": "rápida"
+        },
+        {
+          "endMs": 7400,
+          "startMs": 7360,
+          "text": "y"
+        },
+        {
+          "endMs": 7840,
+          "startMs": 7500,
+          "text": "móvil"
+        },
+        {
+          "endMs": 8300,
+          "startMs": 8160,
+          "text": "para"
+        },
+        {
+          "endMs": 8500,
+          "startMs": 8360,
+          "text": "que"
+        },
+        {
+          "endMs": 8720,
+          "startMs": 8580,
+          "text": "un"
+        },
+        {
+          "endMs": 9080,
+          "startMs": 8860,
+          "text": "solo"
+        },
+        {
+          "endMs": 9620,
+          "startMs": 9120,
+          "text": "fotógrafo"
+        },
+        {
+          "endMs": 10020,
+          "startMs": 9700,
+          "text": "pudiera"
+        },
+        {
+          "endMs": 10400,
+          "startMs": 10040,
+          "text": "llevar"
+        },
+        {
+          "endMs": 10740,
+          "startMs": 10660,
+          "text": "la"
+        },
+        {
+          "endMs": 11360,
+          "startMs": 10780,
+          "text": "plataforma"
+        },
+        {
+          "endMs": 11540,
+          "startMs": 11480,
+          "text": "y"
+        },
+        {
+          "endMs": 12100,
+          "startMs": 11620,
+          "text": "armarla."
+        },
+        {
+          "endMs": 13000,
+          "startMs": 12640,
+          "text": "Después"
+        },
+        {
+          "endMs": 13100,
+          "startMs": 13040,
+          "text": "de"
+        },
+        {
+          "endMs": 13740,
+          "startMs": 13160,
+          "text": "MegaVisor,"
+        },
+        {
+          "endMs": 14000,
+          "startMs": 13940,
+          "text": "lo"
+        },
+        {
+          "endMs": 14480,
+          "startMs": 14060,
+          "text": "continué"
+        },
+        {
+          "endMs": 14760,
+          "startMs": 14540,
+          "text": "como"
+        },
+        {
+          "endMs": 15020,
+          "startMs": 14880,
+          "text": "un"
+        },
+        {
+          "endMs": 15660,
+          "startMs": 15100,
+          "text": "proyecto"
+        },
+        {
+          "endMs": 16239,
+          "startMs": 15780,
+          "text": "abierto"
+        },
+        {
+          "endMs": 16940,
+          "startMs": 16320,
+          "text": "independiente"
+        },
+        {
+          "endMs": 17080,
+          "startMs": 17000,
+          "text": "de"
+        },
+        {
+          "endMs": 17520,
+          "startMs": 17140,
+          "text": "hardware"
+        },
+        {
+          "endMs": 17620,
+          "startMs": 17560,
+          "text": "y"
+        },
+        {
+          "endMs": 18100,
+          "startMs": 17700,
+          "text": "software."
+        },
+        {
+          "endMs": 18980,
+          "startMs": 18520,
+          "text": "Escribí"
+        },
+        {
+          "endMs": 19140,
+          "startMs": 19040,
+          "text": "mi"
+        },
+        {
+          "endMs": 19460,
+          "startMs": 19200,
+          "text": "propio"
+        },
+        {
+          "endMs": 19900,
+          "startMs": 19520,
+          "text": "firmware"
+        },
+        {
+          "endMs": 20120,
+          "startMs": 19980,
+          "text": "en"
+        },
+        {
+          "endMs": 20900,
+          "startMs": 20320,
+          "text": "JavaScript"
+        },
+        {
+          "endMs": 21020,
+          "startMs": 20980,
+          "text": "y"
+        },
+        {
+          "endMs": 21600,
+          "startMs": 21100,
+          "text": "Espruino,"
+        },
+        {
+          "endMs": 22220,
+          "startMs": 22100,
+          "text": "con"
+        },
+        {
+          "endMs": 22640,
+          "startMs": 22280,
+          "text": "control"
+        },
+        {
+          "endMs": 22740,
+          "startMs": 22680,
+          "text": "de"
+        },
+        {
+          "endMs": 22840,
+          "startMs": 22780,
+          "text": "la"
+        },
+        {
+          "endMs": 23380,
+          "startMs": 22920,
+          "text": "cámara"
+        },
+        {
+          "endMs": 23480,
+          "startMs": 23440,
+          "text": "y"
+        },
+        {
+          "endMs": 23620,
+          "startMs": 23520,
+          "text": "del"
+        },
+        {
+          "endMs": 24160,
+          "startMs": 23680,
+          "text": "movimiento"
+        },
+        {
+          "endMs": 24840,
+          "startMs": 24220,
+          "text": "directamente"
+        },
+        {
+          "endMs": 25100,
+          "startMs": 24900,
+          "text": "desde"
+        },
+        {
+          "endMs": 25180,
+          "startMs": 25120,
+          "text": "el"
+        },
+        {
+          "endMs": 25680,
+          "startMs": 25220,
+          "text": "navegador"
+        },
+        {
+          "endMs": 26080,
+          "startMs": 25960,
+          "text": "por"
+        },
+        {
+          "endMs": 26500,
+          "startMs": 26160,
+          "text": "WiFi."
+        },
+        {
+          "endMs": 27140,
+          "startMs": 27060,
+          "text": "En"
+        },
+        {
+          "endMs": 27320,
+          "startMs": 27180,
+          "text": "este"
+        },
+        {
+          "endMs": 27700,
+          "startMs": 27360,
+          "text": "esquema"
+        },
+        {
+          "endMs": 27840,
+          "startMs": 27760,
+          "text": "se"
+        },
+        {
+          "endMs": 28000,
+          "startMs": 27900,
+          "text": "ve"
+        },
+        {
+          "endMs": 28100,
+          "startMs": 28040,
+          "text": "la"
+        },
+        {
+          "endMs": 28700,
+          "startMs": 28140,
+          "text": "modularidad"
+        },
+        {
+          "endMs": 28860,
+          "startMs": 28760,
+          "text": "del"
+        },
+        {
+          "endMs": 29380,
+          "startMs": 28920,
+          "text": "sistema."
+        },
+        {
+          "endMs": 30020,
+          "startMs": 29880,
+          "text": "Un"
+        },
+        {
+          "endMs": 30380,
+          "startMs": 30100,
+          "text": "mismo"
+        },
+        {
+          "endMs": 31000,
+          "startMs": 30420,
+          "text": "controlador"
+        },
+        {
+          "endMs": 31640,
+          "startMs": 31320,
+          "text": "movía"
+        },
+        {
+          "endMs": 32299,
+          "startMs": 31680,
+          "text": "plataformas"
+        },
+        {
+          "endMs": 32940,
+          "startMs": 32340,
+          "text": "giratorias"
+        },
+        {
+          "endMs": 33040,
+          "startMs": 32980,
+          "text": "de"
+        },
+        {
+          "endMs": 33540,
+          "startMs": 33100,
+          "text": "distintos"
+        },
+        {
+          "endMs": 34080,
+          "startMs": 33600,
+          "text": "tamaños,"
+        },
+        {
+          "endMs": 34500,
+          "startMs": 34420,
+          "text": "un"
+        },
+        {
+          "endMs": 35000,
+          "startMs": 34620,
+          "text": "slider"
+        },
+        {
+          "endMs": 35140,
+          "startMs": 35040,
+          "text": "de"
+        },
+        {
+          "endMs": 35620,
+          "startMs": 35180,
+          "text": "cámara"
+        },
+        {
+          "endMs": 35760,
+          "startMs": 35680,
+          "text": "y"
+        },
+        {
+          "endMs": 35940,
+          "startMs": 35820,
+          "text": "un"
+        },
+        {
+          "endMs": 36460,
+          "startMs": 36000,
+          "text": "cabezal"
+        },
+        {
+          "endMs": 37120,
+          "startMs": 36500,
+          "text": "panorámico."
+        },
+        {
+          "endMs": 37740,
+          "startMs": 37680,
+          "text": "Y"
+        },
+        {
+          "endMs": 38060,
+          "startMs": 37800,
+          "text": "acá,"
+        },
+        {
+          "endMs": 38600,
+          "startMs": 38540,
+          "text": "en"
+        },
+        {
+          "endMs": 38680,
+          "startMs": 38620,
+          "text": "el"
+        },
+        {
+          "endMs": 39020,
+          "startMs": 38720,
+          "text": "ejemplo"
+        },
+        {
+          "endMs": 39620,
+          "startMs": 39060,
+          "text": "interactivo,"
+        },
+        {
+          "endMs": 40000,
+          "startMs": 39700,
+          "text": "podés"
+        },
+        {
+          "endMs": 40320,
+          "startMs": 40060,
+          "text": "girar"
+        },
+        {
+          "endMs": 40520,
+          "startMs": 40380,
+          "text": "una"
+        },
+        {
+          "endMs": 40960,
+          "startMs": 40580,
+          "text": "moto"
+        },
+        {
+          "endMs": 41100,
+          "startMs": 41020,
+          "text": "y"
+        },
+        {
+          "endMs": 41520,
+          "startMs": 41160,
+          "text": "verla"
+        },
+        {
+          "endMs": 41860,
+          "startMs": 41580,
+          "text": "desde"
+        },
+        {
+          "endMs": 42200,
+          "startMs": 41920,
+          "text": "todos"
+        },
+        {
+          "endMs": 42400,
+          "startMs": 42260,
+          "text": "los"
+        },
+        {
+          "endMs": 42880,
+          "startMs": 42500,
+          "text": "ángulos."
+        },
+        {
+          "endMs": 43600,
+          "startMs": 43520,
+          "text": "Es"
+        },
+        {
+          "endMs": 43720,
+          "startMs": 43640,
+          "text": "el"
+        },
+        {
+          "endMs": 44360,
+          "startMs": 43760,
+          "text": "resultado"
+        },
+        {
+          "endMs": 44500,
+          "startMs": 44420,
+          "text": "de"
+        },
+        {
+          "endMs": 44880,
+          "startMs": 44540,
+          "text": "llevar"
+        },
+        {
+          "endMs": 45020,
+          "startMs": 44940,
+          "text": "la"
+        },
+        {
+          "endMs": 45720,
+          "startMs": 45060,
+          "text": "tecnología"
+        },
+        {
+          "endMs": 45840,
+          "startMs": 45780,
+          "text": "a"
+        },
+        {
+          "endMs": 46380,
+          "startMs": 45880,
+          "text": "objetos"
+        },
+        {
+          "endMs": 46940,
+          "startMs": 46440,
+          "text": "grandes"
+        },
+        {
+          "endMs": 47040,
+          "startMs": 47000,
+          "text": "y"
+        },
+        {
+          "endMs": 47660,
+          "startMs": 47120,
+          "text": "pesados."
+        },
+        {
+          "endMs": 48380,
+          "startMs": 48280,
+          "text": "Esa"
+        },
+        {
+          "endMs": 49020,
+          "startMs": 48420,
+          "text": "experiencia"
+        },
+        {
+          "endMs": 49200,
+          "startMs": 49080,
+          "text": "fue"
+        },
+        {
+          "endMs": 49340,
+          "startMs": 49240,
+          "text": "la"
+        },
+        {
+          "endMs": 49680,
+          "startMs": 49400,
+          "text": "base"
+        },
+        {
+          "endMs": 49800,
+          "startMs": 49720,
+          "text": "de"
+        },
+        {
+          "endMs": 50380,
+          "startMs": 49840,
+          "text": "ingeniería"
+        },
+        {
+          "endMs": 50480,
+          "startMs": 50420,
+          "text": "de"
+        },
+        {
+          "endMs": 50580,
+          "startMs": 50520,
+          "text": "la"
+        },
+        {
+          "endMs": 50920,
+          "startMs": 50620,
+          "text": "línea"
+        },
+        {
+          "endMs": 51480,
+          "startMs": 50980,
+          "text": "comercial"
+        },
+        {
+          "endMs": 52640,
+          "startMs": 51600,
+          "text": "ComplexScan"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-xVacFz/6fyLaRKFIkolCY2CCedHK2LPuv0g4ruki+lk="
+}

@@ -1,0 +1,467 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 35109,
+    "hash": "sha256:fd832217045f16017d71f1bc4aec23128841bf080d39cd0ca1f19954574a8d73",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-mKoww4le851GvQDAoB9rLR2PL2EqR2oaPvzeIAWGeBM=",
+  "turns": [
+    {
+      "endMs": 35109,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Different projects often have to solve the same server-side tasks, and that's why Symbiot Engine appeared next to the visual layer. It's an open library of composable server modules, not a rigid framework. The diagram shows its architecture. Commands, services, execution graphs, and state storage are assembled from clear building blocks. Any action in the interface can be linked to a transparent execution chain and produce an observable result. Engine works both on its own and together with Symbiot UI, forming the base for the next step, Symbiot Workspace.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 460,
+          "startMs": 140,
+          "text": "Different"
+        },
+        {
+          "endMs": 960,
+          "startMs": 540,
+          "text": "projects"
+        },
+        {
+          "endMs": 1300,
+          "startMs": 1040,
+          "text": "often"
+        },
+        {
+          "endMs": 1500,
+          "startMs": 1360,
+          "text": "have"
+        },
+        {
+          "endMs": 1640,
+          "startMs": 1540,
+          "text": "to"
+        },
+        {
+          "endMs": 1980,
+          "startMs": 1720,
+          "text": "solve"
+        },
+        {
+          "endMs": 2140,
+          "startMs": 2020,
+          "text": "the"
+        },
+        {
+          "endMs": 2600,
+          "startMs": 2260,
+          "text": "same"
+        },
+        {
+          "endMs": 3680,
+          "startMs": 3020,
+          "text": "server-side"
+        },
+        {
+          "endMs": 4140,
+          "startMs": 3760,
+          "text": "tasks,"
+        },
+        {
+          "endMs": 4580,
+          "startMs": 4500,
+          "text": "and"
+        },
+        {
+          "endMs": 4840,
+          "startMs": 4640,
+          "text": "that's"
+        },
+        {
+          "endMs": 5060,
+          "startMs": 4900,
+          "text": "why"
+        },
+        {
+          "endMs": 5480,
+          "startMs": 5120,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 5840,
+          "startMs": 5580,
+          "text": "Engine"
+        },
+        {
+          "endMs": 6160,
+          "startMs": 5880,
+          "text": "appeared"
+        },
+        {
+          "endMs": 6400,
+          "startMs": 6240,
+          "text": "next"
+        },
+        {
+          "endMs": 6520,
+          "startMs": 6460,
+          "text": "to"
+        },
+        {
+          "endMs": 6620,
+          "startMs": 6560,
+          "text": "the"
+        },
+        {
+          "endMs": 6920,
+          "startMs": 6660,
+          "text": "visual"
+        },
+        {
+          "endMs": 7260,
+          "startMs": 6980,
+          "text": "layer."
+        },
+        {
+          "endMs": 7840,
+          "startMs": 7720,
+          "text": "It's"
+        },
+        {
+          "endMs": 8080,
+          "startMs": 7880,
+          "text": "an"
+        },
+        {
+          "endMs": 8400,
+          "startMs": 8180,
+          "text": "open"
+        },
+        {
+          "endMs": 8880,
+          "startMs": 8480,
+          "text": "library"
+        },
+        {
+          "endMs": 9040,
+          "startMs": 8960,
+          "text": "of"
+        },
+        {
+          "endMs": 9660,
+          "startMs": 9080,
+          "text": "composable"
+        },
+        {
+          "endMs": 10040,
+          "startMs": 9760,
+          "text": "server"
+        },
+        {
+          "endMs": 10540,
+          "startMs": 10140,
+          "text": "modules,"
+        },
+        {
+          "endMs": 11120,
+          "startMs": 10980,
+          "text": "not"
+        },
+        {
+          "endMs": 11280,
+          "startMs": 11180,
+          "text": "a"
+        },
+        {
+          "endMs": 11640,
+          "startMs": 11340,
+          "text": "rigid"
+        },
+        {
+          "endMs": 12160,
+          "startMs": 11680,
+          "text": "framework."
+        },
+        {
+          "endMs": 12800,
+          "startMs": 12720,
+          "text": "The"
+        },
+        {
+          "endMs": 13260,
+          "startMs": 12860,
+          "text": "diagram"
+        },
+        {
+          "endMs": 13600,
+          "startMs": 13360,
+          "text": "shows"
+        },
+        {
+          "endMs": 13800,
+          "startMs": 13640,
+          "text": "its"
+        },
+        {
+          "endMs": 14500,
+          "startMs": 13860,
+          "text": "architecture."
+        },
+        {
+          "endMs": 15500,
+          "startMs": 15020,
+          "text": "Commands,"
+        },
+        {
+          "endMs": 16379,
+          "startMs": 15840,
+          "text": "services,"
+        },
+        {
+          "endMs": 17160,
+          "startMs": 16620,
+          "text": "execution"
+        },
+        {
+          "endMs": 17540,
+          "startMs": 17240,
+          "text": "graphs,"
+        },
+        {
+          "endMs": 17900,
+          "startMs": 17800,
+          "text": "and"
+        },
+        {
+          "endMs": 18200,
+          "startMs": 17980,
+          "text": "state"
+        },
+        {
+          "endMs": 18660,
+          "startMs": 18280,
+          "text": "storage"
+        },
+        {
+          "endMs": 19060,
+          "startMs": 19000,
+          "text": "are"
+        },
+        {
+          "endMs": 19580,
+          "startMs": 19120,
+          "text": "assembled"
+        },
+        {
+          "endMs": 19820,
+          "startMs": 19640,
+          "text": "from"
+        },
+        {
+          "endMs": 20200,
+          "startMs": 19940,
+          "text": "clear"
+        },
+        {
+          "endMs": 20600,
+          "startMs": 20300,
+          "text": "building"
+        },
+        {
+          "endMs": 20940,
+          "startMs": 20660,
+          "text": "blocks."
+        },
+        {
+          "endMs": 21580,
+          "startMs": 21400,
+          "text": "Any"
+        },
+        {
+          "endMs": 21920,
+          "startMs": 21680,
+          "text": "action"
+        },
+        {
+          "endMs": 22040,
+          "startMs": 21960,
+          "text": "in"
+        },
+        {
+          "endMs": 22140,
+          "startMs": 22080,
+          "text": "the"
+        },
+        {
+          "endMs": 22700,
+          "startMs": 22200,
+          "text": "interface"
+        },
+        {
+          "endMs": 22880,
+          "startMs": 22740,
+          "text": "can"
+        },
+        {
+          "endMs": 23020,
+          "startMs": 22940,
+          "text": "be"
+        },
+        {
+          "endMs": 23280,
+          "startMs": 23080,
+          "text": "linked"
+        },
+        {
+          "endMs": 23400,
+          "startMs": 23320,
+          "text": "to"
+        },
+        {
+          "endMs": 23480,
+          "startMs": 23440,
+          "text": "a"
+        },
+        {
+          "endMs": 24160,
+          "startMs": 23540,
+          "text": "transparent"
+        },
+        {
+          "endMs": 24820,
+          "startMs": 24240,
+          "text": "execution"
+        },
+        {
+          "endMs": 25180,
+          "startMs": 24920,
+          "text": "chain"
+        },
+        {
+          "endMs": 25580,
+          "startMs": 25480,
+          "text": "and"
+        },
+        {
+          "endMs": 26060,
+          "startMs": 25640,
+          "text": "produce"
+        },
+        {
+          "endMs": 26300,
+          "startMs": 26140,
+          "text": "an"
+        },
+        {
+          "endMs": 27000,
+          "startMs": 26380,
+          "text": "observable"
+        },
+        {
+          "endMs": 27500,
+          "startMs": 27080,
+          "text": "result."
+        },
+        {
+          "endMs": 28240,
+          "startMs": 27980,
+          "text": "Engine"
+        },
+        {
+          "endMs": 28580,
+          "startMs": 28320,
+          "text": "works"
+        },
+        {
+          "endMs": 28960,
+          "startMs": 28720,
+          "text": "both"
+        },
+        {
+          "endMs": 29100,
+          "startMs": 29020,
+          "text": "on"
+        },
+        {
+          "endMs": 29340,
+          "startMs": 29140,
+          "text": "its"
+        },
+        {
+          "endMs": 29680,
+          "startMs": 29440,
+          "text": "own"
+        },
+        {
+          "endMs": 30100,
+          "startMs": 30000,
+          "text": "and"
+        },
+        {
+          "endMs": 30520,
+          "startMs": 30160,
+          "text": "together"
+        },
+        {
+          "endMs": 30680,
+          "startMs": 30560,
+          "text": "with"
+        },
+        {
+          "endMs": 31120,
+          "startMs": 30740,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 31500,
+          "startMs": 31200,
+          "text": "UI,"
+        },
+        {
+          "endMs": 32299,
+          "startMs": 31960,
+          "text": "forming"
+        },
+        {
+          "endMs": 32420,
+          "startMs": 32340,
+          "text": "the"
+        },
+        {
+          "endMs": 32720,
+          "startMs": 32520,
+          "text": "base"
+        },
+        {
+          "endMs": 32860,
+          "startMs": 32759,
+          "text": "for"
+        },
+        {
+          "endMs": 32980,
+          "startMs": 32900,
+          "text": "the"
+        },
+        {
+          "endMs": 33220,
+          "startMs": 33020,
+          "text": "next"
+        },
+        {
+          "endMs": 33580,
+          "startMs": 33320,
+          "text": "step,"
+        },
+        {
+          "endMs": 34240,
+          "startMs": 33860,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 34880,
+          "startMs": 34320,
+          "text": "Workspace."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-Oq9VzTWkNk4Bn7nshumPnWNjqmIqJt2KlRHOYszB2+M="
+}

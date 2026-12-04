@@ -1,0 +1,492 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 35370,
+    "hash": "sha256:7be521f7e486f854232369ecf35c6b002ef86d31670be7e4831dd70ea8f1e0c3",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-SVE+dGZR5CFeA5vbq8iLSpu3UTWYXgKdU32w8XOPdKY=",
+  "turns": [
+    {
+      "endMs": 35370,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "To start working with a complex program, you usually have to study its interface, its documentation, and dozens of sections. The open project Symbiot Workspace brings together Symbiot UI and Symbiot Engine. The user describes a task, and an AI agent dynamically assembles the workspace it needs from ready-made components. The illustration shows the whole path from the request to a portable configuration that you can save, refine, and pass on to colleagues. What's more, the interface can explain how it works by itself, launching a live interactive guide with voice, cursor, and highlighting.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 240,
+          "startMs": 140,
+          "text": "To"
+        },
+        {
+          "endMs": 620,
+          "startMs": 340,
+          "text": "start"
+        },
+        {
+          "endMs": 1080,
+          "startMs": 740,
+          "text": "working"
+        },
+        {
+          "endMs": 1260,
+          "startMs": 1140,
+          "text": "with"
+        },
+        {
+          "endMs": 1340,
+          "startMs": 1300,
+          "text": "a"
+        },
+        {
+          "endMs": 1820,
+          "startMs": 1380,
+          "text": "complex"
+        },
+        {
+          "endMs": 2300,
+          "startMs": 1900,
+          "text": "program,"
+        },
+        {
+          "endMs": 2780,
+          "startMs": 2680,
+          "text": "you"
+        },
+        {
+          "endMs": 3200,
+          "startMs": 2860,
+          "text": "usually"
+        },
+        {
+          "endMs": 3380,
+          "startMs": 3240,
+          "text": "have"
+        },
+        {
+          "endMs": 3500,
+          "startMs": 3420,
+          "text": "to"
+        },
+        {
+          "endMs": 3840,
+          "startMs": 3560,
+          "text": "study"
+        },
+        {
+          "endMs": 4040,
+          "startMs": 3900,
+          "text": "its"
+        },
+        {
+          "endMs": 4680,
+          "startMs": 4100,
+          "text": "interface,"
+        },
+        {
+          "endMs": 5100,
+          "startMs": 4980,
+          "text": "its"
+        },
+        {
+          "endMs": 5860,
+          "startMs": 5160,
+          "text": "documentation,"
+        },
+        {
+          "endMs": 6180,
+          "startMs": 6040,
+          "text": "and"
+        },
+        {
+          "endMs": 6580,
+          "startMs": 6260,
+          "text": "dozens"
+        },
+        {
+          "endMs": 6720,
+          "startMs": 6640,
+          "text": "of"
+        },
+        {
+          "endMs": 7220,
+          "startMs": 6780,
+          "text": "sections."
+        },
+        {
+          "endMs": 7820,
+          "startMs": 7660,
+          "text": "The"
+        },
+        {
+          "endMs": 8119,
+          "startMs": 7880,
+          "text": "open"
+        },
+        {
+          "endMs": 8580,
+          "startMs": 8200,
+          "text": "project"
+        },
+        {
+          "endMs": 9020,
+          "startMs": 8640,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 9660,
+          "startMs": 9080,
+          "text": "Workspace"
+        },
+        {
+          "endMs": 10220,
+          "startMs": 9980,
+          "text": "brings"
+        },
+        {
+          "endMs": 10660,
+          "startMs": 10260,
+          "text": "together"
+        },
+        {
+          "endMs": 11100,
+          "startMs": 10720,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 11600,
+          "startMs": 11200,
+          "text": "UI"
+        },
+        {
+          "endMs": 12020,
+          "startMs": 11920,
+          "text": "and"
+        },
+        {
+          "endMs": 12440,
+          "startMs": 12080,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 12960,
+          "startMs": 12580,
+          "text": "Engine."
+        },
+        {
+          "endMs": 13480,
+          "startMs": 13360,
+          "text": "The"
+        },
+        {
+          "endMs": 13800,
+          "startMs": 13560,
+          "text": "user"
+        },
+        {
+          "endMs": 14320,
+          "startMs": 13860,
+          "text": "describes"
+        },
+        {
+          "endMs": 14440,
+          "startMs": 14360,
+          "text": "a"
+        },
+        {
+          "endMs": 14780,
+          "startMs": 14500,
+          "text": "task,"
+        },
+        {
+          "endMs": 15140,
+          "startMs": 15040,
+          "text": "and"
+        },
+        {
+          "endMs": 15300,
+          "startMs": 15160,
+          "text": "an"
+        },
+        {
+          "endMs": 15660,
+          "startMs": 15380,
+          "text": "AI"
+        },
+        {
+          "endMs": 16100,
+          "startMs": 15780,
+          "text": "agent"
+        },
+        {
+          "endMs": 16700,
+          "startMs": 16160,
+          "text": "dynamically"
+        },
+        {
+          "endMs": 17240,
+          "startMs": 16760,
+          "text": "assembles"
+        },
+        {
+          "endMs": 17360,
+          "startMs": 17280,
+          "text": "the"
+        },
+        {
+          "endMs": 17880,
+          "startMs": 17400,
+          "text": "workspace"
+        },
+        {
+          "endMs": 18040,
+          "startMs": 17920,
+          "text": "it"
+        },
+        {
+          "endMs": 18320,
+          "startMs": 18100,
+          "text": "needs"
+        },
+        {
+          "endMs": 18500,
+          "startMs": 18360,
+          "text": "from"
+        },
+        {
+          "endMs": 19000,
+          "startMs": 18580,
+          "text": "ready-made"
+        },
+        {
+          "endMs": 19600,
+          "startMs": 19060,
+          "text": "components."
+        },
+        {
+          "endMs": 20140,
+          "startMs": 20040,
+          "text": "The"
+        },
+        {
+          "endMs": 20740,
+          "startMs": 20160,
+          "text": "illustration"
+        },
+        {
+          "endMs": 21040,
+          "startMs": 20800,
+          "text": "shows"
+        },
+        {
+          "endMs": 21180,
+          "startMs": 21100,
+          "text": "the"
+        },
+        {
+          "endMs": 21400,
+          "startMs": 21240,
+          "text": "whole"
+        },
+        {
+          "endMs": 21800,
+          "startMs": 21520,
+          "text": "path"
+        },
+        {
+          "endMs": 22240,
+          "startMs": 22100,
+          "text": "from"
+        },
+        {
+          "endMs": 22360,
+          "startMs": 22300,
+          "text": "the"
+        },
+        {
+          "endMs": 22960,
+          "startMs": 22400,
+          "text": "request"
+        },
+        {
+          "endMs": 23240,
+          "startMs": 23020,
+          "text": "to"
+        },
+        {
+          "endMs": 23360,
+          "startMs": 23300,
+          "text": "a"
+        },
+        {
+          "endMs": 23780,
+          "startMs": 23440,
+          "text": "portable"
+        },
+        {
+          "endMs": 24540,
+          "startMs": 23860,
+          "text": "configuration"
+        },
+        {
+          "endMs": 24980,
+          "startMs": 24880,
+          "text": "that"
+        },
+        {
+          "endMs": 25080,
+          "startMs": 25020,
+          "text": "you"
+        },
+        {
+          "endMs": 25260,
+          "startMs": 25120,
+          "text": "can"
+        },
+        {
+          "endMs": 25600,
+          "startMs": 25340,
+          "text": "save,"
+        },
+        {
+          "endMs": 26400,
+          "startMs": 25940,
+          "text": "refine,"
+        },
+        {
+          "endMs": 26600,
+          "startMs": 26500,
+          "text": "and"
+        },
+        {
+          "endMs": 26900,
+          "startMs": 26700,
+          "text": "pass"
+        },
+        {
+          "endMs": 27040,
+          "startMs": 26940,
+          "text": "on"
+        },
+        {
+          "endMs": 27160,
+          "startMs": 27080,
+          "text": "to"
+        },
+        {
+          "endMs": 27600,
+          "startMs": 27220,
+          "text": "colleagues."
+        },
+        {
+          "endMs": 28200,
+          "startMs": 28000,
+          "text": "What's"
+        },
+        {
+          "endMs": 28440,
+          "startMs": 28260,
+          "text": "more,"
+        },
+        {
+          "endMs": 28620,
+          "startMs": 28560,
+          "text": "the"
+        },
+        {
+          "endMs": 29100,
+          "startMs": 28680,
+          "text": "interface"
+        },
+        {
+          "endMs": 29240,
+          "startMs": 29160,
+          "text": "can"
+        },
+        {
+          "endMs": 29680,
+          "startMs": 29280,
+          "text": "explain"
+        },
+        {
+          "endMs": 29840,
+          "startMs": 29740,
+          "text": "how"
+        },
+        {
+          "endMs": 29960,
+          "startMs": 29860,
+          "text": "it"
+        },
+        {
+          "endMs": 30300,
+          "startMs": 30040,
+          "text": "works"
+        },
+        {
+          "endMs": 30460,
+          "startMs": 30360,
+          "text": "by"
+        },
+        {
+          "endMs": 30900,
+          "startMs": 30520,
+          "text": "itself,"
+        },
+        {
+          "endMs": 31600,
+          "startMs": 31260,
+          "text": "launching"
+        },
+        {
+          "endMs": 31740,
+          "startMs": 31660,
+          "text": "a"
+        },
+        {
+          "endMs": 32020,
+          "startMs": 31800,
+          "text": "live"
+        },
+        {
+          "endMs": 32560,
+          "startMs": 32080,
+          "text": "interactive"
+        },
+        {
+          "endMs": 32880,
+          "startMs": 32659,
+          "text": "guide"
+        },
+        {
+          "endMs": 33100,
+          "startMs": 32940,
+          "text": "with"
+        },
+        {
+          "endMs": 33440,
+          "startMs": 33160,
+          "text": "voice,"
+        },
+        {
+          "endMs": 34080,
+          "startMs": 33760,
+          "text": "cursor,"
+        },
+        {
+          "endMs": 34260,
+          "startMs": 34140,
+          "text": "and"
+        },
+        {
+          "endMs": 34900,
+          "startMs": 34320,
+          "text": "highlighting."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-C2yDFhsrshJc+UnXJHhs27J5z5WqO2BLBnum1WtE6D4="
+}

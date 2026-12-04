@@ -1,0 +1,642 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 52114,
+    "hash": "sha256:8779242159b0de0a46ff7b67552e7f37f9d8b39b3648bc12601086ca799bf275",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-hIdAWwFBN86Dbz61QBcIW4hiHUZPoAEv6fmIy/JO2D4=",
+  "turns": [
+    {
+      "endMs": 52114,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Todos estos proyectos vienen de áreas distintas, desde plataformas de agentes, automatización y arquitectura de sistemas hasta electrónica, mecánica y escaneo 3D. Pero en el fondo se trata de lo mismo: entender una tarea compleja y llevarla hasta una solución que funcione. Puedo lanzar un producto nuevo desde cero o sumarme a un sistema existente, entender su arquitectura y hacerlo crecer. Según la escala de la tarea, hay dos formas de colaborar igual de válidas: trabajo individual en el proyecto o la integración del equipo de R&D Pro en tu proyecto. Acá en la página podés recorrer con calma los proyectos, abrir las demos, el código fuente y el CV, o escribirme directamente desde los contactos. Me va a encantar charlar sobre tu proyecto",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 360,
+          "startMs": 60,
+          "text": "Todos"
+        },
+        {
+          "endMs": 880,
+          "startMs": 520,
+          "text": "estos"
+        },
+        {
+          "endMs": 1480,
+          "startMs": 940,
+          "text": "proyectos"
+        },
+        {
+          "endMs": 1880,
+          "startMs": 1560,
+          "text": "vienen"
+        },
+        {
+          "endMs": 2060,
+          "startMs": 1940,
+          "text": "de"
+        },
+        {
+          "endMs": 2660,
+          "startMs": 2300,
+          "text": "áreas"
+        },
+        {
+          "endMs": 3340,
+          "startMs": 2720,
+          "text": "distintas,"
+        },
+        {
+          "endMs": 4320,
+          "startMs": 3900,
+          "text": "desde"
+        },
+        {
+          "endMs": 5240,
+          "startMs": 4540,
+          "text": "plataformas"
+        },
+        {
+          "endMs": 5380,
+          "startMs": 5300,
+          "text": "de"
+        },
+        {
+          "endMs": 6020,
+          "startMs": 5440,
+          "text": "agentes,"
+        },
+        {
+          "endMs": 7140,
+          "startMs": 6240,
+          "text": "automatización"
+        },
+        {
+          "endMs": 7580,
+          "startMs": 7540,
+          "text": "y"
+        },
+        {
+          "endMs": 8280,
+          "startMs": 7660,
+          "text": "arquitectura"
+        },
+        {
+          "endMs": 8400,
+          "startMs": 8320,
+          "text": "de"
+        },
+        {
+          "endMs": 9000,
+          "startMs": 8460,
+          "text": "sistemas"
+        },
+        {
+          "endMs": 9360,
+          "startMs": 9120,
+          "text": "hasta"
+        },
+        {
+          "endMs": 10080,
+          "startMs": 9400,
+          "text": "electrónica,"
+        },
+        {
+          "endMs": 11060,
+          "startMs": 10460,
+          "text": "mecánica"
+        },
+        {
+          "endMs": 11440,
+          "startMs": 11400,
+          "text": "y"
+        },
+        {
+          "endMs": 12000,
+          "startMs": 11500,
+          "text": "escaneo"
+        },
+        {
+          "endMs": 12660,
+          "startMs": 12120,
+          "text": "3D."
+        },
+        {
+          "endMs": 13180,
+          "startMs": 13020,
+          "text": "Pero"
+        },
+        {
+          "endMs": 13300,
+          "startMs": 13220,
+          "text": "en"
+        },
+        {
+          "endMs": 13420,
+          "startMs": 13320,
+          "text": "el"
+        },
+        {
+          "endMs": 13760,
+          "startMs": 13500,
+          "text": "fondo"
+        },
+        {
+          "endMs": 13900,
+          "startMs": 13820,
+          "text": "se"
+        },
+        {
+          "endMs": 14240,
+          "startMs": 13960,
+          "text": "trata"
+        },
+        {
+          "endMs": 14360,
+          "startMs": 14300,
+          "text": "de"
+        },
+        {
+          "endMs": 14460,
+          "startMs": 14400,
+          "text": "lo"
+        },
+        {
+          "endMs": 14880,
+          "startMs": 14540,
+          "text": "mismo:"
+        },
+        {
+          "endMs": 15700,
+          "startMs": 15180,
+          "text": "entender"
+        },
+        {
+          "endMs": 16040,
+          "startMs": 15880,
+          "text": "una"
+        },
+        {
+          "endMs": 16420,
+          "startMs": 16100,
+          "text": "tarea"
+        },
+        {
+          "endMs": 17020,
+          "startMs": 16500,
+          "text": "compleja"
+        },
+        {
+          "endMs": 17460,
+          "startMs": 17400,
+          "text": "y"
+        },
+        {
+          "endMs": 17980,
+          "startMs": 17500,
+          "text": "llevarla"
+        },
+        {
+          "endMs": 18460,
+          "startMs": 18100,
+          "text": "hasta"
+        },
+        {
+          "endMs": 18660,
+          "startMs": 18540,
+          "text": "una"
+        },
+        {
+          "endMs": 19220,
+          "startMs": 18740,
+          "text": "solución"
+        },
+        {
+          "endMs": 19380,
+          "startMs": 19300,
+          "text": "que"
+        },
+        {
+          "endMs": 20220,
+          "startMs": 19580,
+          "text": "funcione."
+        },
+        {
+          "endMs": 20860,
+          "startMs": 20620,
+          "text": "Puedo"
+        },
+        {
+          "endMs": 21240,
+          "startMs": 20900,
+          "text": "lanzar"
+        },
+        {
+          "endMs": 21360,
+          "startMs": 21300,
+          "text": "un"
+        },
+        {
+          "endMs": 21800,
+          "startMs": 21400,
+          "text": "producto"
+        },
+        {
+          "endMs": 22140,
+          "startMs": 21860,
+          "text": "nuevo"
+        },
+        {
+          "endMs": 22460,
+          "startMs": 22200,
+          "text": "desde"
+        },
+        {
+          "endMs": 22820,
+          "startMs": 22540,
+          "text": "cero"
+        },
+        {
+          "endMs": 23260,
+          "startMs": 23200,
+          "text": "o"
+        },
+        {
+          "endMs": 23760,
+          "startMs": 23340,
+          "text": "sumarme"
+        },
+        {
+          "endMs": 23820,
+          "startMs": 23800,
+          "text": "a"
+        },
+        {
+          "endMs": 23920,
+          "startMs": 23840,
+          "text": "un"
+        },
+        {
+          "endMs": 24280,
+          "startMs": 23960,
+          "text": "sistema"
+        },
+        {
+          "endMs": 24960,
+          "startMs": 24320,
+          "text": "existente,"
+        },
+        {
+          "endMs": 25760,
+          "startMs": 25340,
+          "text": "entender"
+        },
+        {
+          "endMs": 25900,
+          "startMs": 25820,
+          "text": "su"
+        },
+        {
+          "endMs": 26640,
+          "startMs": 25960,
+          "text": "arquitectura"
+        },
+        {
+          "endMs": 27000,
+          "startMs": 26960,
+          "text": "y"
+        },
+        {
+          "endMs": 27500,
+          "startMs": 27040,
+          "text": "hacerlo"
+        },
+        {
+          "endMs": 28060,
+          "startMs": 27560,
+          "text": "crecer."
+        },
+        {
+          "endMs": 28740,
+          "startMs": 28420,
+          "text": "Según"
+        },
+        {
+          "endMs": 28880,
+          "startMs": 28780,
+          "text": "la"
+        },
+        {
+          "endMs": 29320,
+          "startMs": 28940,
+          "text": "escala"
+        },
+        {
+          "endMs": 29440,
+          "startMs": 29380,
+          "text": "de"
+        },
+        {
+          "endMs": 29560,
+          "startMs": 29480,
+          "text": "la"
+        },
+        {
+          "endMs": 29980,
+          "startMs": 29620,
+          "text": "tarea,"
+        },
+        {
+          "endMs": 30540,
+          "startMs": 30340,
+          "text": "hay"
+        },
+        {
+          "endMs": 30780,
+          "startMs": 30600,
+          "text": "dos"
+        },
+        {
+          "endMs": 31140,
+          "startMs": 30860,
+          "text": "formas"
+        },
+        {
+          "endMs": 31260,
+          "startMs": 31180,
+          "text": "de"
+        },
+        {
+          "endMs": 31860,
+          "startMs": 31320,
+          "text": "colaborar"
+        },
+        {
+          "endMs": 32500,
+          "startMs": 32220,
+          "text": "igual"
+        },
+        {
+          "endMs": 32640,
+          "startMs": 32540,
+          "text": "de"
+        },
+        {
+          "endMs": 33160,
+          "startMs": 32700,
+          "text": "válidas:"
+        },
+        {
+          "endMs": 33940,
+          "startMs": 33520,
+          "text": "trabajo"
+        },
+        {
+          "endMs": 34600,
+          "startMs": 33980,
+          "text": "individual"
+        },
+        {
+          "endMs": 34740,
+          "startMs": 34660,
+          "text": "en"
+        },
+        {
+          "endMs": 34880,
+          "startMs": 34780,
+          "text": "el"
+        },
+        {
+          "endMs": 35480,
+          "startMs": 34940,
+          "text": "proyecto"
+        },
+        {
+          "endMs": 35880,
+          "startMs": 35820,
+          "text": "o"
+        },
+        {
+          "endMs": 36000,
+          "startMs": 35940,
+          "text": "la"
+        },
+        {
+          "endMs": 36600,
+          "startMs": 36040,
+          "text": "integración"
+        },
+        {
+          "endMs": 36760,
+          "startMs": 36660,
+          "text": "del"
+        },
+        {
+          "endMs": 37140,
+          "startMs": 36800,
+          "text": "equipo"
+        },
+        {
+          "endMs": 37340,
+          "startMs": 37180,
+          "text": "de"
+        },
+        {
+          "endMs": 37820,
+          "startMs": 37520,
+          "text": "R&D"
+        },
+        {
+          "endMs": 38120,
+          "startMs": 37900,
+          "text": "Pro"
+        },
+        {
+          "endMs": 38600,
+          "startMs": 38460,
+          "text": "en"
+        },
+        {
+          "endMs": 38760,
+          "startMs": 38660,
+          "text": "tu"
+        },
+        {
+          "endMs": 39520,
+          "startMs": 38860,
+          "text": "proyecto."
+        },
+        {
+          "endMs": 40300,
+          "startMs": 40100,
+          "text": "Acá"
+        },
+        {
+          "endMs": 40420,
+          "startMs": 40340,
+          "text": "en"
+        },
+        {
+          "endMs": 40540,
+          "startMs": 40460,
+          "text": "la"
+        },
+        {
+          "endMs": 40960,
+          "startMs": 40580,
+          "text": "página"
+        },
+        {
+          "endMs": 41340,
+          "startMs": 41100,
+          "text": "podés"
+        },
+        {
+          "endMs": 41760,
+          "startMs": 41380,
+          "text": "recorrer"
+        },
+        {
+          "endMs": 41980,
+          "startMs": 41820,
+          "text": "con"
+        },
+        {
+          "endMs": 42360,
+          "startMs": 42040,
+          "text": "calma"
+        },
+        {
+          "endMs": 42540,
+          "startMs": 42400,
+          "text": "los"
+        },
+        {
+          "endMs": 43180,
+          "startMs": 42580,
+          "text": "proyectos,"
+        },
+        {
+          "endMs": 43740,
+          "startMs": 43480,
+          "text": "abrir"
+        },
+        {
+          "endMs": 43940,
+          "startMs": 43780,
+          "text": "las"
+        },
+        {
+          "endMs": 44340,
+          "startMs": 44000,
+          "text": "demos,"
+        },
+        {
+          "endMs": 44760,
+          "startMs": 44680,
+          "text": "el"
+        },
+        {
+          "endMs": 45160,
+          "startMs": 44820,
+          "text": "código"
+        },
+        {
+          "endMs": 45660,
+          "startMs": 45240,
+          "text": "fuente"
+        },
+        {
+          "endMs": 45760,
+          "startMs": 45720,
+          "text": "y"
+        },
+        {
+          "endMs": 45900,
+          "startMs": 45800,
+          "text": "el"
+        },
+        {
+          "endMs": 46280,
+          "startMs": 45960,
+          "text": "CV,"
+        },
+        {
+          "endMs": 46700,
+          "startMs": 46640,
+          "text": "o"
+        },
+        {
+          "endMs": 47300,
+          "startMs": 46760,
+          "text": "escribirme"
+        },
+        {
+          "endMs": 47940,
+          "startMs": 47340,
+          "text": "directamente"
+        },
+        {
+          "endMs": 48220,
+          "startMs": 48000,
+          "text": "desde"
+        },
+        {
+          "endMs": 48380,
+          "startMs": 48260,
+          "text": "los"
+        },
+        {
+          "endMs": 49080,
+          "startMs": 48420,
+          "text": "contactos."
+        },
+        {
+          "endMs": 49560,
+          "startMs": 49460,
+          "text": "Me"
+        },
+        {
+          "endMs": 49680,
+          "startMs": 49600,
+          "text": "va"
+        },
+        {
+          "endMs": 49740,
+          "startMs": 49720,
+          "text": "a"
+        },
+        {
+          "endMs": 50280,
+          "startMs": 49780,
+          "text": "encantar"
+        },
+        {
+          "endMs": 50720,
+          "startMs": 50340,
+          "text": "charlar"
+        },
+        {
+          "endMs": 51060,
+          "startMs": 50800,
+          "text": "sobre"
+        },
+        {
+          "endMs": 51200,
+          "startMs": 51100,
+          "text": "tu"
+        },
+        {
+          "endMs": 51860,
+          "startMs": 51280,
+          "text": "proyecto"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-lVVY33Tyb9JNQ7d8eN2HMWGxQUNjVL8doZKOvcWXv2o="
+}

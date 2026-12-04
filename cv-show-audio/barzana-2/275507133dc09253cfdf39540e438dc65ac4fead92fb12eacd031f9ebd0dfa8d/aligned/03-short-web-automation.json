@@ -1,0 +1,542 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 40594,
+    "hash": "sha256:ab68d3361b5a09773c8edf903f769e6950a316c182eee72594b00cfe447ad033",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-pFcRcypo052ndp4nTKAk/BFzjNVTOj118P2ZCQrPb/0=",
+  "turns": [
+    {
+      "endMs": 40594,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "A veces todo se define en segundos. Por ejemplo, cuando se abre la inscripción para una cantidad limitada de lugares y hay que completar rápido un formulario online largo con inicio de sesión, campos dependientes y documentos. Acá se muestra el recorrido completo de la automatización. El sistema vigila los turnos disponibles, hace todos los pasos según reglas definidas, verifica las condiciones y confirma el resultado. El escenario recuerda su estado, lleva un registro de acciones y sabe recuperarse de forma segura si se corta la sesión o cambia la interfaz. Este enfoque sirve donde la velocidad, la precisión y la confiabilidad son críticas",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 160,
+          "startMs": 100,
+          "text": "A"
+        },
+        {
+          "endMs": 620,
+          "startMs": 220,
+          "text": "veces"
+        },
+        {
+          "endMs": 940,
+          "startMs": 720,
+          "text": "todo"
+        },
+        {
+          "endMs": 1080,
+          "startMs": 980,
+          "text": "se"
+        },
+        {
+          "endMs": 1380,
+          "startMs": 1100,
+          "text": "define"
+        },
+        {
+          "endMs": 1540,
+          "startMs": 1420,
+          "text": "en"
+        },
+        {
+          "endMs": 2240,
+          "startMs": 1600,
+          "text": "segundos."
+        },
+        {
+          "endMs": 2660,
+          "startMs": 2580,
+          "text": "Por"
+        },
+        {
+          "endMs": 3100,
+          "startMs": 2720,
+          "text": "ejemplo,"
+        },
+        {
+          "endMs": 3520,
+          "startMs": 3260,
+          "text": "cuando"
+        },
+        {
+          "endMs": 3640,
+          "startMs": 3560,
+          "text": "se"
+        },
+        {
+          "endMs": 3860,
+          "startMs": 3720,
+          "text": "abre"
+        },
+        {
+          "endMs": 3960,
+          "startMs": 3900,
+          "text": "la"
+        },
+        {
+          "endMs": 4560,
+          "startMs": 3980,
+          "text": "inscripción"
+        },
+        {
+          "endMs": 4760,
+          "startMs": 4660,
+          "text": "para"
+        },
+        {
+          "endMs": 4920,
+          "startMs": 4800,
+          "text": "una"
+        },
+        {
+          "endMs": 5400,
+          "startMs": 4980,
+          "text": "cantidad"
+        },
+        {
+          "endMs": 5960,
+          "startMs": 5460,
+          "text": "limitada"
+        },
+        {
+          "endMs": 6080,
+          "startMs": 6000,
+          "text": "de"
+        },
+        {
+          "endMs": 6620,
+          "startMs": 6120,
+          "text": "lugares"
+        },
+        {
+          "endMs": 6980,
+          "startMs": 6920,
+          "text": "y"
+        },
+        {
+          "endMs": 7180,
+          "startMs": 7020,
+          "text": "hay"
+        },
+        {
+          "endMs": 7320,
+          "startMs": 7220,
+          "text": "que"
+        },
+        {
+          "endMs": 7820,
+          "startMs": 7360,
+          "text": "completar"
+        },
+        {
+          "endMs": 8320,
+          "startMs": 7900,
+          "text": "rápido"
+        },
+        {
+          "endMs": 8560,
+          "startMs": 8480,
+          "text": "un"
+        },
+        {
+          "endMs": 9100,
+          "startMs": 8620,
+          "text": "formulario"
+        },
+        {
+          "endMs": 9540,
+          "startMs": 9200,
+          "text": "online"
+        },
+        {
+          "endMs": 9980,
+          "startMs": 9620,
+          "text": "largo"
+        },
+        {
+          "endMs": 10500,
+          "startMs": 10400,
+          "text": "con"
+        },
+        {
+          "endMs": 10840,
+          "startMs": 10560,
+          "text": "inicio"
+        },
+        {
+          "endMs": 10940,
+          "startMs": 10880,
+          "text": "de"
+        },
+        {
+          "endMs": 11460,
+          "startMs": 11020,
+          "text": "sesión,"
+        },
+        {
+          "endMs": 11920,
+          "startMs": 11640,
+          "text": "campos"
+        },
+        {
+          "endMs": 12680,
+          "startMs": 11980,
+          "text": "dependientes"
+        },
+        {
+          "endMs": 12840,
+          "startMs": 12760,
+          "text": "y"
+        },
+        {
+          "endMs": 13580,
+          "startMs": 12940,
+          "text": "documentos."
+        },
+        {
+          "endMs": 14580,
+          "startMs": 14380,
+          "text": "Acá"
+        },
+        {
+          "endMs": 14720,
+          "startMs": 14640,
+          "text": "se"
+        },
+        {
+          "endMs": 15040,
+          "startMs": 14780,
+          "text": "muestra"
+        },
+        {
+          "endMs": 15140,
+          "startMs": 15080,
+          "text": "el"
+        },
+        {
+          "endMs": 15620,
+          "startMs": 15220,
+          "text": "recorrido"
+        },
+        {
+          "endMs": 16280,
+          "startMs": 15700,
+          "text": "completo"
+        },
+        {
+          "endMs": 16420,
+          "startMs": 16360,
+          "text": "de"
+        },
+        {
+          "endMs": 16520,
+          "startMs": 16480,
+          "text": "la"
+        },
+        {
+          "endMs": 17420,
+          "startMs": 16560,
+          "text": "automatización."
+        },
+        {
+          "endMs": 17820,
+          "startMs": 17760,
+          "text": "El"
+        },
+        {
+          "endMs": 18280,
+          "startMs": 17880,
+          "text": "sistema"
+        },
+        {
+          "endMs": 18660,
+          "startMs": 18340,
+          "text": "vigila"
+        },
+        {
+          "endMs": 18860,
+          "startMs": 18720,
+          "text": "los"
+        },
+        {
+          "endMs": 19240,
+          "startMs": 18960,
+          "text": "turnos"
+        },
+        {
+          "endMs": 19920,
+          "startMs": 19280,
+          "text": "disponibles,"
+        },
+        {
+          "endMs": 20460,
+          "startMs": 20240,
+          "text": "hace"
+        },
+        {
+          "endMs": 20780,
+          "startMs": 20520,
+          "text": "todos"
+        },
+        {
+          "endMs": 20960,
+          "startMs": 20860,
+          "text": "los"
+        },
+        {
+          "endMs": 21480,
+          "startMs": 21100,
+          "text": "pasos"
+        },
+        {
+          "endMs": 21880,
+          "startMs": 21560,
+          "text": "según"
+        },
+        {
+          "endMs": 22300,
+          "startMs": 21980,
+          "text": "reglas"
+        },
+        {
+          "endMs": 22980,
+          "startMs": 22440,
+          "text": "definidas,"
+        },
+        {
+          "endMs": 23700,
+          "startMs": 23320,
+          "text": "verifica"
+        },
+        {
+          "endMs": 23860,
+          "startMs": 23760,
+          "text": "las"
+        },
+        {
+          "endMs": 24580,
+          "startMs": 23920,
+          "text": "condiciones"
+        },
+        {
+          "endMs": 24680,
+          "startMs": 24640,
+          "text": "y"
+        },
+        {
+          "endMs": 25240,
+          "startMs": 24760,
+          "text": "confirma"
+        },
+        {
+          "endMs": 25380,
+          "startMs": 25280,
+          "text": "el"
+        },
+        {
+          "endMs": 26100,
+          "startMs": 25440,
+          "text": "resultado."
+        },
+        {
+          "endMs": 26580,
+          "startMs": 26520,
+          "text": "El"
+        },
+        {
+          "endMs": 27140,
+          "startMs": 26640,
+          "text": "escenario"
+        },
+        {
+          "endMs": 27600,
+          "startMs": 27200,
+          "text": "recuerda"
+        },
+        {
+          "endMs": 27740,
+          "startMs": 27660,
+          "text": "su"
+        },
+        {
+          "endMs": 28260,
+          "startMs": 27800,
+          "text": "estado,"
+        },
+        {
+          "endMs": 28720,
+          "startMs": 28480,
+          "text": "lleva"
+        },
+        {
+          "endMs": 28840,
+          "startMs": 28760,
+          "text": "un"
+        },
+        {
+          "endMs": 29280,
+          "startMs": 28880,
+          "text": "registro"
+        },
+        {
+          "endMs": 29420,
+          "startMs": 29340,
+          "text": "de"
+        },
+        {
+          "endMs": 29920,
+          "startMs": 29460,
+          "text": "acciones"
+        },
+        {
+          "endMs": 30280,
+          "startMs": 30220,
+          "text": "y"
+        },
+        {
+          "endMs": 30580,
+          "startMs": 30360,
+          "text": "sabe"
+        },
+        {
+          "endMs": 31200,
+          "startMs": 30620,
+          "text": "recuperarse"
+        },
+        {
+          "endMs": 31320,
+          "startMs": 31240,
+          "text": "de"
+        },
+        {
+          "endMs": 31600,
+          "startMs": 31400,
+          "text": "forma"
+        },
+        {
+          "endMs": 32020,
+          "startMs": 31680,
+          "text": "segura"
+        },
+        {
+          "endMs": 32259,
+          "startMs": 32180,
+          "text": "si"
+        },
+        {
+          "endMs": 32439,
+          "startMs": 32320,
+          "text": "se"
+        },
+        {
+          "endMs": 32740,
+          "startMs": 32500,
+          "text": "corta"
+        },
+        {
+          "endMs": 32880,
+          "startMs": 32800,
+          "text": "la"
+        },
+        {
+          "endMs": 33320,
+          "startMs": 32940,
+          "text": "sesión"
+        },
+        {
+          "endMs": 33700,
+          "startMs": 33660,
+          "text": "o"
+        },
+        {
+          "endMs": 34000,
+          "startMs": 33780,
+          "text": "cambia"
+        },
+        {
+          "endMs": 34080,
+          "startMs": 34040,
+          "text": "la"
+        },
+        {
+          "endMs": 34700,
+          "startMs": 34120,
+          "text": "interfaz."
+        },
+        {
+          "endMs": 35280,
+          "startMs": 35120,
+          "text": "Este"
+        },
+        {
+          "endMs": 35720,
+          "startMs": 35320,
+          "text": "enfoque"
+        },
+        {
+          "endMs": 36140,
+          "startMs": 35820,
+          "text": "sirve"
+        },
+        {
+          "endMs": 36440,
+          "startMs": 36220,
+          "text": "donde"
+        },
+        {
+          "endMs": 36580,
+          "startMs": 36500,
+          "text": "la"
+        },
+        {
+          "endMs": 37260,
+          "startMs": 36620,
+          "text": "velocidad,"
+        },
+        {
+          "endMs": 37680,
+          "startMs": 37620,
+          "text": "la"
+        },
+        {
+          "endMs": 38420,
+          "startMs": 37740,
+          "text": "precisión"
+        },
+        {
+          "endMs": 38520,
+          "startMs": 38480,
+          "text": "y"
+        },
+        {
+          "endMs": 38640,
+          "startMs": 38580,
+          "text": "la"
+        },
+        {
+          "endMs": 39460,
+          "startMs": 38700,
+          "text": "confiabilidad"
+        },
+        {
+          "endMs": 39760,
+          "startMs": 39600,
+          "text": "son"
+        },
+        {
+          "endMs": 40340,
+          "startMs": 39840,
+          "text": "críticas"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-PdMb++j6xJNpKlFa8w7Oa9gPFgjS0qjIpiwfZPZARi0="
+}

@@ -4,7 +4,6 @@ Diseño productos de software en los que la interfaz, las API, el almacenamiento
 
 ## Proyectos
 
-| Proyecto | Ejemplo |
 ![Lifecycle Messaging Platform](illustrations/lifecycle-messaging-platform.webp)
 
 **[Lifecycle Messaging Platform](../../projects/lifecycle-messaging-platform/)** — Plataforma de mensajería con API, PostgreSQL, colas y un runtime separado para módems GSM.
@@ -32,8 +31,8 @@ Sigo la ruta de una solicitud desde la interfaz hasta el ejecutor, pasando por s
 
 Adaptive Maximo Workbench es un proyecto Demo / Alpha. Su recorrido público permite abrir una orden de trabajo, consultar el activo relacionado y ver las acciones disponibles. La conexión con un sistema Maximo de producción requiere una integración aparte.
 
-## Conversar sobre una tarea
+## Hablemos de tu tarea
 
-Describe el sistema, sus restricciones y dónde ocurren los fallos actuales. Puedo ayudar a definir límites entre componentes y comprobaciones para entender su funcionamiento.
+Contame cómo es el sistema, qué restricciones tiene y dónde está fallando hoy. Puedo ayudarte a definir los límites entre componentes y las comprobaciones que muestren con claridad cómo funciona.
 
 Contacto: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
