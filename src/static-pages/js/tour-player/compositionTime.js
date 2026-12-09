@@ -14,7 +14,7 @@
  * Durations come from the generated schedule-durations projection of the
  * canonical Authoring Project.
  */
-import { CV_SHOW_SCHEDULE_DURATIONS } from '../../data/cvShowScheduleDurations.js';
+import { CV_SHOW_ACTIVE_SCHEDULE_DURATIONS } from '../../data/cvShowActiveDurations.js';
 
 function buildSegments(ids, branchIds, durations, sceneCount) {
   let cursor = 0;
@@ -45,7 +45,7 @@ function buildSegments(ids, branchIds, durations, sceneCount) {
  */
 export function createCvShowCompositionTimeline(story) {
   // A localized story (browser voice) carries the estimated lengths of its own narration.
-  const durations = story?.durations || CV_SHOW_SCHEDULE_DURATIONS.durations;
+  const durations = story?.durations || CV_SHOW_ACTIVE_SCHEDULE_DURATIONS.durations;
   const branchIds = new Set(Object.keys(story?.branches || {}));
   const scenes = (story?.short || []).map(String).filter(Boolean);
   if (!scenes.length) throw new TypeError('CV Show composition timeline requires story.short');

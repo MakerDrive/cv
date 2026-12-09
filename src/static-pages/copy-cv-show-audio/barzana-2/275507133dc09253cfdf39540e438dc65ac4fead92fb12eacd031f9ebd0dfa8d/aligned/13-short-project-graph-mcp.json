@@ -1,0 +1,472 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 36911,
+    "hash": "sha256:e9fefdf76dcf0462813a9176cee5583795ee225b4aaf959ab715d21f2e50f559",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-y/fOzLGXeLqg+x5QBhehPieHCYNOm35/7MjJd0SELFw=",
+  "turns": [
+    {
+      "endMs": 36911,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Cuando trabajan con bases de código grandes, los agentes de IA gastan una cantidad enorme de tokens leyendo código fuente. Para resolver ese problema, desarrollé Project Graph, un servidor MCP abierto que construye un mapa compacto del proyecto, sus componentes y sus dependencias. En la ilustración se muestra cómo, en vez de cargar todo el repositorio, el agente recibe solo la zona que necesita, sus conexiones y documentación estructurada. Y en un modo compacto especial puede leer y editar código comprimido, ahorrando bastante contexto sin perder la visión de conjunto",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 360,
+          "startMs": 80,
+          "text": "Cuando"
+        },
+        {
+          "endMs": 920,
+          "startMs": 460,
+          "text": "trabajan"
+        },
+        {
+          "endMs": 1120,
+          "startMs": 980,
+          "text": "con"
+        },
+        {
+          "endMs": 1540,
+          "startMs": 1180,
+          "text": "bases"
+        },
+        {
+          "endMs": 1660,
+          "startMs": 1600,
+          "text": "de"
+        },
+        {
+          "endMs": 2060,
+          "startMs": 1740,
+          "text": "código"
+        },
+        {
+          "endMs": 2580,
+          "startMs": 2120,
+          "text": "grandes,"
+        },
+        {
+          "endMs": 3100,
+          "startMs": 2980,
+          "text": "los"
+        },
+        {
+          "endMs": 3520,
+          "startMs": 3140,
+          "text": "agentes"
+        },
+        {
+          "endMs": 3720,
+          "startMs": 3580,
+          "text": "de"
+        },
+        {
+          "endMs": 4080,
+          "startMs": 3780,
+          "text": "IA"
+        },
+        {
+          "endMs": 4480,
+          "startMs": 4140,
+          "text": "gastan"
+        },
+        {
+          "endMs": 4760,
+          "startMs": 4620,
+          "text": "una"
+        },
+        {
+          "endMs": 5320,
+          "startMs": 4820,
+          "text": "cantidad"
+        },
+        {
+          "endMs": 5960,
+          "startMs": 5520,
+          "text": "enorme"
+        },
+        {
+          "endMs": 6080,
+          "startMs": 6000,
+          "text": "de"
+        },
+        {
+          "endMs": 6540,
+          "startMs": 6180,
+          "text": "tokens"
+        },
+        {
+          "endMs": 7020,
+          "startMs": 6600,
+          "text": "leyendo"
+        },
+        {
+          "endMs": 7380,
+          "startMs": 7080,
+          "text": "código"
+        },
+        {
+          "endMs": 7840,
+          "startMs": 7480,
+          "text": "fuente."
+        },
+        {
+          "endMs": 8540,
+          "startMs": 8400,
+          "text": "Para"
+        },
+        {
+          "endMs": 9080,
+          "startMs": 8580,
+          "text": "resolver"
+        },
+        {
+          "endMs": 9460,
+          "startMs": 9220,
+          "text": "ese"
+        },
+        {
+          "endMs": 9960,
+          "startMs": 9500,
+          "text": "problema,"
+        },
+        {
+          "endMs": 10580,
+          "startMs": 10060,
+          "text": "desarrollé"
+        },
+        {
+          "endMs": 11000,
+          "startMs": 10660,
+          "text": "Project"
+        },
+        {
+          "endMs": 11380,
+          "startMs": 11080,
+          "text": "Graph,"
+        },
+        {
+          "endMs": 11840,
+          "startMs": 11760,
+          "text": "un"
+        },
+        {
+          "endMs": 12380,
+          "startMs": 11920,
+          "text": "servidor"
+        },
+        {
+          "endMs": 12940,
+          "startMs": 12540,
+          "text": "MCP"
+        },
+        {
+          "endMs": 13500,
+          "startMs": 13000,
+          "text": "abierto"
+        },
+        {
+          "endMs": 13640,
+          "startMs": 13540,
+          "text": "que"
+        },
+        {
+          "endMs": 14280,
+          "startMs": 13700,
+          "text": "construye"
+        },
+        {
+          "endMs": 14420,
+          "startMs": 14340,
+          "text": "un"
+        },
+        {
+          "endMs": 14720,
+          "startMs": 14480,
+          "text": "mapa"
+        },
+        {
+          "endMs": 15320,
+          "startMs": 14800,
+          "text": "compacto"
+        },
+        {
+          "endMs": 15500,
+          "startMs": 15380,
+          "text": "del"
+        },
+        {
+          "endMs": 16100,
+          "startMs": 15560,
+          "text": "proyecto,"
+        },
+        {
+          "endMs": 16640,
+          "startMs": 16500,
+          "text": "sus"
+        },
+        {
+          "endMs": 17320,
+          "startMs": 16680,
+          "text": "componentes"
+        },
+        {
+          "endMs": 17480,
+          "startMs": 17420,
+          "text": "y"
+        },
+        {
+          "endMs": 17700,
+          "startMs": 17540,
+          "text": "sus"
+        },
+        {
+          "endMs": 18480,
+          "startMs": 17760,
+          "text": "dependencias."
+        },
+        {
+          "endMs": 19280,
+          "startMs": 19200,
+          "text": "En"
+        },
+        {
+          "endMs": 19340,
+          "startMs": 19320,
+          "text": "la"
+        },
+        {
+          "endMs": 19980,
+          "startMs": 19380,
+          "text": "ilustración"
+        },
+        {
+          "endMs": 20100,
+          "startMs": 20040,
+          "text": "se"
+        },
+        {
+          "endMs": 20480,
+          "startMs": 20160,
+          "text": "muestra"
+        },
+        {
+          "endMs": 20860,
+          "startMs": 20580,
+          "text": "cómo,"
+        },
+        {
+          "endMs": 21100,
+          "startMs": 21000,
+          "text": "en"
+        },
+        {
+          "endMs": 21320,
+          "startMs": 21160,
+          "text": "vez"
+        },
+        {
+          "endMs": 21440,
+          "startMs": 21360,
+          "text": "de"
+        },
+        {
+          "endMs": 21900,
+          "startMs": 21500,
+          "text": "cargar"
+        },
+        {
+          "endMs": 22240,
+          "startMs": 22040,
+          "text": "todo"
+        },
+        {
+          "endMs": 22320,
+          "startMs": 22260,
+          "text": "el"
+        },
+        {
+          "endMs": 23080,
+          "startMs": 22360,
+          "text": "repositorio,"
+        },
+        {
+          "endMs": 23540,
+          "startMs": 23480,
+          "text": "el"
+        },
+        {
+          "endMs": 23960,
+          "startMs": 23600,
+          "text": "agente"
+        },
+        {
+          "endMs": 24380,
+          "startMs": 24020,
+          "text": "recibe"
+        },
+        {
+          "endMs": 24700,
+          "startMs": 24460,
+          "text": "solo"
+        },
+        {
+          "endMs": 24840,
+          "startMs": 24760,
+          "text": "la"
+        },
+        {
+          "endMs": 25160,
+          "startMs": 24920,
+          "text": "zona"
+        },
+        {
+          "endMs": 25280,
+          "startMs": 25200,
+          "text": "que"
+        },
+        {
+          "endMs": 25860,
+          "startMs": 25320,
+          "text": "necesita,"
+        },
+        {
+          "endMs": 26380,
+          "startMs": 26240,
+          "text": "sus"
+        },
+        {
+          "endMs": 26940,
+          "startMs": 26420,
+          "text": "conexiones"
+        },
+        {
+          "endMs": 27020,
+          "startMs": 26980,
+          "text": "y"
+        },
+        {
+          "endMs": 27760,
+          "startMs": 27080,
+          "text": "documentación"
+        },
+        {
+          "endMs": 28500,
+          "startMs": 27800,
+          "text": "estructurada."
+        },
+        {
+          "endMs": 29080,
+          "startMs": 29040,
+          "text": "Y"
+        },
+        {
+          "endMs": 29180,
+          "startMs": 29100,
+          "text": "en"
+        },
+        {
+          "endMs": 29320,
+          "startMs": 29220,
+          "text": "un"
+        },
+        {
+          "endMs": 29580,
+          "startMs": 29360,
+          "text": "modo"
+        },
+        {
+          "endMs": 30020,
+          "startMs": 29640,
+          "text": "compacto"
+        },
+        {
+          "endMs": 30540,
+          "startMs": 30060,
+          "text": "especial"
+        },
+        {
+          "endMs": 30860,
+          "startMs": 30640,
+          "text": "puede"
+        },
+        {
+          "endMs": 31200,
+          "startMs": 30920,
+          "text": "leer"
+        },
+        {
+          "endMs": 31300,
+          "startMs": 31260,
+          "text": "y"
+        },
+        {
+          "endMs": 31780,
+          "startMs": 31360,
+          "text": "editar"
+        },
+        {
+          "endMs": 32180,
+          "startMs": 31880,
+          "text": "código"
+        },
+        {
+          "endMs": 32860,
+          "startMs": 32259,
+          "text": "comprimido,"
+        },
+        {
+          "endMs": 33680,
+          "startMs": 33280,
+          "text": "ahorrando"
+        },
+        {
+          "endMs": 34140,
+          "startMs": 33740,
+          "text": "bastante"
+        },
+        {
+          "endMs": 34720,
+          "startMs": 34220,
+          "text": "contexto"
+        },
+        {
+          "endMs": 34960,
+          "startMs": 34800,
+          "text": "sin"
+        },
+        {
+          "endMs": 35380,
+          "startMs": 35020,
+          "text": "perder"
+        },
+        {
+          "endMs": 35500,
+          "startMs": 35440,
+          "text": "la"
+        },
+        {
+          "endMs": 35900,
+          "startMs": 35560,
+          "text": "visión"
+        },
+        {
+          "endMs": 36020,
+          "startMs": 35960,
+          "text": "de"
+        },
+        {
+          "endMs": 36700,
+          "startMs": 36100,
+          "text": "conjunto"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-voEn0uTyVkBrSpAqa7KDNb08llF0ZlrIeoNsGv7x3GE="
+}

@@ -28,6 +28,10 @@ cit/CIT_API_KEY
 ## Generated
 /src/static-pages/data/cvShowCompiledProject.js
 /src/static-pages/data/cvShowScheduleDurations.js
+/src/static-pages/data/cvShowCompiledProjectEs.js
+/src/static-pages/data/cvShowScheduleDurationsEs.js
+/src/static-pages/data/cvShowCompiledProjectEn.js
+/src/static-pages/data/cvShowScheduleDurationsEn.js
 
 ## Runtime
 secrets/

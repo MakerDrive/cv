@@ -507,7 +507,7 @@ test('continuity: required soft interaction deadline miss degrades after narrati
 test('continuity: soft visual cells never pause narration once it started', () => {
   for (const cellId of [
     'cv-show:cue:symbiote-workspace.02',
-    'cv-show:cue:symbiote-workspace.06',
+    'cv-show:cue:symbiote-workspace.04',
   ]) {
     assert.equal(
       resolveFailureRecovery(authoredFailureInput(cellId)),

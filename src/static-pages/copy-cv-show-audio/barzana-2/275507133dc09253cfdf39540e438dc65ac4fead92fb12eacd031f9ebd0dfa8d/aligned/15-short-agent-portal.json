@@ -1,0 +1,792 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 59167,
+    "hash": "sha256:fe2ac209fb7c369a9305614f969f45241a5e3e8d95f9d456da562fcd2b815cb1",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-SgUv6PdN9xNTUWfg0kuZB6eg2MYxJ7EhIqR3LwE7+ok=",
+  "turns": [
+    {
+      "endMs": 59167,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Cuando empecé Agent Portal todavía no había una solución adecuada para orquestar distintos harnesses de agentes en un mismo proceso. Así apareció un proyecto abierto, un harness de harnesses que reúne project graph, agent pool y memoria de largo plazo en un único circuito de trabajo. En el centro del sistema hay un kanban ejecutable. Cada columna está asociada a su propio agente, modelo, skills y harness. A medida que avanza la tarea, el sistema cambia de ejecutor automáticamente y aprovecha de forma flexible las suscripciones disponibles. En este esquema se muestra el ciclo completo, una rama de código aislada, la revisión por otro agente y el pase a una persona cuando hay una duda. Y en la galería de la interfaz se ven pantallas reales del portal, la configuración de recursos, las columnas y el movimiento de las tarjetas. De a poco, el portal está pasando al formato de configuración de Symbiot Workspace",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 400,
+          "startMs": 140,
+          "text": "Cuando"
+        },
+        {
+          "endMs": 840,
+          "startMs": 440,
+          "text": "empecé"
+        },
+        {
+          "endMs": 1140,
+          "startMs": 880,
+          "text": "Agent"
+        },
+        {
+          "endMs": 1600,
+          "startMs": 1240,
+          "text": "Portal"
+        },
+        {
+          "endMs": 2060,
+          "startMs": 1720,
+          "text": "todavía"
+        },
+        {
+          "endMs": 2180,
+          "startMs": 2100,
+          "text": "no"
+        },
+        {
+          "endMs": 2420,
+          "startMs": 2200,
+          "text": "había"
+        },
+        {
+          "endMs": 2580,
+          "startMs": 2440,
+          "text": "una"
+        },
+        {
+          "endMs": 2980,
+          "startMs": 2620,
+          "text": "solución"
+        },
+        {
+          "endMs": 3560,
+          "startMs": 3040,
+          "text": "adecuada"
+        },
+        {
+          "endMs": 3820,
+          "startMs": 3660,
+          "text": "para"
+        },
+        {
+          "endMs": 4300,
+          "startMs": 3880,
+          "text": "orquestar"
+        },
+        {
+          "endMs": 4920,
+          "startMs": 4360,
+          "text": "distintos"
+        },
+        {
+          "endMs": 5520,
+          "startMs": 5020,
+          "text": "harnesses"
+        },
+        {
+          "endMs": 5660,
+          "startMs": 5580,
+          "text": "de"
+        },
+        {
+          "endMs": 6260,
+          "startMs": 5700,
+          "text": "agentes"
+        },
+        {
+          "endMs": 6720,
+          "startMs": 6640,
+          "text": "en"
+        },
+        {
+          "endMs": 6860,
+          "startMs": 6760,
+          "text": "un"
+        },
+        {
+          "endMs": 7160,
+          "startMs": 6900,
+          "text": "mismo"
+        },
+        {
+          "endMs": 7780,
+          "startMs": 7240,
+          "text": "proceso."
+        },
+        {
+          "endMs": 8300,
+          "startMs": 8140,
+          "text": "Así"
+        },
+        {
+          "endMs": 8940,
+          "startMs": 8360,
+          "text": "apareció"
+        },
+        {
+          "endMs": 9100,
+          "startMs": 9020,
+          "text": "un"
+        },
+        {
+          "endMs": 9640,
+          "startMs": 9160,
+          "text": "proyecto"
+        },
+        {
+          "endMs": 10140,
+          "startMs": 9700,
+          "text": "abierto,"
+        },
+        {
+          "endMs": 10840,
+          "startMs": 10700,
+          "text": "un"
+        },
+        {
+          "endMs": 11340,
+          "startMs": 10980,
+          "text": "harness"
+        },
+        {
+          "endMs": 11460,
+          "startMs": 11380,
+          "text": "de"
+        },
+        {
+          "endMs": 12040,
+          "startMs": 11500,
+          "text": "harnesses"
+        },
+        {
+          "endMs": 12700,
+          "startMs": 12620,
+          "text": "que"
+        },
+        {
+          "endMs": 13060,
+          "startMs": 12760,
+          "text": "reúne"
+        },
+        {
+          "endMs": 13520,
+          "startMs": 13120,
+          "text": "project"
+        },
+        {
+          "endMs": 13840,
+          "startMs": 13560,
+          "text": "graph,"
+        },
+        {
+          "endMs": 14280,
+          "startMs": 13960,
+          "text": "agent"
+        },
+        {
+          "endMs": 14600,
+          "startMs": 14340,
+          "text": "pool"
+        },
+        {
+          "endMs": 14700,
+          "startMs": 14660,
+          "text": "y"
+        },
+        {
+          "endMs": 15200,
+          "startMs": 14780,
+          "text": "memoria"
+        },
+        {
+          "endMs": 15340,
+          "startMs": 15260,
+          "text": "de"
+        },
+        {
+          "endMs": 15680,
+          "startMs": 15400,
+          "text": "largo"
+        },
+        {
+          "endMs": 16120,
+          "startMs": 15780,
+          "text": "plazo"
+        },
+        {
+          "endMs": 16260,
+          "startMs": 16160,
+          "text": "en"
+        },
+        {
+          "endMs": 16400,
+          "startMs": 16320,
+          "text": "un"
+        },
+        {
+          "endMs": 16820,
+          "startMs": 16520,
+          "text": "único"
+        },
+        {
+          "endMs": 17280,
+          "startMs": 16860,
+          "text": "circuito"
+        },
+        {
+          "endMs": 17380,
+          "startMs": 17300,
+          "text": "de"
+        },
+        {
+          "endMs": 17940,
+          "startMs": 17440,
+          "text": "trabajo."
+        },
+        {
+          "endMs": 18400,
+          "startMs": 18340,
+          "text": "En"
+        },
+        {
+          "endMs": 18560,
+          "startMs": 18440,
+          "text": "el"
+        },
+        {
+          "endMs": 18920,
+          "startMs": 18600,
+          "text": "centro"
+        },
+        {
+          "endMs": 19100,
+          "startMs": 18960,
+          "text": "del"
+        },
+        {
+          "endMs": 19660,
+          "startMs": 19160,
+          "text": "sistema"
+        },
+        {
+          "endMs": 20260,
+          "startMs": 19940,
+          "text": "hay"
+        },
+        {
+          "endMs": 20500,
+          "startMs": 20340,
+          "text": "un"
+        },
+        {
+          "endMs": 20980,
+          "startMs": 20560,
+          "text": "kanban"
+        },
+        {
+          "endMs": 21720,
+          "startMs": 21040,
+          "text": "ejecutable."
+        },
+        {
+          "endMs": 22220,
+          "startMs": 22020,
+          "text": "Cada"
+        },
+        {
+          "endMs": 22680,
+          "startMs": 22260,
+          "text": "columna"
+        },
+        {
+          "endMs": 22940,
+          "startMs": 22740,
+          "text": "está"
+        },
+        {
+          "endMs": 23500,
+          "startMs": 22980,
+          "text": "asociada"
+        },
+        {
+          "endMs": 23560,
+          "startMs": 23520,
+          "text": "a"
+        },
+        {
+          "endMs": 23720,
+          "startMs": 23620,
+          "text": "su"
+        },
+        {
+          "endMs": 24060,
+          "startMs": 23800,
+          "text": "propio"
+        },
+        {
+          "endMs": 24520,
+          "startMs": 24120,
+          "text": "agente,"
+        },
+        {
+          "endMs": 25100,
+          "startMs": 24740,
+          "text": "modelo,"
+        },
+        {
+          "endMs": 25740,
+          "startMs": 25320,
+          "text": "skills"
+        },
+        {
+          "endMs": 25840,
+          "startMs": 25780,
+          "text": "y"
+        },
+        {
+          "endMs": 26320,
+          "startMs": 25920,
+          "text": "harness."
+        },
+        {
+          "endMs": 26780,
+          "startMs": 26740,
+          "text": "A"
+        },
+        {
+          "endMs": 27120,
+          "startMs": 26820,
+          "text": "medida"
+        },
+        {
+          "endMs": 27240,
+          "startMs": 27160,
+          "text": "que"
+        },
+        {
+          "endMs": 27660,
+          "startMs": 27280,
+          "text": "avanza"
+        },
+        {
+          "endMs": 27880,
+          "startMs": 27800,
+          "text": "la"
+        },
+        {
+          "endMs": 28280,
+          "startMs": 27940,
+          "text": "tarea,"
+        },
+        {
+          "endMs": 28700,
+          "startMs": 28640,
+          "text": "el"
+        },
+        {
+          "endMs": 29120,
+          "startMs": 28740,
+          "text": "sistema"
+        },
+        {
+          "endMs": 29540,
+          "startMs": 29240,
+          "text": "cambia"
+        },
+        {
+          "endMs": 29660,
+          "startMs": 29580,
+          "text": "de"
+        },
+        {
+          "endMs": 30120,
+          "startMs": 29700,
+          "text": "ejecutor"
+        },
+        {
+          "endMs": 31140,
+          "startMs": 30180,
+          "text": "automáticamente"
+        },
+        {
+          "endMs": 31520,
+          "startMs": 31480,
+          "text": "y"
+        },
+        {
+          "endMs": 32040,
+          "startMs": 31560,
+          "text": "aprovecha"
+        },
+        {
+          "endMs": 32180,
+          "startMs": 32080,
+          "text": "de"
+        },
+        {
+          "endMs": 32520,
+          "startMs": 32259,
+          "text": "forma"
+        },
+        {
+          "endMs": 33140,
+          "startMs": 32600,
+          "text": "flexible"
+        },
+        {
+          "endMs": 33320,
+          "startMs": 33180,
+          "text": "las"
+        },
+        {
+          "endMs": 34060,
+          "startMs": 33360,
+          "text": "suscripciones"
+        },
+        {
+          "endMs": 34780,
+          "startMs": 34100,
+          "text": "disponibles."
+        },
+        {
+          "endMs": 35360,
+          "startMs": 35300,
+          "text": "En"
+        },
+        {
+          "endMs": 35580,
+          "startMs": 35400,
+          "text": "este"
+        },
+        {
+          "endMs": 36120,
+          "startMs": 35620,
+          "text": "esquema"
+        },
+        {
+          "endMs": 36260,
+          "startMs": 36180,
+          "text": "se"
+        },
+        {
+          "endMs": 36620,
+          "startMs": 36320,
+          "text": "muestra"
+        },
+        {
+          "endMs": 36740,
+          "startMs": 36660,
+          "text": "el"
+        },
+        {
+          "endMs": 37060,
+          "startMs": 36780,
+          "text": "ciclo"
+        },
+        {
+          "endMs": 37600,
+          "startMs": 37100,
+          "text": "completo,"
+        },
+        {
+          "endMs": 38140,
+          "startMs": 38000,
+          "text": "una"
+        },
+        {
+          "endMs": 38460,
+          "startMs": 38200,
+          "text": "rama"
+        },
+        {
+          "endMs": 38620,
+          "startMs": 38500,
+          "text": "de"
+        },
+        {
+          "endMs": 39040,
+          "startMs": 38660,
+          "text": "código"
+        },
+        {
+          "endMs": 39560,
+          "startMs": 39080,
+          "text": "aislada,"
+        },
+        {
+          "endMs": 40060,
+          "startMs": 40000,
+          "text": "la"
+        },
+        {
+          "endMs": 40580,
+          "startMs": 40120,
+          "text": "revisión"
+        },
+        {
+          "endMs": 40740,
+          "startMs": 40640,
+          "text": "por"
+        },
+        {
+          "endMs": 40980,
+          "startMs": 40780,
+          "text": "otro"
+        },
+        {
+          "endMs": 41500,
+          "startMs": 41040,
+          "text": "agente"
+        },
+        {
+          "endMs": 41840,
+          "startMs": 41800,
+          "text": "y"
+        },
+        {
+          "endMs": 42000,
+          "startMs": 41880,
+          "text": "el"
+        },
+        {
+          "endMs": 42320,
+          "startMs": 42060,
+          "text": "pase"
+        },
+        {
+          "endMs": 42400,
+          "startMs": 42360,
+          "text": "a"
+        },
+        {
+          "endMs": 42580,
+          "startMs": 42440,
+          "text": "una"
+        },
+        {
+          "endMs": 43020,
+          "startMs": 42620,
+          "text": "persona"
+        },
+        {
+          "endMs": 43360,
+          "startMs": 43100,
+          "text": "cuando"
+        },
+        {
+          "endMs": 43580,
+          "startMs": 43380,
+          "text": "hay"
+        },
+        {
+          "endMs": 43800,
+          "startMs": 43660,
+          "text": "una"
+        },
+        {
+          "endMs": 44160,
+          "startMs": 43860,
+          "text": "duda."
+        },
+        {
+          "endMs": 44740,
+          "startMs": 44700,
+          "text": "Y"
+        },
+        {
+          "endMs": 44840,
+          "startMs": 44780,
+          "text": "en"
+        },
+        {
+          "endMs": 44960,
+          "startMs": 44880,
+          "text": "la"
+        },
+        {
+          "endMs": 45440,
+          "startMs": 45020,
+          "text": "galería"
+        },
+        {
+          "endMs": 45560,
+          "startMs": 45500,
+          "text": "de"
+        },
+        {
+          "endMs": 45680,
+          "startMs": 45620,
+          "text": "la"
+        },
+        {
+          "endMs": 46260,
+          "startMs": 45700,
+          "text": "interfaz"
+        },
+        {
+          "endMs": 46640,
+          "startMs": 46560,
+          "text": "se"
+        },
+        {
+          "endMs": 46840,
+          "startMs": 46680,
+          "text": "ven"
+        },
+        {
+          "endMs": 47580,
+          "startMs": 46920,
+          "text": "pantallas"
+        },
+        {
+          "endMs": 48020,
+          "startMs": 47660,
+          "text": "reales"
+        },
+        {
+          "endMs": 48180,
+          "startMs": 48060,
+          "text": "del"
+        },
+        {
+          "endMs": 48680,
+          "startMs": 48260,
+          "text": "portal,"
+        },
+        {
+          "endMs": 49080,
+          "startMs": 49020,
+          "text": "la"
+        },
+        {
+          "endMs": 49840,
+          "startMs": 49140,
+          "text": "configuración"
+        },
+        {
+          "endMs": 49920,
+          "startMs": 49860,
+          "text": "de"
+        },
+        {
+          "endMs": 50500,
+          "startMs": 49980,
+          "text": "recursos,"
+        },
+        {
+          "endMs": 50780,
+          "startMs": 50640,
+          "text": "las"
+        },
+        {
+          "endMs": 51340,
+          "startMs": 50820,
+          "text": "columnas"
+        },
+        {
+          "endMs": 51640,
+          "startMs": 51620,
+          "text": "y"
+        },
+        {
+          "endMs": 51740,
+          "startMs": 51660,
+          "text": "el"
+        },
+        {
+          "endMs": 52260,
+          "startMs": 51780,
+          "text": "movimiento"
+        },
+        {
+          "endMs": 52360,
+          "startMs": 52300,
+          "text": "de"
+        },
+        {
+          "endMs": 52540,
+          "startMs": 52400,
+          "text": "las"
+        },
+        {
+          "endMs": 53140,
+          "startMs": 52580,
+          "text": "tarjetas."
+        },
+        {
+          "endMs": 53900,
+          "startMs": 53820,
+          "text": "De"
+        },
+        {
+          "endMs": 54000,
+          "startMs": 53960,
+          "text": "a"
+        },
+        {
+          "endMs": 54420,
+          "startMs": 54100,
+          "text": "poco,"
+        },
+        {
+          "endMs": 54720,
+          "startMs": 54660,
+          "text": "el"
+        },
+        {
+          "endMs": 55100,
+          "startMs": 54820,
+          "text": "portal"
+        },
+        {
+          "endMs": 55400,
+          "startMs": 55160,
+          "text": "está"
+        },
+        {
+          "endMs": 55780,
+          "startMs": 55440,
+          "text": "pasando"
+        },
+        {
+          "endMs": 55880,
+          "startMs": 55800,
+          "text": "al"
+        },
+        {
+          "endMs": 56360,
+          "startMs": 55940,
+          "text": "formato"
+        },
+        {
+          "endMs": 56480,
+          "startMs": 56400,
+          "text": "de"
+        },
+        {
+          "endMs": 57300,
+          "startMs": 56540,
+          "text": "configuración"
+        },
+        {
+          "endMs": 57720,
+          "startMs": 57620,
+          "text": "de"
+        },
+        {
+          "endMs": 58260,
+          "startMs": 57780,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 58920,
+          "startMs": 58340,
+          "text": "Workspace"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-g+ee0YhjQAIgN0d3qEd+9dLAZB4WpwvGx9gGAXhUDFg="
+}

@@ -98,7 +98,7 @@ function findTreeRow(workspace, entryId, runtime) {
   return rows.find((row) => row.dataset.treeId === treeId) || null;
 }
 
-function firstVisibleSibling(anchor) {
+function resolveArticleBlockContent(anchor) {
   let sibling = anchor?.nextElementSibling;
   while (sibling?.classList?.contains('portfolio-tour-target')) sibling = sibling.nextElementSibling;
   return sibling || anchor?.parentElement || anchor;
@@ -200,7 +200,7 @@ function resolveTargetElement(workspace, runtime, targetId) {
     if (visibleElement(showPlayer)) return showPlayer;
   }
   const direct = document.querySelector(`[data-tour-target="${escapeAttributeSelectorValue(targetId)}"]`);
-  const directTarget = direct ? firstVisibleSibling(direct) : null;
+  const directTarget = direct ? resolveArticleBlockContent(direct) : null;
   if (directTarget?.matches?.('video, audio')) return directTarget;
   if (visibleElement(directTarget)) return directTarget;
   const semanticTarget = resolveCvShowSemanticTarget(workspace, runtime, targetId, { document });
@@ -276,7 +276,18 @@ function resolvePanelActionTarget(workspace, runtime, action) {
       || canvas
       || panel;
   }
-  return resolveTargetElement(workspace, runtime, action?.target);
+  let target = resolveTargetElement(workspace, runtime, action?.target);
+  if (action?.type !== 'native-selection' || !action.quote || !action.target?.startsWith('article.')) {
+    return target;
+  }
+  let normalizedQuote = action.quote.replace(/\s+/g, ' ').trim();
+  for (let element = target; element; element = element.nextElementSibling) {
+    if (element.classList?.contains('portfolio-tour-target')) break;
+    if (element.matches?.('h1, h2, h3, h4, h5, h6')) continue;
+    let text = element.textContent?.replace(/\s+/g, ' ').trim();
+    if (text?.includes(normalizedQuote)) return element;
+  }
+  return target;
 }
 
 function findPanelNode(node, panelType) {

@@ -20,6 +20,8 @@ import {
 } from '../src/static-pages/data/portfolioGraphSnapshot.js';
 import { CV_SHOW_AUDIO_RELEASE } from '../src/static-pages/data/cvShowPresentationProject.js';
 import { CV_SHOW_WEB_AUDIO_RELEASE } from '../src/static-pages/data/cvShowWebAudioRelease.js';
+import { CV_SHOW_WEB_AUDIO_RELEASE_EN } from '../src/static-pages/data/cvShowWebAudioReleaseEn.js';
+import { CV_SHOW_WEB_AUDIO_RELEASE_ES } from '../src/static-pages/data/cvShowWebAudioReleaseEs.js';
 import { verifyCvShowWebAudio } from './verify-cv-show-web-audio.js';
 
 export const EXECUTABLE_ASSET_ALLOWLIST = Object.freeze([
@@ -380,6 +382,7 @@ export async function verifyCvShowWebAudioPublication({
   rootDir = path.resolve(fileURLToPath(new URL('..', import.meta.url))),
   distDir = path.join(rootDir, 'dist'),
   selector = CV_SHOW_WEB_AUDIO_RELEASE,
+  translatedSelectors = [CV_SHOW_WEB_AUDIO_RELEASE_ES, CV_SHOW_WEB_AUDIO_RELEASE_EN],
 } = {}) {
   if (
     selector?.voiceId !== CV_SHOW_AUDIO_RELEASE.manifests.voice
@@ -389,56 +392,71 @@ export async function verifyCvShowWebAudioPublication({
       'Verification failed: selected CV Show web audio does not match the current voice and locale.',
     );
   }
-  let releaseRelativeRoot = cvShowReleaseRelativeRoot(selector);
+  let selectors = [selector, ...translatedSelectors];
+  let prefixes = selectors.map((item) => `${cvShowReleaseRelativeRoot(item)}/`);
   let sourceBase = path.join(rootDir, 'src/static-pages/copy-cv-show-audio');
   let distBase = path.join(distDir, 'cv-show-audio');
-  let sourceRoot = path.join(sourceBase, releaseRelativeRoot);
-  let distRoot = path.join(distBase, releaseRelativeRoot);
   let [sourceFiles, distFiles] = await Promise.all([
     getAllFiles(sourceBase),
     getAllFiles(distBase),
   ]);
   let sourceInventory = relativeInventory(sourceBase, sourceFiles);
   let distInventory = relativeInventory(distBase, distFiles);
-  let expectedPrefix = `${releaseRelativeRoot}/`;
-  let sourceUnexpected = sourceInventory.filter((file) => !file.startsWith(expectedPrefix));
-  let distUnexpected = distInventory.filter((file) => !file.startsWith(expectedPrefix));
-  let sourceManifest = JSON.parse(await fs.readFile(path.join(sourceRoot, 'manifest.json'), 'utf8'));
-  let expectedFileCount = 1 + (Array.isArray(sourceManifest.clips) ? sourceManifest.clips.length * 2 : 0);
+  let manifests = await Promise.all(prefixes.map(async (prefix) => (
+    JSON.parse(await fs.readFile(path.join(sourceBase, prefix, 'manifest.json'), 'utf8'))
+  )));
+  let fileCounts = manifests.map((manifest) => (
+    1 + (Array.isArray(manifest.clips) ? manifest.clips.length * 2 : 0)
+  ));
+  let expectedFileCount = fileCounts.reduce((total, count) => total + count, 0);
+  let isUnexpected = (file) => !prefixes.some((prefix) => file.startsWith(prefix));
   if (
-    expectedFileCount < 3
+    fileCounts.some((count) => count < 3)
     || sourceInventory.length !== expectedFileCount
     || distInventory.length !== expectedFileCount
-    || sourceUnexpected.length > 0
-    || distUnexpected.length > 0
+    || sourceInventory.some(isUnexpected)
+    || distInventory.some(isUnexpected)
     || JSON.stringify(sourceInventory) !== JSON.stringify(distInventory)
   ) {
     throw new Error(
       'Verification failed: public CV Show audio tree contains unexpected files or differs from source.',
     );
   }
-  let [sourceResult, distResult] = await Promise.all([
-    verifyCvShowWebAudio({ root: sourceRoot, selector, verifyMedia: false }),
-    verifyCvShowWebAudio({ root: distRoot, selector, verifyMedia: false }),
-  ]);
-  verifyCvShowWebAudioMasterCompatibility({ selector, manifest: sourceManifest });
-  if (
-    sourceResult.treeInventorySha256 !== distResult.treeInventorySha256
-    || sourceResult.manifestSha256 !== distResult.manifestSha256
-    || sourceResult.manifestBytes !== distResult.manifestBytes
-    || sourceResult.totalDeliveryBytes !== distResult.totalDeliveryBytes
-  ) {
-    throw new Error(
-      'Verification failed: copied CV Show web-audio bytes differ from the tracked source release.',
-    );
+  let results = [];
+  for (let [index, item] of selectors.entries()) {
+    let [sourceResult, distResult] = await Promise.all([sourceBase, distBase].map((base) => (
+      verifyCvShowWebAudio({
+        root: path.join(base, prefixes[index]),
+        selector: item,
+        verifyMedia: false,
+      })
+    )));
+    verifyCvShowWebAudioMasterCompatibility({
+      selector: item,
+      manifest: manifests[index],
+      ...(index ? { release: { manifests: { voice: item.voiceId, locale: item.locale } } } : {}),
+    });
+    if (
+      sourceResult.treeInventorySha256 !== distResult.treeInventorySha256
+      || sourceResult.manifestSha256 !== distResult.manifestSha256
+      || sourceResult.manifestBytes !== distResult.manifestBytes
+      || sourceResult.totalDeliveryBytes !== distResult.totalDeliveryBytes
+    ) {
+      throw new Error(
+        'Verification failed: copied CV Show web-audio bytes differ from the tracked source release.',
+      );
+    }
+    results.push(distResult);
   }
+  let [primary] = results;
   return Object.freeze({
-    releaseId: distResult.releaseId,
-    revision: distResult.revision,
-    files: distResult.files,
-    clips: distResult.clips,
-    alignedSequences: distResult.alignedSequences,
-    mediaProbed: distResult.mediaProbed,
+    releaseId: primary.releaseId,
+    revision: primary.revision,
+    files: primary.files,
+    clips: primary.clips,
+    alignedSequences: primary.alignedSequences,
+    mediaProbed: primary.mediaProbed,
+    translatedReleaseIds: results.slice(1).map((result) => result.releaseId),
   });
 }
 

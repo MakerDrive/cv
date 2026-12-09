@@ -5,8 +5,10 @@ import {
   validatePresentationAuthoringProject,
 } from 'symbiote-workspace/browser';
 
-import { CV_SHOW_COMPILED_PROJECT_INPUT } from './cvShowCompiledProject.js';
-import { CV_SHOW_WEB_AUDIO_RELEASE } from './cvShowWebAudioRelease.js';
+import {
+  CV_SHOW_ACTIVE_PROJECT_INPUT,
+  CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE,
+} from './cvShowActiveRelease.js';
 
 function freezeDeep(value) {
   if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
@@ -16,14 +18,14 @@ function freezeDeep(value) {
 
 // The project is compiled from the ShowMD catalog (src/static-pages/copy-cv-show-md) by scripts/cv-show-md-build.js;
 // docs/showmd-format.md, section 0. The generated module is not kept in Git.
-export const CV_SHOW_AUTHORING_PROJECT_INPUT = freezeDeep(CV_SHOW_COMPILED_PROJECT_INPUT);
+export const CV_SHOW_AUTHORING_PROJECT_INPUT = freezeDeep(CV_SHOW_ACTIVE_PROJECT_INPUT);
 
 export const CV_SHOW_AUDIO_RELEASE = freezeDeep({
   schemaVersion: 'cv-show-audio-release-v1',
-  releaseId: CV_SHOW_WEB_AUDIO_RELEASE.sourceMasterReleaseId,
+  releaseId: CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.sourceMasterReleaseId,
   manifests: {
-    locale: CV_SHOW_WEB_AUDIO_RELEASE.locale,
-    voice: CV_SHOW_WEB_AUDIO_RELEASE.voiceId,
+    locale: CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.locale,
+    voice: CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.voiceId,
   },
   project: {
     revision: CV_SHOW_AUTHORING_PROJECT_INPUT.revision,

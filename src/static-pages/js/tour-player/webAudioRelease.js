@@ -1,5 +1,8 @@
 import { SHOW_ALIGNED_SEQUENCE_VERSION } from 'robla/player/visual';
 
+import { CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE } from '../../data/cvShowActiveRelease.js';
+import { CV_SHOW_RECORDED_LOCALE } from '../../data/cvShowRecordedLocale.js';
+
 const SELECTOR_SCHEMA = 'cv-show-web-audio-selector-v1';
 const RELEASE_SCHEMA = 'cv-show-web-audio-release-v1';
 const SETTINGS_STORAGE_KEY = 'cv-show-settings';
@@ -126,6 +129,10 @@ function readJsonConfig(source) {
 }
 
 function readAppConfig(documentRef) {
+  // The page embeds the Russian release; another recorded language brings its own selector.
+  if (CV_SHOW_RECORDED_LOCALE !== 'ru') {
+    return projectCvShowWebAudioReleaseConfig(CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE);
+  }
   return readJsonConfig(documentRef?.getElementById?.('pulse-show-config')?.textContent);
 }
 

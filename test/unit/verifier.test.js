@@ -7,6 +7,8 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { CV_SHOW_AUDIO_RELEASE } from '../../src/static-pages/data/cvShowPresentationProject.js';
 import { CV_SHOW_WEB_AUDIO_RELEASE } from '../../src/static-pages/data/cvShowWebAudioRelease.js';
+import { CV_SHOW_WEB_AUDIO_RELEASE_EN } from '../../src/static-pages/data/cvShowWebAudioReleaseEn.js';
+import { CV_SHOW_WEB_AUDIO_RELEASE_ES } from '../../src/static-pages/data/cvShowWebAudioReleaseEs.js';
 import {
   resolveScriptPath,
   verifyHtmlContent,
@@ -520,6 +522,7 @@ test('production verifier binds the exact selected public audio tree without med
     clips: 23,
     alignedSequences: 23,
     mediaProbed: false,
+    translatedReleaseIds: [CV_SHOW_WEB_AUDIO_RELEASE_ES.releaseId, CV_SHOW_WEB_AUDIO_RELEASE_EN.releaseId],
   });
   let manifest = JSON.parse(await fs.readFile(path.join(
     rootDir,

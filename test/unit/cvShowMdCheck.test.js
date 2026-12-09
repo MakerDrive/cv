@@ -82,7 +82,7 @@ test('catalog: every CV scene passes the static check', () => {
   const sink = collect();
   const code = runCvShowMdCheck({ out: sink.out });
   assert.equal(code, 0, sink.text());
-  assert.match(sink.text(), /cv-show:check OK: 23 files, 23 scenes, \d+ cues, 0 errors/u);
+  assert.match(sink.text(), /cv-show:check OK: 69 files, 69 scenes, \d+ cues, 0 errors/u);
 });
 
 test('registry: every fixed id mirrored from the resolver is still a literal in its source', async () => {

@@ -1,0 +1,492 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 38296,
+    "hash": "sha256:2b9bd31a302cce1a1391a2738c91963210cb48af497d013e4ff0d6e36b231746",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-0878CPWlYRtH0tCi4jQfMIkHZ9b6asNlLCz1YYyo54g=",
+  "turns": [
+    {
+      "endMs": 38296,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "F360 Studio hace copias digitales de altísimo detalle de objetos reales que se pueden mirar desde todos los ángulos. Fundé este estudio y llevé la disciplina del escaneo 3D de museo a la captura comercial. En este esquema se muestra el recorrido de producción completo, desde el equipo de captura, la luz controlada y el control del material hasta la reconstrucción de geometría y texturas y la publicación final. En el vídeo se ve el resultado terminado con ese nivel de detalle. Así, tecnologías que antes investigaba se convirtieron en un servicio comercial completo.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 1340,
+          "startMs": 180,
+          "text": "F360"
+        },
+        {
+          "endMs": 1860,
+          "startMs": 1500,
+          "text": "Studio"
+        },
+        {
+          "endMs": 2240,
+          "startMs": 1880,
+          "text": "hace"
+        },
+        {
+          "endMs": 2640,
+          "startMs": 2320,
+          "text": "copias"
+        },
+        {
+          "endMs": 3300,
+          "startMs": 2700,
+          "text": "digitales"
+        },
+        {
+          "endMs": 3560,
+          "startMs": 3420,
+          "text": "de"
+        },
+        {
+          "endMs": 4180,
+          "startMs": 3600,
+          "text": "altísimo"
+        },
+        {
+          "endMs": 4620,
+          "startMs": 4220,
+          "text": "detalle"
+        },
+        {
+          "endMs": 4740,
+          "startMs": 4660,
+          "text": "de"
+        },
+        {
+          "endMs": 5200,
+          "startMs": 4780,
+          "text": "objetos"
+        },
+        {
+          "endMs": 5720,
+          "startMs": 5300,
+          "text": "reales"
+        },
+        {
+          "endMs": 5920,
+          "startMs": 5860,
+          "text": "que"
+        },
+        {
+          "endMs": 6080,
+          "startMs": 5960,
+          "text": "se"
+        },
+        {
+          "endMs": 6400,
+          "startMs": 6100,
+          "text": "pueden"
+        },
+        {
+          "endMs": 6740,
+          "startMs": 6440,
+          "text": "mirar"
+        },
+        {
+          "endMs": 7360,
+          "startMs": 7060,
+          "text": "desde"
+        },
+        {
+          "endMs": 7720,
+          "startMs": 7420,
+          "text": "todos"
+        },
+        {
+          "endMs": 7920,
+          "startMs": 7780,
+          "text": "los"
+        },
+        {
+          "endMs": 8560,
+          "startMs": 8119,
+          "text": "ángulos."
+        },
+        {
+          "endMs": 9440,
+          "startMs": 9160,
+          "text": "Fundé"
+        },
+        {
+          "endMs": 9680,
+          "startMs": 9500,
+          "text": "este"
+        },
+        {
+          "endMs": 10140,
+          "startMs": 9700,
+          "text": "estudio"
+        },
+        {
+          "endMs": 10380,
+          "startMs": 10300,
+          "text": "y"
+        },
+        {
+          "endMs": 10920,
+          "startMs": 10540,
+          "text": "llevé"
+        },
+        {
+          "endMs": 11060,
+          "startMs": 10980,
+          "text": "la"
+        },
+        {
+          "endMs": 11720,
+          "startMs": 11120,
+          "text": "disciplina"
+        },
+        {
+          "endMs": 11860,
+          "startMs": 11760,
+          "text": "del"
+        },
+        {
+          "endMs": 12380,
+          "startMs": 11920,
+          "text": "escaneo"
+        },
+        {
+          "endMs": 13000,
+          "startMs": 12480,
+          "text": "3D"
+        },
+        {
+          "endMs": 13400,
+          "startMs": 13340,
+          "text": "de"
+        },
+        {
+          "endMs": 13860,
+          "startMs": 13480,
+          "text": "museo"
+        },
+        {
+          "endMs": 14000,
+          "startMs": 13980,
+          "text": "a"
+        },
+        {
+          "endMs": 14100,
+          "startMs": 14060,
+          "text": "la"
+        },
+        {
+          "endMs": 14580,
+          "startMs": 14160,
+          "text": "captura"
+        },
+        {
+          "endMs": 15240,
+          "startMs": 14680,
+          "text": "comercial."
+        },
+        {
+          "endMs": 15980,
+          "startMs": 15900,
+          "text": "En"
+        },
+        {
+          "endMs": 16239,
+          "startMs": 16040,
+          "text": "este"
+        },
+        {
+          "endMs": 16680,
+          "startMs": 16280,
+          "text": "esquema"
+        },
+        {
+          "endMs": 16840,
+          "startMs": 16760,
+          "text": "se"
+        },
+        {
+          "endMs": 17280,
+          "startMs": 16920,
+          "text": "muestra"
+        },
+        {
+          "endMs": 17400,
+          "startMs": 17320,
+          "text": "el"
+        },
+        {
+          "endMs": 17920,
+          "startMs": 17460,
+          "text": "recorrido"
+        },
+        {
+          "endMs": 18020,
+          "startMs": 17960,
+          "text": "de"
+        },
+        {
+          "endMs": 18560,
+          "startMs": 18100,
+          "text": "producción"
+        },
+        {
+          "endMs": 19120,
+          "startMs": 18620,
+          "text": "completo,"
+        },
+        {
+          "endMs": 19760,
+          "startMs": 19540,
+          "text": "desde"
+        },
+        {
+          "endMs": 19880,
+          "startMs": 19820,
+          "text": "el"
+        },
+        {
+          "endMs": 20260,
+          "startMs": 19940,
+          "text": "equipo"
+        },
+        {
+          "endMs": 20360,
+          "startMs": 20300,
+          "text": "de"
+        },
+        {
+          "endMs": 20900,
+          "startMs": 20440,
+          "text": "captura,"
+        },
+        {
+          "endMs": 21340,
+          "startMs": 21280,
+          "text": "la"
+        },
+        {
+          "endMs": 21580,
+          "startMs": 21400,
+          "text": "luz"
+        },
+        {
+          "endMs": 22260,
+          "startMs": 21640,
+          "text": "controlada"
+        },
+        {
+          "endMs": 22540,
+          "startMs": 22500,
+          "text": "y"
+        },
+        {
+          "endMs": 22660,
+          "startMs": 22580,
+          "text": "el"
+        },
+        {
+          "endMs": 23100,
+          "startMs": 22720,
+          "text": "control"
+        },
+        {
+          "endMs": 23260,
+          "startMs": 23160,
+          "text": "del"
+        },
+        {
+          "endMs": 23820,
+          "startMs": 23320,
+          "text": "material"
+        },
+        {
+          "endMs": 24240,
+          "startMs": 23960,
+          "text": "hasta"
+        },
+        {
+          "endMs": 24380,
+          "startMs": 24300,
+          "text": "la"
+        },
+        {
+          "endMs": 25140,
+          "startMs": 24440,
+          "text": "reconstrucción"
+        },
+        {
+          "endMs": 25240,
+          "startMs": 25180,
+          "text": "de"
+        },
+        {
+          "endMs": 25920,
+          "startMs": 25300,
+          "text": "geometría"
+        },
+        {
+          "endMs": 26020,
+          "startMs": 26000,
+          "text": "y"
+        },
+        {
+          "endMs": 26700,
+          "startMs": 26100,
+          "text": "texturas"
+        },
+        {
+          "endMs": 26940,
+          "startMs": 26880,
+          "text": "y"
+        },
+        {
+          "endMs": 27060,
+          "startMs": 27000,
+          "text": "la"
+        },
+        {
+          "endMs": 27740,
+          "startMs": 27140,
+          "text": "publicación"
+        },
+        {
+          "endMs": 28200,
+          "startMs": 27820,
+          "text": "final."
+        },
+        {
+          "endMs": 28900,
+          "startMs": 28820,
+          "text": "En"
+        },
+        {
+          "endMs": 29040,
+          "startMs": 28940,
+          "text": "el"
+        },
+        {
+          "endMs": 29320,
+          "startMs": 29080,
+          "text": "vídeo"
+        },
+        {
+          "endMs": 29480,
+          "startMs": 29400,
+          "text": "se"
+        },
+        {
+          "endMs": 29660,
+          "startMs": 29540,
+          "text": "ve"
+        },
+        {
+          "endMs": 29800,
+          "startMs": 29720,
+          "text": "el"
+        },
+        {
+          "endMs": 30380,
+          "startMs": 29860,
+          "text": "resultado"
+        },
+        {
+          "endMs": 30960,
+          "startMs": 30440,
+          "text": "terminado"
+        },
+        {
+          "endMs": 31200,
+          "startMs": 31040,
+          "text": "con"
+        },
+        {
+          "endMs": 31460,
+          "startMs": 31280,
+          "text": "ese"
+        },
+        {
+          "endMs": 31840,
+          "startMs": 31520,
+          "text": "nivel"
+        },
+        {
+          "endMs": 32080,
+          "startMs": 31980,
+          "text": "de"
+        },
+        {
+          "endMs": 32700,
+          "startMs": 32140,
+          "text": "detalle."
+        },
+        {
+          "endMs": 33440,
+          "startMs": 33200,
+          "text": "Así,"
+        },
+        {
+          "endMs": 34280,
+          "startMs": 33540,
+          "text": "tecnologías"
+        },
+        {
+          "endMs": 34440,
+          "startMs": 34340,
+          "text": "que"
+        },
+        {
+          "endMs": 34760,
+          "startMs": 34500,
+          "text": "antes"
+        },
+        {
+          "endMs": 35500,
+          "startMs": 34800,
+          "text": "investigaba"
+        },
+        {
+          "endMs": 35700,
+          "startMs": 35620,
+          "text": "se"
+        },
+        {
+          "endMs": 36300,
+          "startMs": 35740,
+          "text": "convirtieron"
+        },
+        {
+          "endMs": 36400,
+          "startMs": 36340,
+          "text": "en"
+        },
+        {
+          "endMs": 36540,
+          "startMs": 36460,
+          "text": "un"
+        },
+        {
+          "endMs": 36980,
+          "startMs": 36580,
+          "text": "servicio"
+        },
+        {
+          "endMs": 37480,
+          "startMs": 37060,
+          "text": "comercial"
+        },
+        {
+          "endMs": 38080,
+          "startMs": 37540,
+          "text": "completo."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-XkHB4hjjNicIl1NwsmE3ZatglAAIG/v1sVqbVmjTi+w="
+}

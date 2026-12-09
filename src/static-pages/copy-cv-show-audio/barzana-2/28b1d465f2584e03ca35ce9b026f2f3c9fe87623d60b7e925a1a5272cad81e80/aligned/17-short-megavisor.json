@@ -1,0 +1,712 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 49763,
+    "hash": "sha256:be74d9510af8eeb500614d77d60416555380a5643cbdf158258033d5e45fd942",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-sejsRLUmpGG+KobUC99uhQNu6qke4K0yGurZCpA90bA=",
+  "turns": [
+    {
+      "endMs": 49763,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "My engineering experience started long before the era of vibe coding. I didn't only write software, I also built the hardware that this software controlled. One of the main starting points was Megavisor, a cloud platform for three hundred and sixty degree photos, spherical panoramas, and virtual tours. As co-founder and CTO, I ran the Gate nine three D photo studio, was responsible for R&D on the capture side, and built equipment for fast automated shooting. This diagram and the overview video show how the formats came together in a single interactive player. Right from a panorama of a room, you could open an object and spin it around from every side. And when the volume of on-site shoots grew, the process had to be put on a production line. And so Photo Pizza was born inside Megavisor.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 280,
+          "startMs": 120,
+          "text": "My"
+        },
+        {
+          "endMs": 940,
+          "startMs": 360,
+          "text": "engineering"
+        },
+        {
+          "endMs": 1740,
+          "startMs": 1000,
+          "text": "experience"
+        },
+        {
+          "endMs": 2320,
+          "startMs": 1880,
+          "text": "started"
+        },
+        {
+          "endMs": 2620,
+          "startMs": 2420,
+          "text": "long"
+        },
+        {
+          "endMs": 2960,
+          "startMs": 2680,
+          "text": "before"
+        },
+        {
+          "endMs": 3080,
+          "startMs": 3000,
+          "text": "the"
+        },
+        {
+          "endMs": 3400,
+          "startMs": 3180,
+          "text": "era"
+        },
+        {
+          "endMs": 3580,
+          "startMs": 3440,
+          "text": "of"
+        },
+        {
+          "endMs": 3880,
+          "startMs": 3640,
+          "text": "vibe"
+        },
+        {
+          "endMs": 4380,
+          "startMs": 3960,
+          "text": "coding."
+        },
+        {
+          "endMs": 4840,
+          "startMs": 4780,
+          "text": "I"
+        },
+        {
+          "endMs": 5180,
+          "startMs": 4880,
+          "text": "didn't"
+        },
+        {
+          "endMs": 5480,
+          "startMs": 5260,
+          "text": "only"
+        },
+        {
+          "endMs": 5720,
+          "startMs": 5500,
+          "text": "write"
+        },
+        {
+          "endMs": 6240,
+          "startMs": 5760,
+          "text": "software,"
+        },
+        {
+          "endMs": 6680,
+          "startMs": 6600,
+          "text": "I"
+        },
+        {
+          "endMs": 7000,
+          "startMs": 6760,
+          "text": "also"
+        },
+        {
+          "endMs": 7380,
+          "startMs": 7080,
+          "text": "built"
+        },
+        {
+          "endMs": 7520,
+          "startMs": 7440,
+          "text": "the"
+        },
+        {
+          "endMs": 8039,
+          "startMs": 7580,
+          "text": "hardware"
+        },
+        {
+          "endMs": 8260,
+          "startMs": 8119,
+          "text": "that"
+        },
+        {
+          "endMs": 8500,
+          "startMs": 8340,
+          "text": "this"
+        },
+        {
+          "endMs": 8920,
+          "startMs": 8540,
+          "text": "software"
+        },
+        {
+          "endMs": 9500,
+          "startMs": 8980,
+          "text": "controlled."
+        },
+        {
+          "endMs": 10180,
+          "startMs": 10060,
+          "text": "One"
+        },
+        {
+          "endMs": 10320,
+          "startMs": 10240,
+          "text": "of"
+        },
+        {
+          "endMs": 10420,
+          "startMs": 10360,
+          "text": "the"
+        },
+        {
+          "endMs": 10660,
+          "startMs": 10480,
+          "text": "main"
+        },
+        {
+          "endMs": 11180,
+          "startMs": 10780,
+          "text": "starting"
+        },
+        {
+          "endMs": 11640,
+          "startMs": 11280,
+          "text": "points"
+        },
+        {
+          "endMs": 11920,
+          "startMs": 11760,
+          "text": "was"
+        },
+        {
+          "endMs": 12640,
+          "startMs": 12000,
+          "text": "Megavisor,"
+        },
+        {
+          "endMs": 13060,
+          "startMs": 13000,
+          "text": "a"
+        },
+        {
+          "endMs": 13360,
+          "startMs": 13120,
+          "text": "cloud"
+        },
+        {
+          "endMs": 13880,
+          "startMs": 13420,
+          "text": "platform"
+        },
+        {
+          "endMs": 14140,
+          "startMs": 13960,
+          "text": "for"
+        },
+        {
+          "endMs": 14380,
+          "startMs": 14220,
+          "text": "three"
+        },
+        {
+          "endMs": 14720,
+          "startMs": 14460,
+          "text": "hundred"
+        },
+        {
+          "endMs": 14780,
+          "startMs": 14740,
+          "text": "and"
+        },
+        {
+          "endMs": 15120,
+          "startMs": 14840,
+          "text": "sixty"
+        },
+        {
+          "endMs": 15420,
+          "startMs": 15160,
+          "text": "degree"
+        },
+        {
+          "endMs": 15960,
+          "startMs": 15500,
+          "text": "photos,"
+        },
+        {
+          "endMs": 16379,
+          "startMs": 16059,
+          "text": "spherical"
+        },
+        {
+          "endMs": 17060,
+          "startMs": 16480,
+          "text": "panoramas,"
+        },
+        {
+          "endMs": 17500,
+          "startMs": 17380,
+          "text": "and"
+        },
+        {
+          "endMs": 17900,
+          "startMs": 17560,
+          "text": "virtual"
+        },
+        {
+          "endMs": 18320,
+          "startMs": 18000,
+          "text": "tours."
+        },
+        {
+          "endMs": 19180,
+          "startMs": 19060,
+          "text": "As"
+        },
+        {
+          "endMs": 19820,
+          "startMs": 19240,
+          "text": "co-founder"
+        },
+        {
+          "endMs": 19980,
+          "startMs": 19860,
+          "text": "and"
+        },
+        {
+          "endMs": 20520,
+          "startMs": 20080,
+          "text": "CTO,"
+        },
+        {
+          "endMs": 20940,
+          "startMs": 20900,
+          "text": "I"
+        },
+        {
+          "endMs": 21120,
+          "startMs": 20980,
+          "text": "ran"
+        },
+        {
+          "endMs": 21240,
+          "startMs": 21160,
+          "text": "the"
+        },
+        {
+          "endMs": 21540,
+          "startMs": 21320,
+          "text": "Gate"
+        },
+        {
+          "endMs": 21860,
+          "startMs": 21640,
+          "text": "nine"
+        },
+        {
+          "endMs": 22140,
+          "startMs": 21940,
+          "text": "three"
+        },
+        {
+          "endMs": 22360,
+          "startMs": 22240,
+          "text": "D"
+        },
+        {
+          "endMs": 22720,
+          "startMs": 22440,
+          "text": "photo"
+        },
+        {
+          "endMs": 23220,
+          "startMs": 22820,
+          "text": "studio,"
+        },
+        {
+          "endMs": 23680,
+          "startMs": 23560,
+          "text": "was"
+        },
+        {
+          "endMs": 24280,
+          "startMs": 23720,
+          "text": "responsible"
+        },
+        {
+          "endMs": 24540,
+          "startMs": 24380,
+          "text": "for"
+        },
+        {
+          "endMs": 25080,
+          "startMs": 24640,
+          "text": "R&D"
+        },
+        {
+          "endMs": 25220,
+          "startMs": 25160,
+          "text": "on"
+        },
+        {
+          "endMs": 25340,
+          "startMs": 25260,
+          "text": "the"
+        },
+        {
+          "endMs": 25700,
+          "startMs": 25400,
+          "text": "capture"
+        },
+        {
+          "endMs": 26060,
+          "startMs": 25800,
+          "text": "side,"
+        },
+        {
+          "endMs": 26520,
+          "startMs": 26420,
+          "text": "and"
+        },
+        {
+          "endMs": 26860,
+          "startMs": 26600,
+          "text": "built"
+        },
+        {
+          "endMs": 27480,
+          "startMs": 26940,
+          "text": "equipment"
+        },
+        {
+          "endMs": 27740,
+          "startMs": 27560,
+          "text": "for"
+        },
+        {
+          "endMs": 28100,
+          "startMs": 27860,
+          "text": "fast"
+        },
+        {
+          "endMs": 28620,
+          "startMs": 28140,
+          "text": "automated"
+        },
+        {
+          "endMs": 29120,
+          "startMs": 28680,
+          "text": "shooting."
+        },
+        {
+          "endMs": 29720,
+          "startMs": 29560,
+          "text": "This"
+        },
+        {
+          "endMs": 30220,
+          "startMs": 29760,
+          "text": "diagram"
+        },
+        {
+          "endMs": 30380,
+          "startMs": 30300,
+          "text": "and"
+        },
+        {
+          "endMs": 30500,
+          "startMs": 30420,
+          "text": "the"
+        },
+        {
+          "endMs": 30960,
+          "startMs": 30580,
+          "text": "overview"
+        },
+        {
+          "endMs": 31340,
+          "startMs": 31040,
+          "text": "video"
+        },
+        {
+          "endMs": 31920,
+          "startMs": 31720,
+          "text": "show"
+        },
+        {
+          "endMs": 32100,
+          "startMs": 31980,
+          "text": "how"
+        },
+        {
+          "endMs": 32240,
+          "startMs": 32140,
+          "text": "the"
+        },
+        {
+          "endMs": 32740,
+          "startMs": 32299,
+          "text": "formats"
+        },
+        {
+          "endMs": 32980,
+          "startMs": 32820,
+          "text": "came"
+        },
+        {
+          "endMs": 33480,
+          "startMs": 33020,
+          "text": "together"
+        },
+        {
+          "endMs": 33620,
+          "startMs": 33540,
+          "text": "in"
+        },
+        {
+          "endMs": 33740,
+          "startMs": 33680,
+          "text": "a"
+        },
+        {
+          "endMs": 34180,
+          "startMs": 33840,
+          "text": "single"
+        },
+        {
+          "endMs": 34740,
+          "startMs": 34260,
+          "text": "interactive"
+        },
+        {
+          "endMs": 35160,
+          "startMs": 34840,
+          "text": "player."
+        },
+        {
+          "endMs": 35900,
+          "startMs": 35720,
+          "text": "Right"
+        },
+        {
+          "endMs": 36100,
+          "startMs": 35960,
+          "text": "from"
+        },
+        {
+          "endMs": 36200,
+          "startMs": 36140,
+          "text": "a"
+        },
+        {
+          "endMs": 36780,
+          "startMs": 36260,
+          "text": "panorama"
+        },
+        {
+          "endMs": 36980,
+          "startMs": 36900,
+          "text": "of"
+        },
+        {
+          "endMs": 37080,
+          "startMs": 37020,
+          "text": "a"
+        },
+        {
+          "endMs": 37380,
+          "startMs": 37140,
+          "text": "room,"
+        },
+        {
+          "endMs": 37560,
+          "startMs": 37500,
+          "text": "you"
+        },
+        {
+          "endMs": 37740,
+          "startMs": 37580,
+          "text": "could"
+        },
+        {
+          "endMs": 38040,
+          "startMs": 37820,
+          "text": "open"
+        },
+        {
+          "endMs": 38120,
+          "startMs": 38060,
+          "text": "an"
+        },
+        {
+          "endMs": 38560,
+          "startMs": 38180,
+          "text": "object"
+        },
+        {
+          "endMs": 39000,
+          "startMs": 38880,
+          "text": "and"
+        },
+        {
+          "endMs": 39300,
+          "startMs": 39060,
+          "text": "spin"
+        },
+        {
+          "endMs": 39480,
+          "startMs": 39360,
+          "text": "it"
+        },
+        {
+          "endMs": 39860,
+          "startMs": 39540,
+          "text": "around"
+        },
+        {
+          "endMs": 40140,
+          "startMs": 39920,
+          "text": "from"
+        },
+        {
+          "endMs": 40440,
+          "startMs": 40240,
+          "text": "every"
+        },
+        {
+          "endMs": 40840,
+          "startMs": 40540,
+          "text": "side."
+        },
+        {
+          "endMs": 41400,
+          "startMs": 41280,
+          "text": "And"
+        },
+        {
+          "endMs": 41660,
+          "startMs": 41480,
+          "text": "when"
+        },
+        {
+          "endMs": 41800,
+          "startMs": 41700,
+          "text": "the"
+        },
+        {
+          "endMs": 42240,
+          "startMs": 41860,
+          "text": "volume"
+        },
+        {
+          "endMs": 42500,
+          "startMs": 42340,
+          "text": "of"
+        },
+        {
+          "endMs": 42980,
+          "startMs": 42560,
+          "text": "on-site"
+        },
+        {
+          "endMs": 43300,
+          "startMs": 43020,
+          "text": "shoots"
+        },
+        {
+          "endMs": 43720,
+          "startMs": 43460,
+          "text": "grew,"
+        },
+        {
+          "endMs": 44180,
+          "startMs": 44080,
+          "text": "the"
+        },
+        {
+          "endMs": 44560,
+          "startMs": 44220,
+          "text": "process"
+        },
+        {
+          "endMs": 44700,
+          "startMs": 44580,
+          "text": "had"
+        },
+        {
+          "endMs": 44820,
+          "startMs": 44740,
+          "text": "to"
+        },
+        {
+          "endMs": 44960,
+          "startMs": 44860,
+          "text": "be"
+        },
+        {
+          "endMs": 45240,
+          "startMs": 45020,
+          "text": "put"
+        },
+        {
+          "endMs": 45380,
+          "startMs": 45300,
+          "text": "on"
+        },
+        {
+          "endMs": 45480,
+          "startMs": 45420,
+          "text": "a"
+        },
+        {
+          "endMs": 46000,
+          "startMs": 45520,
+          "text": "production"
+        },
+        {
+          "endMs": 46320,
+          "startMs": 46060,
+          "text": "line."
+        },
+        {
+          "endMs": 46760,
+          "startMs": 46660,
+          "text": "And"
+        },
+        {
+          "endMs": 46940,
+          "startMs": 46840,
+          "text": "so"
+        },
+        {
+          "endMs": 47320,
+          "startMs": 47060,
+          "text": "Photo"
+        },
+        {
+          "endMs": 47760,
+          "startMs": 47420,
+          "text": "Pizza"
+        },
+        {
+          "endMs": 47980,
+          "startMs": 47820,
+          "text": "was"
+        },
+        {
+          "endMs": 48300,
+          "startMs": 48040,
+          "text": "born"
+        },
+        {
+          "endMs": 48860,
+          "startMs": 48440,
+          "text": "inside"
+        },
+        {
+          "endMs": 49560,
+          "startMs": 48940,
+          "text": "Megavisor."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-yCl9z1Vq7SZtRvqySpH/FtqK9jX9PBMao1dqgz10cgk="
+}

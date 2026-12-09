@@ -2,7 +2,7 @@ import {
   CV_SHOW_ATTENTION_TIMELINES,
   CV_SHOW_STORY,
 } from './cvShowPresentationProject.js';
-import { CV_SHOW_WEB_AUDIO_RELEASE } from './cvShowWebAudioRelease.js';
+import { CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE } from './cvShowActiveRelease.js';
 
 function freezeDeep(value) {
   if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
@@ -18,15 +18,15 @@ export const TOUR_DETAIL_BRANCHES = CV_SHOW_STORY.branches;
 
 export const TOUR_LOCAL_AUDIO_CONFIG = freezeDeep({
   audio: 'local',
-  locale: CV_SHOW_WEB_AUDIO_RELEASE.locale,
-  voice: CV_SHOW_WEB_AUDIO_RELEASE.voiceId,
+  locale: CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.locale,
+  voice: CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.voiceId,
   webAudioRelease: {
-    schemaVersion: CV_SHOW_WEB_AUDIO_RELEASE.schemaVersion,
-    releaseId: CV_SHOW_WEB_AUDIO_RELEASE.releaseId,
-    sourceMasterReleaseId: CV_SHOW_WEB_AUDIO_RELEASE.sourceMasterReleaseId,
-    voiceId: CV_SHOW_WEB_AUDIO_RELEASE.voiceId,
-    locale: CV_SHOW_WEB_AUDIO_RELEASE.locale,
-    revision: CV_SHOW_WEB_AUDIO_RELEASE.revision,
-    manifest: { ...CV_SHOW_WEB_AUDIO_RELEASE.manifest },
+    schemaVersion: CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.schemaVersion,
+    releaseId: CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.releaseId,
+    sourceMasterReleaseId: CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.sourceMasterReleaseId,
+    voiceId: CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.voiceId,
+    locale: CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.locale,
+    revision: CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.revision,
+    manifest: { ...CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.manifest },
   },
 });

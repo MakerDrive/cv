@@ -1,0 +1,557 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 40908,
+    "hash": "sha256:204fc477a65cc52e187f32f7ec1625803075aea34ff3ec8e937c6b8af9c13a98",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-K6FSmrgVPMO2qm9UuhE+cq2m8QVLAjOdCtvz7BunbS4=",
+  "turns": [
+    {
+      "endMs": 40908,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Para trabajar con la IA no siempre hacen falta servidores enormes. En el diagrama se muestran distintas opciones de despliegue. A veces alcanza con una sola computadora con un modelo local y para otras tareas se necesita la nube, un esquema híbrido o un clúster propio. Diseño esa infraestructura según las tareas concretas, el presupuesto y los requisitos sobre los datos. Por ejemplo, los documentos confidenciales se quedan dentro de la empresa y los modelos externos se conectan solo donde las reglas lo permiten y de verdad hace falta. Al final, vos controlás dónde corren los servicios, los accesos, la observabilidad y hasta dónde viajan los datos",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 260,
+          "startMs": 60,
+          "text": "Para"
+        },
+        {
+          "endMs": 740,
+          "startMs": 300,
+          "text": "trabajar"
+        },
+        {
+          "endMs": 960,
+          "startMs": 820,
+          "text": "con"
+        },
+        {
+          "endMs": 1100,
+          "startMs": 1000,
+          "text": "la"
+        },
+        {
+          "endMs": 1280,
+          "startMs": 1140,
+          "text": "IA"
+        },
+        {
+          "endMs": 1480,
+          "startMs": 1360,
+          "text": "no"
+        },
+        {
+          "endMs": 1740,
+          "startMs": 1520,
+          "text": "siempre"
+        },
+        {
+          "endMs": 1980,
+          "startMs": 1780,
+          "text": "hacen"
+        },
+        {
+          "endMs": 2280,
+          "startMs": 2060,
+          "text": "falta"
+        },
+        {
+          "endMs": 2820,
+          "startMs": 2340,
+          "text": "servidores"
+        },
+        {
+          "endMs": 3380,
+          "startMs": 2880,
+          "text": "enormes."
+        },
+        {
+          "endMs": 3820,
+          "startMs": 3760,
+          "text": "En"
+        },
+        {
+          "endMs": 3980,
+          "startMs": 3860,
+          "text": "el"
+        },
+        {
+          "endMs": 4480,
+          "startMs": 4019,
+          "text": "diagrama"
+        },
+        {
+          "endMs": 4600,
+          "startMs": 4540,
+          "text": "se"
+        },
+        {
+          "endMs": 4980,
+          "startMs": 4660,
+          "text": "muestran"
+        },
+        {
+          "endMs": 5420,
+          "startMs": 5020,
+          "text": "distintas"
+        },
+        {
+          "endMs": 5900,
+          "startMs": 5480,
+          "text": "opciones"
+        },
+        {
+          "endMs": 6020,
+          "startMs": 5940,
+          "text": "de"
+        },
+        {
+          "endMs": 6740,
+          "startMs": 6080,
+          "text": "despliegue."
+        },
+        {
+          "endMs": 7140,
+          "startMs": 7080,
+          "text": "A"
+        },
+        {
+          "endMs": 7440,
+          "startMs": 7180,
+          "text": "veces"
+        },
+        {
+          "endMs": 7900,
+          "startMs": 7500,
+          "text": "alcanza"
+        },
+        {
+          "endMs": 8100,
+          "startMs": 7980,
+          "text": "con"
+        },
+        {
+          "endMs": 8300,
+          "startMs": 8140,
+          "text": "una"
+        },
+        {
+          "endMs": 8540,
+          "startMs": 8340,
+          "text": "sola"
+        },
+        {
+          "endMs": 9200,
+          "startMs": 8600,
+          "text": "computadora"
+        },
+        {
+          "endMs": 9360,
+          "startMs": 9260,
+          "text": "con"
+        },
+        {
+          "endMs": 9460,
+          "startMs": 9400,
+          "text": "un"
+        },
+        {
+          "endMs": 9800,
+          "startMs": 9500,
+          "text": "modelo"
+        },
+        {
+          "endMs": 10240,
+          "startMs": 9860,
+          "text": "local"
+        },
+        {
+          "endMs": 10740,
+          "startMs": 10680,
+          "text": "y"
+        },
+        {
+          "endMs": 11040,
+          "startMs": 10860,
+          "text": "para"
+        },
+        {
+          "endMs": 11360,
+          "startMs": 11120,
+          "text": "otras"
+        },
+        {
+          "endMs": 11740,
+          "startMs": 11420,
+          "text": "tareas"
+        },
+        {
+          "endMs": 11820,
+          "startMs": 11760,
+          "text": "se"
+        },
+        {
+          "endMs": 12380,
+          "startMs": 11880,
+          "text": "necesita"
+        },
+        {
+          "endMs": 12500,
+          "startMs": 12440,
+          "text": "la"
+        },
+        {
+          "endMs": 12880,
+          "startMs": 12560,
+          "text": "nube,"
+        },
+        {
+          "endMs": 13300,
+          "startMs": 13240,
+          "text": "un"
+        },
+        {
+          "endMs": 13700,
+          "startMs": 13360,
+          "text": "esquema"
+        },
+        {
+          "endMs": 14180,
+          "startMs": 13740,
+          "text": "híbrido"
+        },
+        {
+          "endMs": 14520,
+          "startMs": 14400,
+          "text": "o"
+        },
+        {
+          "endMs": 14720,
+          "startMs": 14600,
+          "text": "un"
+        },
+        {
+          "endMs": 15180,
+          "startMs": 14760,
+          "text": "clúster"
+        },
+        {
+          "endMs": 15760,
+          "startMs": 15300,
+          "text": "propio."
+        },
+        {
+          "endMs": 16900,
+          "startMs": 16580,
+          "text": "Diseño"
+        },
+        {
+          "endMs": 17120,
+          "startMs": 16960,
+          "text": "esa"
+        },
+        {
+          "endMs": 17860,
+          "startMs": 17160,
+          "text": "infraestructura"
+        },
+        {
+          "endMs": 18300,
+          "startMs": 18020,
+          "text": "según"
+        },
+        {
+          "endMs": 18460,
+          "startMs": 18340,
+          "text": "las"
+        },
+        {
+          "endMs": 18780,
+          "startMs": 18500,
+          "text": "tareas"
+        },
+        {
+          "endMs": 19440,
+          "startMs": 18840,
+          "text": "concretas,"
+        },
+        {
+          "endMs": 19860,
+          "startMs": 19760,
+          "text": "el"
+        },
+        {
+          "endMs": 20540,
+          "startMs": 19900,
+          "text": "presupuesto"
+        },
+        {
+          "endMs": 20640,
+          "startMs": 20600,
+          "text": "y"
+        },
+        {
+          "endMs": 20840,
+          "startMs": 20680,
+          "text": "los"
+        },
+        {
+          "endMs": 21480,
+          "startMs": 20940,
+          "text": "requisitos"
+        },
+        {
+          "endMs": 21720,
+          "startMs": 21520,
+          "text": "sobre"
+        },
+        {
+          "endMs": 21900,
+          "startMs": 21780,
+          "text": "los"
+        },
+        {
+          "endMs": 22360,
+          "startMs": 21940,
+          "text": "datos."
+        },
+        {
+          "endMs": 22760,
+          "startMs": 22680,
+          "text": "Por"
+        },
+        {
+          "endMs": 23240,
+          "startMs": 22820,
+          "text": "ejemplo,"
+        },
+        {
+          "endMs": 23740,
+          "startMs": 23640,
+          "text": "los"
+        },
+        {
+          "endMs": 24240,
+          "startMs": 23780,
+          "text": "documentos"
+        },
+        {
+          "endMs": 25060,
+          "startMs": 24300,
+          "text": "confidenciales"
+        },
+        {
+          "endMs": 25160,
+          "startMs": 25080,
+          "text": "se"
+        },
+        {
+          "endMs": 25480,
+          "startMs": 25200,
+          "text": "quedan"
+        },
+        {
+          "endMs": 25840,
+          "startMs": 25540,
+          "text": "dentro"
+        },
+        {
+          "endMs": 25940,
+          "startMs": 25880,
+          "text": "de"
+        },
+        {
+          "endMs": 26020,
+          "startMs": 25980,
+          "text": "la"
+        },
+        {
+          "endMs": 26560,
+          "startMs": 26060,
+          "text": "empresa"
+        },
+        {
+          "endMs": 26880,
+          "startMs": 26820,
+          "text": "y"
+        },
+        {
+          "endMs": 27060,
+          "startMs": 26920,
+          "text": "los"
+        },
+        {
+          "endMs": 27460,
+          "startMs": 27120,
+          "text": "modelos"
+        },
+        {
+          "endMs": 28080,
+          "startMs": 27520,
+          "text": "externos"
+        },
+        {
+          "endMs": 28460,
+          "startMs": 28360,
+          "text": "se"
+        },
+        {
+          "endMs": 28920,
+          "startMs": 28500,
+          "text": "conectan"
+        },
+        {
+          "endMs": 29200,
+          "startMs": 28980,
+          "text": "solo"
+        },
+        {
+          "endMs": 29500,
+          "startMs": 29260,
+          "text": "donde"
+        },
+        {
+          "endMs": 29720,
+          "startMs": 29560,
+          "text": "las"
+        },
+        {
+          "endMs": 30140,
+          "startMs": 29840,
+          "text": "reglas"
+        },
+        {
+          "endMs": 30280,
+          "startMs": 30180,
+          "text": "lo"
+        },
+        {
+          "endMs": 30800,
+          "startMs": 30320,
+          "text": "permiten"
+        },
+        {
+          "endMs": 31300,
+          "startMs": 31200,
+          "text": "y"
+        },
+        {
+          "endMs": 31460,
+          "startMs": 31360,
+          "text": "de"
+        },
+        {
+          "endMs": 32119,
+          "startMs": 31500,
+          "text": "verdad"
+        },
+        {
+          "endMs": 32520,
+          "startMs": 32180,
+          "text": "hace"
+        },
+        {
+          "endMs": 33020,
+          "startMs": 32600,
+          "text": "falta."
+        },
+        {
+          "endMs": 33680,
+          "startMs": 33600,
+          "text": "Al"
+        },
+        {
+          "endMs": 34000,
+          "startMs": 33720,
+          "text": "final,"
+        },
+        {
+          "endMs": 34440,
+          "startMs": 34320,
+          "text": "vos"
+        },
+        {
+          "endMs": 34960,
+          "startMs": 34480,
+          "text": "controlás"
+        },
+        {
+          "endMs": 35260,
+          "startMs": 35000,
+          "text": "dónde"
+        },
+        {
+          "endMs": 35560,
+          "startMs": 35320,
+          "text": "corren"
+        },
+        {
+          "endMs": 35700,
+          "startMs": 35600,
+          "text": "los"
+        },
+        {
+          "endMs": 36300,
+          "startMs": 35740,
+          "text": "servicios,"
+        },
+        {
+          "endMs": 36760,
+          "startMs": 36620,
+          "text": "los"
+        },
+        {
+          "endMs": 37340,
+          "startMs": 36820,
+          "text": "accesos,"
+        },
+        {
+          "endMs": 37700,
+          "startMs": 37660,
+          "text": "la"
+        },
+        {
+          "endMs": 38780,
+          "startMs": 37760,
+          "text": "observabilidad"
+        },
+        {
+          "endMs": 38960,
+          "startMs": 38880,
+          "text": "y"
+        },
+        {
+          "endMs": 39420,
+          "startMs": 39100,
+          "text": "hasta"
+        },
+        {
+          "endMs": 39720,
+          "startMs": 39480,
+          "text": "dónde"
+        },
+        {
+          "endMs": 40100,
+          "startMs": 39780,
+          "text": "viajan"
+        },
+        {
+          "endMs": 40280,
+          "startMs": 40140,
+          "text": "los"
+        },
+        {
+          "endMs": 40740,
+          "startMs": 40340,
+          "text": "datos"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-OplDFbtcUj8j4B6b5JGRB+qVoiycOSn51ByBjni4kGI="
+}

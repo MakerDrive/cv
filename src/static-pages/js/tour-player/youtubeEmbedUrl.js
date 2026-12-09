@@ -1,4 +1,4 @@
-export function createYouTubeNoCookieEmbedUrl(videoId, { origin = '' } = {}) {
+export function createYouTubeNoCookieEmbedUrl(videoId, { origin = '', autoplay = false } = {}) {
   const normalizedVideoId = String(videoId || '').trim();
   if (!/^[A-Za-z0-9_-]+$/u.test(normalizedVideoId)) {
     throw new TypeError('a valid YouTube video id is required');
@@ -8,6 +8,10 @@ export function createYouTubeNoCookieEmbedUrl(videoId, { origin = '' } = {}) {
   url.searchParams.set('enablejsapi', '1');
   if (origin) url.searchParams.set('origin', new URL(String(origin)).origin);
   url.searchParams.set('playsinline', '1');
+  if (autoplay) {
+    url.searchParams.set('autoplay', '1');
+    url.searchParams.set('mute', '1');
+  }
   return url.href;
 }
 

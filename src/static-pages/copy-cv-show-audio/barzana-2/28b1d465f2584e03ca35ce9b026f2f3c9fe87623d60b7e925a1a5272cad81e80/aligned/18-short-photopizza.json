@@ -1,0 +1,637 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 49554,
+    "hash": "sha256:0848f9449d08a03f693ab07cfec281c7e6296f3acab634cbf40dea61f246141c",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-7i+fGDkVqgFo8IW8sWswOlxLJMezI61Yc6TdRCIA3o0=",
+  "turns": [
+    {
+      "endMs": 49554,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "PhotoPizza grew out of a practical task to make 360 degree product photography affordable, fast, and mobile so that a single photographer could bring the platform and set it up. After Megavisor, I continued it as an independent open hardware and software project. I wrote my own firmware in JavaScript and Espruino with camera and motion control right from the browser over Wi-Fi. This diagram shows how modular the system is. One controller drove turntables of different sizes, a camera slider, and a panoramic head. And here in the interactive example, you can spin a motorcycle around from every side, the result of scaling the technology up to large, heavy objects. This experience became the engineering base for the commercial complex scan line.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 800,
+          "startMs": 140,
+          "text": "PhotoPizza"
+        },
+        {
+          "endMs": 1280,
+          "startMs": 1080,
+          "text": "grew"
+        },
+        {
+          "endMs": 1640,
+          "startMs": 1440,
+          "text": "out"
+        },
+        {
+          "endMs": 1780,
+          "startMs": 1720,
+          "text": "of"
+        },
+        {
+          "endMs": 1860,
+          "startMs": 1820,
+          "text": "a"
+        },
+        {
+          "endMs": 2420,
+          "startMs": 1960,
+          "text": "practical"
+        },
+        {
+          "endMs": 2880,
+          "startMs": 2520,
+          "text": "task"
+        },
+        {
+          "endMs": 3120,
+          "startMs": 3060,
+          "text": "to"
+        },
+        {
+          "endMs": 3380,
+          "startMs": 3180,
+          "text": "make"
+        },
+        {
+          "endMs": 4280,
+          "startMs": 3440,
+          "text": "360"
+        },
+        {
+          "endMs": 4600,
+          "startMs": 4340,
+          "text": "degree"
+        },
+        {
+          "endMs": 5000,
+          "startMs": 4700,
+          "text": "product"
+        },
+        {
+          "endMs": 5600,
+          "startMs": 5040,
+          "text": "photography"
+        },
+        {
+          "endMs": 6260,
+          "startMs": 5700,
+          "text": "affordable,"
+        },
+        {
+          "endMs": 6860,
+          "startMs": 6600,
+          "text": "fast,"
+        },
+        {
+          "endMs": 7100,
+          "startMs": 6980,
+          "text": "and"
+        },
+        {
+          "endMs": 7600,
+          "startMs": 7200,
+          "text": "mobile"
+        },
+        {
+          "endMs": 8119,
+          "startMs": 8020,
+          "text": "so"
+        },
+        {
+          "endMs": 8380,
+          "startMs": 8180,
+          "text": "that"
+        },
+        {
+          "endMs": 8500,
+          "startMs": 8440,
+          "text": "a"
+        },
+        {
+          "endMs": 8840,
+          "startMs": 8560,
+          "text": "single"
+        },
+        {
+          "endMs": 9460,
+          "startMs": 8880,
+          "text": "photographer"
+        },
+        {
+          "endMs": 9680,
+          "startMs": 9540,
+          "text": "could"
+        },
+        {
+          "endMs": 9940,
+          "startMs": 9740,
+          "text": "bring"
+        },
+        {
+          "endMs": 10080,
+          "startMs": 9980,
+          "text": "the"
+        },
+        {
+          "endMs": 10600,
+          "startMs": 10120,
+          "text": "platform"
+        },
+        {
+          "endMs": 10760,
+          "startMs": 10640,
+          "text": "and"
+        },
+        {
+          "endMs": 10980,
+          "startMs": 10840,
+          "text": "set"
+        },
+        {
+          "endMs": 11120,
+          "startMs": 11020,
+          "text": "it"
+        },
+        {
+          "endMs": 11460,
+          "startMs": 11280,
+          "text": "up."
+        },
+        {
+          "endMs": 12660,
+          "startMs": 12380,
+          "text": "After"
+        },
+        {
+          "endMs": 13360,
+          "startMs": 12760,
+          "text": "Megavisor,"
+        },
+        {
+          "endMs": 13700,
+          "startMs": 13620,
+          "text": "I"
+        },
+        {
+          "endMs": 14260,
+          "startMs": 13760,
+          "text": "continued"
+        },
+        {
+          "endMs": 14540,
+          "startMs": 14360,
+          "text": "it"
+        },
+        {
+          "endMs": 14700,
+          "startMs": 14620,
+          "text": "as"
+        },
+        {
+          "endMs": 14900,
+          "startMs": 14740,
+          "text": "an"
+        },
+        {
+          "endMs": 15600,
+          "startMs": 14960,
+          "text": "independent"
+        },
+        {
+          "endMs": 16000,
+          "startMs": 15760,
+          "text": "open"
+        },
+        {
+          "endMs": 16600,
+          "startMs": 16160,
+          "text": "hardware"
+        },
+        {
+          "endMs": 16780,
+          "startMs": 16660,
+          "text": "and"
+        },
+        {
+          "endMs": 17180,
+          "startMs": 16860,
+          "text": "software"
+        },
+        {
+          "endMs": 17740,
+          "startMs": 17260,
+          "text": "project."
+        },
+        {
+          "endMs": 18140,
+          "startMs": 18100,
+          "text": "I"
+        },
+        {
+          "endMs": 18360,
+          "startMs": 18160,
+          "text": "wrote"
+        },
+        {
+          "endMs": 18580,
+          "startMs": 18440,
+          "text": "my"
+        },
+        {
+          "endMs": 18800,
+          "startMs": 18640,
+          "text": "own"
+        },
+        {
+          "endMs": 19360,
+          "startMs": 18900,
+          "text": "firmware"
+        },
+        {
+          "endMs": 19560,
+          "startMs": 19420,
+          "text": "in"
+        },
+        {
+          "endMs": 20160,
+          "startMs": 19620,
+          "text": "JavaScript"
+        },
+        {
+          "endMs": 20360,
+          "startMs": 20240,
+          "text": "and"
+        },
+        {
+          "endMs": 21100,
+          "startMs": 20460,
+          "text": "Espruino"
+        },
+        {
+          "endMs": 21680,
+          "startMs": 21540,
+          "text": "with"
+        },
+        {
+          "endMs": 22140,
+          "startMs": 21780,
+          "text": "camera"
+        },
+        {
+          "endMs": 22380,
+          "startMs": 22260,
+          "text": "and"
+        },
+        {
+          "endMs": 22720,
+          "startMs": 22440,
+          "text": "motion"
+        },
+        {
+          "endMs": 23180,
+          "startMs": 22800,
+          "text": "control"
+        },
+        {
+          "endMs": 23520,
+          "startMs": 23360,
+          "text": "right"
+        },
+        {
+          "endMs": 23720,
+          "startMs": 23580,
+          "text": "from"
+        },
+        {
+          "endMs": 23840,
+          "startMs": 23780,
+          "text": "the"
+        },
+        {
+          "endMs": 24320,
+          "startMs": 23900,
+          "text": "browser"
+        },
+        {
+          "endMs": 24680,
+          "startMs": 24480,
+          "text": "over"
+        },
+        {
+          "endMs": 25140,
+          "startMs": 24740,
+          "text": "Wi-Fi."
+        },
+        {
+          "endMs": 25900,
+          "startMs": 25720,
+          "text": "This"
+        },
+        {
+          "endMs": 26480,
+          "startMs": 26060,
+          "text": "diagram"
+        },
+        {
+          "endMs": 26880,
+          "startMs": 26560,
+          "text": "shows"
+        },
+        {
+          "endMs": 27120,
+          "startMs": 26960,
+          "text": "how"
+        },
+        {
+          "endMs": 27580,
+          "startMs": 27200,
+          "text": "modular"
+        },
+        {
+          "endMs": 27720,
+          "startMs": 27660,
+          "text": "the"
+        },
+        {
+          "endMs": 28080,
+          "startMs": 27780,
+          "text": "system"
+        },
+        {
+          "endMs": 28480,
+          "startMs": 28260,
+          "text": "is."
+        },
+        {
+          "endMs": 29180,
+          "startMs": 29040,
+          "text": "One"
+        },
+        {
+          "endMs": 29780,
+          "startMs": 29260,
+          "text": "controller"
+        },
+        {
+          "endMs": 30140,
+          "startMs": 29900,
+          "text": "drove"
+        },
+        {
+          "endMs": 30860,
+          "startMs": 30260,
+          "text": "turntables"
+        },
+        {
+          "endMs": 31040,
+          "startMs": 30940,
+          "text": "of"
+        },
+        {
+          "endMs": 31380,
+          "startMs": 31080,
+          "text": "different"
+        },
+        {
+          "endMs": 31920,
+          "startMs": 31480,
+          "text": "sizes,"
+        },
+        {
+          "endMs": 32420,
+          "startMs": 32360,
+          "text": "a"
+        },
+        {
+          "endMs": 32780,
+          "startMs": 32479,
+          "text": "camera"
+        },
+        {
+          "endMs": 33280,
+          "startMs": 32880,
+          "text": "slider,"
+        },
+        {
+          "endMs": 33680,
+          "startMs": 33560,
+          "text": "and"
+        },
+        {
+          "endMs": 33820,
+          "startMs": 33720,
+          "text": "a"
+        },
+        {
+          "endMs": 34400,
+          "startMs": 33880,
+          "text": "panoramic"
+        },
+        {
+          "endMs": 34740,
+          "startMs": 34460,
+          "text": "head."
+        },
+        {
+          "endMs": 35460,
+          "startMs": 35320,
+          "text": "And"
+        },
+        {
+          "endMs": 35820,
+          "startMs": 35540,
+          "text": "here"
+        },
+        {
+          "endMs": 36220,
+          "startMs": 36140,
+          "text": "in"
+        },
+        {
+          "endMs": 36360,
+          "startMs": 36260,
+          "text": "the"
+        },
+        {
+          "endMs": 36940,
+          "startMs": 36420,
+          "text": "interactive"
+        },
+        {
+          "endMs": 37540,
+          "startMs": 37020,
+          "text": "example,"
+        },
+        {
+          "endMs": 37940,
+          "startMs": 37880,
+          "text": "you"
+        },
+        {
+          "endMs": 38120,
+          "startMs": 37980,
+          "text": "can"
+        },
+        {
+          "endMs": 38500,
+          "startMs": 38200,
+          "text": "spin"
+        },
+        {
+          "endMs": 38620,
+          "startMs": 38560,
+          "text": "a"
+        },
+        {
+          "endMs": 39260,
+          "startMs": 38680,
+          "text": "motorcycle"
+        },
+        {
+          "endMs": 39700,
+          "startMs": 39400,
+          "text": "around"
+        },
+        {
+          "endMs": 39960,
+          "startMs": 39760,
+          "text": "from"
+        },
+        {
+          "endMs": 40240,
+          "startMs": 40040,
+          "text": "every"
+        },
+        {
+          "endMs": 40660,
+          "startMs": 40360,
+          "text": "side,"
+        },
+        {
+          "endMs": 41140,
+          "startMs": 41060,
+          "text": "the"
+        },
+        {
+          "endMs": 41600,
+          "startMs": 41180,
+          "text": "result"
+        },
+        {
+          "endMs": 41760,
+          "startMs": 41680,
+          "text": "of"
+        },
+        {
+          "endMs": 42220,
+          "startMs": 41880,
+          "text": "scaling"
+        },
+        {
+          "endMs": 42340,
+          "startMs": 42260,
+          "text": "the"
+        },
+        {
+          "endMs": 42920,
+          "startMs": 42380,
+          "text": "technology"
+        },
+        {
+          "endMs": 43260,
+          "startMs": 43120,
+          "text": "up"
+        },
+        {
+          "endMs": 43400,
+          "startMs": 43300,
+          "text": "to"
+        },
+        {
+          "endMs": 43720,
+          "startMs": 43460,
+          "text": "large,"
+        },
+        {
+          "endMs": 44020,
+          "startMs": 43800,
+          "text": "heavy"
+        },
+        {
+          "endMs": 44640,
+          "startMs": 44180,
+          "text": "objects."
+        },
+        {
+          "endMs": 45260,
+          "startMs": 45140,
+          "text": "This"
+        },
+        {
+          "endMs": 45860,
+          "startMs": 45300,
+          "text": "experience"
+        },
+        {
+          "endMs": 46260,
+          "startMs": 45920,
+          "text": "became"
+        },
+        {
+          "endMs": 46500,
+          "startMs": 46340,
+          "text": "the"
+        },
+        {
+          "endMs": 47080,
+          "startMs": 46560,
+          "text": "engineering"
+        },
+        {
+          "endMs": 47400,
+          "startMs": 47160,
+          "text": "base"
+        },
+        {
+          "endMs": 47560,
+          "startMs": 47460,
+          "text": "for"
+        },
+        {
+          "endMs": 47680,
+          "startMs": 47600,
+          "text": "the"
+        },
+        {
+          "endMs": 48120,
+          "startMs": 47720,
+          "text": "commercial"
+        },
+        {
+          "endMs": 48680,
+          "startMs": 48200,
+          "text": "complex"
+        },
+        {
+          "endMs": 49000,
+          "startMs": 48720,
+          "text": "scan"
+        },
+        {
+          "endMs": 49400,
+          "startMs": 49080,
+          "text": "line."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-Un44Z97MziXWHO2BpineInxjavA60+cnOwXAHUSnhik="
+}

@@ -1,0 +1,557 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 44722,
+    "hash": "sha256:86889c7bf8dc6d73c50d8572ecc80385f651612565846dd361cbc27ae27fec67",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-pT8s6RxXvmUCZ7BMLlmNqB0GX87A1PBgkbni15Fr6pQ=",
+  "turns": [
+    {
+      "endMs": 44722,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Una buena interfaz se nota desde el primer segundo, sobre todo hoy, con tantos sitios de plantilla, todos iguales. Una línea aparte de mi trabajo es el diseño de UI de producto complejas y de sitios interactivos expresivos. Desde la idea y la composición hasta los gráficos a medida, la animación fluida y las escenas 3D. Mira esta selección de ejemplos. Hay conceptos de páginas interactivas y también interfaces de trabajo complejas, como portales, editores y dashboards. El principio es simple: la expresividad visual siempre está al servicio de la claridad de la tarea y se cuida por igual en una pantalla grande y en el celular",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 280,
+          "startMs": 100,
+          "text": "Una"
+        },
+        {
+          "endMs": 680,
+          "startMs": 400,
+          "text": "buena"
+        },
+        {
+          "endMs": 1300,
+          "startMs": 720,
+          "text": "interfaz"
+        },
+        {
+          "endMs": 1440,
+          "startMs": 1380,
+          "text": "se"
+        },
+        {
+          "endMs": 1740,
+          "startMs": 1500,
+          "text": "nota"
+        },
+        {
+          "endMs": 2120,
+          "startMs": 1800,
+          "text": "desde"
+        },
+        {
+          "endMs": 2280,
+          "startMs": 2180,
+          "text": "el"
+        },
+        {
+          "endMs": 2700,
+          "startMs": 2380,
+          "text": "primer"
+        },
+        {
+          "endMs": 3340,
+          "startMs": 2800,
+          "text": "segundo,"
+        },
+        {
+          "endMs": 4180,
+          "startMs": 3940,
+          "text": "sobre"
+        },
+        {
+          "endMs": 4620,
+          "startMs": 4300,
+          "text": "todo"
+        },
+        {
+          "endMs": 5140,
+          "startMs": 4760,
+          "text": "hoy,"
+        },
+        {
+          "endMs": 5680,
+          "startMs": 5560,
+          "text": "con"
+        },
+        {
+          "endMs": 6000,
+          "startMs": 5740,
+          "text": "tantos"
+        },
+        {
+          "endMs": 6320,
+          "startMs": 6060,
+          "text": "sitios"
+        },
+        {
+          "endMs": 6440,
+          "startMs": 6380,
+          "text": "de"
+        },
+        {
+          "endMs": 7100,
+          "startMs": 6520,
+          "text": "plantilla,"
+        },
+        {
+          "endMs": 7600,
+          "startMs": 7300,
+          "text": "todos"
+        },
+        {
+          "endMs": 8260,
+          "startMs": 7660,
+          "text": "iguales."
+        },
+        {
+          "endMs": 8940,
+          "startMs": 8820,
+          "text": "Una"
+        },
+        {
+          "endMs": 9260,
+          "startMs": 9020,
+          "text": "línea"
+        },
+        {
+          "endMs": 9740,
+          "startMs": 9320,
+          "text": "aparte"
+        },
+        {
+          "endMs": 9840,
+          "startMs": 9780,
+          "text": "de"
+        },
+        {
+          "endMs": 9980,
+          "startMs": 9900,
+          "text": "mi"
+        },
+        {
+          "endMs": 10580,
+          "startMs": 10040,
+          "text": "trabajo"
+        },
+        {
+          "endMs": 10800,
+          "startMs": 10680,
+          "text": "es"
+        },
+        {
+          "endMs": 10940,
+          "startMs": 10860,
+          "text": "el"
+        },
+        {
+          "endMs": 11380,
+          "startMs": 11000,
+          "text": "diseño"
+        },
+        {
+          "endMs": 11560,
+          "startMs": 11460,
+          "text": "de"
+        },
+        {
+          "endMs": 12020,
+          "startMs": 11640,
+          "text": "UI"
+        },
+        {
+          "endMs": 12320,
+          "startMs": 12140,
+          "text": "de"
+        },
+        {
+          "endMs": 12820,
+          "startMs": 12460,
+          "text": "producto"
+        },
+        {
+          "endMs": 13500,
+          "startMs": 12920,
+          "text": "complejas"
+        },
+        {
+          "endMs": 13600,
+          "startMs": 13540,
+          "text": "y"
+        },
+        {
+          "endMs": 13740,
+          "startMs": 13660,
+          "text": "de"
+        },
+        {
+          "endMs": 14100,
+          "startMs": 13820,
+          "text": "sitios"
+        },
+        {
+          "endMs": 14880,
+          "startMs": 14160,
+          "text": "interactivos"
+        },
+        {
+          "endMs": 15840,
+          "startMs": 15040,
+          "text": "expresivos."
+        },
+        {
+          "endMs": 16700,
+          "startMs": 16400,
+          "text": "Desde"
+        },
+        {
+          "endMs": 16840,
+          "startMs": 16760,
+          "text": "la"
+        },
+        {
+          "endMs": 17240,
+          "startMs": 16900,
+          "text": "idea"
+        },
+        {
+          "endMs": 17400,
+          "startMs": 17360,
+          "text": "y"
+        },
+        {
+          "endMs": 17520,
+          "startMs": 17460,
+          "text": "la"
+        },
+        {
+          "endMs": 18260,
+          "startMs": 17620,
+          "text": "composición"
+        },
+        {
+          "endMs": 18680,
+          "startMs": 18400,
+          "text": "hasta"
+        },
+        {
+          "endMs": 18860,
+          "startMs": 18740,
+          "text": "los"
+        },
+        {
+          "endMs": 19420,
+          "startMs": 18920,
+          "text": "gráficos"
+        },
+        {
+          "endMs": 19520,
+          "startMs": 19480,
+          "text": "a"
+        },
+        {
+          "endMs": 20060,
+          "startMs": 19600,
+          "text": "medida,"
+        },
+        {
+          "endMs": 20520,
+          "startMs": 20480,
+          "text": "la"
+        },
+        {
+          "endMs": 21080,
+          "startMs": 20560,
+          "text": "animación"
+        },
+        {
+          "endMs": 21660,
+          "startMs": 21180,
+          "text": "fluida"
+        },
+        {
+          "endMs": 21960,
+          "startMs": 21920,
+          "text": "y"
+        },
+        {
+          "endMs": 22140,
+          "startMs": 22000,
+          "text": "las"
+        },
+        {
+          "endMs": 22680,
+          "startMs": 22200,
+          "text": "escenas"
+        },
+        {
+          "endMs": 23320,
+          "startMs": 22740,
+          "text": "3D."
+        },
+        {
+          "endMs": 24060,
+          "startMs": 23840,
+          "text": "Mira"
+        },
+        {
+          "endMs": 24280,
+          "startMs": 24100,
+          "text": "esta"
+        },
+        {
+          "endMs": 24820,
+          "startMs": 24340,
+          "text": "selección"
+        },
+        {
+          "endMs": 24940,
+          "startMs": 24880,
+          "text": "de"
+        },
+        {
+          "endMs": 25640,
+          "startMs": 25000,
+          "text": "ejemplos."
+        },
+        {
+          "endMs": 26240,
+          "startMs": 26060,
+          "text": "Hay"
+        },
+        {
+          "endMs": 26760,
+          "startMs": 26300,
+          "text": "conceptos"
+        },
+        {
+          "endMs": 26880,
+          "startMs": 26820,
+          "text": "de"
+        },
+        {
+          "endMs": 27340,
+          "startMs": 27000,
+          "text": "páginas"
+        },
+        {
+          "endMs": 28200,
+          "startMs": 27400,
+          "text": "interactivas"
+        },
+        {
+          "endMs": 28300,
+          "startMs": 28260,
+          "text": "y"
+        },
+        {
+          "endMs": 28760,
+          "startMs": 28380,
+          "text": "también"
+        },
+        {
+          "endMs": 29460,
+          "startMs": 28820,
+          "text": "interfaces"
+        },
+        {
+          "endMs": 29580,
+          "startMs": 29520,
+          "text": "de"
+        },
+        {
+          "endMs": 30060,
+          "startMs": 29660,
+          "text": "trabajo"
+        },
+        {
+          "endMs": 30740,
+          "startMs": 30140,
+          "text": "complejas,"
+        },
+        {
+          "endMs": 31260,
+          "startMs": 31080,
+          "text": "como"
+        },
+        {
+          "endMs": 31940,
+          "startMs": 31400,
+          "text": "portales,"
+        },
+        {
+          "endMs": 32740,
+          "startMs": 32080,
+          "text": "editores"
+        },
+        {
+          "endMs": 32920,
+          "startMs": 32820,
+          "text": "y"
+        },
+        {
+          "endMs": 33640,
+          "startMs": 33040,
+          "text": "dashboards."
+        },
+        {
+          "endMs": 34260,
+          "startMs": 34160,
+          "text": "El"
+        },
+        {
+          "endMs": 34860,
+          "startMs": 34320,
+          "text": "principio"
+        },
+        {
+          "endMs": 35040,
+          "startMs": 34920,
+          "text": "es"
+        },
+        {
+          "endMs": 35600,
+          "startMs": 35140,
+          "text": "simple:"
+        },
+        {
+          "endMs": 36160,
+          "startMs": 36100,
+          "text": "la"
+        },
+        {
+          "endMs": 37000,
+          "startMs": 36220,
+          "text": "expresividad"
+        },
+        {
+          "endMs": 37540,
+          "startMs": 37080,
+          "text": "visual"
+        },
+        {
+          "endMs": 38160,
+          "startMs": 37880,
+          "text": "siempre"
+        },
+        {
+          "endMs": 38480,
+          "startMs": 38220,
+          "text": "está"
+        },
+        {
+          "endMs": 38600,
+          "startMs": 38520,
+          "text": "al"
+        },
+        {
+          "endMs": 39100,
+          "startMs": 38680,
+          "text": "servicio"
+        },
+        {
+          "endMs": 39200,
+          "startMs": 39160,
+          "text": "de"
+        },
+        {
+          "endMs": 39320,
+          "startMs": 39260,
+          "text": "la"
+        },
+        {
+          "endMs": 39880,
+          "startMs": 39400,
+          "text": "claridad"
+        },
+        {
+          "endMs": 39980,
+          "startMs": 39920,
+          "text": "de"
+        },
+        {
+          "endMs": 40120,
+          "startMs": 40040,
+          "text": "la"
+        },
+        {
+          "endMs": 40540,
+          "startMs": 40180,
+          "text": "tarea"
+        },
+        {
+          "endMs": 41020,
+          "startMs": 40980,
+          "text": "y"
+        },
+        {
+          "endMs": 41180,
+          "startMs": 41060,
+          "text": "se"
+        },
+        {
+          "endMs": 41500,
+          "startMs": 41240,
+          "text": "cuida"
+        },
+        {
+          "endMs": 41640,
+          "startMs": 41540,
+          "text": "por"
+        },
+        {
+          "endMs": 42000,
+          "startMs": 41700,
+          "text": "igual"
+        },
+        {
+          "endMs": 42120,
+          "startMs": 42040,
+          "text": "en"
+        },
+        {
+          "endMs": 42360,
+          "startMs": 42180,
+          "text": "una"
+        },
+        {
+          "endMs": 42880,
+          "startMs": 42420,
+          "text": "pantalla"
+        },
+        {
+          "endMs": 43340,
+          "startMs": 42940,
+          "text": "grande"
+        },
+        {
+          "endMs": 43720,
+          "startMs": 43680,
+          "text": "y"
+        },
+        {
+          "endMs": 43840,
+          "startMs": 43760,
+          "text": "en"
+        },
+        {
+          "endMs": 43980,
+          "startMs": 43860,
+          "text": "el"
+        },
+        {
+          "endMs": 44560,
+          "startMs": 44020,
+          "text": "celular"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-/bPYwlXZlGljaHn6Iq3bBzhDHssQf09zf7792Jefb9g="
+}

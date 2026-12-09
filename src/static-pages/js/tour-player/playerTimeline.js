@@ -13,8 +13,8 @@
  */
 import { createCvShowCompositionTimeline } from './compositionTime.js';
 import { createCvShowPlaybackEntries } from './presentationContext.js';
-import { CV_SHOW_SCHEDULE_DURATIONS } from '../../data/cvShowScheduleDurations.js';
-import { CV_SHOW_WEB_AUDIO_RELEASE } from '../../data/cvShowWebAudioRelease.js';
+import { CV_SHOW_ACTIVE_SCHEDULE_DURATIONS } from '../../data/cvShowActiveDurations.js';
+import { CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE } from '../../data/cvShowActiveRelease.js';
 
 /**
  * @param {any} story CV Show story projection
@@ -30,8 +30,9 @@ export function playerTimeline(
 ) {
   // Generated durations are only the generated schedule's claim when the audio
   // release they were derived from is still the release the page plays.
-  const recordedDurations = String(CV_SHOW_SCHEDULE_DURATIONS.releaseId) === String(CV_SHOW_WEB_AUDIO_RELEASE.releaseId)
-    ? CV_SHOW_SCHEDULE_DURATIONS.durations
+  const recordedDurations = String(CV_SHOW_ACTIVE_SCHEDULE_DURATIONS.releaseId)
+    === String(CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE.releaseId)
+    ? CV_SHOW_ACTIVE_SCHEDULE_DURATIONS.durations
     : {};
   const knownDurations = story?.durations || recordedDurations;
   const entries = createCvShowPlaybackEntries(story, mode);

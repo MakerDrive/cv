@@ -1,0 +1,442 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 36206,
+    "hash": "sha256:a67bff17de0b119b5718ca952313ba7439952aa687022730078c09a15eaae2a7",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-6KOk4xJy5wcFVxULPyloo/lgoyzZaDAD4JS9glu3SeE=",
+  "turns": [
+    {
+      "endMs": 36206,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "F360 Studio means highly detailed digital copies of real objects that you can examine from every side. I founded this studio and brought the discipline of museum 3D scanning into commercial work. This diagram shows the full production path from the capture rig, controlled light, and checking the source images to reconstructing geometry and textures and final publication. The video shows the finished result of that level of detail. That's how the technologies I had been researching earlier turned into a full commercial service.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 1700,
+          "startMs": 220,
+          "text": "F360"
+        },
+        {
+          "endMs": 2260,
+          "startMs": 1780,
+          "text": "Studio"
+        },
+        {
+          "endMs": 2720,
+          "startMs": 2440,
+          "text": "means"
+        },
+        {
+          "endMs": 3300,
+          "startMs": 2840,
+          "text": "highly"
+        },
+        {
+          "endMs": 4000,
+          "startMs": 3500,
+          "text": "detailed"
+        },
+        {
+          "endMs": 4540,
+          "startMs": 4200,
+          "text": "digital"
+        },
+        {
+          "endMs": 5120,
+          "startMs": 4640,
+          "text": "copies"
+        },
+        {
+          "endMs": 5520,
+          "startMs": 5340,
+          "text": "of"
+        },
+        {
+          "endMs": 5980,
+          "startMs": 5740,
+          "text": "real"
+        },
+        {
+          "endMs": 6500,
+          "startMs": 6100,
+          "text": "objects"
+        },
+        {
+          "endMs": 6680,
+          "startMs": 6560,
+          "text": "that"
+        },
+        {
+          "endMs": 6760,
+          "startMs": 6720,
+          "text": "you"
+        },
+        {
+          "endMs": 6900,
+          "startMs": 6800,
+          "text": "can"
+        },
+        {
+          "endMs": 7420,
+          "startMs": 6960,
+          "text": "examine"
+        },
+        {
+          "endMs": 7680,
+          "startMs": 7520,
+          "text": "from"
+        },
+        {
+          "endMs": 7940,
+          "startMs": 7740,
+          "text": "every"
+        },
+        {
+          "endMs": 8360,
+          "startMs": 8039,
+          "text": "side."
+        },
+        {
+          "endMs": 9080,
+          "startMs": 8980,
+          "text": "I"
+        },
+        {
+          "endMs": 9520,
+          "startMs": 9160,
+          "text": "founded"
+        },
+        {
+          "endMs": 9820,
+          "startMs": 9600,
+          "text": "this"
+        },
+        {
+          "endMs": 10300,
+          "startMs": 9880,
+          "text": "studio"
+        },
+        {
+          "endMs": 10740,
+          "startMs": 10620,
+          "text": "and"
+        },
+        {
+          "endMs": 11140,
+          "startMs": 10800,
+          "text": "brought"
+        },
+        {
+          "endMs": 11220,
+          "startMs": 11160,
+          "text": "the"
+        },
+        {
+          "endMs": 11740,
+          "startMs": 11280,
+          "text": "discipline"
+        },
+        {
+          "endMs": 11900,
+          "startMs": 11800,
+          "text": "of"
+        },
+        {
+          "endMs": 12400,
+          "startMs": 11960,
+          "text": "museum"
+        },
+        {
+          "endMs": 13180,
+          "startMs": 12680,
+          "text": "3D"
+        },
+        {
+          "endMs": 13760,
+          "startMs": 13280,
+          "text": "scanning"
+        },
+        {
+          "endMs": 14120,
+          "startMs": 13920,
+          "text": "into"
+        },
+        {
+          "endMs": 14600,
+          "startMs": 14160,
+          "text": "commercial"
+        },
+        {
+          "endMs": 14940,
+          "startMs": 14700,
+          "text": "work."
+        },
+        {
+          "endMs": 15700,
+          "startMs": 15540,
+          "text": "This"
+        },
+        {
+          "endMs": 16200,
+          "startMs": 15760,
+          "text": "diagram"
+        },
+        {
+          "endMs": 16580,
+          "startMs": 16280,
+          "text": "shows"
+        },
+        {
+          "endMs": 16740,
+          "startMs": 16640,
+          "text": "the"
+        },
+        {
+          "endMs": 17000,
+          "startMs": 16800,
+          "text": "full"
+        },
+        {
+          "endMs": 17600,
+          "startMs": 17100,
+          "text": "production"
+        },
+        {
+          "endMs": 18000,
+          "startMs": 17720,
+          "text": "path"
+        },
+        {
+          "endMs": 18480,
+          "startMs": 18340,
+          "text": "from"
+        },
+        {
+          "endMs": 18600,
+          "startMs": 18520,
+          "text": "the"
+        },
+        {
+          "endMs": 19000,
+          "startMs": 18660,
+          "text": "capture"
+        },
+        {
+          "endMs": 19320,
+          "startMs": 19080,
+          "text": "rig,"
+        },
+        {
+          "endMs": 20060,
+          "startMs": 19660,
+          "text": "controlled"
+        },
+        {
+          "endMs": 20420,
+          "startMs": 20140,
+          "text": "light,"
+        },
+        {
+          "endMs": 20900,
+          "startMs": 20780,
+          "text": "and"
+        },
+        {
+          "endMs": 21300,
+          "startMs": 20960,
+          "text": "checking"
+        },
+        {
+          "endMs": 21460,
+          "startMs": 21360,
+          "text": "the"
+        },
+        {
+          "endMs": 21880,
+          "startMs": 21540,
+          "text": "source"
+        },
+        {
+          "endMs": 22400,
+          "startMs": 21960,
+          "text": "images"
+        },
+        {
+          "endMs": 22820,
+          "startMs": 22740,
+          "text": "to"
+        },
+        {
+          "endMs": 23580,
+          "startMs": 22860,
+          "text": "reconstructing"
+        },
+        {
+          "endMs": 24160,
+          "startMs": 23640,
+          "text": "geometry"
+        },
+        {
+          "endMs": 24380,
+          "startMs": 24280,
+          "text": "and"
+        },
+        {
+          "endMs": 24960,
+          "startMs": 24480,
+          "text": "textures"
+        },
+        {
+          "endMs": 25340,
+          "startMs": 25240,
+          "text": "and"
+        },
+        {
+          "endMs": 25700,
+          "startMs": 25440,
+          "text": "final"
+        },
+        {
+          "endMs": 26440,
+          "startMs": 25780,
+          "text": "publication."
+        },
+        {
+          "endMs": 27080,
+          "startMs": 27000,
+          "text": "The"
+        },
+        {
+          "endMs": 27380,
+          "startMs": 27120,
+          "text": "video"
+        },
+        {
+          "endMs": 27720,
+          "startMs": 27460,
+          "text": "shows"
+        },
+        {
+          "endMs": 27860,
+          "startMs": 27760,
+          "text": "the"
+        },
+        {
+          "endMs": 28220,
+          "startMs": 27920,
+          "text": "finished"
+        },
+        {
+          "endMs": 28760,
+          "startMs": 28280,
+          "text": "result"
+        },
+        {
+          "endMs": 28960,
+          "startMs": 28840,
+          "text": "of"
+        },
+        {
+          "endMs": 29180,
+          "startMs": 29020,
+          "text": "that"
+        },
+        {
+          "endMs": 29460,
+          "startMs": 29260,
+          "text": "level"
+        },
+        {
+          "endMs": 29600,
+          "startMs": 29520,
+          "text": "of"
+        },
+        {
+          "endMs": 30080,
+          "startMs": 29660,
+          "text": "detail."
+        },
+        {
+          "endMs": 31100,
+          "startMs": 30900,
+          "text": "That's"
+        },
+        {
+          "endMs": 31260,
+          "startMs": 31140,
+          "text": "how"
+        },
+        {
+          "endMs": 31380,
+          "startMs": 31300,
+          "text": "the"
+        },
+        {
+          "endMs": 32080,
+          "startMs": 31420,
+          "text": "technologies"
+        },
+        {
+          "endMs": 32280,
+          "startMs": 32240,
+          "text": "I"
+        },
+        {
+          "endMs": 32460,
+          "startMs": 32340,
+          "text": "had"
+        },
+        {
+          "endMs": 32619,
+          "startMs": 32500,
+          "text": "been"
+        },
+        {
+          "endMs": 33200,
+          "startMs": 32680,
+          "text": "researching"
+        },
+        {
+          "endMs": 33700,
+          "startMs": 33320,
+          "text": "earlier"
+        },
+        {
+          "endMs": 34380,
+          "startMs": 34100,
+          "text": "turned"
+        },
+        {
+          "endMs": 34660,
+          "startMs": 34460,
+          "text": "into"
+        },
+        {
+          "endMs": 34800,
+          "startMs": 34720,
+          "text": "a"
+        },
+        {
+          "endMs": 35020,
+          "startMs": 34840,
+          "text": "full"
+        },
+        {
+          "endMs": 35500,
+          "startMs": 35100,
+          "text": "commercial"
+        },
+        {
+          "endMs": 36020,
+          "startMs": 35640,
+          "text": "service."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-ya6lS2ulwq2i7BaMLGaaYLxbyBgQWHWqdkJ8Ht77pFk="
+}

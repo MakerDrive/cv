@@ -1,0 +1,592 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 42841,
+    "hash": "sha256:c87fe836475c0b1fca03602eff9e5eafebff4ec01cb91797f70e031f2a7d8bdf",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-2qJQBjGpgJonVywvXCJxCEJIQPxDTV59SsGAPc1psNg=",
+  "turns": [
+    {
+      "endMs": 42841,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Mira esta página. Acá puedes abrir un proyecto, ir al código fuente o elegir otra sección. Para una persona está todo claro, pero ¿cómo trabaja un agente de IA con una interfaz así? Acá se muestra cómo está hecha la biblioteca abierta Symbiot UI. Sus componentes web, como paneles, grafos, árboles, chat y multimedia, describen no solo su apariencia, sino también su propósito, su estado y las acciones disponibles, incluso a través de WebMCP. Así el agente interactúa con la interfaz entendiendo lo que hace, en lugar de adivinar dónde hacer clic mirando una imagen. Esta misma página está construida con Symbiot UI, que además es la base visual de toda la línea Symbiot",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 300,
+          "startMs": 100,
+          "text": "Mira"
+        },
+        {
+          "endMs": 560,
+          "startMs": 360,
+          "text": "esta"
+        },
+        {
+          "endMs": 1100,
+          "startMs": 620,
+          "text": "página."
+        },
+        {
+          "endMs": 1740,
+          "startMs": 1560,
+          "text": "Acá"
+        },
+        {
+          "endMs": 2100,
+          "startMs": 1820,
+          "text": "puedes"
+        },
+        {
+          "endMs": 2420,
+          "startMs": 2140,
+          "text": "abrir"
+        },
+        {
+          "endMs": 2560,
+          "startMs": 2460,
+          "text": "un"
+        },
+        {
+          "endMs": 3180,
+          "startMs": 2620,
+          "text": "proyecto,"
+        },
+        {
+          "endMs": 3420,
+          "startMs": 3340,
+          "text": "ir"
+        },
+        {
+          "endMs": 3540,
+          "startMs": 3460,
+          "text": "al"
+        },
+        {
+          "endMs": 3900,
+          "startMs": 3600,
+          "text": "código"
+        },
+        {
+          "endMs": 4360,
+          "startMs": 4000,
+          "text": "fuente"
+        },
+        {
+          "endMs": 4600,
+          "startMs": 4540,
+          "text": "o"
+        },
+        {
+          "endMs": 4980,
+          "startMs": 4660,
+          "text": "elegir"
+        },
+        {
+          "endMs": 5200,
+          "startMs": 5020,
+          "text": "otra"
+        },
+        {
+          "endMs": 5720,
+          "startMs": 5260,
+          "text": "sección."
+        },
+        {
+          "endMs": 6320,
+          "startMs": 6200,
+          "text": "Para"
+        },
+        {
+          "endMs": 6480,
+          "startMs": 6360,
+          "text": "una"
+        },
+        {
+          "endMs": 6980,
+          "startMs": 6540,
+          "text": "persona"
+        },
+        {
+          "endMs": 7340,
+          "startMs": 7120,
+          "text": "está"
+        },
+        {
+          "endMs": 7560,
+          "startMs": 7400,
+          "text": "todo"
+        },
+        {
+          "endMs": 7920,
+          "startMs": 7620,
+          "text": "claro,"
+        },
+        {
+          "endMs": 8540,
+          "startMs": 8380,
+          "text": "pero"
+        },
+        {
+          "endMs": 8800,
+          "startMs": 8560,
+          "text": "¿cómo"
+        },
+        {
+          "endMs": 9220,
+          "startMs": 8840,
+          "text": "trabaja"
+        },
+        {
+          "endMs": 9320,
+          "startMs": 9260,
+          "text": "un"
+        },
+        {
+          "endMs": 9680,
+          "startMs": 9360,
+          "text": "agente"
+        },
+        {
+          "endMs": 9820,
+          "startMs": 9720,
+          "text": "de"
+        },
+        {
+          "endMs": 10040,
+          "startMs": 9880,
+          "text": "IA"
+        },
+        {
+          "endMs": 10200,
+          "startMs": 10100,
+          "text": "con"
+        },
+        {
+          "endMs": 10360,
+          "startMs": 10240,
+          "text": "una"
+        },
+        {
+          "endMs": 10800,
+          "startMs": 10400,
+          "text": "interfaz"
+        },
+        {
+          "endMs": 11280,
+          "startMs": 10860,
+          "text": "así?"
+        },
+        {
+          "endMs": 11960,
+          "startMs": 11800,
+          "text": "Acá"
+        },
+        {
+          "endMs": 12100,
+          "startMs": 12020,
+          "text": "se"
+        },
+        {
+          "endMs": 12500,
+          "startMs": 12160,
+          "text": "muestra"
+        },
+        {
+          "endMs": 12840,
+          "startMs": 12620,
+          "text": "cómo"
+        },
+        {
+          "endMs": 13100,
+          "startMs": 12900,
+          "text": "está"
+        },
+        {
+          "endMs": 13300,
+          "startMs": 13120,
+          "text": "hecha"
+        },
+        {
+          "endMs": 13400,
+          "startMs": 13340,
+          "text": "la"
+        },
+        {
+          "endMs": 13960,
+          "startMs": 13460,
+          "text": "biblioteca"
+        },
+        {
+          "endMs": 14380,
+          "startMs": 14000,
+          "text": "abierta"
+        },
+        {
+          "endMs": 14840,
+          "startMs": 14460,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 15360,
+          "startMs": 14920,
+          "text": "UI."
+        },
+        {
+          "endMs": 16120,
+          "startMs": 16000,
+          "text": "Sus"
+        },
+        {
+          "endMs": 16740,
+          "startMs": 16180,
+          "text": "componentes"
+        },
+        {
+          "endMs": 17020,
+          "startMs": 16820,
+          "text": "web,"
+        },
+        {
+          "endMs": 17260,
+          "startMs": 17100,
+          "text": "como"
+        },
+        {
+          "endMs": 17760,
+          "startMs": 17360,
+          "text": "paneles,"
+        },
+        {
+          "endMs": 18360,
+          "startMs": 17920,
+          "text": "grafos,"
+        },
+        {
+          "endMs": 19140,
+          "startMs": 18740,
+          "text": "árboles,"
+        },
+        {
+          "endMs": 19500,
+          "startMs": 19260,
+          "text": "chat"
+        },
+        {
+          "endMs": 19720,
+          "startMs": 19660,
+          "text": "y"
+        },
+        {
+          "endMs": 20460,
+          "startMs": 19800,
+          "text": "multimedia,"
+        },
+        {
+          "endMs": 21300,
+          "startMs": 20860,
+          "text": "describen"
+        },
+        {
+          "endMs": 21420,
+          "startMs": 21340,
+          "text": "no"
+        },
+        {
+          "endMs": 21660,
+          "startMs": 21500,
+          "text": "solo"
+        },
+        {
+          "endMs": 21800,
+          "startMs": 21720,
+          "text": "su"
+        },
+        {
+          "endMs": 22300,
+          "startMs": 21840,
+          "text": "apariencia,"
+        },
+        {
+          "endMs": 22540,
+          "startMs": 22380,
+          "text": "sino"
+        },
+        {
+          "endMs": 22880,
+          "startMs": 22600,
+          "text": "también"
+        },
+        {
+          "endMs": 23020,
+          "startMs": 22940,
+          "text": "su"
+        },
+        {
+          "endMs": 23640,
+          "startMs": 23080,
+          "text": "propósito,"
+        },
+        {
+          "endMs": 24000,
+          "startMs": 23940,
+          "text": "su"
+        },
+        {
+          "endMs": 24540,
+          "startMs": 24040,
+          "text": "estado"
+        },
+        {
+          "endMs": 24860,
+          "startMs": 24760,
+          "text": "y"
+        },
+        {
+          "endMs": 25060,
+          "startMs": 24920,
+          "text": "las"
+        },
+        {
+          "endMs": 25520,
+          "startMs": 25140,
+          "text": "acciones"
+        },
+        {
+          "endMs": 26200,
+          "startMs": 25560,
+          "text": "disponibles,"
+        },
+        {
+          "endMs": 26940,
+          "startMs": 26600,
+          "text": "incluso"
+        },
+        {
+          "endMs": 27020,
+          "startMs": 26980,
+          "text": "a"
+        },
+        {
+          "endMs": 27400,
+          "startMs": 27080,
+          "text": "través"
+        },
+        {
+          "endMs": 27580,
+          "startMs": 27460,
+          "text": "de"
+        },
+        {
+          "endMs": 28680,
+          "startMs": 27780,
+          "text": "WebMCP."
+        },
+        {
+          "endMs": 29380,
+          "startMs": 29240,
+          "text": "Así"
+        },
+        {
+          "endMs": 29500,
+          "startMs": 29420,
+          "text": "el"
+        },
+        {
+          "endMs": 29840,
+          "startMs": 29540,
+          "text": "agente"
+        },
+        {
+          "endMs": 30440,
+          "startMs": 29880,
+          "text": "interactúa"
+        },
+        {
+          "endMs": 30620,
+          "startMs": 30520,
+          "text": "con"
+        },
+        {
+          "endMs": 30700,
+          "startMs": 30640,
+          "text": "la"
+        },
+        {
+          "endMs": 31220,
+          "startMs": 30720,
+          "text": "interfaz"
+        },
+        {
+          "endMs": 31760,
+          "startMs": 31280,
+          "text": "entendiendo"
+        },
+        {
+          "endMs": 31920,
+          "startMs": 31820,
+          "text": "lo"
+        },
+        {
+          "endMs": 32040,
+          "startMs": 31940,
+          "text": "que"
+        },
+        {
+          "endMs": 32380,
+          "startMs": 32080,
+          "text": "hace,"
+        },
+        {
+          "endMs": 32840,
+          "startMs": 32780,
+          "text": "en"
+        },
+        {
+          "endMs": 33140,
+          "startMs": 32900,
+          "text": "lugar"
+        },
+        {
+          "endMs": 33240,
+          "startMs": 33200,
+          "text": "de"
+        },
+        {
+          "endMs": 33680,
+          "startMs": 33280,
+          "text": "adivinar"
+        },
+        {
+          "endMs": 34160,
+          "startMs": 33860,
+          "text": "dónde"
+        },
+        {
+          "endMs": 34500,
+          "startMs": 34220,
+          "text": "hacer"
+        },
+        {
+          "endMs": 34840,
+          "startMs": 34580,
+          "text": "clic"
+        },
+        {
+          "endMs": 35240,
+          "startMs": 34900,
+          "text": "mirando"
+        },
+        {
+          "endMs": 35420,
+          "startMs": 35300,
+          "text": "una"
+        },
+        {
+          "endMs": 35920,
+          "startMs": 35460,
+          "text": "imagen."
+        },
+        {
+          "endMs": 36600,
+          "startMs": 36460,
+          "text": "Esta"
+        },
+        {
+          "endMs": 36900,
+          "startMs": 36660,
+          "text": "misma"
+        },
+        {
+          "endMs": 37280,
+          "startMs": 36960,
+          "text": "página"
+        },
+        {
+          "endMs": 37500,
+          "startMs": 37320,
+          "text": "está"
+        },
+        {
+          "endMs": 38060,
+          "startMs": 37560,
+          "text": "construida"
+        },
+        {
+          "endMs": 38240,
+          "startMs": 38120,
+          "text": "con"
+        },
+        {
+          "endMs": 38720,
+          "startMs": 38300,
+          "text": "Symbiot"
+        },
+        {
+          "endMs": 39200,
+          "startMs": 38860,
+          "text": "UI,"
+        },
+        {
+          "endMs": 39660,
+          "startMs": 39600,
+          "text": "que"
+        },
+        {
+          "endMs": 40060,
+          "startMs": 39700,
+          "text": "además"
+        },
+        {
+          "endMs": 40200,
+          "startMs": 40120,
+          "text": "es"
+        },
+        {
+          "endMs": 40340,
+          "startMs": 40260,
+          "text": "la"
+        },
+        {
+          "endMs": 40600,
+          "startMs": 40380,
+          "text": "base"
+        },
+        {
+          "endMs": 41020,
+          "startMs": 40640,
+          "text": "visual"
+        },
+        {
+          "endMs": 41140,
+          "startMs": 41060,
+          "text": "de"
+        },
+        {
+          "endMs": 41540,
+          "startMs": 41260,
+          "text": "toda"
+        },
+        {
+          "endMs": 41680,
+          "startMs": 41600,
+          "text": "la"
+        },
+        {
+          "endMs": 42100,
+          "startMs": 41740,
+          "text": "línea"
+        },
+        {
+          "endMs": 42680,
+          "startMs": 42220,
+          "text": "Symbiot"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-kGuJ0DqrAB2YPBQ55pnxI6kdKpaOJi5liNWVj3cyVNw="
+}

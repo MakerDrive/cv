@@ -1,0 +1,492 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 36989,
+    "hash": "sha256:a45cd1e2154a050ece85d78da49624d6020b46e55d54246ff82882525919b60a",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-vXOG8RT5orZc8zVxM05dtMOlvPbXuSyvec6EVG/QOQc=",
+  "turns": [
+    {
+      "endMs": 36989,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Ordinary video or slides are always a one-way show. The viewer just watches and can't interact with what's on the screen. For a different format, I'm developing Robla, a platform for creating and presenting interactive content, both scripted and in real-time. You can tell and show anything on it: presentations, product guides, technical demos, or training simulations. A single text script keeps the voice, cursor movements, element highlights, and viewer actions in sync. These examples show different formats, including interactive scenes with live characters. And right now, this presentation runs on the same approach.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 560,
+          "startMs": 120,
+          "text": "Ordinary"
+        },
+        {
+          "endMs": 1020,
+          "startMs": 660,
+          "text": "video"
+        },
+        {
+          "endMs": 1420,
+          "startMs": 1320,
+          "text": "or"
+        },
+        {
+          "endMs": 1900,
+          "startMs": 1500,
+          "text": "slides"
+        },
+        {
+          "endMs": 2200,
+          "startMs": 2020,
+          "text": "are"
+        },
+        {
+          "endMs": 2540,
+          "startMs": 2240,
+          "text": "always"
+        },
+        {
+          "endMs": 2620,
+          "startMs": 2580,
+          "text": "a"
+        },
+        {
+          "endMs": 3020,
+          "startMs": 2680,
+          "text": "one-way"
+        },
+        {
+          "endMs": 3420,
+          "startMs": 3120,
+          "text": "show."
+        },
+        {
+          "endMs": 3940,
+          "startMs": 3860,
+          "text": "The"
+        },
+        {
+          "endMs": 4240,
+          "startMs": 4000,
+          "text": "viewer"
+        },
+        {
+          "endMs": 4540,
+          "startMs": 4360,
+          "text": "just"
+        },
+        {
+          "endMs": 5020,
+          "startMs": 4600,
+          "text": "watches"
+        },
+        {
+          "endMs": 5320,
+          "startMs": 5180,
+          "text": "and"
+        },
+        {
+          "endMs": 5640,
+          "startMs": 5420,
+          "text": "can't"
+        },
+        {
+          "endMs": 6180,
+          "startMs": 5700,
+          "text": "interact"
+        },
+        {
+          "endMs": 6340,
+          "startMs": 6220,
+          "text": "with"
+        },
+        {
+          "endMs": 6560,
+          "startMs": 6400,
+          "text": "what's"
+        },
+        {
+          "endMs": 6680,
+          "startMs": 6600,
+          "text": "on"
+        },
+        {
+          "endMs": 6780,
+          "startMs": 6720,
+          "text": "the"
+        },
+        {
+          "endMs": 7240,
+          "startMs": 6860,
+          "text": "screen."
+        },
+        {
+          "endMs": 7800,
+          "startMs": 7720,
+          "text": "For"
+        },
+        {
+          "endMs": 7880,
+          "startMs": 7840,
+          "text": "a"
+        },
+        {
+          "endMs": 8200,
+          "startMs": 7920,
+          "text": "different"
+        },
+        {
+          "endMs": 8660,
+          "startMs": 8280,
+          "text": "format,"
+        },
+        {
+          "endMs": 8900,
+          "startMs": 8800,
+          "text": "I'm"
+        },
+        {
+          "endMs": 9400,
+          "startMs": 8940,
+          "text": "developing"
+        },
+        {
+          "endMs": 9860,
+          "startMs": 9500,
+          "text": "Robla,"
+        },
+        {
+          "endMs": 10340,
+          "startMs": 10280,
+          "text": "a"
+        },
+        {
+          "endMs": 10780,
+          "startMs": 10380,
+          "text": "platform"
+        },
+        {
+          "endMs": 10940,
+          "startMs": 10840,
+          "text": "for"
+        },
+        {
+          "endMs": 11460,
+          "startMs": 11020,
+          "text": "creating"
+        },
+        {
+          "endMs": 11660,
+          "startMs": 11580,
+          "text": "and"
+        },
+        {
+          "endMs": 12180,
+          "startMs": 11720,
+          "text": "presenting"
+        },
+        {
+          "endMs": 12780,
+          "startMs": 12260,
+          "text": "interactive"
+        },
+        {
+          "endMs": 13280,
+          "startMs": 12880,
+          "text": "content,"
+        },
+        {
+          "endMs": 13780,
+          "startMs": 13600,
+          "text": "both"
+        },
+        {
+          "endMs": 14240,
+          "startMs": 13840,
+          "text": "scripted"
+        },
+        {
+          "endMs": 14480,
+          "startMs": 14360,
+          "text": "and"
+        },
+        {
+          "endMs": 14680,
+          "startMs": 14560,
+          "text": "in"
+        },
+        {
+          "endMs": 15320,
+          "startMs": 14740,
+          "text": "real-time."
+        },
+        {
+          "endMs": 15840,
+          "startMs": 15780,
+          "text": "You"
+        },
+        {
+          "endMs": 16000,
+          "startMs": 15880,
+          "text": "can"
+        },
+        {
+          "endMs": 16239,
+          "startMs": 16079,
+          "text": "tell"
+        },
+        {
+          "endMs": 16379,
+          "startMs": 16260,
+          "text": "and"
+        },
+        {
+          "endMs": 16660,
+          "startMs": 16440,
+          "text": "show"
+        },
+        {
+          "endMs": 17040,
+          "startMs": 16720,
+          "text": "anything"
+        },
+        {
+          "endMs": 17200,
+          "startMs": 17100,
+          "text": "on"
+        },
+        {
+          "endMs": 17380,
+          "startMs": 17240,
+          "text": "it:"
+        },
+        {
+          "endMs": 18380,
+          "startMs": 17620,
+          "text": "presentations,"
+        },
+        {
+          "endMs": 18920,
+          "startMs": 18620,
+          "text": "product"
+        },
+        {
+          "endMs": 19320,
+          "startMs": 19020,
+          "text": "guides,"
+        },
+        {
+          "endMs": 19980,
+          "startMs": 19580,
+          "text": "technical"
+        },
+        {
+          "endMs": 20400,
+          "startMs": 20060,
+          "text": "demos,"
+        },
+        {
+          "endMs": 20780,
+          "startMs": 20680,
+          "text": "or"
+        },
+        {
+          "endMs": 21140,
+          "startMs": 20860,
+          "text": "training"
+        },
+        {
+          "endMs": 21920,
+          "startMs": 21220,
+          "text": "simulations."
+        },
+        {
+          "endMs": 22400,
+          "startMs": 22340,
+          "text": "A"
+        },
+        {
+          "endMs": 22720,
+          "startMs": 22440,
+          "text": "single"
+        },
+        {
+          "endMs": 23060,
+          "startMs": 22800,
+          "text": "text"
+        },
+        {
+          "endMs": 23480,
+          "startMs": 23120,
+          "text": "script"
+        },
+        {
+          "endMs": 23960,
+          "startMs": 23740,
+          "text": "keeps"
+        },
+        {
+          "endMs": 24100,
+          "startMs": 24020,
+          "text": "the"
+        },
+        {
+          "endMs": 24440,
+          "startMs": 24160,
+          "text": "voice,"
+        },
+        {
+          "endMs": 24980,
+          "startMs": 24680,
+          "text": "cursor"
+        },
+        {
+          "endMs": 25500,
+          "startMs": 25080,
+          "text": "movements,"
+        },
+        {
+          "endMs": 26080,
+          "startMs": 25780,
+          "text": "element"
+        },
+        {
+          "endMs": 26620,
+          "startMs": 26160,
+          "text": "highlights,"
+        },
+        {
+          "endMs": 26960,
+          "startMs": 26880,
+          "text": "and"
+        },
+        {
+          "endMs": 27280,
+          "startMs": 27040,
+          "text": "viewer"
+        },
+        {
+          "endMs": 27780,
+          "startMs": 27460,
+          "text": "actions"
+        },
+        {
+          "endMs": 27980,
+          "startMs": 27860,
+          "text": "in"
+        },
+        {
+          "endMs": 28400,
+          "startMs": 28060,
+          "text": "sync."
+        },
+        {
+          "endMs": 28960,
+          "startMs": 28820,
+          "text": "These"
+        },
+        {
+          "endMs": 29540,
+          "startMs": 29020,
+          "text": "examples"
+        },
+        {
+          "endMs": 29780,
+          "startMs": 29600,
+          "text": "show"
+        },
+        {
+          "endMs": 30120,
+          "startMs": 29840,
+          "text": "different"
+        },
+        {
+          "endMs": 30580,
+          "startMs": 30200,
+          "text": "formats,"
+        },
+        {
+          "endMs": 31360,
+          "startMs": 30880,
+          "text": "including"
+        },
+        {
+          "endMs": 31980,
+          "startMs": 31420,
+          "text": "interactive"
+        },
+        {
+          "endMs": 32320,
+          "startMs": 32060,
+          "text": "scenes"
+        },
+        {
+          "endMs": 32700,
+          "startMs": 32580,
+          "text": "with"
+        },
+        {
+          "endMs": 32960,
+          "startMs": 32759,
+          "text": "live"
+        },
+        {
+          "endMs": 33560,
+          "startMs": 33020,
+          "text": "characters."
+        },
+        {
+          "endMs": 34060,
+          "startMs": 33940,
+          "text": "And"
+        },
+        {
+          "endMs": 34320,
+          "startMs": 34120,
+          "text": "right"
+        },
+        {
+          "endMs": 34620,
+          "startMs": 34380,
+          "text": "now,"
+        },
+        {
+          "endMs": 35020,
+          "startMs": 34900,
+          "text": "this"
+        },
+        {
+          "endMs": 35660,
+          "startMs": 35060,
+          "text": "presentation"
+        },
+        {
+          "endMs": 35960,
+          "startMs": 35760,
+          "text": "runs"
+        },
+        {
+          "endMs": 36060,
+          "startMs": 36000,
+          "text": "on"
+        },
+        {
+          "endMs": 36160,
+          "startMs": 36100,
+          "text": "the"
+        },
+        {
+          "endMs": 36360,
+          "startMs": 36220,
+          "text": "same"
+        },
+        {
+          "endMs": 36820,
+          "startMs": 36420,
+          "text": "approach."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-LEDAImCIFVZLCs8QRyG7ti45Jin0RRCMuqyYXDjW9eU="
+}

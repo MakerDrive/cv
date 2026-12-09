@@ -1,0 +1,652 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 49110,
+    "hash": "sha256:ab44c635a2ea188dd4bf72d9d5fd234a4e10d63cde9d177dd6df8c0ebc3e40cc",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-XtgKWSNQPahRvnC2swwEF2AyjcfqlVVlecdbNG0QqkQ=",
+  "turns": [
+    {
+      "endMs": 49110,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Los empleados digitales basados en agentes de IA se integran en los procesos que ya usás sin que tengas que adaptarte a ellos. A un empleado así lo podés llamar por teléfono, escribirle en el chat del equipo o asignarle una tarea en un tablero Kanban. Trabaja a través de servicios de backend del navegador o directamente en un celular Android usando aplicaciones comunes. Varios empleados pueden formar un equipo con distintos roles, como contenidos, ventas o atención a clientes, cada uno con sus permisos y una voz natural. En este esquema se ve cómo se conectan los canales de comunicación, los roles y el control de las acciones. La rutina la podés delegar y las decisiones importantes las mandás a que las apruebe una persona",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 320,
+          "startMs": 80,
+          "text": "Los"
+        },
+        {
+          "endMs": 900,
+          "startMs": 360,
+          "text": "empleados"
+        },
+        {
+          "endMs": 1600,
+          "startMs": 1000,
+          "text": "digitales"
+        },
+        {
+          "endMs": 2140,
+          "startMs": 1680,
+          "text": "basados"
+        },
+        {
+          "endMs": 2260,
+          "startMs": 2180,
+          "text": "en"
+        },
+        {
+          "endMs": 2800,
+          "startMs": 2320,
+          "text": "agentes"
+        },
+        {
+          "endMs": 3000,
+          "startMs": 2900,
+          "text": "de"
+        },
+        {
+          "endMs": 3380,
+          "startMs": 3120,
+          "text": "IA"
+        },
+        {
+          "endMs": 3880,
+          "startMs": 3820,
+          "text": "se"
+        },
+        {
+          "endMs": 4460,
+          "startMs": 3920,
+          "text": "integran"
+        },
+        {
+          "endMs": 4580,
+          "startMs": 4500,
+          "text": "en"
+        },
+        {
+          "endMs": 4740,
+          "startMs": 4620,
+          "text": "los"
+        },
+        {
+          "endMs": 5360,
+          "startMs": 4820,
+          "text": "procesos"
+        },
+        {
+          "endMs": 5540,
+          "startMs": 5440,
+          "text": "que"
+        },
+        {
+          "endMs": 5920,
+          "startMs": 5740,
+          "text": "ya"
+        },
+        {
+          "endMs": 6400,
+          "startMs": 6020,
+          "text": "usás"
+        },
+        {
+          "endMs": 7000,
+          "startMs": 6880,
+          "text": "sin"
+        },
+        {
+          "endMs": 7120,
+          "startMs": 7040,
+          "text": "que"
+        },
+        {
+          "endMs": 7560,
+          "startMs": 7200,
+          "text": "tengas"
+        },
+        {
+          "endMs": 7660,
+          "startMs": 7600,
+          "text": "que"
+        },
+        {
+          "endMs": 8340,
+          "startMs": 7700,
+          "text": "adaptarte"
+        },
+        {
+          "endMs": 8540,
+          "startMs": 8440,
+          "text": "a"
+        },
+        {
+          "endMs": 8980,
+          "startMs": 8580,
+          "text": "ellos."
+        },
+        {
+          "endMs": 9660,
+          "startMs": 9620,
+          "text": "A"
+        },
+        {
+          "endMs": 9820,
+          "startMs": 9740,
+          "text": "un"
+        },
+        {
+          "endMs": 10300,
+          "startMs": 9860,
+          "text": "empleado"
+        },
+        {
+          "endMs": 10620,
+          "startMs": 10380,
+          "text": "así"
+        },
+        {
+          "endMs": 10760,
+          "startMs": 10660,
+          "text": "lo"
+        },
+        {
+          "endMs": 11060,
+          "startMs": 10800,
+          "text": "podés"
+        },
+        {
+          "endMs": 11440,
+          "startMs": 11100,
+          "text": "llamar"
+        },
+        {
+          "endMs": 11640,
+          "startMs": 11540,
+          "text": "por"
+        },
+        {
+          "endMs": 12200,
+          "startMs": 11700,
+          "text": "teléfono,"
+        },
+        {
+          "endMs": 13100,
+          "startMs": 12520,
+          "text": "escribirle"
+        },
+        {
+          "endMs": 13220,
+          "startMs": 13140,
+          "text": "en"
+        },
+        {
+          "endMs": 13360,
+          "startMs": 13260,
+          "text": "el"
+        },
+        {
+          "endMs": 13620,
+          "startMs": 13420,
+          "text": "chat"
+        },
+        {
+          "endMs": 13780,
+          "startMs": 13660,
+          "text": "del"
+        },
+        {
+          "endMs": 14260,
+          "startMs": 13840,
+          "text": "equipo"
+        },
+        {
+          "endMs": 14700,
+          "startMs": 14620,
+          "text": "o"
+        },
+        {
+          "endMs": 15360,
+          "startMs": 14760,
+          "text": "asignarle"
+        },
+        {
+          "endMs": 15580,
+          "startMs": 15420,
+          "text": "una"
+        },
+        {
+          "endMs": 15900,
+          "startMs": 15620,
+          "text": "tarea"
+        },
+        {
+          "endMs": 16020,
+          "startMs": 15940,
+          "text": "en"
+        },
+        {
+          "endMs": 16140,
+          "startMs": 16059,
+          "text": "un"
+        },
+        {
+          "endMs": 16620,
+          "startMs": 16200,
+          "text": "tablero"
+        },
+        {
+          "endMs": 17220,
+          "startMs": 16800,
+          "text": "Kanban."
+        },
+        {
+          "endMs": 18060,
+          "startMs": 17620,
+          "text": "Trabaja"
+        },
+        {
+          "endMs": 18120,
+          "startMs": 18100,
+          "text": "a"
+        },
+        {
+          "endMs": 18520,
+          "startMs": 18220,
+          "text": "través"
+        },
+        {
+          "endMs": 18640,
+          "startMs": 18560,
+          "text": "de"
+        },
+        {
+          "endMs": 19200,
+          "startMs": 18720,
+          "text": "servicios"
+        },
+        {
+          "endMs": 19340,
+          "startMs": 19280,
+          "text": "de"
+        },
+        {
+          "endMs": 19900,
+          "startMs": 19440,
+          "text": "backend"
+        },
+        {
+          "endMs": 20340,
+          "startMs": 20220,
+          "text": "del"
+        },
+        {
+          "endMs": 20980,
+          "startMs": 20400,
+          "text": "navegador"
+        },
+        {
+          "endMs": 21220,
+          "startMs": 21160,
+          "text": "o"
+        },
+        {
+          "endMs": 21920,
+          "startMs": 21300,
+          "text": "directamente"
+        },
+        {
+          "endMs": 22040,
+          "startMs": 21960,
+          "text": "en"
+        },
+        {
+          "endMs": 22180,
+          "startMs": 22100,
+          "text": "un"
+        },
+        {
+          "endMs": 22640,
+          "startMs": 22240,
+          "text": "celular"
+        },
+        {
+          "endMs": 23280,
+          "startMs": 22800,
+          "text": "Android"
+        },
+        {
+          "endMs": 23960,
+          "startMs": 23640,
+          "text": "usando"
+        },
+        {
+          "endMs": 24640,
+          "startMs": 24000,
+          "text": "aplicaciones"
+        },
+        {
+          "endMs": 25160,
+          "startMs": 24700,
+          "text": "comunes."
+        },
+        {
+          "endMs": 26000,
+          "startMs": 25720,
+          "text": "Varios"
+        },
+        {
+          "endMs": 26560,
+          "startMs": 26060,
+          "text": "empleados"
+        },
+        {
+          "endMs": 26900,
+          "startMs": 26660,
+          "text": "pueden"
+        },
+        {
+          "endMs": 27320,
+          "startMs": 26960,
+          "text": "formar"
+        },
+        {
+          "endMs": 27460,
+          "startMs": 27380,
+          "text": "un"
+        },
+        {
+          "endMs": 27880,
+          "startMs": 27540,
+          "text": "equipo"
+        },
+        {
+          "endMs": 28060,
+          "startMs": 27940,
+          "text": "con"
+        },
+        {
+          "endMs": 28620,
+          "startMs": 28100,
+          "text": "distintos"
+        },
+        {
+          "endMs": 29160,
+          "startMs": 28840,
+          "text": "roles,"
+        },
+        {
+          "endMs": 29600,
+          "startMs": 29400,
+          "text": "como"
+        },
+        {
+          "endMs": 30280,
+          "startMs": 29660,
+          "text": "contenidos,"
+        },
+        {
+          "endMs": 31060,
+          "startMs": 30660,
+          "text": "ventas"
+        },
+        {
+          "endMs": 31380,
+          "startMs": 31340,
+          "text": "o"
+        },
+        {
+          "endMs": 31860,
+          "startMs": 31440,
+          "text": "atención"
+        },
+        {
+          "endMs": 31940,
+          "startMs": 31900,
+          "text": "a"
+        },
+        {
+          "endMs": 32520,
+          "startMs": 32020,
+          "text": "clientes,"
+        },
+        {
+          "endMs": 33080,
+          "startMs": 32860,
+          "text": "cada"
+        },
+        {
+          "endMs": 33320,
+          "startMs": 33160,
+          "text": "uno"
+        },
+        {
+          "endMs": 33500,
+          "startMs": 33380,
+          "text": "con"
+        },
+        {
+          "endMs": 33740,
+          "startMs": 33540,
+          "text": "sus"
+        },
+        {
+          "endMs": 34280,
+          "startMs": 33780,
+          "text": "permisos"
+        },
+        {
+          "endMs": 34620,
+          "startMs": 34520,
+          "text": "y"
+        },
+        {
+          "endMs": 34880,
+          "startMs": 34700,
+          "text": "una"
+        },
+        {
+          "endMs": 35200,
+          "startMs": 34940,
+          "text": "voz"
+        },
+        {
+          "endMs": 35760,
+          "startMs": 35280,
+          "text": "natural."
+        },
+        {
+          "endMs": 36300,
+          "startMs": 36220,
+          "text": "En"
+        },
+        {
+          "endMs": 36540,
+          "startMs": 36360,
+          "text": "este"
+        },
+        {
+          "endMs": 37000,
+          "startMs": 36580,
+          "text": "esquema"
+        },
+        {
+          "endMs": 37160,
+          "startMs": 37080,
+          "text": "se"
+        },
+        {
+          "endMs": 37340,
+          "startMs": 37220,
+          "text": "ve"
+        },
+        {
+          "endMs": 37600,
+          "startMs": 37420,
+          "text": "cómo"
+        },
+        {
+          "endMs": 37740,
+          "startMs": 37640,
+          "text": "se"
+        },
+        {
+          "endMs": 38220,
+          "startMs": 37780,
+          "text": "conectan"
+        },
+        {
+          "endMs": 38360,
+          "startMs": 38260,
+          "text": "los"
+        },
+        {
+          "endMs": 38800,
+          "startMs": 38420,
+          "text": "canales"
+        },
+        {
+          "endMs": 38900,
+          "startMs": 38840,
+          "text": "de"
+        },
+        {
+          "endMs": 39660,
+          "startMs": 38960,
+          "text": "comunicación,"
+        },
+        {
+          "endMs": 40180,
+          "startMs": 40020,
+          "text": "los"
+        },
+        {
+          "endMs": 40680,
+          "startMs": 40380,
+          "text": "roles"
+        },
+        {
+          "endMs": 40920,
+          "startMs": 40880,
+          "text": "y"
+        },
+        {
+          "endMs": 41060,
+          "startMs": 40960,
+          "text": "el"
+        },
+        {
+          "endMs": 41520,
+          "startMs": 41100,
+          "text": "control"
+        },
+        {
+          "endMs": 41620,
+          "startMs": 41560,
+          "text": "de"
+        },
+        {
+          "endMs": 41780,
+          "startMs": 41660,
+          "text": "las"
+        },
+        {
+          "endMs": 42360,
+          "startMs": 41860,
+          "text": "acciones."
+        },
+        {
+          "endMs": 42900,
+          "startMs": 42820,
+          "text": "La"
+        },
+        {
+          "endMs": 43340,
+          "startMs": 42960,
+          "text": "rutina"
+        },
+        {
+          "endMs": 43480,
+          "startMs": 43420,
+          "text": "la"
+        },
+        {
+          "endMs": 43840,
+          "startMs": 43560,
+          "text": "podés"
+        },
+        {
+          "endMs": 44300,
+          "startMs": 43880,
+          "text": "delegar"
+        },
+        {
+          "endMs": 44680,
+          "startMs": 44620,
+          "text": "y"
+        },
+        {
+          "endMs": 44860,
+          "startMs": 44720,
+          "text": "las"
+        },
+        {
+          "endMs": 45480,
+          "startMs": 44900,
+          "text": "decisiones"
+        },
+        {
+          "endMs": 46200,
+          "startMs": 45540,
+          "text": "importantes"
+        },
+        {
+          "endMs": 46400,
+          "startMs": 46260,
+          "text": "las"
+        },
+        {
+          "endMs": 46860,
+          "startMs": 46480,
+          "text": "mandás"
+        },
+        {
+          "endMs": 47220,
+          "startMs": 47160,
+          "text": "a"
+        },
+        {
+          "endMs": 47360,
+          "startMs": 47260,
+          "text": "que"
+        },
+        {
+          "endMs": 47540,
+          "startMs": 47400,
+          "text": "las"
+        },
+        {
+          "endMs": 48080,
+          "startMs": 47600,
+          "text": "apruebe"
+        },
+        {
+          "endMs": 48420,
+          "startMs": 48280,
+          "text": "una"
+        },
+        {
+          "endMs": 48920,
+          "startMs": 48480,
+          "text": "persona"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-NcShhQ5yQO0t9nbfTWF+yjfG5wjxs/anPUsVTVOXEAA="
+}

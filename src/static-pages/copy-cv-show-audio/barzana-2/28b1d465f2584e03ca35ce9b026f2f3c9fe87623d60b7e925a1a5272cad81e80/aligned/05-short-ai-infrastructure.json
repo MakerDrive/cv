@@ -1,0 +1,497 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 33254,
+    "hash": "sha256:04d2a0c23e238103a68bbf03e27b638b436d1519b823dfd53adddd86b6315905",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-Z1ME8WqS0XqWN323l9MOb3defk0eAU60jSfr/tDj3gM=",
+  "turns": [
+    {
+      "endMs": 33254,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "AI doesn't always need huge servers. The diagram shows different placement options. Sometimes a single computer with a local model is enough, while other tasks call for the cloud, a hybrid setup, or your own cluster. I designed this kind of infrastructure around specific tasks, budget, and data requirements. For example, confidential documents stay inside the company, and external models are connected only where the rules allow it, and it's really needed. As a result, you control where services run, who has access, what you can observe, and where the boundaries for data transfer lie.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 400,
+          "startMs": 200,
+          "text": "AI"
+        },
+        {
+          "endMs": 700,
+          "startMs": 460,
+          "text": "doesn't"
+        },
+        {
+          "endMs": 1120,
+          "startMs": 820,
+          "text": "always"
+        },
+        {
+          "endMs": 1380,
+          "startMs": 1180,
+          "text": "need"
+        },
+        {
+          "endMs": 1720,
+          "startMs": 1480,
+          "text": "huge"
+        },
+        {
+          "endMs": 2220,
+          "startMs": 1780,
+          "text": "servers."
+        },
+        {
+          "endMs": 2580,
+          "startMs": 2500,
+          "text": "The"
+        },
+        {
+          "endMs": 3020,
+          "startMs": 2640,
+          "text": "diagram"
+        },
+        {
+          "endMs": 3280,
+          "startMs": 3080,
+          "text": "shows"
+        },
+        {
+          "endMs": 3620,
+          "startMs": 3340,
+          "text": "different"
+        },
+        {
+          "endMs": 4040,
+          "startMs": 3700,
+          "text": "placement"
+        },
+        {
+          "endMs": 4540,
+          "startMs": 4180,
+          "text": "options."
+        },
+        {
+          "endMs": 5420,
+          "startMs": 4980,
+          "text": "Sometimes"
+        },
+        {
+          "endMs": 5600,
+          "startMs": 5560,
+          "text": "a"
+        },
+        {
+          "endMs": 5920,
+          "startMs": 5680,
+          "text": "single"
+        },
+        {
+          "endMs": 6460,
+          "startMs": 6000,
+          "text": "computer"
+        },
+        {
+          "endMs": 6620,
+          "startMs": 6520,
+          "text": "with"
+        },
+        {
+          "endMs": 6700,
+          "startMs": 6660,
+          "text": "a"
+        },
+        {
+          "endMs": 6980,
+          "startMs": 6740,
+          "text": "local"
+        },
+        {
+          "endMs": 7320,
+          "startMs": 7080,
+          "text": "model"
+        },
+        {
+          "endMs": 7460,
+          "startMs": 7400,
+          "text": "is"
+        },
+        {
+          "endMs": 7800,
+          "startMs": 7500,
+          "text": "enough,"
+        },
+        {
+          "endMs": 8280,
+          "startMs": 8100,
+          "text": "while"
+        },
+        {
+          "endMs": 8580,
+          "startMs": 8360,
+          "text": "other"
+        },
+        {
+          "endMs": 8980,
+          "startMs": 8680,
+          "text": "tasks"
+        },
+        {
+          "endMs": 9220,
+          "startMs": 9060,
+          "text": "call"
+        },
+        {
+          "endMs": 9380,
+          "startMs": 9260,
+          "text": "for"
+        },
+        {
+          "endMs": 9480,
+          "startMs": 9420,
+          "text": "the"
+        },
+        {
+          "endMs": 9860,
+          "startMs": 9540,
+          "text": "cloud,"
+        },
+        {
+          "endMs": 10200,
+          "startMs": 10160,
+          "text": "a"
+        },
+        {
+          "endMs": 10580,
+          "startMs": 10260,
+          "text": "hybrid"
+        },
+        {
+          "endMs": 11000,
+          "startMs": 10660,
+          "text": "setup,"
+        },
+        {
+          "endMs": 11400,
+          "startMs": 11300,
+          "text": "or"
+        },
+        {
+          "endMs": 11620,
+          "startMs": 11460,
+          "text": "your"
+        },
+        {
+          "endMs": 11860,
+          "startMs": 11680,
+          "text": "own"
+        },
+        {
+          "endMs": 12360,
+          "startMs": 11920,
+          "text": "cluster."
+        },
+        {
+          "endMs": 12960,
+          "startMs": 12900,
+          "text": "I"
+        },
+        {
+          "endMs": 13340,
+          "startMs": 13000,
+          "text": "designed"
+        },
+        {
+          "endMs": 13500,
+          "startMs": 13380,
+          "text": "this"
+        },
+        {
+          "endMs": 13740,
+          "startMs": 13560,
+          "text": "kind"
+        },
+        {
+          "endMs": 13900,
+          "startMs": 13780,
+          "text": "of"
+        },
+        {
+          "endMs": 14700,
+          "startMs": 13960,
+          "text": "infrastructure"
+        },
+        {
+          "endMs": 15100,
+          "startMs": 14820,
+          "text": "around"
+        },
+        {
+          "endMs": 15580,
+          "startMs": 15180,
+          "text": "specific"
+        },
+        {
+          "endMs": 16000,
+          "startMs": 15660,
+          "text": "tasks,"
+        },
+        {
+          "endMs": 16640,
+          "startMs": 16360,
+          "text": "budget,"
+        },
+        {
+          "endMs": 16840,
+          "startMs": 16740,
+          "text": "and"
+        },
+        {
+          "endMs": 17140,
+          "startMs": 16920,
+          "text": "data"
+        },
+        {
+          "endMs": 17780,
+          "startMs": 17200,
+          "text": "requirements."
+        },
+        {
+          "endMs": 18220,
+          "startMs": 18140,
+          "text": "For"
+        },
+        {
+          "endMs": 18680,
+          "startMs": 18260,
+          "text": "example,"
+        },
+        {
+          "endMs": 19600,
+          "startMs": 19000,
+          "text": "confidential"
+        },
+        {
+          "endMs": 20120,
+          "startMs": 19680,
+          "text": "documents"
+        },
+        {
+          "endMs": 20400,
+          "startMs": 20200,
+          "text": "stay"
+        },
+        {
+          "endMs": 20800,
+          "startMs": 20500,
+          "text": "inside"
+        },
+        {
+          "endMs": 20900,
+          "startMs": 20820,
+          "text": "the"
+        },
+        {
+          "endMs": 21360,
+          "startMs": 20960,
+          "text": "company,"
+        },
+        {
+          "endMs": 21720,
+          "startMs": 21640,
+          "text": "and"
+        },
+        {
+          "endMs": 22200,
+          "startMs": 21780,
+          "text": "external"
+        },
+        {
+          "endMs": 22540,
+          "startMs": 22280,
+          "text": "models"
+        },
+        {
+          "endMs": 22680,
+          "startMs": 22580,
+          "text": "are"
+        },
+        {
+          "endMs": 23140,
+          "startMs": 22720,
+          "text": "connected"
+        },
+        {
+          "endMs": 23460,
+          "startMs": 23280,
+          "text": "only"
+        },
+        {
+          "endMs": 23640,
+          "startMs": 23500,
+          "text": "where"
+        },
+        {
+          "endMs": 23740,
+          "startMs": 23680,
+          "text": "the"
+        },
+        {
+          "endMs": 24060,
+          "startMs": 23800,
+          "text": "rules"
+        },
+        {
+          "endMs": 24440,
+          "startMs": 24140,
+          "text": "allow"
+        },
+        {
+          "endMs": 24580,
+          "startMs": 24460,
+          "text": "it,"
+        },
+        {
+          "endMs": 25000,
+          "startMs": 24920,
+          "text": "and"
+        },
+        {
+          "endMs": 25220,
+          "startMs": 25060,
+          "text": "it's"
+        },
+        {
+          "endMs": 25500,
+          "startMs": 25300,
+          "text": "really"
+        },
+        {
+          "endMs": 25860,
+          "startMs": 25560,
+          "text": "needed."
+        },
+        {
+          "endMs": 26400,
+          "startMs": 26320,
+          "text": "As"
+        },
+        {
+          "endMs": 26460,
+          "startMs": 26420,
+          "text": "a"
+        },
+        {
+          "endMs": 26880,
+          "startMs": 26500,
+          "text": "result,"
+        },
+        {
+          "endMs": 27240,
+          "startMs": 27180,
+          "text": "you"
+        },
+        {
+          "endMs": 27620,
+          "startMs": 27280,
+          "text": "control"
+        },
+        {
+          "endMs": 27820,
+          "startMs": 27680,
+          "text": "where"
+        },
+        {
+          "endMs": 28300,
+          "startMs": 27880,
+          "text": "services"
+        },
+        {
+          "endMs": 28560,
+          "startMs": 28380,
+          "text": "run,"
+        },
+        {
+          "endMs": 29020,
+          "startMs": 28920,
+          "text": "who"
+        },
+        {
+          "endMs": 29280,
+          "startMs": 29080,
+          "text": "has"
+        },
+        {
+          "endMs": 29700,
+          "startMs": 29380,
+          "text": "access,"
+        },
+        {
+          "endMs": 30100,
+          "startMs": 29980,
+          "text": "what"
+        },
+        {
+          "endMs": 30200,
+          "startMs": 30140,
+          "text": "you"
+        },
+        {
+          "endMs": 30340,
+          "startMs": 30240,
+          "text": "can"
+        },
+        {
+          "endMs": 30740,
+          "startMs": 30380,
+          "text": "observe,"
+        },
+        {
+          "endMs": 31160,
+          "startMs": 31060,
+          "text": "and"
+        },
+        {
+          "endMs": 31360,
+          "startMs": 31220,
+          "text": "where"
+        },
+        {
+          "endMs": 31480,
+          "startMs": 31400,
+          "text": "the"
+        },
+        {
+          "endMs": 31920,
+          "startMs": 31540,
+          "text": "boundaries"
+        },
+        {
+          "endMs": 32060,
+          "startMs": 31960,
+          "text": "for"
+        },
+        {
+          "endMs": 32380,
+          "startMs": 32140,
+          "text": "data"
+        },
+        {
+          "endMs": 32780,
+          "startMs": 32420,
+          "text": "transfer"
+        },
+        {
+          "endMs": 33080,
+          "startMs": 32860,
+          "text": "lie."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-HxBCVF72vWYm6CCuw/bwjx9InYHYYHe/mSUEsKGsKU8="
+}

@@ -25,13 +25,14 @@ export const CV_SHOW_COMPILE_TIMING = Object.freeze({
 });
 export { readSceneMedia };
 
+const PRESENTER_NAMES = Object.freeze({ ru: 'Владимир', es: 'Vladimir', en: 'Vladimir' });
+
 const CV_SHOW_CONFIG = Object.freeze({
   id: 'cv-show',
   prefix: 'cv-show',
   metadataKey: 'cvShow',
   revision: 1,
   persona: 'vladimir',
-  personas: Object.freeze({ vladimir: Object.freeze({ name: 'Владимир', role: 'presenter' }) }),
   title: 'CV Show',
   conversationRevision: 'cv-show-agent-context-v1',
   source: 'cv-show-md-catalog',
@@ -69,7 +70,10 @@ export function compileCvShowCatalog({ root, locale, defaultSpeechWait = 'explic
   return compileShowCatalog({
     root,
     locale,
-    show: CV_SHOW_CONFIG,
+    show: {
+      ...CV_SHOW_CONFIG,
+      personas: { vladimir: { name: PRESENTER_NAMES[locale], role: 'presenter' } },
+    },
     defaultSpeechWait,
     timing: CV_SHOW_COMPILE_TIMING,
     computeCellHashes: (projectInput) => new Map(

@@ -10,8 +10,8 @@ chat: Показываю открытую библиотеку Web Components Sy
 ---
 
 ## [symbiote-ui | mode=read] Symbiote UI
-@audio ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/clips/08-short-symbiote-ui-cda7b46ed317.opus
-@align ../../../copy-cv-show-audio/barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/aligned/08-short-symbiote-ui.json
+@audio ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/clips/08-short-symbiote-ui-cda7b46ed317.opus
+@align ../../../copy-cv-show-audio/barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/aligned/08-short-symbiote-ui.json
 
 <!-- @go projects/symbiote-ui -->Посмотрите на эту страницу: здесь можно открыть проект, перейти к исходному коду или выбрать другой раздел.
 Для человека всё понятно — а как с таким интерфейсом <!-- @select article.symbiote-ui.programmatic-composition text:"интерфейсы должны быть компонуемыми программно" -->работать AI-агенту?<!-- /select --> Здесь показано, как устроена открытая библиотека Symbiote UI.

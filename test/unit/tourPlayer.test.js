@@ -931,7 +931,7 @@ test('CV Show data exposes the approved Russian Short contract', () => {
   assert.equal(CV_SHOW_STORY.version, 'robla-cv-show-v5');
   assert.equal(
     CV_SHOW_STORY.contractRevision,
-    'b655d0001dd62d4d5747a5d0f8b00ad962a1787943d15bca38164fded71ea0ea',
+    '9e2c60cbb874716e85319104b8e56484a4bab69633adcc26c64d483b98391fd6',
   );
   assert.equal(CV_SHOW_STORY.narrationLocale, 'ru-RU');
   assert.deepEqual(TOUR_SHORT_SEQUENCE, EXPECTED_SHORT_SEQUENCE);
@@ -5494,7 +5494,6 @@ test('deferred aligned startup loads paused media without presentation admission
     'symbiote-workspace.03',
     'symbiote-workspace.04',
     'symbiote-workspace.05',
-    'symbiote-workspace.06',
   ]);
   assert.deepEqual(
     restored.playbackPlan.cells
@@ -5509,8 +5508,6 @@ test('deferred aligned startup loads paused media without presentation admission
       'cv-show:cue:symbiote-workspace.04',
       'cv-show:cue:symbiote-workspace.05:scroll',
       'cv-show:cue:symbiote-workspace.05',
-      'cv-show:cue:symbiote-workspace.06:scroll',
-      'cv-show:cue:symbiote-workspace.06',
     ],
     'the checkpoint preserves one continuous speech layer and only future visual events',
   );
@@ -5961,7 +5958,6 @@ test('fresh scene turn-start navigation is the one Project setup cell', () => {
     'symbiote-workspace.03',
     'symbiote-workspace.04',
     'symbiote-workspace.05',
-    'symbiote-workspace.06',
   ]);
 
   const setup = CV_SHOW_PRESENTATION_PROJECT.cells.filter(({ id, kind, turnId, timing }) => (

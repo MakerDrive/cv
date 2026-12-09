@@ -426,6 +426,7 @@ test('the structural fixture joins all 23 Project entries without media authorit
   const speechOverlappingRuntimeActions = new Map([
     ['cv-show:cue:agent-portal.06', 4_650],
     ['cv-show:cue:boothbot.04', 8_450],
+    ['cv-show:cue:product-ui.04', 14_150],
   ]);
   const audioManifest = structuralAudioManifest();
   const alignmentManifest = structuralAlignmentManifest();
@@ -912,7 +913,7 @@ test('Short media choreography frames video and 360 blocks while preserving the 
     sceneDirectives
   ));
   const youtube = directives.filter(({ target }) => /\/youtube\//u.test(String(target || '')));
-  assert.equal(youtube.length, 10);
+  assert.equal(youtube.length, 11);
   for (const directive of youtube) {
     assert.equal(directive.type, 'frame', directive.id);
     assert.equal(directive.mode, undefined, directive.id);
@@ -1063,9 +1064,9 @@ test('Short Symbiote UI and Agent Portal expose the required semantic accents', 
     phrase: 'Сама эта страница построена',
   });
   accent('agent-portal.05', {
-    type: 'marker',
+    type: 'native-selection',
     target: 'article.agent-portal.human-decision',
-    shape: 'oval',
+    shape: undefined,
     phrase: 'передача человеку при спорном',
   });
   accent('agent-portal.06', {
@@ -1143,13 +1144,13 @@ test('expiring one speech visual cue does not cascade-block later visual cues in
   tuple.execution.sample({ mediaTimeMs: 0, reason: 'setup' });
   await tuple.execution.whenIdle();
   let cue04 = tuple.schedule.cells.find(({ cellId }) => cellId === 'cv-show:cue:symbiote-workspace.04');
-  let cue06Scroll = tuple.schedule.cells.find(({ cellId }) => cellId === 'cv-show:cue:symbiote-workspace.06:scroll');
-  let cue06 = tuple.schedule.cells.find(({ cellId }) => cellId === 'cv-show:cue:symbiote-workspace.06');
+  let cue05Scroll = tuple.schedule.cells.find(({ cellId }) => cellId === 'cv-show:cue:symbiote-workspace.05:scroll');
+  let cue05 = tuple.schedule.cells.find(({ cellId }) => cellId === 'cv-show:cue:symbiote-workspace.05');
   tuple.execution.sample({ mediaTimeMs: cue04.gesture.endMs + 100, reason: 'skip-04' });
   await tuple.execution.whenIdle();
-  tuple.execution.sample({ mediaTimeMs: cue06Scroll.startMs, reason: 'scroll-06' });
+  tuple.execution.sample({ mediaTimeMs: cue05Scroll.startMs, reason: 'scroll-05' });
   await tuple.execution.whenIdle();
-  tuple.execution.sample({ mediaTimeMs: cue06.startMs, reason: 'focus-06' });
+  tuple.execution.sample({ mediaTimeMs: cue05.startMs, reason: 'focus-05' });
   await tuple.execution.whenIdle();
 
   assert.equal(
@@ -1157,8 +1158,8 @@ test('expiring one speech visual cue does not cascade-block later visual cues in
     true,
     'cue 04 expires when missed',
   );
-  assert.ok(executed.includes('cv-show:cue:symbiote-workspace.06:scroll'), 'video scroll still executes');
-  assert.ok(executed.includes('cv-show:cue:symbiote-workspace.06'), 'video highlight still executes');
+  assert.ok(executed.includes('cv-show:cue:symbiote-workspace.05:scroll'), 'guide scroll still executes');
+  assert.ok(executed.includes('cv-show:cue:symbiote-workspace.05'), 'guide highlight still executes');
 });
 
 test('Show runtime policy keeps video blocks static in short and detail modes', () => {
@@ -1174,7 +1175,7 @@ test('Show runtime policy keeps video blocks static in short and detail modes', 
   const passiveVideoDirectives = mediaDirectives.filter(({ target }) => (
     target.includes('/youtube/') || target.endsWith('/ims/spinner')
   ));
-  assert.equal(passiveVideoDirectives.length, 12);
+  assert.equal(passiveVideoDirectives.length, 14);
   assert.deepEqual(
     [...new Set(passiveVideoDirectives.map(({ type }) => type))],
     ['frame'],
@@ -1186,6 +1187,10 @@ test('Show runtime policy keeps video blocks static in short and detail modes', 
       frames,
     })),
     [
+      {
+        target: 'media/product-ui/ims/gallery',
+        frames: [1, 2, 3, 4, 5, 6, 7, 8],
+      },
       {
         target: 'media/agent-portal/ims/gallery',
         frames: [1, 2, 3],

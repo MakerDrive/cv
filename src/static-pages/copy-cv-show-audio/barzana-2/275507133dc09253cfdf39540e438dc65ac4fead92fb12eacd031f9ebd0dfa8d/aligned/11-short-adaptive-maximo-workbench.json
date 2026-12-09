@@ -1,0 +1,652 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 47308,
+    "hash": "sha256:9a9a7097ac007e52e9f43dda9990c51365e5edfff945ee67bafec0454363acd5",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-zzlxcc3Qo+aoAACGDReGuaWhOrZYEv5Tb1VXfFZClXk=",
+  "turns": [
+    {
+      "endMs": 47308,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Cómo funciona este enfoque en una tarea real y compleja lo muestra el proyecto experimental Adaptive Maxima Workbench, una configuración de workspace para mantenimiento de equipos. En los grandes sistemas corporativos, las órdenes de trabajo, los activos, las ubicaciones y las cuadrillas están repartidos en decenas de pantallas. En este esquema se ve cómo todo lo necesario se junta alrededor de una tarea concreta. En el primer vídeo demo, el agente despliega un espacio de trabajo para una orden y enseguida guía a la persona por él. Y en el segundo vídeo, la misma idea pasa a EXR. La interfaz rodea al usuario y un reductor en 3D se puede agarrar con las manos, girar y revisar una pieza sin perder el vínculo con la tarea",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 260,
+          "startMs": 80,
+          "text": "Cómo"
+        },
+        {
+          "endMs": 840,
+          "startMs": 360,
+          "text": "funciona"
+        },
+        {
+          "endMs": 1100,
+          "startMs": 880,
+          "text": "este"
+        },
+        {
+          "endMs": 1560,
+          "startMs": 1120,
+          "text": "enfoque"
+        },
+        {
+          "endMs": 1700,
+          "startMs": 1600,
+          "text": "en"
+        },
+        {
+          "endMs": 1880,
+          "startMs": 1760,
+          "text": "una"
+        },
+        {
+          "endMs": 2200,
+          "startMs": 1940,
+          "text": "tarea"
+        },
+        {
+          "endMs": 2440,
+          "startMs": 2240,
+          "text": "real"
+        },
+        {
+          "endMs": 2500,
+          "startMs": 2460,
+          "text": "y"
+        },
+        {
+          "endMs": 3080,
+          "startMs": 2560,
+          "text": "compleja"
+        },
+        {
+          "endMs": 3440,
+          "startMs": 3360,
+          "text": "lo"
+        },
+        {
+          "endMs": 3800,
+          "startMs": 3500,
+          "text": "muestra"
+        },
+        {
+          "endMs": 3920,
+          "startMs": 3840,
+          "text": "el"
+        },
+        {
+          "endMs": 4400,
+          "startMs": 4000,
+          "text": "proyecto"
+        },
+        {
+          "endMs": 5160,
+          "startMs": 4460,
+          "text": "experimental"
+        },
+        {
+          "endMs": 5740,
+          "startMs": 5300,
+          "text": "Adaptive"
+        },
+        {
+          "endMs": 6260,
+          "startMs": 5840,
+          "text": "Maxima"
+        },
+        {
+          "endMs": 6980,
+          "startMs": 6340,
+          "text": "Workbench,"
+        },
+        {
+          "endMs": 7520,
+          "startMs": 7380,
+          "text": "una"
+        },
+        {
+          "endMs": 8140,
+          "startMs": 7580,
+          "text": "configuración"
+        },
+        {
+          "endMs": 8240,
+          "startMs": 8180,
+          "text": "de"
+        },
+        {
+          "endMs": 8760,
+          "startMs": 8280,
+          "text": "workspace"
+        },
+        {
+          "endMs": 8960,
+          "startMs": 8840,
+          "text": "para"
+        },
+        {
+          "endMs": 9640,
+          "startMs": 9020,
+          "text": "mantenimiento"
+        },
+        {
+          "endMs": 9780,
+          "startMs": 9700,
+          "text": "de"
+        },
+        {
+          "endMs": 10360,
+          "startMs": 9820,
+          "text": "equipos."
+        },
+        {
+          "endMs": 11260,
+          "startMs": 11200,
+          "text": "En"
+        },
+        {
+          "endMs": 11440,
+          "startMs": 11300,
+          "text": "los"
+        },
+        {
+          "endMs": 11840,
+          "startMs": 11480,
+          "text": "grandes"
+        },
+        {
+          "endMs": 12240,
+          "startMs": 11860,
+          "text": "sistemas"
+        },
+        {
+          "endMs": 13060,
+          "startMs": 12300,
+          "text": "corporativos,"
+        },
+        {
+          "endMs": 13480,
+          "startMs": 13340,
+          "text": "las"
+        },
+        {
+          "endMs": 13880,
+          "startMs": 13540,
+          "text": "órdenes"
+        },
+        {
+          "endMs": 13980,
+          "startMs": 13900,
+          "text": "de"
+        },
+        {
+          "endMs": 14480,
+          "startMs": 14020,
+          "text": "trabajo,"
+        },
+        {
+          "endMs": 15060,
+          "startMs": 14920,
+          "text": "los"
+        },
+        {
+          "endMs": 15760,
+          "startMs": 15140,
+          "text": "activos,"
+        },
+        {
+          "endMs": 16120,
+          "startMs": 16000,
+          "text": "las"
+        },
+        {
+          "endMs": 16800,
+          "startMs": 16180,
+          "text": "ubicaciones"
+        },
+        {
+          "endMs": 16880,
+          "startMs": 16840,
+          "text": "y"
+        },
+        {
+          "endMs": 17040,
+          "startMs": 16920,
+          "text": "las"
+        },
+        {
+          "endMs": 17620,
+          "startMs": 17080,
+          "text": "cuadrillas"
+        },
+        {
+          "endMs": 18160,
+          "startMs": 17920,
+          "text": "están"
+        },
+        {
+          "endMs": 18760,
+          "startMs": 18220,
+          "text": "repartidos"
+        },
+        {
+          "endMs": 18880,
+          "startMs": 18800,
+          "text": "en"
+        },
+        {
+          "endMs": 19340,
+          "startMs": 18940,
+          "text": "decenas"
+        },
+        {
+          "endMs": 19460,
+          "startMs": 19400,
+          "text": "de"
+        },
+        {
+          "endMs": 20200,
+          "startMs": 19540,
+          "text": "pantallas."
+        },
+        {
+          "endMs": 20600,
+          "startMs": 20540,
+          "text": "En"
+        },
+        {
+          "endMs": 20820,
+          "startMs": 20660,
+          "text": "este"
+        },
+        {
+          "endMs": 21240,
+          "startMs": 20860,
+          "text": "esquema"
+        },
+        {
+          "endMs": 21360,
+          "startMs": 21300,
+          "text": "se"
+        },
+        {
+          "endMs": 21480,
+          "startMs": 21400,
+          "text": "ve"
+        },
+        {
+          "endMs": 21720,
+          "startMs": 21540,
+          "text": "cómo"
+        },
+        {
+          "endMs": 21960,
+          "startMs": 21780,
+          "text": "todo"
+        },
+        {
+          "endMs": 22060,
+          "startMs": 22000,
+          "text": "lo"
+        },
+        {
+          "endMs": 22600,
+          "startMs": 22120,
+          "text": "necesario"
+        },
+        {
+          "endMs": 22720,
+          "startMs": 22660,
+          "text": "se"
+        },
+        {
+          "endMs": 23180,
+          "startMs": 22780,
+          "text": "junta"
+        },
+        {
+          "endMs": 24100,
+          "startMs": 23560,
+          "text": "alrededor"
+        },
+        {
+          "endMs": 24220,
+          "startMs": 24140,
+          "text": "de"
+        },
+        {
+          "endMs": 24360,
+          "startMs": 24260,
+          "text": "una"
+        },
+        {
+          "endMs": 24640,
+          "startMs": 24420,
+          "text": "tarea"
+        },
+        {
+          "endMs": 25280,
+          "startMs": 24720,
+          "text": "concreta."
+        },
+        {
+          "endMs": 25920,
+          "startMs": 25860,
+          "text": "En"
+        },
+        {
+          "endMs": 26060,
+          "startMs": 25960,
+          "text": "el"
+        },
+        {
+          "endMs": 26360,
+          "startMs": 26100,
+          "text": "primer"
+        },
+        {
+          "endMs": 26640,
+          "startMs": 26420,
+          "text": "vídeo"
+        },
+        {
+          "endMs": 27020,
+          "startMs": 26720,
+          "text": "demo,"
+        },
+        {
+          "endMs": 27420,
+          "startMs": 27340,
+          "text": "el"
+        },
+        {
+          "endMs": 27760,
+          "startMs": 27480,
+          "text": "agente"
+        },
+        {
+          "endMs": 28260,
+          "startMs": 27800,
+          "text": "despliega"
+        },
+        {
+          "endMs": 28360,
+          "startMs": 28300,
+          "text": "un"
+        },
+        {
+          "endMs": 28760,
+          "startMs": 28400,
+          "text": "espacio"
+        },
+        {
+          "endMs": 28860,
+          "startMs": 28800,
+          "text": "de"
+        },
+        {
+          "endMs": 29300,
+          "startMs": 28920,
+          "text": "trabajo"
+        },
+        {
+          "endMs": 29560,
+          "startMs": 29400,
+          "text": "para"
+        },
+        {
+          "endMs": 29800,
+          "startMs": 29620,
+          "text": "una"
+        },
+        {
+          "endMs": 30200,
+          "startMs": 29880,
+          "text": "orden"
+        },
+        {
+          "endMs": 30600,
+          "startMs": 30580,
+          "text": "y"
+        },
+        {
+          "endMs": 31080,
+          "startMs": 30640,
+          "text": "enseguida"
+        },
+        {
+          "endMs": 31360,
+          "startMs": 31160,
+          "text": "guía"
+        },
+        {
+          "endMs": 31400,
+          "startMs": 31380,
+          "text": "a"
+        },
+        {
+          "endMs": 31500,
+          "startMs": 31460,
+          "text": "la"
+        },
+        {
+          "endMs": 31880,
+          "startMs": 31560,
+          "text": "persona"
+        },
+        {
+          "endMs": 32080,
+          "startMs": 31960,
+          "text": "por"
+        },
+        {
+          "endMs": 32320,
+          "startMs": 32159,
+          "text": "él."
+        },
+        {
+          "endMs": 33020,
+          "startMs": 32980,
+          "text": "Y"
+        },
+        {
+          "endMs": 33140,
+          "startMs": 33060,
+          "text": "en"
+        },
+        {
+          "endMs": 33320,
+          "startMs": 33200,
+          "text": "el"
+        },
+        {
+          "endMs": 33840,
+          "startMs": 33420,
+          "text": "segundo"
+        },
+        {
+          "endMs": 34340,
+          "startMs": 33900,
+          "text": "vídeo,"
+        },
+        {
+          "endMs": 34780,
+          "startMs": 34700,
+          "text": "la"
+        },
+        {
+          "endMs": 35080,
+          "startMs": 34840,
+          "text": "misma"
+        },
+        {
+          "endMs": 35380,
+          "startMs": 35120,
+          "text": "idea"
+        },
+        {
+          "endMs": 35800,
+          "startMs": 35500,
+          "text": "pasa"
+        },
+        {
+          "endMs": 35920,
+          "startMs": 35800,
+          "text": "a"
+        },
+        {
+          "endMs": 36900,
+          "startMs": 36200,
+          "text": "EXR."
+        },
+        {
+          "endMs": 37420,
+          "startMs": 37360,
+          "text": "La"
+        },
+        {
+          "endMs": 37980,
+          "startMs": 37460,
+          "text": "interfaz"
+        },
+        {
+          "endMs": 38360,
+          "startMs": 38060,
+          "text": "rodea"
+        },
+        {
+          "endMs": 38480,
+          "startMs": 38400,
+          "text": "al"
+        },
+        {
+          "endMs": 39120,
+          "startMs": 38520,
+          "text": "usuario"
+        },
+        {
+          "endMs": 39580,
+          "startMs": 39540,
+          "text": "y"
+        },
+        {
+          "endMs": 39740,
+          "startMs": 39660,
+          "text": "un"
+        },
+        {
+          "endMs": 40320,
+          "startMs": 39780,
+          "text": "reductor"
+        },
+        {
+          "endMs": 40540,
+          "startMs": 40380,
+          "text": "en"
+        },
+        {
+          "endMs": 41040,
+          "startMs": 40580,
+          "text": "3D"
+        },
+        {
+          "endMs": 41180,
+          "startMs": 41120,
+          "text": "se"
+        },
+        {
+          "endMs": 41420,
+          "startMs": 41260,
+          "text": "puede"
+        },
+        {
+          "endMs": 41800,
+          "startMs": 41460,
+          "text": "agarrar"
+        },
+        {
+          "endMs": 41940,
+          "startMs": 41860,
+          "text": "con"
+        },
+        {
+          "endMs": 42100,
+          "startMs": 41980,
+          "text": "las"
+        },
+        {
+          "endMs": 42560,
+          "startMs": 42200,
+          "text": "manos,"
+        },
+        {
+          "endMs": 43240,
+          "startMs": 42860,
+          "text": "girar"
+        },
+        {
+          "endMs": 43400,
+          "startMs": 43340,
+          "text": "y"
+        },
+        {
+          "endMs": 44020,
+          "startMs": 43460,
+          "text": "revisar"
+        },
+        {
+          "endMs": 44260,
+          "startMs": 44120,
+          "text": "una"
+        },
+        {
+          "endMs": 44760,
+          "startMs": 44380,
+          "text": "pieza"
+        },
+        {
+          "endMs": 45300,
+          "startMs": 45120,
+          "text": "sin"
+        },
+        {
+          "endMs": 45760,
+          "startMs": 45340,
+          "text": "perder"
+        },
+        {
+          "endMs": 45940,
+          "startMs": 45840,
+          "text": "el"
+        },
+        {
+          "endMs": 46400,
+          "startMs": 46000,
+          "text": "vínculo"
+        },
+        {
+          "endMs": 46560,
+          "startMs": 46460,
+          "text": "con"
+        },
+        {
+          "endMs": 46660,
+          "startMs": 46600,
+          "text": "la"
+        },
+        {
+          "endMs": 47080,
+          "startMs": 46720,
+          "text": "tarea"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-vLfHioSTOY0y+p3wwsS9C9bO+rsuMPhngp6Xma0xuAg="
+}

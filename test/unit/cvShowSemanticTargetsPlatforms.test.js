@@ -15,6 +15,7 @@ const EXPECTED_ORDER = Object.freeze({
     'portable-config',
     'config-flow',
     'config-artifact',
+    'guide',
     'agent-portal',
     'video-studio',
     'host-examples',

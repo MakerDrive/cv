@@ -1,0 +1,582 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 45349,
+    "hash": "sha256:3f3aac5e24223353218b514fc603318c6c5020ff05e77ecbec632d75941147d8",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-C7SdYzTqOAmo2m7w4Je4vM124U54OslcDOpFq/xa2P8=",
+  "turns": [
+    {
+      "endMs": 45349,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Un video común o unas diapositivas van siempre en una sola dirección. Quien mira solo mira y no puede interactuar con lo que está en pantalla. Para otro formato estoy desarrollando Robla, una plataforma para crear y mostrar contenido interactivo tanto con guion como en tiempo real. Ahí puedes contar y mostrar lo que quieras: presentaciones, guías de producto, demos técnicas o simulaciones para aprender. En un único guion de texto se sincronizan la voz, los movimientos del cursor, el resaltado de elementos y las acciones de quien mira. En estos ejemplos se ven distintos formatos, incluidas escenas interactivas con personajes animados. Y ahora mismo esta presentación funciona con el mismo enfoque",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 260,
+          "startMs": 140,
+          "text": "Un"
+        },
+        {
+          "endMs": 640,
+          "startMs": 320,
+          "text": "video"
+        },
+        {
+          "endMs": 1080,
+          "startMs": 740,
+          "text": "común"
+        },
+        {
+          "endMs": 1540,
+          "startMs": 1440,
+          "text": "o"
+        },
+        {
+          "endMs": 1940,
+          "startMs": 1700,
+          "text": "unas"
+        },
+        {
+          "endMs": 2740,
+          "startMs": 2000,
+          "text": "diapositivas"
+        },
+        {
+          "endMs": 2960,
+          "startMs": 2800,
+          "text": "van"
+        },
+        {
+          "endMs": 3400,
+          "startMs": 3040,
+          "text": "siempre"
+        },
+        {
+          "endMs": 3540,
+          "startMs": 3460,
+          "text": "en"
+        },
+        {
+          "endMs": 3720,
+          "startMs": 3600,
+          "text": "una"
+        },
+        {
+          "endMs": 4000,
+          "startMs": 3780,
+          "text": "sola"
+        },
+        {
+          "endMs": 4640,
+          "startMs": 4040,
+          "text": "dirección."
+        },
+        {
+          "endMs": 5440,
+          "startMs": 5260,
+          "text": "Quien"
+        },
+        {
+          "endMs": 5700,
+          "startMs": 5500,
+          "text": "mira"
+        },
+        {
+          "endMs": 6000,
+          "startMs": 5780,
+          "text": "solo"
+        },
+        {
+          "endMs": 6340,
+          "startMs": 6080,
+          "text": "mira"
+        },
+        {
+          "endMs": 6500,
+          "startMs": 6440,
+          "text": "y"
+        },
+        {
+          "endMs": 6640,
+          "startMs": 6540,
+          "text": "no"
+        },
+        {
+          "endMs": 6900,
+          "startMs": 6680,
+          "text": "puede"
+        },
+        {
+          "endMs": 7520,
+          "startMs": 6920,
+          "text": "interactuar"
+        },
+        {
+          "endMs": 7700,
+          "startMs": 7580,
+          "text": "con"
+        },
+        {
+          "endMs": 7800,
+          "startMs": 7720,
+          "text": "lo"
+        },
+        {
+          "endMs": 7900,
+          "startMs": 7860,
+          "text": "que"
+        },
+        {
+          "endMs": 8340,
+          "startMs": 7940,
+          "text": "está"
+        },
+        {
+          "endMs": 8500,
+          "startMs": 8400,
+          "text": "en"
+        },
+        {
+          "endMs": 9140,
+          "startMs": 8580,
+          "text": "pantalla."
+        },
+        {
+          "endMs": 9960,
+          "startMs": 9800,
+          "text": "Para"
+        },
+        {
+          "endMs": 10200,
+          "startMs": 10020,
+          "text": "otro"
+        },
+        {
+          "endMs": 10740,
+          "startMs": 10260,
+          "text": "formato"
+        },
+        {
+          "endMs": 11080,
+          "startMs": 10800,
+          "text": "estoy"
+        },
+        {
+          "endMs": 11840,
+          "startMs": 11140,
+          "text": "desarrollando"
+        },
+        {
+          "endMs": 12340,
+          "startMs": 11960,
+          "text": "Robla,"
+        },
+        {
+          "endMs": 13080,
+          "startMs": 12960,
+          "text": "una"
+        },
+        {
+          "endMs": 13680,
+          "startMs": 13140,
+          "text": "plataforma"
+        },
+        {
+          "endMs": 13940,
+          "startMs": 13780,
+          "text": "para"
+        },
+        {
+          "endMs": 14360,
+          "startMs": 14020,
+          "text": "crear"
+        },
+        {
+          "endMs": 14540,
+          "startMs": 14480,
+          "text": "y"
+        },
+        {
+          "endMs": 15020,
+          "startMs": 14600,
+          "text": "mostrar"
+        },
+        {
+          "endMs": 15540,
+          "startMs": 15100,
+          "text": "contenido"
+        },
+        {
+          "endMs": 16260,
+          "startMs": 15580,
+          "text": "interactivo"
+        },
+        {
+          "endMs": 16820,
+          "startMs": 16600,
+          "text": "tanto"
+        },
+        {
+          "endMs": 17020,
+          "startMs": 16880,
+          "text": "con"
+        },
+        {
+          "endMs": 17360,
+          "startMs": 17080,
+          "text": "guion"
+        },
+        {
+          "endMs": 17580,
+          "startMs": 17440,
+          "text": "como"
+        },
+        {
+          "endMs": 17720,
+          "startMs": 17620,
+          "text": "en"
+        },
+        {
+          "endMs": 18040,
+          "startMs": 17780,
+          "text": "tiempo"
+        },
+        {
+          "endMs": 18500,
+          "startMs": 18100,
+          "text": "real."
+        },
+        {
+          "endMs": 19200,
+          "startMs": 19020,
+          "text": "Ahí"
+        },
+        {
+          "endMs": 19520,
+          "startMs": 19260,
+          "text": "puedes"
+        },
+        {
+          "endMs": 19940,
+          "startMs": 19580,
+          "text": "contar"
+        },
+        {
+          "endMs": 20060,
+          "startMs": 20000,
+          "text": "y"
+        },
+        {
+          "endMs": 20460,
+          "startMs": 20120,
+          "text": "mostrar"
+        },
+        {
+          "endMs": 20560,
+          "startMs": 20500,
+          "text": "lo"
+        },
+        {
+          "endMs": 20700,
+          "startMs": 20600,
+          "text": "que"
+        },
+        {
+          "endMs": 21120,
+          "startMs": 20740,
+          "text": "quieras:"
+        },
+        {
+          "endMs": 22360,
+          "startMs": 21540,
+          "text": "presentaciones,"
+        },
+        {
+          "endMs": 23060,
+          "startMs": 22820,
+          "text": "guías"
+        },
+        {
+          "endMs": 23200,
+          "startMs": 23120,
+          "text": "de"
+        },
+        {
+          "endMs": 23760,
+          "startMs": 23260,
+          "text": "producto,"
+        },
+        {
+          "endMs": 24480,
+          "startMs": 24200,
+          "text": "demos"
+        },
+        {
+          "endMs": 25080,
+          "startMs": 24560,
+          "text": "técnicas"
+        },
+        {
+          "endMs": 25440,
+          "startMs": 25400,
+          "text": "o"
+        },
+        {
+          "endMs": 26160,
+          "startMs": 25500,
+          "text": "simulaciones"
+        },
+        {
+          "endMs": 26380,
+          "startMs": 26260,
+          "text": "para"
+        },
+        {
+          "endMs": 26960,
+          "startMs": 26420,
+          "text": "aprender."
+        },
+        {
+          "endMs": 27780,
+          "startMs": 27700,
+          "text": "En"
+        },
+        {
+          "endMs": 27980,
+          "startMs": 27840,
+          "text": "un"
+        },
+        {
+          "endMs": 28340,
+          "startMs": 28060,
+          "text": "único"
+        },
+        {
+          "endMs": 28580,
+          "startMs": 28400,
+          "text": "guion"
+        },
+        {
+          "endMs": 28680,
+          "startMs": 28620,
+          "text": "de"
+        },
+        {
+          "endMs": 29120,
+          "startMs": 28780,
+          "text": "texto"
+        },
+        {
+          "endMs": 29280,
+          "startMs": 29200,
+          "text": "se"
+        },
+        {
+          "endMs": 29900,
+          "startMs": 29340,
+          "text": "sincronizan"
+        },
+        {
+          "endMs": 30040,
+          "startMs": 29960,
+          "text": "la"
+        },
+        {
+          "endMs": 30360,
+          "startMs": 30140,
+          "text": "voz,"
+        },
+        {
+          "endMs": 30800,
+          "startMs": 30680,
+          "text": "los"
+        },
+        {
+          "endMs": 31380,
+          "startMs": 30860,
+          "text": "movimientos"
+        },
+        {
+          "endMs": 31560,
+          "startMs": 31440,
+          "text": "del"
+        },
+        {
+          "endMs": 32060,
+          "startMs": 31640,
+          "text": "cursor,"
+        },
+        {
+          "endMs": 32460,
+          "startMs": 32380,
+          "text": "el"
+        },
+        {
+          "endMs": 33000,
+          "startMs": 32500,
+          "text": "resaltado"
+        },
+        {
+          "endMs": 33100,
+          "startMs": 33060,
+          "text": "de"
+        },
+        {
+          "endMs": 33720,
+          "startMs": 33160,
+          "text": "elementos"
+        },
+        {
+          "endMs": 33880,
+          "startMs": 33820,
+          "text": "y"
+        },
+        {
+          "endMs": 34060,
+          "startMs": 33940,
+          "text": "las"
+        },
+        {
+          "endMs": 34540,
+          "startMs": 34120,
+          "text": "acciones"
+        },
+        {
+          "endMs": 34700,
+          "startMs": 34600,
+          "text": "de"
+        },
+        {
+          "endMs": 34960,
+          "startMs": 34740,
+          "text": "quien"
+        },
+        {
+          "endMs": 35340,
+          "startMs": 35040,
+          "text": "mira."
+        },
+        {
+          "endMs": 35860,
+          "startMs": 35800,
+          "text": "En"
+        },
+        {
+          "endMs": 36140,
+          "startMs": 35920,
+          "text": "estos"
+        },
+        {
+          "endMs": 36660,
+          "startMs": 36220,
+          "text": "ejemplos"
+        },
+        {
+          "endMs": 36780,
+          "startMs": 36720,
+          "text": "se"
+        },
+        {
+          "endMs": 36960,
+          "startMs": 36840,
+          "text": "ven"
+        },
+        {
+          "endMs": 37460,
+          "startMs": 37020,
+          "text": "distintos"
+        },
+        {
+          "endMs": 38020,
+          "startMs": 37520,
+          "text": "formatos,"
+        },
+        {
+          "endMs": 38860,
+          "startMs": 38380,
+          "text": "incluidas"
+        },
+        {
+          "endMs": 39320,
+          "startMs": 38940,
+          "text": "escenas"
+        },
+        {
+          "endMs": 40100,
+          "startMs": 39380,
+          "text": "interactivas"
+        },
+        {
+          "endMs": 40300,
+          "startMs": 40160,
+          "text": "con"
+        },
+        {
+          "endMs": 40920,
+          "startMs": 40340,
+          "text": "personajes"
+        },
+        {
+          "endMs": 41540,
+          "startMs": 40980,
+          "text": "animados."
+        },
+        {
+          "endMs": 42020,
+          "startMs": 42000,
+          "text": "Y"
+        },
+        {
+          "endMs": 42260,
+          "startMs": 42060,
+          "text": "ahora"
+        },
+        {
+          "endMs": 42560,
+          "startMs": 42300,
+          "text": "mismo"
+        },
+        {
+          "endMs": 42800,
+          "startMs": 42620,
+          "text": "esta"
+        },
+        {
+          "endMs": 43460,
+          "startMs": 42820,
+          "text": "presentación"
+        },
+        {
+          "endMs": 43980,
+          "startMs": 43540,
+          "text": "funciona"
+        },
+        {
+          "endMs": 44160,
+          "startMs": 44040,
+          "text": "con"
+        },
+        {
+          "endMs": 44280,
+          "startMs": 44200,
+          "text": "el"
+        },
+        {
+          "endMs": 44600,
+          "startMs": 44340,
+          "text": "mismo"
+        },
+        {
+          "endMs": 45120,
+          "startMs": 44640,
+          "text": "enfoque"
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-+qIyQd5vCpedlmSuq7Thty2GxKhKKrZ5zK33uvUSGtU="
+}

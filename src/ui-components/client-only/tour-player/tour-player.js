@@ -38,7 +38,9 @@ import {
 } from '../../../static-pages/js/tour-player/failurePolicy.js';
 import { describeCvShowMissingTarget, describeCvShowSpeechFailure } from '../../../static-pages/js/tour-player/speechFailure.js';
 import { getShowLog } from '../../../static-pages/js/show-log/index.js';
-import { CV_SHOW_WEB_AUDIO_RELEASE } from '../../../static-pages/data/cvShowWebAudioRelease.js';
+import { CV_SHOW_ACTIVE_WEB_AUDIO_RELEASE } from '../../../static-pages/data/cvShowActiveRelease.js';
+import { CV_SHOW_STORY } from '../../../static-pages/data/cvShowPresentationProject.js';
+import { CV_SHOW_RECORDED_LOCALE } from '../../../static-pages/data/cvShowRecordedLocale.js';
 import {
   createCvShowCompositionTimeline,
   cvShowGlobalTimeOf,
@@ -67,8 +69,12 @@ function formatProgress(message, current, total) {
   return message.replace('{current}', String(current)).replace('{total}', String(total));
 }
 
+function primaryNarrationLocale(value) {
+  return String(value || '').trim().split(/[-_]/u)[0].toLowerCase();
+}
+
 function isRussianNarrationLocale(value) {
-  return String(value || '').trim().split(/[-_]/u)[0].toLowerCase() === 'ru';
+  return primaryNarrationLocale(value) === 'ru';
 }
 
 function actionPart(id, actions, payload = null) {
@@ -1343,6 +1349,10 @@ export class PortfolioShowChat extends HTMLElement {
       this.#acceptStory(this.#authoringView.story);
       return;
     }
+    if (CV_SHOW_RECORDED_LOCALE !== 'ru') {
+      this.#acceptStory(CV_SHOW_STORY);
+      return;
+    }
     const source = document.getElementById('pulse-tour-story')?.textContent || '';
     try {
       this.#acceptStory(JSON.parse(source));
@@ -2530,10 +2540,9 @@ export class PortfolioShowChat extends HTMLElement {
   } = {}) {
     if (!this.#speech.available) {
       this.pauseShow('narration-unavailable');
-      // Only Russian has recorded narration: for another language the way out is to switch to it.
-      this.#appendSystemMessage(this.#message(
-        isRussianNarrationLocale(this.#story?.narrationLocale) ? 'tour.unavailable' : 'tour.unavailable.switch',
-      ));
+      // A language without a recording can only be left for a recorded one.
+      const recorded = primaryNarrationLocale(this.#story?.narrationLocale) === CV_SHOW_RECORDED_LOCALE;
+      this.#appendSystemMessage(this.#message(recorded ? 'tour.unavailable' : 'tour.unavailable.switch'));
       return;
     }
     // Clear any previous seek failure so a retry attempt doesn't see stale state.

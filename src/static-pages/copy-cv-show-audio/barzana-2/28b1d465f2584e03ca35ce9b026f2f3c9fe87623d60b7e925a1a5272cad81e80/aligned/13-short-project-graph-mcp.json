@@ -1,0 +1,457 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 31399,
+    "hash": "sha256:7bcc67edd72a3d2a833c219314e712d03e25318f1965b1f584c4c3faa280742a",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-qcBymfDF0C1SFIMonRF1+byV7IwTVkeYOllbW5KBHBs=",
+  "turns": [
+    {
+      "endMs": 31399,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "When working with large code bases, AI agents spend an enormous number of tokens just reading source code. To solve this problem, I built Project Graph, an OpenMCP server that creates a compact map of a project, its components, and dependencies. The illustration shows how, instead of loading the whole repository, the agent gets only the area it needs, its connections, and structure documentation. And in a special compact mode, it can read and edit compressed code, saving a lot of context while keeping the big picture.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 240,
+          "startMs": 100,
+          "text": "When"
+        },
+        {
+          "endMs": 640,
+          "startMs": 300,
+          "text": "working"
+        },
+        {
+          "endMs": 820,
+          "startMs": 680,
+          "text": "with"
+        },
+        {
+          "endMs": 1140,
+          "startMs": 860,
+          "text": "large"
+        },
+        {
+          "endMs": 1420,
+          "startMs": 1200,
+          "text": "code"
+        },
+        {
+          "endMs": 1860,
+          "startMs": 1480,
+          "text": "bases,"
+        },
+        {
+          "endMs": 2480,
+          "startMs": 2220,
+          "text": "AI"
+        },
+        {
+          "endMs": 2960,
+          "startMs": 2640,
+          "text": "agents"
+        },
+        {
+          "endMs": 3320,
+          "startMs": 3060,
+          "text": "spend"
+        },
+        {
+          "endMs": 3480,
+          "startMs": 3380,
+          "text": "an"
+        },
+        {
+          "endMs": 3960,
+          "startMs": 3540,
+          "text": "enormous"
+        },
+        {
+          "endMs": 4240,
+          "startMs": 4040,
+          "text": "number"
+        },
+        {
+          "endMs": 4380,
+          "startMs": 4280,
+          "text": "of"
+        },
+        {
+          "endMs": 4820,
+          "startMs": 4420,
+          "text": "tokens"
+        },
+        {
+          "endMs": 5160,
+          "startMs": 5020,
+          "text": "just"
+        },
+        {
+          "endMs": 5540,
+          "startMs": 5280,
+          "text": "reading"
+        },
+        {
+          "endMs": 5900,
+          "startMs": 5640,
+          "text": "source"
+        },
+        {
+          "endMs": 6240,
+          "startMs": 5980,
+          "text": "code."
+        },
+        {
+          "endMs": 6920,
+          "startMs": 6840,
+          "text": "To"
+        },
+        {
+          "endMs": 7180,
+          "startMs": 6980,
+          "text": "solve"
+        },
+        {
+          "endMs": 7380,
+          "startMs": 7200,
+          "text": "this"
+        },
+        {
+          "endMs": 7740,
+          "startMs": 7420,
+          "text": "problem,"
+        },
+        {
+          "endMs": 7920,
+          "startMs": 7860,
+          "text": "I"
+        },
+        {
+          "endMs": 8180,
+          "startMs": 7980,
+          "text": "built"
+        },
+        {
+          "endMs": 8640,
+          "startMs": 8280,
+          "text": "Project"
+        },
+        {
+          "endMs": 9000,
+          "startMs": 8740,
+          "text": "Graph,"
+        },
+        {
+          "endMs": 9460,
+          "startMs": 9380,
+          "text": "an"
+        },
+        {
+          "endMs": 10260,
+          "startMs": 9520,
+          "text": "OpenMCP"
+        },
+        {
+          "endMs": 10640,
+          "startMs": 10320,
+          "text": "server"
+        },
+        {
+          "endMs": 11040,
+          "startMs": 10920,
+          "text": "that"
+        },
+        {
+          "endMs": 11380,
+          "startMs": 11100,
+          "text": "creates"
+        },
+        {
+          "endMs": 11480,
+          "startMs": 11440,
+          "text": "a"
+        },
+        {
+          "endMs": 11960,
+          "startMs": 11520,
+          "text": "compact"
+        },
+        {
+          "endMs": 12220,
+          "startMs": 12040,
+          "text": "map"
+        },
+        {
+          "endMs": 12340,
+          "startMs": 12260,
+          "text": "of"
+        },
+        {
+          "endMs": 12440,
+          "startMs": 12380,
+          "text": "a"
+        },
+        {
+          "endMs": 12900,
+          "startMs": 12500,
+          "text": "project,"
+        },
+        {
+          "endMs": 13280,
+          "startMs": 13160,
+          "text": "its"
+        },
+        {
+          "endMs": 13820,
+          "startMs": 13320,
+          "text": "components,"
+        },
+        {
+          "endMs": 14020,
+          "startMs": 13920,
+          "text": "and"
+        },
+        {
+          "endMs": 14740,
+          "startMs": 14080,
+          "text": "dependencies."
+        },
+        {
+          "endMs": 15260,
+          "startMs": 15200,
+          "text": "The"
+        },
+        {
+          "endMs": 15900,
+          "startMs": 15320,
+          "text": "illustration"
+        },
+        {
+          "endMs": 16260,
+          "startMs": 15980,
+          "text": "shows"
+        },
+        {
+          "endMs": 16540,
+          "startMs": 16340,
+          "text": "how,"
+        },
+        {
+          "endMs": 17160,
+          "startMs": 16860,
+          "text": "instead"
+        },
+        {
+          "endMs": 17300,
+          "startMs": 17200,
+          "text": "of"
+        },
+        {
+          "endMs": 17720,
+          "startMs": 17380,
+          "text": "loading"
+        },
+        {
+          "endMs": 17840,
+          "startMs": 17760,
+          "text": "the"
+        },
+        {
+          "endMs": 18060,
+          "startMs": 17900,
+          "text": "whole"
+        },
+        {
+          "endMs": 18760,
+          "startMs": 18140,
+          "text": "repository,"
+        },
+        {
+          "endMs": 19280,
+          "startMs": 19180,
+          "text": "the"
+        },
+        {
+          "endMs": 19600,
+          "startMs": 19340,
+          "text": "agent"
+        },
+        {
+          "endMs": 19900,
+          "startMs": 19660,
+          "text": "gets"
+        },
+        {
+          "endMs": 20240,
+          "startMs": 20000,
+          "text": "only"
+        },
+        {
+          "endMs": 20360,
+          "startMs": 20280,
+          "text": "the"
+        },
+        {
+          "endMs": 20660,
+          "startMs": 20440,
+          "text": "area"
+        },
+        {
+          "endMs": 20840,
+          "startMs": 20720,
+          "text": "it"
+        },
+        {
+          "endMs": 21160,
+          "startMs": 20920,
+          "text": "needs,"
+        },
+        {
+          "endMs": 21580,
+          "startMs": 21480,
+          "text": "its"
+        },
+        {
+          "endMs": 22140,
+          "startMs": 21620,
+          "text": "connections,"
+        },
+        {
+          "endMs": 22480,
+          "startMs": 22400,
+          "text": "and"
+        },
+        {
+          "endMs": 23000,
+          "startMs": 22580,
+          "text": "structure"
+        },
+        {
+          "endMs": 23860,
+          "startMs": 23060,
+          "text": "documentation."
+        },
+        {
+          "endMs": 24560,
+          "startMs": 24420,
+          "text": "And"
+        },
+        {
+          "endMs": 24700,
+          "startMs": 24620,
+          "text": "in"
+        },
+        {
+          "endMs": 24800,
+          "startMs": 24760,
+          "text": "a"
+        },
+        {
+          "endMs": 25200,
+          "startMs": 24900,
+          "text": "special"
+        },
+        {
+          "endMs": 25700,
+          "startMs": 25280,
+          "text": "compact"
+        },
+        {
+          "endMs": 26000,
+          "startMs": 25780,
+          "text": "mode,"
+        },
+        {
+          "endMs": 26340,
+          "startMs": 26260,
+          "text": "it"
+        },
+        {
+          "endMs": 26520,
+          "startMs": 26380,
+          "text": "can"
+        },
+        {
+          "endMs": 26820,
+          "startMs": 26620,
+          "text": "read"
+        },
+        {
+          "endMs": 27000,
+          "startMs": 26880,
+          "text": "and"
+        },
+        {
+          "endMs": 27300,
+          "startMs": 27080,
+          "text": "edit"
+        },
+        {
+          "endMs": 27760,
+          "startMs": 27380,
+          "text": "compressed"
+        },
+        {
+          "endMs": 28100,
+          "startMs": 27840,
+          "text": "code,"
+        },
+        {
+          "endMs": 28660,
+          "startMs": 28360,
+          "text": "saving"
+        },
+        {
+          "endMs": 28760,
+          "startMs": 28720,
+          "text": "a"
+        },
+        {
+          "endMs": 28940,
+          "startMs": 28800,
+          "text": "lot"
+        },
+        {
+          "endMs": 29080,
+          "startMs": 28980,
+          "text": "of"
+        },
+        {
+          "endMs": 29580,
+          "startMs": 29140,
+          "text": "context"
+        },
+        {
+          "endMs": 29960,
+          "startMs": 29820,
+          "text": "while"
+        },
+        {
+          "endMs": 30320,
+          "startMs": 30040,
+          "text": "keeping"
+        },
+        {
+          "endMs": 30460,
+          "startMs": 30380,
+          "text": "the"
+        },
+        {
+          "endMs": 30680,
+          "startMs": 30520,
+          "text": "big"
+        },
+        {
+          "endMs": 31160,
+          "startMs": 30780,
+          "text": "picture."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-y0hafsGMFhc2/6cXF6SzkvG6YiYjFGYr+c7eixLLUko="
+}

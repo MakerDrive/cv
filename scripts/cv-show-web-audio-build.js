@@ -22,7 +22,12 @@ import {
 const execFile = promisify(execFileCallback);
 const REPOSITORY_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const COPY_ROOT = path.join(REPOSITORY_ROOT, 'src/static-pages/copy-cv-show-audio');
-const SELECTOR_PATH = path.join(REPOSITORY_ROOT, 'src/static-pages/data/cvShowWebAudioRelease.js');
+const DATA_ROOT = path.join(REPOSITORY_ROOT, 'src/static-pages/data');
+const LOCALE_SELECTORS = Object.freeze({
+  ru: Object.freeze({ file: 'cvShowWebAudioRelease.js', name: 'CV_SHOW_WEB_AUDIO_RELEASE' }),
+  es: Object.freeze({ file: 'cvShowWebAudioReleaseEs.js', name: 'CV_SHOW_WEB_AUDIO_RELEASE_ES' }),
+  en: Object.freeze({ file: 'cvShowWebAudioReleaseEn.js', name: 'CV_SHOW_WEB_AUDIO_RELEASE_EN' }),
+});
 const SHOW_MD_ROOT = path.join(REPOSITORY_ROOT, 'src/static-pages/copy-cv-show-md');
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -47,17 +52,17 @@ function opusArguments(input, output) {
 const SHOW_MD_LINK_RE = /(@(?:audio|align)\s+)(\S*copy-cv-show-audio\/)(\S+)/gu;
 
 /**
- * Points every `@audio` / `@align` link of the ShowMD scenes at the clip of the new release.
+ * Points every `@audio` / `@align` link of one locale's ShowMD scenes at the clip of the new release.
  * A link is matched by the clip's ordered name (`01-short-overview`), not by its path, so the
  * source may sit anywhere. Nothing is written unless every link resolves.
  */
-async function relinkShowMd(clips, relativeRoot) {
+async function relinkShowMd(clips, relativeRoot, showMdRoot) {
   let byStem = new Map(clips.map((clip) => [clip.stem, clip]));
   let pending = [];
   let links = 0;
-  for (let entry of await fs.readdir(SHOW_MD_ROOT, { recursive: true })) {
+  for (let entry of await fs.readdir(showMdRoot, { recursive: true })) {
     if (!entry.endsWith('.show.md')) continue;
-    let file = path.join(SHOW_MD_ROOT, entry);
+    let file = path.join(showMdRoot, entry);
     let text = await fs.readFile(file, 'utf8');
     let next = text.replace(SHOW_MD_LINK_RE, (match, command, prefix, link) => {
       let basename = path.posix.basename(link);
@@ -87,6 +92,11 @@ function readArguments(argv) {
 
 export async function buildCvShowWebAudio({ source, ffmpeg = 'ffmpeg' }) {
   let sourceManifest = JSON.parse(await fs.readFile(path.join(source, 'manifest.json'), 'utf8'));
+  let selectorTarget = LOCALE_SELECTORS[sourceManifest.locale];
+  if (!selectorTarget) {
+    throw new Error(`No Show selector for locale "${sourceManifest.locale}". Supported: ${
+      Object.keys(LOCALE_SELECTORS).join(', ')}`);
+  }
   let work = await fs.mkdtemp(path.join(os.tmpdir(), 'cv-show-web-audio-'));
   try {
     let files = [];
@@ -131,10 +141,11 @@ export async function buildCvShowWebAudio({ source, ffmpeg = 'ffmpeg' }) {
         alignedSequenceFile: clip.alignedSequenceFile,
       })),
       relativeRoot,
+      path.join(SHOW_MD_ROOT, manifest.locale),
     );
     await fs.writeFile(
-      SELECTOR_PATH,
-      `export const CV_SHOW_WEB_AUDIO_RELEASE = Object.freeze(${JSON.stringify(selector, null, 2)});\n`,
+      path.join(DATA_ROOT, selectorTarget.file),
+      `export const ${selectorTarget.name} = Object.freeze(${JSON.stringify(selector, null, 2)});\n`,
     );
     // The old release is replaced only now: the new one is verified and every scene points at it.
     let removed = null;

@@ -1,13 +1,13 @@
 export const CV_SHOW_WEB_AUDIO_RELEASE = Object.freeze({
   "schemaVersion": "cv-show-web-audio-selector-v1",
-  "releaseId": "cv-show-web-audio-release-v1:9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589",
-  "sourceMasterReleaseId": "cv-show-audio-release-v1:30640275684bc7e8d4ba22d38d0c77d0de0c406e64792770a694203809b1950b",
+  "releaseId": "cv-show-web-audio-release-v1:0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904",
+  "sourceMasterReleaseId": "cv-show-audio-release-v1:731e5f3137e720f78459ee53ef97f38bc361377e59c8c3d5c914e79213148df0",
   "voiceId": "barzana-2",
   "locale": "ru",
-  "revision": "9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589",
+  "revision": "0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904",
   "manifest": {
-    "path": "barzana-2/9ac42f6cad7aaa9f4a9e650b32223dbc960025e6f67dd11a77284e28cb28a589/manifest.json",
-    "sha256": "95c56a4fe9cc27a8f551fc52284c582372982a9b58e7bc1abcadd1c6e6a52662",
-    "bytes": 45969
+    "path": "barzana-2/0cbad341b9d579b4ca25dc92d3306ac695b37497d21f51e92544aa4fadb92904/manifest.json",
+    "sha256": "47b6d9c0baa05a1b0073be013e4e1fd33b8b538a85930c8f8fe46ae7699c3a3d",
+    "bytes": 45480
   }
 });

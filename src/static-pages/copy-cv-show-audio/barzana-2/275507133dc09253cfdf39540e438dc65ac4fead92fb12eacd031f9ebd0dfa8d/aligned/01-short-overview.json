@@ -1,0 +1,672 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 59115,
+    "hash": "sha256:b2d59a6c4255f94bc2115a83bcf406e64690f1fcd860fe30c34900cf136849e6",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-ckYGnTX5zH3knjkvHFdR+qGGnU8ithciT4DshNQWt+w=",
+  "turns": [
+    {
+      "endMs": 59115,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Hola, soy Vladimir. Soy product engineer. Diseño y construyo productos y sistemas de software complejos, desde la idea hasta una solución que funciona. Mi experiencia combina desarrollo full stack, arquitectura de sistemas, automatización, IA e investigación de ingeniería. Repasemos en un par de segundos lo que te voy a mostrar. Empezamos con empleados digitales, automatización de procesos complejos e infraestructura de IA. Después vemos interfaces web expresivas, una plataforma de contenido interactivo, espacios de trabajo dinámicos y herramientas para agentes de IA. Y ya cerca del final nos asomamos a mis primeros proyectos de ingeniería, donde al software se le sumaban electrónica, mecánica y escaneo 3D. Puedo tanto lanzar productos nuevos desde cero como meterme en sistemas existentes y llevar el trabajo hasta el resultado. Volvemos al principio y arrancamos.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 600,
+          "startMs": 140,
+          "text": "Hola,"
+        },
+        {
+          "endMs": 900,
+          "startMs": 740,
+          "text": "soy"
+        },
+        {
+          "endMs": 1460,
+          "startMs": 940,
+          "text": "Vladimir."
+        },
+        {
+          "endMs": 2160,
+          "startMs": 2000,
+          "text": "Soy"
+        },
+        {
+          "endMs": 2600,
+          "startMs": 2260,
+          "text": "product"
+        },
+        {
+          "endMs": 3220,
+          "startMs": 2640,
+          "text": "engineer."
+        },
+        {
+          "endMs": 4059,
+          "startMs": 3620,
+          "text": "Diseño"
+        },
+        {
+          "endMs": 4220,
+          "startMs": 4120,
+          "text": "y"
+        },
+        {
+          "endMs": 4820,
+          "startMs": 4300,
+          "text": "construyo"
+        },
+        {
+          "endMs": 5320,
+          "startMs": 4900,
+          "text": "productos"
+        },
+        {
+          "endMs": 5420,
+          "startMs": 5340,
+          "text": "y"
+        },
+        {
+          "endMs": 5980,
+          "startMs": 5480,
+          "text": "sistemas"
+        },
+        {
+          "endMs": 6120,
+          "startMs": 6040,
+          "text": "de"
+        },
+        {
+          "endMs": 6620,
+          "startMs": 6180,
+          "text": "software"
+        },
+        {
+          "endMs": 7260,
+          "startMs": 6680,
+          "text": "complejos,"
+        },
+        {
+          "endMs": 8000,
+          "startMs": 7760,
+          "text": "desde"
+        },
+        {
+          "endMs": 8140,
+          "startMs": 8039,
+          "text": "la"
+        },
+        {
+          "endMs": 8480,
+          "startMs": 8180,
+          "text": "idea"
+        },
+        {
+          "endMs": 8840,
+          "startMs": 8520,
+          "text": "hasta"
+        },
+        {
+          "endMs": 9040,
+          "startMs": 8900,
+          "text": "una"
+        },
+        {
+          "endMs": 9520,
+          "startMs": 9080,
+          "text": "solución"
+        },
+        {
+          "endMs": 9660,
+          "startMs": 9560,
+          "text": "que"
+        },
+        {
+          "endMs": 10240,
+          "startMs": 9700,
+          "text": "funciona."
+        },
+        {
+          "endMs": 10780,
+          "startMs": 10720,
+          "text": "Mi"
+        },
+        {
+          "endMs": 11300,
+          "startMs": 10800,
+          "text": "experiencia"
+        },
+        {
+          "endMs": 11760,
+          "startMs": 11360,
+          "text": "combina"
+        },
+        {
+          "endMs": 12320,
+          "startMs": 11800,
+          "text": "desarrollo"
+        },
+        {
+          "endMs": 12620,
+          "startMs": 12420,
+          "text": "full"
+        },
+        {
+          "endMs": 13040,
+          "startMs": 12720,
+          "text": "stack,"
+        },
+        {
+          "endMs": 14100,
+          "startMs": 13420,
+          "text": "arquitectura"
+        },
+        {
+          "endMs": 14220,
+          "startMs": 14140,
+          "text": "de"
+        },
+        {
+          "endMs": 14860,
+          "startMs": 14300,
+          "text": "sistemas,"
+        },
+        {
+          "endMs": 16079,
+          "startMs": 15140,
+          "text": "automatización,"
+        },
+        {
+          "endMs": 16780,
+          "startMs": 16460,
+          "text": "IA"
+        },
+        {
+          "endMs": 17180,
+          "startMs": 17140,
+          "text": "e"
+        },
+        {
+          "endMs": 17880,
+          "startMs": 17220,
+          "text": "investigación"
+        },
+        {
+          "endMs": 17960,
+          "startMs": 17900,
+          "text": "de"
+        },
+        {
+          "endMs": 18700,
+          "startMs": 18000,
+          "text": "ingeniería."
+        },
+        {
+          "endMs": 19940,
+          "startMs": 19320,
+          "text": "Repasemos"
+        },
+        {
+          "endMs": 20060,
+          "startMs": 19980,
+          "text": "en"
+        },
+        {
+          "endMs": 20200,
+          "startMs": 20100,
+          "text": "un"
+        },
+        {
+          "endMs": 20340,
+          "startMs": 20220,
+          "text": "par"
+        },
+        {
+          "endMs": 20460,
+          "startMs": 20380,
+          "text": "de"
+        },
+        {
+          "endMs": 21020,
+          "startMs": 20540,
+          "text": "segundos"
+        },
+        {
+          "endMs": 21360,
+          "startMs": 21300,
+          "text": "lo"
+        },
+        {
+          "endMs": 21460,
+          "startMs": 21400,
+          "text": "que"
+        },
+        {
+          "endMs": 21620,
+          "startMs": 21520,
+          "text": "te"
+        },
+        {
+          "endMs": 21760,
+          "startMs": 21640,
+          "text": "voy"
+        },
+        {
+          "endMs": 21840,
+          "startMs": 21800,
+          "text": "a"
+        },
+        {
+          "endMs": 22360,
+          "startMs": 21880,
+          "text": "mostrar."
+        },
+        {
+          "endMs": 23380,
+          "startMs": 22840,
+          "text": "Empezamos"
+        },
+        {
+          "endMs": 23520,
+          "startMs": 23420,
+          "text": "con"
+        },
+        {
+          "endMs": 24040,
+          "startMs": 23560,
+          "text": "empleados"
+        },
+        {
+          "endMs": 24700,
+          "startMs": 24100,
+          "text": "digitales,"
+        },
+        {
+          "endMs": 25760,
+          "startMs": 25000,
+          "text": "automatización"
+        },
+        {
+          "endMs": 25860,
+          "startMs": 25800,
+          "text": "de"
+        },
+        {
+          "endMs": 26340,
+          "startMs": 25920,
+          "text": "procesos"
+        },
+        {
+          "endMs": 26940,
+          "startMs": 26400,
+          "text": "complejos"
+        },
+        {
+          "endMs": 27240,
+          "startMs": 27200,
+          "text": "e"
+        },
+        {
+          "endMs": 28000,
+          "startMs": 27260,
+          "text": "infraestructura"
+        },
+        {
+          "endMs": 28180,
+          "startMs": 28060,
+          "text": "de"
+        },
+        {
+          "endMs": 28580,
+          "startMs": 28260,
+          "text": "IA."
+        },
+        {
+          "endMs": 29620,
+          "startMs": 29240,
+          "text": "Después"
+        },
+        {
+          "endMs": 29980,
+          "startMs": 29680,
+          "text": "vemos"
+        },
+        {
+          "endMs": 30620,
+          "startMs": 30020,
+          "text": "interfaces"
+        },
+        {
+          "endMs": 30860,
+          "startMs": 30700,
+          "text": "web"
+        },
+        {
+          "endMs": 31580,
+          "startMs": 30900,
+          "text": "expresivas,"
+        },
+        {
+          "endMs": 32100,
+          "startMs": 31980,
+          "text": "una"
+        },
+        {
+          "endMs": 32659,
+          "startMs": 32159,
+          "text": "plataforma"
+        },
+        {
+          "endMs": 32759,
+          "startMs": 32700,
+          "text": "de"
+        },
+        {
+          "endMs": 33240,
+          "startMs": 32820,
+          "text": "contenido"
+        },
+        {
+          "endMs": 33920,
+          "startMs": 33260,
+          "text": "interactivo,"
+        },
+        {
+          "endMs": 34720,
+          "startMs": 34340,
+          "text": "espacios"
+        },
+        {
+          "endMs": 34820,
+          "startMs": 34760,
+          "text": "de"
+        },
+        {
+          "endMs": 35240,
+          "startMs": 34860,
+          "text": "trabajo"
+        },
+        {
+          "endMs": 35920,
+          "startMs": 35280,
+          "text": "dinámicos"
+        },
+        {
+          "endMs": 36020,
+          "startMs": 35960,
+          "text": "y"
+        },
+        {
+          "endMs": 36620,
+          "startMs": 36040,
+          "text": "herramientas"
+        },
+        {
+          "endMs": 36860,
+          "startMs": 36700,
+          "text": "para"
+        },
+        {
+          "endMs": 37300,
+          "startMs": 36900,
+          "text": "agentes"
+        },
+        {
+          "endMs": 37480,
+          "startMs": 37360,
+          "text": "de"
+        },
+        {
+          "endMs": 37880,
+          "startMs": 37560,
+          "text": "IA."
+        },
+        {
+          "endMs": 38540,
+          "startMs": 38460,
+          "text": "Y"
+        },
+        {
+          "endMs": 38740,
+          "startMs": 38640,
+          "text": "ya"
+        },
+        {
+          "endMs": 39200,
+          "startMs": 38900,
+          "text": "cerca"
+        },
+        {
+          "endMs": 39340,
+          "startMs": 39240,
+          "text": "del"
+        },
+        {
+          "endMs": 39740,
+          "startMs": 39420,
+          "text": "final"
+        },
+        {
+          "endMs": 39900,
+          "startMs": 39780,
+          "text": "nos"
+        },
+        {
+          "endMs": 40480,
+          "startMs": 39960,
+          "text": "asomamos"
+        },
+        {
+          "endMs": 40740,
+          "startMs": 40700,
+          "text": "a"
+        },
+        {
+          "endMs": 40920,
+          "startMs": 40780,
+          "text": "mis"
+        },
+        {
+          "endMs": 41320,
+          "startMs": 40940,
+          "text": "primeros"
+        },
+        {
+          "endMs": 41880,
+          "startMs": 41400,
+          "text": "proyectos"
+        },
+        {
+          "endMs": 41980,
+          "startMs": 41920,
+          "text": "de"
+        },
+        {
+          "endMs": 42640,
+          "startMs": 42020,
+          "text": "ingeniería,"
+        },
+        {
+          "endMs": 43380,
+          "startMs": 43160,
+          "text": "donde"
+        },
+        {
+          "endMs": 43500,
+          "startMs": 43420,
+          "text": "al"
+        },
+        {
+          "endMs": 43960,
+          "startMs": 43560,
+          "text": "software"
+        },
+        {
+          "endMs": 44080,
+          "startMs": 44020,
+          "text": "se"
+        },
+        {
+          "endMs": 44200,
+          "startMs": 44120,
+          "text": "le"
+        },
+        {
+          "endMs": 44600,
+          "startMs": 44240,
+          "text": "sumaban"
+        },
+        {
+          "endMs": 45260,
+          "startMs": 44640,
+          "text": "electrónica,"
+        },
+        {
+          "endMs": 45940,
+          "startMs": 45360,
+          "text": "mecánica"
+        },
+        {
+          "endMs": 46080,
+          "startMs": 46040,
+          "text": "y"
+        },
+        {
+          "endMs": 46620,
+          "startMs": 46140,
+          "text": "escaneo"
+        },
+        {
+          "endMs": 47240,
+          "startMs": 46700,
+          "text": "3D."
+        },
+        {
+          "endMs": 48060,
+          "startMs": 47840,
+          "text": "Puedo"
+        },
+        {
+          "endMs": 48400,
+          "startMs": 48140,
+          "text": "tanto"
+        },
+        {
+          "endMs": 48780,
+          "startMs": 48440,
+          "text": "lanzar"
+        },
+        {
+          "endMs": 49360,
+          "startMs": 48860,
+          "text": "productos"
+        },
+        {
+          "endMs": 49740,
+          "startMs": 49420,
+          "text": "nuevos"
+        },
+        {
+          "endMs": 50060,
+          "startMs": 49800,
+          "text": "desde"
+        },
+        {
+          "endMs": 50440,
+          "startMs": 50140,
+          "text": "cero"
+        },
+        {
+          "endMs": 51000,
+          "startMs": 50820,
+          "text": "como"
+        },
+        {
+          "endMs": 51440,
+          "startMs": 51080,
+          "text": "meterme"
+        },
+        {
+          "endMs": 51520,
+          "startMs": 51480,
+          "text": "en"
+        },
+        {
+          "endMs": 52000,
+          "startMs": 51560,
+          "text": "sistemas"
+        },
+        {
+          "endMs": 52760,
+          "startMs": 52060,
+          "text": "existentes"
+        },
+        {
+          "endMs": 53140,
+          "startMs": 53080,
+          "text": "y"
+        },
+        {
+          "endMs": 53560,
+          "startMs": 53240,
+          "text": "llevar"
+        },
+        {
+          "endMs": 53700,
+          "startMs": 53600,
+          "text": "el"
+        },
+        {
+          "endMs": 54180,
+          "startMs": 53740,
+          "text": "trabajo"
+        },
+        {
+          "endMs": 54460,
+          "startMs": 54220,
+          "text": "hasta"
+        },
+        {
+          "endMs": 54580,
+          "startMs": 54500,
+          "text": "el"
+        },
+        {
+          "endMs": 55360,
+          "startMs": 54620,
+          "text": "resultado."
+        },
+        {
+          "endMs": 56580,
+          "startMs": 56100,
+          "text": "Volvemos"
+        },
+        {
+          "endMs": 56740,
+          "startMs": 56640,
+          "text": "al"
+        },
+        {
+          "endMs": 57500,
+          "startMs": 56780,
+          "text": "principio"
+        },
+        {
+          "endMs": 58000,
+          "startMs": 57940,
+          "text": "y"
+        },
+        {
+          "endMs": 58960,
+          "startMs": 58060,
+          "text": "arrancamos."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-Nf7dXoTNZ9DO89/Pyg1jnC0eZt+aa95BtvkxHu3OURQ="
+}

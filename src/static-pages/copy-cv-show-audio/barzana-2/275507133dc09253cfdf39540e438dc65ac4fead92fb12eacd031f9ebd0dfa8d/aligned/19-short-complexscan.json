@@ -1,0 +1,707 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 55824,
+    "hash": "sha256:286a2c8d6997b6cf43afb2f7845d149133c254794b3a79c7a2e20ee287a69fa7",
+    "locale": "es"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-pkdhakJXdPHzq49pcWWL7dDpfU+QYEQk+/hLKZw1mHI=",
+  "turns": [
+    {
+      "endMs": 55824,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "Cuando pasamos de las tareas de aficionados y en terreno a un flujo de estudio, las exigencias de precisión, durabilidad y calidad del material crecieron muchísimo. Así, después de la Photo Pizza abierta, apareció la línea comercial de equipos Complex Scan. Su base son plataformas giratorias profesionales con un disco transparente de vidrio templado y luz controlada desde abajo y alrededor del objeto. En la ilustración y en el video se ve cómo la mecánica y el esquema de luz trabajan juntos en los modos paso a paso y continuo para lograr máscaras limpias y una geometría estable ya desde la captura. Con este producto hice el ciclo completo, desde la I más D, los prototipos y la coordinación de proveedores hasta el ensamblaje final, el embalaje protector y los envíos internacionales a clientes en distintos países.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 320,
+          "startMs": 80,
+          "text": "Cuando"
+        },
+        {
+          "endMs": 840,
+          "startMs": 400,
+          "text": "pasamos"
+        },
+        {
+          "endMs": 1020,
+          "startMs": 920,
+          "text": "de"
+        },
+        {
+          "endMs": 1260,
+          "startMs": 1060,
+          "text": "las"
+        },
+        {
+          "endMs": 1660,
+          "startMs": 1320,
+          "text": "tareas"
+        },
+        {
+          "endMs": 1780,
+          "startMs": 1700,
+          "text": "de"
+        },
+        {
+          "endMs": 2580,
+          "startMs": 1820,
+          "text": "aficionados"
+        },
+        {
+          "endMs": 2820,
+          "startMs": 2780,
+          "text": "y"
+        },
+        {
+          "endMs": 2960,
+          "startMs": 2860,
+          "text": "en"
+        },
+        {
+          "endMs": 3400,
+          "startMs": 3040,
+          "text": "terreno"
+        },
+        {
+          "endMs": 3580,
+          "startMs": 3520,
+          "text": "a"
+        },
+        {
+          "endMs": 3780,
+          "startMs": 3640,
+          "text": "un"
+        },
+        {
+          "endMs": 4120,
+          "startMs": 3820,
+          "text": "flujo"
+        },
+        {
+          "endMs": 4220,
+          "startMs": 4180,
+          "text": "de"
+        },
+        {
+          "endMs": 4800,
+          "startMs": 4280,
+          "text": "estudio,"
+        },
+        {
+          "endMs": 5400,
+          "startMs": 5260,
+          "text": "las"
+        },
+        {
+          "endMs": 6160,
+          "startMs": 5460,
+          "text": "exigencias"
+        },
+        {
+          "endMs": 6320,
+          "startMs": 6240,
+          "text": "de"
+        },
+        {
+          "endMs": 7020,
+          "startMs": 6400,
+          "text": "precisión,"
+        },
+        {
+          "endMs": 8000,
+          "startMs": 7180,
+          "text": "durabilidad"
+        },
+        {
+          "endMs": 8119,
+          "startMs": 8060,
+          "text": "y"
+        },
+        {
+          "endMs": 8560,
+          "startMs": 8200,
+          "text": "calidad"
+        },
+        {
+          "endMs": 8720,
+          "startMs": 8600,
+          "text": "del"
+        },
+        {
+          "endMs": 9180,
+          "startMs": 8760,
+          "text": "material"
+        },
+        {
+          "endMs": 9820,
+          "startMs": 9280,
+          "text": "crecieron"
+        },
+        {
+          "endMs": 10520,
+          "startMs": 9880,
+          "text": "muchísimo."
+        },
+        {
+          "endMs": 11480,
+          "startMs": 11120,
+          "text": "Así,"
+        },
+        {
+          "endMs": 12000,
+          "startMs": 11640,
+          "text": "después"
+        },
+        {
+          "endMs": 12140,
+          "startMs": 12060,
+          "text": "de"
+        },
+        {
+          "endMs": 12260,
+          "startMs": 12180,
+          "text": "la"
+        },
+        {
+          "endMs": 12500,
+          "startMs": 12300,
+          "text": "Photo"
+        },
+        {
+          "endMs": 12800,
+          "startMs": 12580,
+          "text": "Pizza"
+        },
+        {
+          "endMs": 13320,
+          "startMs": 12860,
+          "text": "abierta,"
+        },
+        {
+          "endMs": 14180,
+          "startMs": 13740,
+          "text": "apareció"
+        },
+        {
+          "endMs": 14300,
+          "startMs": 14240,
+          "text": "la"
+        },
+        {
+          "endMs": 14580,
+          "startMs": 14360,
+          "text": "línea"
+        },
+        {
+          "endMs": 15140,
+          "startMs": 14640,
+          "text": "comercial"
+        },
+        {
+          "endMs": 15220,
+          "startMs": 15160,
+          "text": "de"
+        },
+        {
+          "endMs": 15660,
+          "startMs": 15260,
+          "text": "equipos"
+        },
+        {
+          "endMs": 16200,
+          "startMs": 15720,
+          "text": "Complex"
+        },
+        {
+          "endMs": 16940,
+          "startMs": 16520,
+          "text": "Scan."
+        },
+        {
+          "endMs": 17580,
+          "startMs": 17480,
+          "text": "Su"
+        },
+        {
+          "endMs": 17960,
+          "startMs": 17660,
+          "text": "base"
+        },
+        {
+          "endMs": 18160,
+          "startMs": 18020,
+          "text": "son"
+        },
+        {
+          "endMs": 18780,
+          "startMs": 18200,
+          "text": "plataformas"
+        },
+        {
+          "endMs": 19380,
+          "startMs": 18840,
+          "text": "giratorias"
+        },
+        {
+          "endMs": 20220,
+          "startMs": 19460,
+          "text": "profesionales"
+        },
+        {
+          "endMs": 20760,
+          "startMs": 20620,
+          "text": "con"
+        },
+        {
+          "endMs": 20900,
+          "startMs": 20800,
+          "text": "un"
+        },
+        {
+          "endMs": 21240,
+          "startMs": 20960,
+          "text": "disco"
+        },
+        {
+          "endMs": 21840,
+          "startMs": 21280,
+          "text": "transparente"
+        },
+        {
+          "endMs": 21960,
+          "startMs": 21880,
+          "text": "de"
+        },
+        {
+          "endMs": 22320,
+          "startMs": 22020,
+          "text": "vidrio"
+        },
+        {
+          "endMs": 22920,
+          "startMs": 22360,
+          "text": "templado"
+        },
+        {
+          "endMs": 23300,
+          "startMs": 23260,
+          "text": "y"
+        },
+        {
+          "endMs": 23500,
+          "startMs": 23360,
+          "text": "luz"
+        },
+        {
+          "endMs": 24060,
+          "startMs": 23540,
+          "text": "controlada"
+        },
+        {
+          "endMs": 24340,
+          "startMs": 24120,
+          "text": "desde"
+        },
+        {
+          "endMs": 24840,
+          "startMs": 24400,
+          "text": "abajo"
+        },
+        {
+          "endMs": 24940,
+          "startMs": 24900,
+          "text": "y"
+        },
+        {
+          "endMs": 25580,
+          "startMs": 25020,
+          "text": "alrededor"
+        },
+        {
+          "endMs": 25740,
+          "startMs": 25640,
+          "text": "del"
+        },
+        {
+          "endMs": 26320,
+          "startMs": 25820,
+          "text": "objeto."
+        },
+        {
+          "endMs": 26880,
+          "startMs": 26820,
+          "text": "En"
+        },
+        {
+          "endMs": 26980,
+          "startMs": 26920,
+          "text": "la"
+        },
+        {
+          "endMs": 27820,
+          "startMs": 27020,
+          "text": "ilustración"
+        },
+        {
+          "endMs": 27900,
+          "startMs": 27860,
+          "text": "y"
+        },
+        {
+          "endMs": 28040,
+          "startMs": 27960,
+          "text": "en"
+        },
+        {
+          "endMs": 28180,
+          "startMs": 28080,
+          "text": "el"
+        },
+        {
+          "endMs": 28640,
+          "startMs": 28240,
+          "text": "video"
+        },
+        {
+          "endMs": 29100,
+          "startMs": 29020,
+          "text": "se"
+        },
+        {
+          "endMs": 29280,
+          "startMs": 29160,
+          "text": "ve"
+        },
+        {
+          "endMs": 29520,
+          "startMs": 29340,
+          "text": "cómo"
+        },
+        {
+          "endMs": 29640,
+          "startMs": 29560,
+          "text": "la"
+        },
+        {
+          "endMs": 30320,
+          "startMs": 29700,
+          "text": "mecánica"
+        },
+        {
+          "endMs": 30400,
+          "startMs": 30360,
+          "text": "y"
+        },
+        {
+          "endMs": 30500,
+          "startMs": 30440,
+          "text": "el"
+        },
+        {
+          "endMs": 30880,
+          "startMs": 30560,
+          "text": "esquema"
+        },
+        {
+          "endMs": 31000,
+          "startMs": 30920,
+          "text": "de"
+        },
+        {
+          "endMs": 31280,
+          "startMs": 31060,
+          "text": "luz"
+        },
+        {
+          "endMs": 31820,
+          "startMs": 31320,
+          "text": "trabajan"
+        },
+        {
+          "endMs": 32380,
+          "startMs": 31900,
+          "text": "juntos"
+        },
+        {
+          "endMs": 32960,
+          "startMs": 32880,
+          "text": "en"
+        },
+        {
+          "endMs": 33140,
+          "startMs": 32980,
+          "text": "los"
+        },
+        {
+          "endMs": 33540,
+          "startMs": 33220,
+          "text": "modos"
+        },
+        {
+          "endMs": 33800,
+          "startMs": 33600,
+          "text": "paso"
+        },
+        {
+          "endMs": 33900,
+          "startMs": 33840,
+          "text": "a"
+        },
+        {
+          "endMs": 34360,
+          "startMs": 33960,
+          "text": "paso"
+        },
+        {
+          "endMs": 34460,
+          "startMs": 34400,
+          "text": "y"
+        },
+        {
+          "endMs": 35120,
+          "startMs": 34520,
+          "text": "continuo"
+        },
+        {
+          "endMs": 35680,
+          "startMs": 35480,
+          "text": "para"
+        },
+        {
+          "endMs": 36100,
+          "startMs": 35720,
+          "text": "lograr"
+        },
+        {
+          "endMs": 36560,
+          "startMs": 36160,
+          "text": "máscaras"
+        },
+        {
+          "endMs": 37320,
+          "startMs": 36680,
+          "text": "limpias"
+        },
+        {
+          "endMs": 37440,
+          "startMs": 37400,
+          "text": "y"
+        },
+        {
+          "endMs": 37680,
+          "startMs": 37520,
+          "text": "una"
+        },
+        {
+          "endMs": 38300,
+          "startMs": 37720,
+          "text": "geometría"
+        },
+        {
+          "endMs": 38900,
+          "startMs": 38380,
+          "text": "estable"
+        },
+        {
+          "endMs": 39660,
+          "startMs": 39340,
+          "text": "ya"
+        },
+        {
+          "endMs": 39980,
+          "startMs": 39720,
+          "text": "desde"
+        },
+        {
+          "endMs": 40120,
+          "startMs": 40040,
+          "text": "la"
+        },
+        {
+          "endMs": 40760,
+          "startMs": 40180,
+          "text": "captura."
+        },
+        {
+          "endMs": 41360,
+          "startMs": 41260,
+          "text": "Con"
+        },
+        {
+          "endMs": 41600,
+          "startMs": 41440,
+          "text": "este"
+        },
+        {
+          "endMs": 42220,
+          "startMs": 41640,
+          "text": "producto"
+        },
+        {
+          "endMs": 42460,
+          "startMs": 42260,
+          "text": "hice"
+        },
+        {
+          "endMs": 42600,
+          "startMs": 42520,
+          "text": "el"
+        },
+        {
+          "endMs": 42900,
+          "startMs": 42660,
+          "text": "ciclo"
+        },
+        {
+          "endMs": 43440,
+          "startMs": 42940,
+          "text": "completo,"
+        },
+        {
+          "endMs": 44100,
+          "startMs": 43820,
+          "text": "desde"
+        },
+        {
+          "endMs": 44320,
+          "startMs": 44160,
+          "text": "la"
+        },
+        {
+          "endMs": 44520,
+          "startMs": 44420,
+          "text": "I"
+        },
+        {
+          "endMs": 44800,
+          "startMs": 44600,
+          "text": "más"
+        },
+        {
+          "endMs": 45060,
+          "startMs": 44880,
+          "text": "D,"
+        },
+        {
+          "endMs": 45540,
+          "startMs": 45340,
+          "text": "los"
+        },
+        {
+          "endMs": 46300,
+          "startMs": 45600,
+          "text": "prototipos"
+        },
+        {
+          "endMs": 46700,
+          "startMs": 46660,
+          "text": "y"
+        },
+        {
+          "endMs": 46820,
+          "startMs": 46740,
+          "text": "la"
+        },
+        {
+          "endMs": 47420,
+          "startMs": 46860,
+          "text": "coordinación"
+        },
+        {
+          "endMs": 47560,
+          "startMs": 47460,
+          "text": "de"
+        },
+        {
+          "endMs": 48300,
+          "startMs": 47600,
+          "text": "proveedores"
+        },
+        {
+          "endMs": 48720,
+          "startMs": 48340,
+          "text": "hasta"
+        },
+        {
+          "endMs": 48840,
+          "startMs": 48780,
+          "text": "el"
+        },
+        {
+          "endMs": 49480,
+          "startMs": 48880,
+          "text": "ensamblaje"
+        },
+        {
+          "endMs": 49920,
+          "startMs": 49540,
+          "text": "final,"
+        },
+        {
+          "endMs": 50400,
+          "startMs": 50340,
+          "text": "el"
+        },
+        {
+          "endMs": 50860,
+          "startMs": 50440,
+          "text": "embalaje"
+        },
+        {
+          "endMs": 51460,
+          "startMs": 50900,
+          "text": "protector"
+        },
+        {
+          "endMs": 51840,
+          "startMs": 51800,
+          "text": "y"
+        },
+        {
+          "endMs": 52000,
+          "startMs": 51880,
+          "text": "los"
+        },
+        {
+          "endMs": 52520,
+          "startMs": 52060,
+          "text": "envíos"
+        },
+        {
+          "endMs": 53480,
+          "startMs": 52580,
+          "text": "internacionales"
+        },
+        {
+          "endMs": 53600,
+          "startMs": 53540,
+          "text": "a"
+        },
+        {
+          "endMs": 54240,
+          "startMs": 53680,
+          "text": "clientes"
+        },
+        {
+          "endMs": 54400,
+          "startMs": 54300,
+          "text": "en"
+        },
+        {
+          "endMs": 55060,
+          "startMs": 54440,
+          "text": "distintos"
+        },
+        {
+          "endMs": 55660,
+          "startMs": 55120,
+          "text": "países."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-MUiXCjqY4ZIKQoJznJ7MB5vkk9tyggVBd552ulWikWo="
+}

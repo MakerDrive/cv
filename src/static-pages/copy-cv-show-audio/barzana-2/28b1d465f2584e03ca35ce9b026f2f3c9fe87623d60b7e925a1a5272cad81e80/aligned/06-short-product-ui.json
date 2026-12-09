@@ -1,0 +1,527 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 40934,
+    "hash": "sha256:2347df68803048d8689bd41e9bfea1d7d8b4e4383e40e13b035c98b9aa3d5c05",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-QB3FeWdnYBMvYyUCdQAx3p7Jo+mhWtSud4ah2lZ/GHg=",
+  "turns": [
+    {
+      "endMs": 40934,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "You can feel a good interface from the very first second, especially today with so many identical template websites around. A separate area of my work is designing complex product UI and expressive interactive websites from the idea and composition to custom graphics, smooth animation, and 3D scenes. Take a look at this selection of examples. There are concepts for interactive pages here, as well as complex working interfaces, portals, editors, and dashboard. The main principle is simple. Visual expressiveness always serves the clarity of the task and feels just as carefully made on a big screen and on a phone.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 220,
+          "startMs": 160,
+          "text": "You"
+        },
+        {
+          "endMs": 420,
+          "startMs": 260,
+          "text": "can"
+        },
+        {
+          "endMs": 700,
+          "startMs": 520,
+          "text": "feel"
+        },
+        {
+          "endMs": 800,
+          "startMs": 740,
+          "text": "a"
+        },
+        {
+          "endMs": 1000,
+          "startMs": 840,
+          "text": "good"
+        },
+        {
+          "endMs": 1640,
+          "startMs": 1060,
+          "text": "interface"
+        },
+        {
+          "endMs": 1820,
+          "startMs": 1700,
+          "text": "from"
+        },
+        {
+          "endMs": 1960,
+          "startMs": 1880,
+          "text": "the"
+        },
+        {
+          "endMs": 2240,
+          "startMs": 2040,
+          "text": "very"
+        },
+        {
+          "endMs": 2580,
+          "startMs": 2320,
+          "text": "first"
+        },
+        {
+          "endMs": 3180,
+          "startMs": 2800,
+          "text": "second,"
+        },
+        {
+          "endMs": 4059,
+          "startMs": 3540,
+          "text": "especially"
+        },
+        {
+          "endMs": 4480,
+          "startMs": 4120,
+          "text": "today"
+        },
+        {
+          "endMs": 4960,
+          "startMs": 4820,
+          "text": "with"
+        },
+        {
+          "endMs": 5140,
+          "startMs": 5020,
+          "text": "so"
+        },
+        {
+          "endMs": 5460,
+          "startMs": 5220,
+          "text": "many"
+        },
+        {
+          "endMs": 6080,
+          "startMs": 5560,
+          "text": "identical"
+        },
+        {
+          "endMs": 6620,
+          "startMs": 6160,
+          "text": "template"
+        },
+        {
+          "endMs": 7140,
+          "startMs": 6700,
+          "text": "websites"
+        },
+        {
+          "endMs": 7580,
+          "startMs": 7200,
+          "text": "around."
+        },
+        {
+          "endMs": 8180,
+          "startMs": 8100,
+          "text": "A"
+        },
+        {
+          "endMs": 8580,
+          "startMs": 8260,
+          "text": "separate"
+        },
+        {
+          "endMs": 8940,
+          "startMs": 8700,
+          "text": "area"
+        },
+        {
+          "endMs": 9100,
+          "startMs": 9000,
+          "text": "of"
+        },
+        {
+          "endMs": 9300,
+          "startMs": 9160,
+          "text": "my"
+        },
+        {
+          "endMs": 9620,
+          "startMs": 9360,
+          "text": "work"
+        },
+        {
+          "endMs": 9980,
+          "startMs": 9880,
+          "text": "is"
+        },
+        {
+          "endMs": 10520,
+          "startMs": 10020,
+          "text": "designing"
+        },
+        {
+          "endMs": 11100,
+          "startMs": 10640,
+          "text": "complex"
+        },
+        {
+          "endMs": 11500,
+          "startMs": 11180,
+          "text": "product"
+        },
+        {
+          "endMs": 11880,
+          "startMs": 11580,
+          "text": "UI"
+        },
+        {
+          "endMs": 12300,
+          "startMs": 12180,
+          "text": "and"
+        },
+        {
+          "endMs": 12900,
+          "startMs": 12360,
+          "text": "expressive"
+        },
+        {
+          "endMs": 13500,
+          "startMs": 13000,
+          "text": "interactive"
+        },
+        {
+          "endMs": 14040,
+          "startMs": 13560,
+          "text": "websites"
+        },
+        {
+          "endMs": 14560,
+          "startMs": 14420,
+          "text": "from"
+        },
+        {
+          "endMs": 14700,
+          "startMs": 14620,
+          "text": "the"
+        },
+        {
+          "endMs": 15220,
+          "startMs": 14780,
+          "text": "idea"
+        },
+        {
+          "endMs": 15380,
+          "startMs": 15280,
+          "text": "and"
+        },
+        {
+          "endMs": 16160,
+          "startMs": 15460,
+          "text": "composition"
+        },
+        {
+          "endMs": 16379,
+          "startMs": 16300,
+          "text": "to"
+        },
+        {
+          "endMs": 16720,
+          "startMs": 16440,
+          "text": "custom"
+        },
+        {
+          "endMs": 17240,
+          "startMs": 16800,
+          "text": "graphics,"
+        },
+        {
+          "endMs": 17900,
+          "startMs": 17600,
+          "text": "smooth"
+        },
+        {
+          "endMs": 18560,
+          "startMs": 18020,
+          "text": "animation,"
+        },
+        {
+          "endMs": 19040,
+          "startMs": 18860,
+          "text": "and"
+        },
+        {
+          "endMs": 19800,
+          "startMs": 19160,
+          "text": "3D"
+        },
+        {
+          "endMs": 20260,
+          "startMs": 19920,
+          "text": "scenes."
+        },
+        {
+          "endMs": 20900,
+          "startMs": 20760,
+          "text": "Take"
+        },
+        {
+          "endMs": 20980,
+          "startMs": 20960,
+          "text": "a"
+        },
+        {
+          "endMs": 21220,
+          "startMs": 21040,
+          "text": "look"
+        },
+        {
+          "endMs": 21360,
+          "startMs": 21280,
+          "text": "at"
+        },
+        {
+          "endMs": 21560,
+          "startMs": 21420,
+          "text": "this"
+        },
+        {
+          "endMs": 22020,
+          "startMs": 21600,
+          "text": "selection"
+        },
+        {
+          "endMs": 22160,
+          "startMs": 22080,
+          "text": "of"
+        },
+        {
+          "endMs": 22780,
+          "startMs": 22200,
+          "text": "examples."
+        },
+        {
+          "endMs": 23420,
+          "startMs": 23280,
+          "text": "There"
+        },
+        {
+          "endMs": 23560,
+          "startMs": 23440,
+          "text": "are"
+        },
+        {
+          "endMs": 24080,
+          "startMs": 23620,
+          "text": "concepts"
+        },
+        {
+          "endMs": 24240,
+          "startMs": 24120,
+          "text": "for"
+        },
+        {
+          "endMs": 24760,
+          "startMs": 24320,
+          "text": "interactive"
+        },
+        {
+          "endMs": 25180,
+          "startMs": 24880,
+          "text": "pages"
+        },
+        {
+          "endMs": 25420,
+          "startMs": 25240,
+          "text": "here,"
+        },
+        {
+          "endMs": 25840,
+          "startMs": 25760,
+          "text": "as"
+        },
+        {
+          "endMs": 26040,
+          "startMs": 25900,
+          "text": "well"
+        },
+        {
+          "endMs": 26200,
+          "startMs": 26100,
+          "text": "as"
+        },
+        {
+          "endMs": 26780,
+          "startMs": 26280,
+          "text": "complex"
+        },
+        {
+          "endMs": 27220,
+          "startMs": 26900,
+          "text": "working"
+        },
+        {
+          "endMs": 27940,
+          "startMs": 27280,
+          "text": "interfaces,"
+        },
+        {
+          "endMs": 28800,
+          "startMs": 28320,
+          "text": "portals,"
+        },
+        {
+          "endMs": 29620,
+          "startMs": 29180,
+          "text": "editors,"
+        },
+        {
+          "endMs": 29820,
+          "startMs": 29720,
+          "text": "and"
+        },
+        {
+          "endMs": 30460,
+          "startMs": 29900,
+          "text": "dashboard."
+        },
+        {
+          "endMs": 31100,
+          "startMs": 31020,
+          "text": "The"
+        },
+        {
+          "endMs": 31320,
+          "startMs": 31160,
+          "text": "main"
+        },
+        {
+          "endMs": 31880,
+          "startMs": 31400,
+          "text": "principle"
+        },
+        {
+          "endMs": 32060,
+          "startMs": 31940,
+          "text": "is"
+        },
+        {
+          "endMs": 32479,
+          "startMs": 32119,
+          "text": "simple."
+        },
+        {
+          "endMs": 33220,
+          "startMs": 32940,
+          "text": "Visual"
+        },
+        {
+          "endMs": 34080,
+          "startMs": 33320,
+          "text": "expressiveness"
+        },
+        {
+          "endMs": 34620,
+          "startMs": 34300,
+          "text": "always"
+        },
+        {
+          "endMs": 34960,
+          "startMs": 34680,
+          "text": "serves"
+        },
+        {
+          "endMs": 35120,
+          "startMs": 35020,
+          "text": "the"
+        },
+        {
+          "endMs": 35600,
+          "startMs": 35160,
+          "text": "clarity"
+        },
+        {
+          "endMs": 35740,
+          "startMs": 35660,
+          "text": "of"
+        },
+        {
+          "endMs": 35860,
+          "startMs": 35780,
+          "text": "the"
+        },
+        {
+          "endMs": 36300,
+          "startMs": 35940,
+          "text": "task"
+        },
+        {
+          "endMs": 36700,
+          "startMs": 36600,
+          "text": "and"
+        },
+        {
+          "endMs": 37080,
+          "startMs": 36780,
+          "text": "feels"
+        },
+        {
+          "endMs": 37640,
+          "startMs": 37420,
+          "text": "just"
+        },
+        {
+          "endMs": 37820,
+          "startMs": 37700,
+          "text": "as"
+        },
+        {
+          "endMs": 38260,
+          "startMs": 37880,
+          "text": "carefully"
+        },
+        {
+          "endMs": 38620,
+          "startMs": 38320,
+          "text": "made"
+        },
+        {
+          "endMs": 38740,
+          "startMs": 38660,
+          "text": "on"
+        },
+        {
+          "endMs": 38840,
+          "startMs": 38780,
+          "text": "a"
+        },
+        {
+          "endMs": 39060,
+          "startMs": 38900,
+          "text": "big"
+        },
+        {
+          "endMs": 39500,
+          "startMs": 39140,
+          "text": "screen"
+        },
+        {
+          "endMs": 40080,
+          "startMs": 39860,
+          "text": "and"
+        },
+        {
+          "endMs": 40220,
+          "startMs": 40140,
+          "text": "on"
+        },
+        {
+          "endMs": 40360,
+          "startMs": 40260,
+          "text": "a"
+        },
+        {
+          "endMs": 40720,
+          "startMs": 40400,
+          "text": "phone."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-XzI+kRmuq0twZ3nmKe5VX+LkFaYOMl60L3AD8YdtMA8="
+}

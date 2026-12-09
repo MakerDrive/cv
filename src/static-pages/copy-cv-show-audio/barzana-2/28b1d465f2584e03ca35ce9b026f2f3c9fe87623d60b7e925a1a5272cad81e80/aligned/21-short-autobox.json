@@ -1,0 +1,617 @@
+{
+  "contractVersion": "workspace-aligned-sequence-v3",
+  "events": [],
+  "media": {
+    "durationMs": 49763,
+    "hash": "sha256:28de7276f71046053316d1a9d23da1673daaf73cc63b6933bff1263cf148dcc2",
+    "locale": "en"
+  },
+  "timelineHash": "presentation-timeline-v3:sha256-YOR+g79OpvSgysSEQh4NnB++sMxvS8WU72IHGr6lX5g=",
+  "turns": [
+    {
+      "endMs": 49763,
+      "speaker": "barzana-2",
+      "startMs": 0,
+      "transcript": "In catalog photography, the process is tuned for similar products, but in museums, almost every exhibit is unique. Its own geometry, fragile material, and complex glossy surfaces. For highly detailed 3D scanning in museums, within the complex scan line, I developed Autobox, a combined hardware and software system. The diagram shows the whole loop, repeatable motion, custom modular lighting with cross polarization, and computer vision that evaluates sharpness and selects the source frames for photogrammetry. Here in the video and the interactive model view, you can see the path from the first prototypes to real work at The Hermitage on Japanese netsuke, gilding polished metal, and difficult museum materials. This museum discipline led to the next step, F360 Studio.",
+      "turnIndex": 0,
+      "words": [
+        {
+          "endMs": 240,
+          "startMs": 160,
+          "text": "In"
+        },
+        {
+          "endMs": 740,
+          "startMs": 280,
+          "text": "catalog"
+        },
+        {
+          "endMs": 1380,
+          "startMs": 760,
+          "text": "photography,"
+        },
+        {
+          "endMs": 1620,
+          "startMs": 1520,
+          "text": "the"
+        },
+        {
+          "endMs": 2020,
+          "startMs": 1640,
+          "text": "process"
+        },
+        {
+          "endMs": 2220,
+          "startMs": 2080,
+          "text": "is"
+        },
+        {
+          "endMs": 2480,
+          "startMs": 2260,
+          "text": "tuned"
+        },
+        {
+          "endMs": 2660,
+          "startMs": 2540,
+          "text": "for"
+        },
+        {
+          "endMs": 3080,
+          "startMs": 2740,
+          "text": "similar"
+        },
+        {
+          "endMs": 3600,
+          "startMs": 3180,
+          "text": "products,"
+        },
+        {
+          "endMs": 4100,
+          "startMs": 3980,
+          "text": "but"
+        },
+        {
+          "endMs": 4220,
+          "startMs": 4140,
+          "text": "in"
+        },
+        {
+          "endMs": 4780,
+          "startMs": 4260,
+          "text": "museums,"
+        },
+        {
+          "endMs": 5280,
+          "startMs": 4920,
+          "text": "almost"
+        },
+        {
+          "endMs": 5560,
+          "startMs": 5360,
+          "text": "every"
+        },
+        {
+          "endMs": 6040,
+          "startMs": 5620,
+          "text": "exhibit"
+        },
+        {
+          "endMs": 6220,
+          "startMs": 6100,
+          "text": "is"
+        },
+        {
+          "endMs": 6600,
+          "startMs": 6300,
+          "text": "unique."
+        },
+        {
+          "endMs": 7200,
+          "startMs": 7020,
+          "text": "Its"
+        },
+        {
+          "endMs": 7420,
+          "startMs": 7260,
+          "text": "own"
+        },
+        {
+          "endMs": 8039,
+          "startMs": 7480,
+          "text": "geometry,"
+        },
+        {
+          "endMs": 8640,
+          "startMs": 8320,
+          "text": "fragile"
+        },
+        {
+          "endMs": 9160,
+          "startMs": 8700,
+          "text": "material,"
+        },
+        {
+          "endMs": 9520,
+          "startMs": 9420,
+          "text": "and"
+        },
+        {
+          "endMs": 10040,
+          "startMs": 9580,
+          "text": "complex"
+        },
+        {
+          "endMs": 10500,
+          "startMs": 10160,
+          "text": "glossy"
+        },
+        {
+          "endMs": 11120,
+          "startMs": 10580,
+          "text": "surfaces."
+        },
+        {
+          "endMs": 11720,
+          "startMs": 11620,
+          "text": "For"
+        },
+        {
+          "endMs": 12060,
+          "startMs": 11800,
+          "text": "highly"
+        },
+        {
+          "endMs": 12620,
+          "startMs": 12120,
+          "text": "detailed"
+        },
+        {
+          "endMs": 13160,
+          "startMs": 12700,
+          "text": "3D"
+        },
+        {
+          "endMs": 13600,
+          "startMs": 13260,
+          "text": "scanning"
+        },
+        {
+          "endMs": 13740,
+          "startMs": 13660,
+          "text": "in"
+        },
+        {
+          "endMs": 14320,
+          "startMs": 13780,
+          "text": "museums,"
+        },
+        {
+          "endMs": 14940,
+          "startMs": 14700,
+          "text": "within"
+        },
+        {
+          "endMs": 15040,
+          "startMs": 14980,
+          "text": "the"
+        },
+        {
+          "endMs": 15500,
+          "startMs": 15100,
+          "text": "complex"
+        },
+        {
+          "endMs": 15780,
+          "startMs": 15560,
+          "text": "scan"
+        },
+        {
+          "endMs": 16079,
+          "startMs": 15840,
+          "text": "line,"
+        },
+        {
+          "endMs": 16300,
+          "startMs": 16239,
+          "text": "I"
+        },
+        {
+          "endMs": 16780,
+          "startMs": 16340,
+          "text": "developed"
+        },
+        {
+          "endMs": 17460,
+          "startMs": 16900,
+          "text": "Autobox,"
+        },
+        {
+          "endMs": 17820,
+          "startMs": 17780,
+          "text": "a"
+        },
+        {
+          "endMs": 18300,
+          "startMs": 17880,
+          "text": "combined"
+        },
+        {
+          "endMs": 18820,
+          "startMs": 18380,
+          "text": "hardware"
+        },
+        {
+          "endMs": 18960,
+          "startMs": 18860,
+          "text": "and"
+        },
+        {
+          "endMs": 19360,
+          "startMs": 19020,
+          "text": "software"
+        },
+        {
+          "endMs": 19800,
+          "startMs": 19440,
+          "text": "system."
+        },
+        {
+          "endMs": 20520,
+          "startMs": 20440,
+          "text": "The"
+        },
+        {
+          "endMs": 21040,
+          "startMs": 20580,
+          "text": "diagram"
+        },
+        {
+          "endMs": 21440,
+          "startMs": 21140,
+          "text": "shows"
+        },
+        {
+          "endMs": 21580,
+          "startMs": 21500,
+          "text": "the"
+        },
+        {
+          "endMs": 21800,
+          "startMs": 21640,
+          "text": "whole"
+        },
+        {
+          "endMs": 22120,
+          "startMs": 21900,
+          "text": "loop,"
+        },
+        {
+          "endMs": 22920,
+          "startMs": 22400,
+          "text": "repeatable"
+        },
+        {
+          "endMs": 23360,
+          "startMs": 23020,
+          "text": "motion,"
+        },
+        {
+          "endMs": 24080,
+          "startMs": 23740,
+          "text": "custom"
+        },
+        {
+          "endMs": 24560,
+          "startMs": 24160,
+          "text": "modular"
+        },
+        {
+          "endMs": 25100,
+          "startMs": 24660,
+          "text": "lighting"
+        },
+        {
+          "endMs": 25320,
+          "startMs": 25180,
+          "text": "with"
+        },
+        {
+          "endMs": 25660,
+          "startMs": 25420,
+          "text": "cross"
+        },
+        {
+          "endMs": 26420,
+          "startMs": 25740,
+          "text": "polarization,"
+        },
+        {
+          "endMs": 26860,
+          "startMs": 26760,
+          "text": "and"
+        },
+        {
+          "endMs": 27320,
+          "startMs": 26920,
+          "text": "computer"
+        },
+        {
+          "endMs": 27700,
+          "startMs": 27420,
+          "text": "vision"
+        },
+        {
+          "endMs": 27880,
+          "startMs": 27760,
+          "text": "that"
+        },
+        {
+          "endMs": 28480,
+          "startMs": 27940,
+          "text": "evaluates"
+        },
+        {
+          "endMs": 29060,
+          "startMs": 28540,
+          "text": "sharpness"
+        },
+        {
+          "endMs": 29440,
+          "startMs": 29340,
+          "text": "and"
+        },
+        {
+          "endMs": 29840,
+          "startMs": 29500,
+          "text": "selects"
+        },
+        {
+          "endMs": 30000,
+          "startMs": 29900,
+          "text": "the"
+        },
+        {
+          "endMs": 30300,
+          "startMs": 30060,
+          "text": "source"
+        },
+        {
+          "endMs": 30680,
+          "startMs": 30380,
+          "text": "frames"
+        },
+        {
+          "endMs": 30840,
+          "startMs": 30740,
+          "text": "for"
+        },
+        {
+          "endMs": 31680,
+          "startMs": 30880,
+          "text": "photogrammetry."
+        },
+        {
+          "endMs": 32640,
+          "startMs": 32360,
+          "text": "Here"
+        },
+        {
+          "endMs": 32900,
+          "startMs": 32820,
+          "text": "in"
+        },
+        {
+          "endMs": 33000,
+          "startMs": 32940,
+          "text": "the"
+        },
+        {
+          "endMs": 33340,
+          "startMs": 33060,
+          "text": "video"
+        },
+        {
+          "endMs": 33580,
+          "startMs": 33480,
+          "text": "and"
+        },
+        {
+          "endMs": 33740,
+          "startMs": 33620,
+          "text": "the"
+        },
+        {
+          "endMs": 34360,
+          "startMs": 33800,
+          "text": "interactive"
+        },
+        {
+          "endMs": 34740,
+          "startMs": 34460,
+          "text": "model"
+        },
+        {
+          "endMs": 35080,
+          "startMs": 34860,
+          "text": "view,"
+        },
+        {
+          "endMs": 35580,
+          "startMs": 35500,
+          "text": "you"
+        },
+        {
+          "endMs": 35740,
+          "startMs": 35620,
+          "text": "can"
+        },
+        {
+          "endMs": 35920,
+          "startMs": 35820,
+          "text": "see"
+        },
+        {
+          "endMs": 36100,
+          "startMs": 35980,
+          "text": "the"
+        },
+        {
+          "endMs": 36400,
+          "startMs": 36160,
+          "text": "path"
+        },
+        {
+          "endMs": 36620,
+          "startMs": 36440,
+          "text": "from"
+        },
+        {
+          "endMs": 36760,
+          "startMs": 36660,
+          "text": "the"
+        },
+        {
+          "endMs": 37040,
+          "startMs": 36820,
+          "text": "first"
+        },
+        {
+          "endMs": 37700,
+          "startMs": 37120,
+          "text": "prototypes"
+        },
+        {
+          "endMs": 38080,
+          "startMs": 38020,
+          "text": "to"
+        },
+        {
+          "endMs": 38320,
+          "startMs": 38140,
+          "text": "real"
+        },
+        {
+          "endMs": 38620,
+          "startMs": 38400,
+          "text": "work"
+        },
+        {
+          "endMs": 38740,
+          "startMs": 38660,
+          "text": "at"
+        },
+        {
+          "endMs": 38860,
+          "startMs": 38780,
+          "text": "The"
+        },
+        {
+          "endMs": 39460,
+          "startMs": 38920,
+          "text": "Hermitage"
+        },
+        {
+          "endMs": 39980,
+          "startMs": 39880,
+          "text": "on"
+        },
+        {
+          "endMs": 40460,
+          "startMs": 40040,
+          "text": "Japanese"
+        },
+        {
+          "endMs": 40980,
+          "startMs": 40520,
+          "text": "netsuke,"
+        },
+        {
+          "endMs": 41780,
+          "startMs": 41440,
+          "text": "gilding"
+        },
+        {
+          "endMs": 42220,
+          "startMs": 41900,
+          "text": "polished"
+        },
+        {
+          "endMs": 42600,
+          "startMs": 42300,
+          "text": "metal,"
+        },
+        {
+          "endMs": 43040,
+          "startMs": 42960,
+          "text": "and"
+        },
+        {
+          "endMs": 43500,
+          "startMs": 43100,
+          "text": "difficult"
+        },
+        {
+          "endMs": 43900,
+          "startMs": 43560,
+          "text": "museum"
+        },
+        {
+          "endMs": 44480,
+          "startMs": 43960,
+          "text": "materials."
+        },
+        {
+          "endMs": 45060,
+          "startMs": 44920,
+          "text": "This"
+        },
+        {
+          "endMs": 45440,
+          "startMs": 45120,
+          "text": "museum"
+        },
+        {
+          "endMs": 46020,
+          "startMs": 45540,
+          "text": "discipline"
+        },
+        {
+          "endMs": 46480,
+          "startMs": 46320,
+          "text": "led"
+        },
+        {
+          "endMs": 46600,
+          "startMs": 46520,
+          "text": "to"
+        },
+        {
+          "endMs": 46720,
+          "startMs": 46640,
+          "text": "the"
+        },
+        {
+          "endMs": 47040,
+          "startMs": 46800,
+          "text": "next"
+        },
+        {
+          "endMs": 47300,
+          "startMs": 47080,
+          "text": "step,"
+        },
+        {
+          "endMs": 48980,
+          "startMs": 47840,
+          "text": "F360"
+        },
+        {
+          "endMs": 49500,
+          "startMs": 49080,
+          "text": "Studio."
+        }
+      ]
+    }
+  ],
+  "hash": "workspace-aligned-sequence-v3:sha256-aV6XjhUz0OiUBhzkL0YfGY9zPajVKExVQ9UciObz66Y="
+}
