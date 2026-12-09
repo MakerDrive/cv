@@ -3,11 +3,9 @@
 
 Я разрабатываю инструменты и процессы, в которых ИИ-агенты работают с проектным контекстом и передают задачи между исполнителями. Такая система помогает организовать исследование, разработку и проверку результата, сохраняя состояние работы.
 
-:::article-block digital-employee-diagram
-![Архитектура цифровых сотрудников](illustrations/digital-employee-architecture.webp)
+## Темы
 
-:::article-block ai-infrastructure-diagram
-![Варианты размещения AI-инфраструктуры](illustrations/ai-infrastructure-placement.webp)
+[Цифровые сотрудники](directions/digital-employees/) · [AI-инфраструктура](directions/ai-infrastructure/)
 
 :::article-block projects
 ## Проекты

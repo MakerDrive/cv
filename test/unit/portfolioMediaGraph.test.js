@@ -125,7 +125,9 @@ const EXPECTED_CATALOG_IDS = Object.freeze({
     'media/complexscan/youtube/PFPoitVEWcE',
   ]),
   'f360-studio': Object.freeze([
-    'media/f360-studio/image/process-illustration', 'media/f360-studio/youtube/G32wNSEzl8s']),
+    'media/f360-studio/image/process-illustration',
+    'media/f360-studio/youtube/_v9TjoivPJo',
+    'media/f360-studio/youtube/G32wNSEzl8s']),
   'autobox-v1': Object.freeze([
     'media/autobox-v1/image/process-illustration',
     'media/autobox-v1/ims/spinner',
@@ -153,8 +155,13 @@ const EXPECTED_CATALOG_IDS = Object.freeze({
   'mobile-smm-platform': Object.freeze(['media/mobile-smm-platform/image/process-illustration']),
   'symbiote-workspace': Object.freeze([
     'media/symbiote-workspace/image/configuration-illustration',
-    'media/symbiote-workspace/youtube/qsXmS4mFvYc',
   ]),
+});
+
+// A direction article owns media too: the product-ui gallery is the landing
+// showcase of the direction page, not of a project.
+const EXPECTED_DIRECTION_CATALOG_IDS = Object.freeze({
+  'directions/product-ui': Object.freeze(['media/product-ui/ims/gallery']),
 });
 
 function createBaseModel(slug = 'demo') {
@@ -214,15 +221,28 @@ test('project media descriptors ignore prose links and stay locale-invariant', (
 
 test('catalog contains the exact curated publication media for every audited project', () => {
   let idsBySlug = Object.fromEntries(Object.keys(EXPECTED_CATALOG_IDS).map((slug) => [slug, []]));
+  let idsByDirection = Object.fromEntries(
+    Object.keys(EXPECTED_DIRECTION_CATALOG_IDS).map((id) => [id, []])
+  );
   for (let item of PORTFOLIO_MEDIA_CATALOG) {
     let slug = item.targetIds
       ?.find((targetId) => targetId.startsWith('projects/'))
       ?.replace(/^projects\//, '');
-    assert.ok(Object.hasOwn(idsBySlug, slug), `unexpected catalog target: ${slug}`);
-    idsBySlug[slug].push(item.id);
+    if (slug) {
+      assert.ok(Object.hasOwn(idsBySlug, slug), `unexpected catalog target: ${slug}`);
+      idsBySlug[slug].push(item.id);
+      continue;
+    }
+    let directionId = item.targetIds?.find((targetId) => targetId.startsWith('directions/'));
+    assert.ok(
+      Object.hasOwn(idsByDirection, directionId),
+      `unexpected catalog target: ${directionId ?? item.id}`,
+    );
+    idsByDirection[directionId].push(item.id);
   }
 
   assert.deepEqual(idsBySlug, EXPECTED_CATALOG_IDS);
+  assert.deepEqual(idsByDirection, EXPECTED_DIRECTION_CATALOG_IDS);
   let catalogText = PORTFOLIO_MEDIA_CATALOG.map((item) => item.id).join('\n');
   for (let excluded of [
     'ySBWZPHZqsw',
@@ -503,26 +523,41 @@ test('media graph keeps project-scoped nodes when projects share a catalog video
   }
 });
 
-test('catalog IMS items use remote srcData with an rnd-pro poster and no inline data', () => {
+test('catalog IMS spinners stay remote and the landing gallery carries its captioned frames', () => {
   let imsItems = PORTFOLIO_MEDIA_CATALOG.filter((item) => item.kind === 'spinner' || item.kind === 'gallery');
 
   assert.ok(imsItems.length > 0);
   assert.ok(imsItems.every((item) => new Set(['spinner', 'gallery']).has(item.kind)));
   for (let item of imsItems) {
     assert.equal(item.activation.provider, 'ims');
+    if (item.activation.data) {
+      // The liked-designs gallery is authored in the playground, so its frame
+      // list and captions travel inline; there is no IMS JSON document to fetch.
+      assert.equal(item.kind, 'gallery');
+      assert.equal(item.activation.srcData, undefined);
+      assert.equal(item.activation.data.imsType, 'gallery');
+      let srcList = item.activation.data.srcList;
+      assert.ok(srcList.length > 0);
+      assert.equal(item.activation.data.captions.length, srcList.length);
+      assert.ok(srcList.every((src) => src.startsWith('https://')));
+      assert.equal(item.poster, srcList[0]);
+      continue;
+    }
     assert.equal(typeof item.activation.srcData, 'string');
     assert.match(item.activation.srcData, /^https:\/\//);
-    assert.equal(item.activation.data, undefined);
     assert.ok(item.poster.startsWith('https://rnd-pro.com/idn/'));
   }
 });
 
-test('only the AUTOBOX spinner opts in to autoplay', () => {
+test('only the AUTOBOX spinner and the F360 lead video opt in to autoplay', () => {
   let autoplayIds = PORTFOLIO_MEDIA_CATALOG
     .filter((item) => item.activation?.autoplay === true)
     .map((item) => item.id);
 
-  assert.deepEqual(autoplayIds, ['media/autobox-v1/ims/spinner']);
+  assert.deepEqual(autoplayIds, [
+    'media/f360-studio/youtube/_v9TjoivPJo',
+    'media/autobox-v1/ims/spinner',
+  ]);
 });
 
 test('one AUTOBOX IMS node keeps project ownership and both explicit article relations', () => {
@@ -564,7 +599,7 @@ test('catalog node ids are never derived from prose links', () => {
   for (let item of PORTFOLIO_MEDIA_CATALOG) {
     assert.match(item.id, idRe);
     for (let targetId of item.targetIds) {
-      assert.match(targetId, /^(?:projects|pulse)\/[a-z0-9-]+$/);
+      assert.match(targetId, /^(?:projects|pulse|directions)\/[a-z0-9-]+$/);
     }
   }
 });
@@ -656,6 +691,16 @@ test('structured leaf nodes reuse the explicit catalog membership exactly with n
       assert.doesNotMatch(id, /\/(cover|logo)$/);
     }
   }
+  // A direction keeps the same explicit membership: the leaf names the
+  // direction as its parent and takes the catalog target list unchanged.
+  let gallery = PORTFOLIO_MEDIA_CATALOG.find(({ id }) => id === 'media/product-ui/ims/gallery');
+  let leaf = createPortfolioMediaLeafNode(
+    { ...gallery, source: gallery.activation.provider, rank: 84 },
+    { parentId: 'directions/product-ui' },
+  );
+  assert.equal(leaf.id, gallery.id);
+  assert.equal(leaf.params.mediaParentId, 'directions/product-ui');
+  assert.deepEqual(leaf.params.targetIds, ['directions/product-ui']);
 });
 
 test('structured leaf node ids stay locale-invariant because descriptors are catalog-derived', () => {

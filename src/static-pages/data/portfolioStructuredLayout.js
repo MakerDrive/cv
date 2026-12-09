@@ -3,6 +3,7 @@ import {
   PORTFOLIO_STRUCTURED_LAYOUT_IDS,
   PORTFOLIO_STRUCTURED_LAYOUT_ROOT_ID,
 } from './portfolioLayoutConfig.js';
+import { PORTFOLIO_DIRECTION_IDS } from './portfolioDirections.js';
 import { PORTFOLIO_PROJECT_IDS } from './portfolioProjectIds.js';
 import { getPublicPublications, PUBLICATIONS } from './publications.js';
 
@@ -81,7 +82,7 @@ function getCanonicalPublishedPublications(publications) {
     ));
 }
 
-function getPortfolioMediaOwnerId(descriptor, { projectIds, publicationIds }) {
+function getPortfolioMediaOwnerId(descriptor, { projectIds, publicationIds, directionIds }) {
   let mediaId = String(descriptor?.id || '').trim();
   if (!mediaId) {
     throw new Error('Structured media descriptor requires a non-empty id.');
@@ -101,7 +102,8 @@ function getPortfolioMediaOwnerId(descriptor, { projectIds, publicationIds }) {
     let isProject = /^projects\/[^/]+$/.test(candidateId) && candidateId !== 'projects/index';
     let isPublication = /^pulse\/[^/]+$/.test(candidateId) && candidateId !== 'pulse/index';
     return (isProject && projectIds.has(candidateId))
-      || (isPublication && publicationIds.has(candidateId));
+      || (isPublication && publicationIds.has(candidateId))
+      || directionIds.has(candidateId);
   });
   if (!ownerId) {
     let invalidTarget = ownerIds[0];
@@ -123,6 +125,7 @@ export function createPortfolioStructuredMediaGroups(descriptors = [], {
   let mediaByOwner = new Map();
   let mediaIds = new Set();
   let canonicalProjectIds = new Set(projectIds);
+  let canonicalDirectionIds = new Set(PORTFOLIO_DIRECTION_IDS);
   let publishedPublicationIds = new Set(
     getCanonicalPublishedPublications(publications).map((publication) => publication.id)
   );
@@ -135,6 +138,7 @@ export function createPortfolioStructuredMediaGroups(descriptors = [], {
     let ownerId = getPortfolioMediaOwnerId(descriptor, {
       projectIds: canonicalProjectIds,
       publicationIds: publishedPublicationIds,
+      directionIds: canonicalDirectionIds,
     });
     if (mediaIds.has(mediaId)) {
       throw new Error(`Structured media descriptor id "${mediaId}" must be unique.`);

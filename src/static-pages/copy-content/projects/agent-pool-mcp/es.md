@@ -1,5 +1,5 @@
 :::article-block intro
-Capa de ejecución para I+D en multi-agent orchestration.
+Capa de ejecución para I+D en orquestación multiagente.
 
 :::article-block execution-flow
 Delega trabajo entre agentes CLI y mantiene visible la responsabilidad sobre las tareas.

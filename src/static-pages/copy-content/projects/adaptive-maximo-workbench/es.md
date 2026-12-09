@@ -17,7 +17,7 @@ Agentic EAM Demo 1 muestra cómo el agente construye un espacio de trabajo para 
 XR EAM Example lleva la misma idea a una interfaz espacial, donde un objeto tridimensional vinculado a la tarea se puede tomar, girar e inspeccionar.
 
 :::article-block safe-actions
-La interfaz declara las acciones disponibles en el estado actual. Las operaciones capaces de modificar un sistema externo no están disponibles en este demo público.
+La interfaz declara las acciones disponibles en el estado actual. Las operaciones capaces de modificar un sistema externo no están disponibles en esta demo pública.
 
 :::article-block integration-boundary
 Los datos de producción, la autenticación, la autorización y las llamadas a Maximo API pertenecen a una capa de integración separada y controlada por el host.

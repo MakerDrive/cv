@@ -942,6 +942,7 @@ const publicPublications = getPublicPublications();
 const publicArticleEntryIds = new Set([
   ...projects.map((project) => `projects/${project.slug}`),
   ...publicPublications.map((publication) => publication.id),
+  ...PORTFOLIO_DIRECTIONS.map((direction) => direction.id),
 ]);
 const portfolioArticleMediaAssignments = createPortfolioArticleMediaAssignments(
   PORTFOLIO_MEDIA_CATALOG,
@@ -1537,6 +1538,7 @@ function createPortfolioEntries() {
     entries.push(makeEntry({
       ...entry,
       type: 'direction',
+      mediaDescriptors: getPortfolioAssignedMediaDescriptors(portfolioArticleMediaAssignments, direction.id),
       displayType: tPortfolio('entry.type.direction'),
       relatedTitle: tPortfolio('markdown.related'),
       relatedLinks,
@@ -2109,7 +2111,10 @@ function createPortfolioYouTubeIframe(descriptor) {
   let iframe = document.createElement('iframe');
   iframe.className = 'portfolio-article-youtube';
   iframe.dataset.youtubeVideoId = videoId;
-  iframe.src = createYouTubeNoCookieEmbedUrl(videoId, { origin: location.origin });
+  iframe.src = createYouTubeNoCookieEmbedUrl(videoId, {
+    origin: location.origin,
+    autoplay: descriptor.activation?.autoplay === true,
+  });
   iframe.title = String(descriptor.alt || descriptor.label || 'YouTube video');
   iframe.loading = 'lazy';
   iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -3041,9 +3046,11 @@ function createPortfolioEditor() {
   let relationKeys = new Set(relationPlan.map((edge) => `${edge.from}\u001f${edge.to}`));
   for (let { descriptor } of portfolioArticleMediaAssignments) {
     for (let targetId of descriptor.targetIds) {
-      if (!targetId.startsWith('pulse/') || portfolioRuntime.entries.get(targetId)?.type !== 'pulse') {
-        continue;
-      }
+      let isPulse = targetId.startsWith('pulse/')
+        && portfolioRuntime.entries.get(targetId)?.type === 'pulse';
+      let isDirection = targetId.startsWith('directions/')
+        && portfolioRuntime.entries.has(targetId);
+      if (!isPulse && !isDirection) continue;
       let key = `${targetId}\u001f${descriptor.id}`;
       if (relationKeys.has(key)) continue;
       relationKeys.add(key);

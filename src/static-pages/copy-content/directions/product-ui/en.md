@@ -6,6 +6,11 @@ I design complex product interfaces and expressive interactive websites from lay
 :::article-block showcase-diagram
 ![Product UI and interactive web showcase](illustrations/product-ui.webp)
 
+:::article-block design-gallery
+## Selected design concepts
+
+A curated set of 18 website and interface concepts, from artisan shops and manufacturing catalogs to art-directed landing pages and AI-assisted experiences.
+
 :::article-block projects
 ## Selected Projects
 

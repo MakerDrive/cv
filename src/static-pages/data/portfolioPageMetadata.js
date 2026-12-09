@@ -15,6 +15,9 @@ const PAGE_KEYS = {
   'directions/systems-engineering': ['direction.systemsEngineering.label', 'direction.systemsEngineering.summary'],
   'directions/applied-ai': ['direction.appliedAi.label', 'direction.appliedAi.summary'],
   'directions/process-automation': ['direction.processAutomation.label', 'direction.processAutomation.summary'],
+  'directions/digital-employees': ['direction.digitalEmployees.label', 'direction.digitalEmployees.summary'],
+  'directions/ai-infrastructure': ['direction.aiInfrastructure.label', 'direction.aiInfrastructure.summary'],
+  'directions/web-automation': ['direction.webAutomation.label', 'direction.webAutomation.summary'],
   'directions/product-ui': ['direction.productUi.label', 'direction.productUi.summary'],
 };
 

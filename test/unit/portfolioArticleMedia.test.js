@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 import { loadProjectContent, loadProjectEntries } from '../../src/static-pages/data/projects.js';
+import { loadPortfolioMarkdownContent } from '../../src/static-pages/data/markdownContent.js';
+import { PORTFOLIO_DIRECTIONS } from '../../src/static-pages/data/portfolioDirections.js';
 import { PORTFOLIO_MEDIA_CATALOG } from '../../src/static-pages/data/portfolioMediaCatalog.js';
 import { getProjectMediaDescriptors } from '../../src/static-pages/data/portfolioMediaGraph.js';
 import { CV_SHOW_PRESENTATION_PROJECT } from '../../src/static-pages/data/cvShowPresentationProject.js';
@@ -168,12 +170,20 @@ test('media article targets reject unknown IDs, indexes, nested paths, and other
 
 test('semantic article block ids stay aligned across English, Russian, and Spanish', () => {
   let projects = new Map(loadProjectEntries().map((project) => [project.slug, project]));
+  let directions = new Map(PORTFOLIO_DIRECTIONS.map((direction) => [direction.slug, direction]));
+  // Placements address article owners, and a direction owns article content too.
+  let loadArticle = (slug, locale) => {
+    let direction = directions.get(slug);
+    return direction
+      ? loadPortfolioMarkdownContent(direction.contentPaths[locale])
+      : loadProjectContent(slug, locale);
+  };
   for (let slug of Object.keys(PORTFOLIO_ARTICLE_MEDIA_PLACEMENTS)) {
-    let ids = parsePortfolioArticleBlocks(loadProjectContent(slug, 'en')).map((block) => block.id);
+    let ids = parsePortfolioArticleBlocks(loadArticle(slug, 'en')).map((block) => block.id);
     assert.ok(ids.length > 0, `${slug}:en`);
     for (let locale of ['ru', 'es']) {
       assert.deepEqual(
-        parsePortfolioArticleBlocks(loadProjectContent(slug, locale)).map((block) => block.id),
+        parsePortfolioArticleBlocks(loadArticle(slug, locale)).map((block) => block.id),
         ids,
         `${slug}:${locale}`,
       );
@@ -489,7 +499,10 @@ test('portfolio routes selected media into article content instead of a graph pl
   // The embed URL comes from the same helper the Show uses (it enables the
   // player API), so iframes rendered before the lazy Show runtime loads are
   // already controllable.
-  assert.match(source, /createYouTubeNoCookieEmbedUrl\(videoId, \{ origin: location\.origin \}\)/);
+  assert.match(
+    source,
+    /createYouTubeNoCookieEmbedUrl\(videoId, \{\s*origin: location\.origin,\s*autoplay: descriptor\.activation\?\.autoplay === true,\s*\}\)/,
+  );
   const tourSource = await readFile(
     new URL('../../src/static-pages/js/tour-player/index.js', import.meta.url),
     'utf8',

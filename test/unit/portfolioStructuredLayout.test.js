@@ -103,13 +103,14 @@ import {
 } from '../../src/static-pages/data/portfolioStructuredLayout.js';
 
 const EXPECTED_MEDIA_COUNTS = Object.freeze({
+  'directions/product-ui': 1,
   'projects/adaptive-maximo-workbench': 3,
   'projects/agent-portal': 2,
   'projects/agent-pool-mcp': 1,
   'projects/autobox-v1': 11,
   'projects/boothbot': 2,
   'projects/complexscan': 3,
-  'projects/f360-studio': 2,
+  'projects/f360-studio': 3,
   'projects/lifecycle-messaging-platform': 1,
   'projects/megavisor': 5,
   'projects/mobile-smm-platform': 1,
@@ -119,7 +120,7 @@ const EXPECTED_MEDIA_COUNTS = Object.freeze({
   'projects/symbiote-engine': 1,
   'projects/symbiote-ui': 1,
   'projects/symbiote-video-studio': 2,
-  'projects/symbiote-workspace': 2,
+  'projects/symbiote-workspace': 1,
 });
 
 const PUBLICATION_MEDIA_DESCRIPTORS = Object.freeze([
@@ -164,7 +165,7 @@ test('every curated media descriptor belongs to exactly one owning article group
   let groups = createPortfolioStructuredMediaGroups(PORTFOLIO_MEDIA_CATALOG);
   let memberships = new Map();
 
-  assert.equal(PORTFOLIO_MEDIA_CATALOG.length, 46);
+  assert.equal(PORTFOLIO_MEDIA_CATALOG.length, 47);
   assert.deepEqual(
     Object.fromEntries(
       Object.entries(groups).map(([ownerId, nodeIds]) => [ownerId, nodeIds.length - 1])
@@ -308,7 +309,11 @@ test('structured layout options retain article ownership for crystal and grouped
 
   assert.equal(auto.algorithm, 'auto');
   assert.deepEqual(auto.groups.biography, [PORTFOLIO_STRUCTURED_LAYOUT_ROOT_ID]);
+  // Directions are article owners, not graph entries: the auto graph keeps the
+  // 46 project and publication descriptors, while the direction gallery stays
+  // owned by its direction article (covered by the groups test above).
   assert.equal(auto.groups.projects.filter((id) => id.startsWith('media/')).length, 46);
+  assert.ok(!auto.groups.projects.includes('media/product-ui/ims/gallery'));
   assert.equal(new Set(auto.groups.projects).size, auto.groups.projects.length);
   assert.ok(auto.groups.projects.includes('pulse/agent-portal'));
   assert.ok(auto.groups.projects.includes('pulse/two-project-update'));

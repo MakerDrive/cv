@@ -11,9 +11,9 @@ function createTargetIds(slug, targetIds) {
  * @param {string} videoId
  * @param {string} slug
  * @param {string} label
- * @param {{ targetIds?: readonly string[] }} [options]
+ * @param {{ targetIds?: readonly string[], autoplay?: boolean }} [options]
  */
-function youtube(videoId, slug, label, { targetIds } = {}) {
+function youtube(videoId, slug, label, { targetIds, autoplay = false } = {}) {
   return Object.freeze({
     id: `media/${slug}/youtube/${videoId}`,
     kind: 'youtube',
@@ -23,7 +23,11 @@ function youtube(videoId, slug, label, { targetIds } = {}) {
     fit: 'cover',
     href: `https://www.youtube.com/watch?v=${videoId}`,
     targetIds: createTargetIds(slug, targetIds),
-    activation: Object.freeze({ provider: 'youtube', videoId }),
+    activation: Object.freeze({
+      provider: 'youtube',
+      videoId,
+      ...(autoplay ? { autoplay: true } : {}),
+    }),
   });
 }
 
@@ -31,7 +35,9 @@ function youtube(videoId, slug, label, { targetIds } = {}) {
  * @param {string} slug
  * @param {string} kind
  * @param {{
- *   srcData: string,
+ *   srcData?: string,
+ *   data?: object,
+ *   fit?: string,
  *   poster: string,
  *   label: string,
  *   projectPage: string,
@@ -41,6 +47,8 @@ function youtube(videoId, slug, label, { targetIds } = {}) {
  */
 function ims(slug, kind, {
   srcData,
+  data,
+  fit = 'cover',
   poster,
   label,
   projectPage,
@@ -53,12 +61,12 @@ function ims(slug, kind, {
     label,
     poster,
     alt: label,
-    fit: 'cover',
+    fit,
     href: projectPage,
     targetIds: createTargetIds(slug, targetIds),
     activation: Object.freeze({
       provider: 'ims',
-      srcData,
+      ...(data ? { data } : { srcData }),
       fallbackUrl: projectPage,
       ...(autoplay === true ? { autoplay: true } : {}),
     }),
@@ -92,7 +100,46 @@ function image(slug, name, { src, label, projectPage, targetIds }) {
   });
 }
 
+const DESIGN_REVIEW_URL = 'https://playground.rnd-pro.com/p/nPdwjiv9zCUc/design-review/';
+const PRODUCT_UI_DESIGN_CAPTIONS = Object.freeze([
+  'ef24ecc2 · Designs A · Studio portfolio',
+  '39e9c2db · Designs A · Mobile ordering',
+  '7542c615 · Designs E · Artisan shop',
+  'ba6b4cdc · Creative landing pages · Technical catalog',
+  '80e65f03 · Art direction A · Artisan shop',
+  '5ab99b46 · Art direction A · Studio portfolio',
+  '74f5dcf2 · Art direction A · Manufacturing',
+  '09bf1832 · Art direction A · Children’s center',
+  '7328652b · Art direction A · Marketplace',
+  'e9f25ef7 · Art direction A · Mobile ordering',
+  'ece0aa22 · Art direction B · Children’s center',
+  '92d04cf9 · Art direction C · Artisan shop',
+  '327a5fdd · Art direction C · Children’s center',
+  '493c6048 · New scroll concepts · Marketplace',
+  '5a64b240 · New scroll concepts · Mobile ordering',
+  'ef35cf57 · Scroll art styles · Artisan shop',
+  '5eb55dd3 · Scroll art styles · Course',
+  'f962f837 · Art-directed chat · Travel',
+]);
+const PRODUCT_UI_DESIGN_IMAGES = Object.freeze(PRODUCT_UI_DESIGN_CAPTIONS.map((caption) => (
+  `${DESIGN_REVIEW_URL}images/${caption.slice(0, 8)}.webp`
+)));
+
 export const PORTFOLIO_MEDIA_CATALOG = Object.freeze([
+  ims('product-ui', 'gallery', {
+    data: Object.freeze({
+      imsType: 'gallery',
+      srcList: PRODUCT_UI_DESIGN_IMAGES,
+      captions: PRODUCT_UI_DESIGN_CAPTIONS,
+      transitionDuration: 400,
+      loop: true,
+    }),
+    poster: PRODUCT_UI_DESIGN_IMAGES[0],
+    fit: 'contain',
+    label: 'Playground liked designs (18)',
+    projectPage: `${DESIGN_REVIEW_URL}#ef24ecc2`,
+    targetIds: ['directions/product-ui'],
+  }),
   image('robla', 'process-illustration', {
     src: 'illustrations/robla.webp',
     label: 'Conceptual illustration: ShowMD script synchronized with voice timing, presenter cursor and live interface scenes',
@@ -180,7 +227,6 @@ export const PORTFOLIO_MEDIA_CATALOG = Object.freeze([
     projectPage: 'https://makerdrive.github.io/cv/projects/photopizza/',
   }),
   youtube('qsXmS4mFvYc', 'adaptive-maximo-workbench', 'Agentic EAM Demo 1'),
-  youtube('qsXmS4mFvYc', 'symbiote-workspace', 'Agentic EAM Demo 1'),
   youtube('DUzUnbO2VVs', 'adaptive-maximo-workbench', 'XR EAM Example'),
 
   youtube('c3cCmDqO04c', 'megavisor', 'MEGAVISOR overview'),
@@ -203,6 +249,7 @@ export const PORTFOLIO_MEDIA_CATALOG = Object.freeze([
   youtube('MHfWHxVSgn4', 'complexscan', 'ComplexScan transparent system'),
   youtube('PFPoitVEWcE', 'complexscan', 'ComplexScan integrated capture'),
 
+  youtube('_v9TjoivPJo', 'f360-studio', 'F360 Studio opening video', { autoplay: true }),
   youtube('G32wNSEzl8s', 'f360-studio', 'F360 Studio 3D-model visualization'),
 
   ims('autobox-v1', 'spinner', {

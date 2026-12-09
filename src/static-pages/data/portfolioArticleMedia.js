@@ -2,6 +2,9 @@ const MEDIA_FRAGMENT_PREFIX = 'media-';
 const ARTICLE_BLOCK_MARKER = /^:::article-block ([a-z0-9][a-z0-9-]*)$/;
 
 export const PORTFOLIO_ARTICLE_MEDIA_PLACEMENTS = Object.freeze({
+  'product-ui': Object.freeze({
+    'media/product-ui/ims/gallery': 'design-gallery',
+  }),
   robla: Object.freeze({
     'media/robla/image/process-illustration': 'script-sync',
   }),
@@ -24,12 +27,12 @@ export const PORTFOLIO_ARTICLE_MEDIA_PLACEMENTS = Object.freeze({
     'media/mobile-smm-platform/image/process-illustration': 'system-map',
   }),
   'f360-studio': Object.freeze({
+    'media/f360-studio/youtube/_v9TjoivPJo': 'lead',
     'media/f360-studio/image/process-illustration': 'production-path',
     'media/f360-studio/youtube/G32wNSEzl8s': 'gallery-result',
   }),
   'symbiote-workspace': Object.freeze({
     'media/symbiote-workspace/image/configuration-illustration': 'config-flow',
-    'media/symbiote-workspace/youtube/qsXmS4mFvYc': 'config-flow',
   }),
   'adaptive-maximo-workbench': Object.freeze({
     'media/adaptive-maximo-workbench/image/process-illustration': 'asset-context',
@@ -298,9 +301,10 @@ function collectMediaTargetIds(node) {
 }
 
 function isPortfolioArticleTargetId(id) {
-  return /^(?:projects|pulse)\/[^/]+$/.test(id)
+  return /^(?:projects|pulse|directions)\/[^/]+$/.test(id)
     && id !== 'projects/index'
-    && id !== 'pulse/index';
+    && id !== 'pulse/index'
+    && id !== 'directions/index';
 }
 
 export function resolvePortfolioMediaArticleTarget(node, entryIds) {

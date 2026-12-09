@@ -2,7 +2,7 @@
 Robla es una plataforma para crear y ejecutar contenido interactivo guiado, tanto con guion como en tiempo real: presentaciones, guías de producto, demostraciones técnicas y simulaciones interactivas.
 
 :::article-block script-sync
-Un único guion Markdown ShowMD v1 sincroniza voz, movimientos del cursor, resaltados de interfaz y acciones de la persona espectadora. Los comandos visuales se anclan a las palabras habladas y se compilan con tiempos por palabra.
+Un único guion Markdown ShowMD v1 sincroniza voz, movimientos del cursor, resaltados de interfaz y acciones del espectador. Los comandos visuales se anclan a las palabras habladas y se compilan con tiempos por palabra.
 
 :::article-block interactive-formats
 Con este enfoque se construyen escenas interactivas con narración, componentes UI reales, diagramas, galerías y personajes animados. La presentación guiada de este portafolio funciona sobre el mismo flujo ShowMD.

@@ -1,5 +1,5 @@
 :::article-block layout
-Sistema UI reutilizable investigado para una restricción concreta.
+Sistema UI reutilizable, construido en torno a una restricción concreta.
 
 :::article-block programmatic-composition
 Principio de la biblioteca: las interfaces deben ser componibles por software y comprensibles para agentes.

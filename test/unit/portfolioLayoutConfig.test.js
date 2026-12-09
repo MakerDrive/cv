@@ -233,10 +233,14 @@ test('portfolio media graph keeps the CanvasGraph contract explicit', async () =
   assert.match(mediaModelSource, /mediaFit: descriptor\.fit,/);
   assert.match(mediaModelSource, /for \(let item of catalog\) {/);
   assert.doesNotMatch(mediaModelSource, /extractMarkdownLinks|makeYouTubeDescriptor|getYouTubeVideoId/);
-  assert.match(mediaCatalogSource, /function youtube\(videoId, slug, label, \{ targetIds \} = \{\}\) {/);
+  assert.match(mediaCatalogSource, /function youtube\(videoId, slug, label, \{ targetIds, autoplay = false \} = \{\}\) {/);
   assert.match(mediaCatalogSource, /function ims\(slug, kind, \{/);
   assert.match(mediaCatalogSource, /srcData: 'https:\/\/rnd-pro\.com\/ims-data\//);
-  assert.doesNotMatch(mediaCatalogSource, /imsType:|activation: Object\.freeze\(\{ provider: 'ims', data:/);
+  // Inline IMS data stays the single explicit exception of the landing gallery;
+  // every spinner still points at a remote IMS document.
+  assert.equal(mediaCatalogSource.match(/data: Object\.freeze\(\{/g)?.length, 1);
+  assert.match(mediaCatalogSource, /imsType: 'gallery',/);
+  assert.match(mediaCatalogSource, /autoplay: true/);
   assert.match(source, /mediaGraph\.addEventListener\('file-selected'/);
   assert.match(source, /mediaGraph\.addEventListener\('group-selected'/);
   assert.match(source, /let mediaGraphInitialFocusDone = false;/);

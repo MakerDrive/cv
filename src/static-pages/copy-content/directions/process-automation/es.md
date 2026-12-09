@@ -3,8 +3,9 @@
 
 Automatizo operaciones repetibles en navegadores, aplicaciones móviles y sistemas de servicios. Un proceso define cuándo empezar, qué hacer en cada etapa, cómo comprobar la respuesta del servicio y cómo recuperarse de fallos o reintentos.
 
-:::article-block web-automation-diagram
-![Ruta de automatización de formularios web complejos](illustrations/web-automation-route.webp)
+## Ejemplo
+
+[Automatización web compleja](directions/web-automation/)
 
 :::article-block projects
 ## Ejemplos de proyectos
@@ -39,8 +40,8 @@ Antes de empezar, el proceso comprueba las condiciones y si la operación está 
 
 La demo pública de Adaptive Maximo Workbench es de solo lectura. La integración de producción con Maximo corresponde a la aplicación host.
 
-## Conversar sobre una tarea
+## Hablemos de tu tarea
 
-Describe los pasos del proceso, los servicios que utiliza y qué debe considerarse un resultado completo. Puedo ayudar a definir las comprobaciones y las reglas de recuperación.
+Contame los pasos del proceso, qué servicios usa y cuándo se puede dar el resultado por completo. Puedo ayudarte a definir las comprobaciones y las reglas de recuperación.
 
 Contacto: [Telegram](https://t.me/text2code) · [LinkedIn](https://www.linkedin.com/in/v-matiasevich/) · [GitHub](https://github.com/MakerDrive).
