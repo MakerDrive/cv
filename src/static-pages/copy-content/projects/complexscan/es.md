@@ -29,4 +29,4 @@ Diseñé embalaje protector complejo, preparé documentos de exportación y orga
 :::article-block transition
 :::article-block autobox
 :::article-block autobox-museum-link
-ComplexScan siguió activo en paralelo con PhotoPizza y el posterior estudio F360 hasta mi mudanza de Rusia a la Argentina en 2022. La línea de producción tuvo que cerrarse en una etapa temprana de crecimiento, después de que su I+D ya se hubiera convertido en parte de la base técnica de sistemas de nivel museo como AUTOBOX.
+ComplexScan siguió activo en paralelo con PhotoPizza y el posterior estudio F360 hasta 2022. La línea de producción tuvo que cerrarse en una etapa temprana de crecimiento, después de que su I+D ya se hubiera convertido en parte de la base técnica de sistemas de nivel museo como AUTOBOX.

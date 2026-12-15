@@ -249,10 +249,20 @@ test('F360 Studio is a standalone sourced project after the museum-scanning line
   assert.ok(project?.links.some((link) => link.href === 'https://www.youtube.com/@PHOTOGRAMMETRY'));
   assert.ok(project?.links.some((link) => link.href === 'https://sketchfab.com/F360-Studio'));
   assert.match(project?.details || '', /museum-scanning work/i);
-  assert.match(project?.details || '', /Russia to Argentina/i);
-  assert.match(project?.details || '', /physical production base/i);
   assert.doesNotMatch(loadProjectContent('f360-studio', 'ru'), /до ComplexScan|до AUTOBOX/i);
   assert.doesNotMatch(loadProjectContent('f360-studio', 'es'), /antes de ComplexScan|antes de AUTOBOX/i);
+});
+
+test('project copy never mentions personal relocation', () => {
+  for (const { slug } of loadProjectEntries()) {
+    for (const locale of ['en', 'ru', 'es']) {
+      assert.doesNotMatch(
+        loadProjectContent(slug, locale),
+        /argentin|аргентин|relocat|переезд|mudanza/i,
+        `${slug}/${locale}`,
+      );
+    }
+  }
 });
 
 test('lifecycle messaging platform describes a public-safe technology profile', () => {
