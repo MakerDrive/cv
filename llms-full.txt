@@ -560,7 +560,7 @@ F360 operated in 2021-2022 alongside the continuing PhotoPizza and ComplexScan l
 
 Public examples remain available on the [F360 YouTube channel](https://www.youtube.com/@PHOTOGRAMMETRY) and in the [F360 Studio Sketchfab portfolio](https://sketchfab.com/F360-Studio).
 
-In 2021–2022, during my relocation from Russia to Argentina, maintaining the studio's physical production base across that move was not feasible, so I closed the project.
+In 2022 the studio had to be closed.
 
 ##### External links
 
@@ -595,7 +595,7 @@ This was small-batch production rather than mass manufacturing. I broke the prod
 
 I designed complex protective packaging, prepared export documents, and organized deliveries to customers in different countries.
 
-ComplexScan remained active alongside PhotoPizza and the later F360 studio until my 2022 relocation from Russia to Argentina. The production line had to be closed at an early growth stage, after its R&D had already become part of the technical foundation for museum-grade systems such as AUTOBOX.
+ComplexScan remained active alongside PhotoPizza and the later F360 studio until 2022. The production line had to be closed at an early growth stage, after its R&D had already become part of the technical foundation for museum-grade systems such as AUTOBOX.
 
 - [Project source](https://rnd-pro.com/pulse/complex-scan/): View project
 
@@ -645,7 +645,7 @@ PhotoPizza became the base for later professional scanning experiments, includin
 
 The same equipment-and-control R&D also branched into [BoothBot](../boothbot/): automated, repeatable wine-bottle photography for a customer catalog directly at the warehouse.
 
-I continued developing and maintaining PhotoPizza in parallel with ComplexScan and F360 until my 2022 relocation from Russia to Argentina.
+I continued developing and maintaining PhotoPizza in parallel with ComplexScan and F360 until 2022.
 
 I selected accessible components and documented assembly and calibration in detail so people could build their own versions.
 
@@ -2648,7 +2648,7 @@ F360 работала в 2021–2022 годах параллельно с про
 
 Публичные примеры доступны на [YouTube-канале F360](https://www.youtube.com/@PHOTOGRAMMETRY) и в [портфолио F360 Studio на Sketchfab](https://sketchfab.com/F360-Studio).
 
-В 2021–2022 годах, во время моего переезда из России в Аргентину, сохранить физическую производственную базу студии было невозможно, поэтому проект пришлось закрыть.
+В 2022 году студию пришлось закрыть.
 
 ##### External links
 
@@ -2683,7 +2683,7 @@ ComplexScan был авторской продуктовой линией с о�
 
 Я проектировал сложную защитную упаковку, оформлял экспортные документы и организовывал доставки клиентам в разные страны.
 
-ComplexScan продолжал развиваться параллельно с PhotoPizza и более поздней студией F360 до моего переезда из России в Аргентину в 2022 году. Производственную линию пришлось закрыть на ранней стадии роста, после того как её R&D уже стал частью технической базы музейных систем вроде AUTOBOX.
+ComplexScan продолжал развиваться параллельно с PhotoPizza и более поздней студией F360 до 2022 года. Производственную линию пришлось закрыть на ранней стадии роста, после того как её R&D уже стал частью технической базы музейных систем вроде AUTOBOX.
 
 - [Project source](https://rnd-pro.com/pulse/complex-scan/): View project
 
@@ -2701,7 +2701,7 @@ Period: 2018
 
 Оборудование работало на складе заказчика, поэтому R&D-задача была максимально практической: надёжная эксплуатация офисными/складскими сотрудниками, компактная конструкция и повторяемый результат в реальной среде клиента.
 
-Следующим этапом должна была стать прямая публикация готовых фотографий на сайте, но после моего переезда в Аргентину развитие проекта было приостановлено.
+Следующим этапом должна была стать прямая публикация готовых фотографий на сайте, но развитие проекта было приостановлено.
 
 BoothBot стал важной ветвью моей R&D-линии оборудования и управляющего ПО. Он показал, что этот подход применим не только к 360-медиа и 3D-сканированию, но и к автоматизации обычного каталожного производства вокруг сложного объекта — отражающих стеклянных бутылок — в реальной среде заказчика.
 
@@ -2733,7 +2733,7 @@ Period: 2010-2022
 
 PhotoPizza стала базой для последующих профессиональных экспериментов со сканированием, включая ComplexScan и AUTOBOX, и дала экосистеме практическую платформу для проверки управления движением, синхронизации камеры, света, параметров съёмки, 360-видео и фотограмметрии. Эта же линия R&D оборудования и управляющего ПО получила отдельное применение в BoothBot — автоматизации повторяемой каталожной съёмки винных бутылок на складе заказчика.
 
-Я продолжал развивать и поддерживать PhotoPizza параллельно с ComplexScan и F360 до переезда из России в Аргентину в 2022 году.
+Я продолжал развивать и поддерживать PhotoPizza параллельно с ComplexScan и F360 до 2022 года.
 
 Я подбирал доступные компоненты и подробно описывал сборку с калибровкой, чтобы люди могли собирать свои версии.
 
@@ -4736,7 +4736,7 @@ F360 operó en 2021-2022 en paralelo con las líneas PhotoPizza y ComplexScan, q
 
 Hay ejemplos públicos en el [canal de YouTube de F360](https://www.youtube.com/@PHOTOGRAMMETRY) y en el [portafolio de F360 Studio en Sketchfab](https://sketchfab.com/F360-Studio).
 
-En 2021–2022, durante mi mudanza de Rusia a la Argentina, no era viable mantener la base física de producción del estudio, así que tuve que cerrar el proyecto.
+En 2022 tuve que cerrar el estudio.
 
 ##### External links
 
@@ -4771,7 +4771,7 @@ Fue producción en series pequeñas, no fabricación masiva. Dividí el producto
 
 Diseñé embalaje protector complejo, preparé documentos de exportación y organicé entregas a clientes en distintos países.
 
-ComplexScan siguió activo en paralelo con PhotoPizza y el posterior estudio F360 hasta mi mudanza de Rusia a la Argentina en 2022. La línea de producción tuvo que cerrarse en una etapa temprana de crecimiento, después de que su I+D ya se hubiera convertido en parte de la base técnica de sistemas de nivel museo como AUTOBOX.
+ComplexScan siguió activo en paralelo con PhotoPizza y el posterior estudio F360 hasta 2022. La línea de producción tuvo que cerrarse en una etapa temprana de crecimiento, después de que su I+D ya se hubiera convertido en parte de la base técnica de sistemas de nivel museo como AUTOBOX.
 
 - [Project source](https://rnd-pro.com/pulse/complex-scan/): View project
 
@@ -4789,7 +4789,7 @@ El sistema combinaba una cabina de fotos compacta, paneles de luz controlados, u
 
 El equipo funcionaba en el depósito del cliente, así que el desafío de I+D era bien práctico: una operación confiable en manos del personal de oficina y de depósito, una construcción compacta y resultados repetibles en el entorno real del cliente.
 
-El paso siguiente iba a ser publicar las fotos terminadas directamente en el sitio web, pero después de mi mudanza a la Argentina el desarrollo del proyecto quedó en pausa.
+El paso siguiente iba a ser publicar las fotos terminadas directamente en el sitio web, pero el desarrollo del proyecto quedó en pausa.
 
 BoothBot fue una rama importante de mi línea I+D de equipos y software de control. Demostró que el método no se limitaba a contenidos 360 o al escaneo 3D: también servía para automatizar la producción de un catálogo común alrededor de un objeto difícil —botellas de vidrio reflectante— en el entorno real del cliente.
 
@@ -4821,7 +4821,7 @@ El proyecto cubría concepto, mecánica, electrónica, firmware, UI, documentaci
 
 PhotoPizza se convirtió en base para experimentos profesionales posteriores de escaneo, incluyendo ComplexScan y AUTOBOX, y dio al ecosistema una plataforma práctica para probar control de movimiento, sincronización de cámara, luz, ajustes de captura, video 360 y fotogrametría. La misma línea I+D de equipos y software de control tuvo otra aplicación en BoothBot: fotografía automatizada y repetible de botellas de vino para catálogo en el depósito del cliente.
 
-Seguí desarrollando y manteniendo PhotoPizza en paralelo con ComplexScan y F360 hasta mi mudanza de Rusia a la Argentina en 2022.
+Seguí desarrollando y manteniendo PhotoPizza en paralelo con ComplexScan y F360 hasta 2022.
 
 Seleccioné componentes accesibles y documenté en detalle el montaje y la calibración para que otras personas pudieran construir sus propias versiones.
 

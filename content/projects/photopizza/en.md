@@ -49,7 +49,7 @@ PhotoPizza became the base for later professional scanning experiments, includin
 The same equipment-and-control R&D also branched into [BoothBot](../boothbot/): automated, repeatable wine-bottle photography for a customer catalog directly at the warehouse.
 
 :::article-block continuity
-I continued developing and maintaining PhotoPizza in parallel with ComplexScan and F360 until my 2022 relocation from Russia to Argentina.
+I continued developing and maintaining PhotoPizza in parallel with ComplexScan and F360 until 2022.
 
 :::article-block assembly-calibration
 I selected accessible components and documented assembly and calibration in detail so people could build their own versions.

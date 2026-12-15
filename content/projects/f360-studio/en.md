@@ -28,4 +28,4 @@ F360 operated in 2021-2022 alongside the continuing PhotoPizza and ComplexScan l
 Public examples remain available on the [F360 YouTube channel](https://www.youtube.com/@PHOTOGRAMMETRY) and in the [F360 Studio Sketchfab portfolio](https://sketchfab.com/F360-Studio).
 
 :::article-block gallery-result-two
-In 2021–2022, during my relocation from Russia to Argentina, maintaining the studio's physical production base across that move was not feasible, so I closed the project.
+In 2022 the studio had to be closed.

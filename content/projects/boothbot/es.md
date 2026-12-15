@@ -5,6 +5,6 @@ El sistema combinaba una cabina de fotos compacta, paneles de luz controlados, u
 
 El equipo funcionaba en el depósito del cliente, así que el desafío de I+D era bien práctico: una operación confiable en manos del personal de oficina y de depósito, una construcción compacta y resultados repetibles en el entorno real del cliente.
 
-El paso siguiente iba a ser publicar las fotos terminadas directamente en el sitio web, pero después de mi mudanza a la Argentina el desarrollo del proyecto quedó en pausa.
+El paso siguiente iba a ser publicar las fotos terminadas directamente en el sitio web, pero el desarrollo del proyecto quedó en pausa.
 
 BoothBot fue una rama importante de mi línea I+D de equipos y software de control. Demostró que el método no se limitaba a contenidos 360 o al escaneo 3D: también servía para automatizar la producción de un catálogo común alrededor de un objeto difícil —botellas de vidrio reflectante— en el entorno real del cliente.

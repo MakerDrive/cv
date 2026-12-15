@@ -32,7 +32,7 @@ El proyecto cubría concepto, mecánica, electrónica, firmware, UI, documentaci
 PhotoPizza se convirtió en base para experimentos profesionales posteriores de escaneo, incluyendo ComplexScan y AUTOBOX, y dio al ecosistema una plataforma práctica para probar control de movimiento, sincronización de cámara, luz, ajustes de captura, video 360 y fotogrametría. La misma línea I+D de equipos y software de control tuvo otra aplicación en BoothBot: fotografía automatizada y repetible de botellas de vino para catálogo en el depósito del cliente.
 
 :::article-block continuity
-Seguí desarrollando y manteniendo PhotoPizza en paralelo con ComplexScan y F360 hasta mi mudanza de Rusia a la Argentina en 2022.
+Seguí desarrollando y manteniendo PhotoPizza en paralelo con ComplexScan y F360 hasta 2022.
 
 :::article-block assembly-calibration
 Seleccioné componentes accesibles y documenté en detalle el montaje y la calibración para que otras personas pudieran construir sus propias versiones.
